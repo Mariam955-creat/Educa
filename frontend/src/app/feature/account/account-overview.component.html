@@ -96,7 +96,7 @@
       <article class="panel">
         <h2>{{ 'account.overview.resume' | translate }}</h2>
         @for (e of inProgress(); track e.courseId) {
-          <a class="resume" [routerLink]="['/courses', e.courseSlug]" [queryParams]="{ resume: 1 }">
+          <a class="resume" [routerLink]="['/courses', e.courseSlug]">
             <span class="resume-title">{{ e.courseTitle }}</span>
             <span class="track"><span class="fill" [style.width.%]="e.progressPercent"></span></span>
             <span class="pct">{{ e.progressPercent }} %</span>

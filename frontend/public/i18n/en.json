@@ -174,11 +174,7 @@
     "updateReview": "Update my review",
     "noReviews": "No written reviews yet.",
     "moreReviews": "Show more reviews",
-    "rateLocked": "🔒 You can rate and review this course once you have completed {{required}}% of it (current progress: {{progress}}%).",
-    "resumeAt": "Continue with",
-    "startWith": "Start with",
-    "resume": "Continue",
-    "start": "Start"
+    "rateLocked": "🔒 You can rate and review this course once you have completed {{required}}% of it (current progress: {{progress}}%)."
   },
   "chat": {
     "title": "💬 Course assistant",
@@ -224,6 +220,7 @@
     "noFinalExam": "No final exam",
     "createFinalExam": "Create final exam",
     "addChapterTitle": "Add a chapter",
+    "positionField": "Position",
     "add": "Add",
     "addContentTitle": "Add content",
     "chapterField": "Chapter",
@@ -251,11 +248,7 @@
     "coverReplace": "Replace image",
     "coverRemove": "Remove image",
     "coverSaved": "Cover image saved.",
-    "coverError": "Could not save the image.",
-    "moveUp": "Move up",
-    "moveDown": "Move down",
-    "cancel": "Cancel",
-    "replaceFile": "Replace the file (optional)"
+    "coverError": "Could not save the image."
   },
   "instructorDashboard": {
     "title": "Instructor area",

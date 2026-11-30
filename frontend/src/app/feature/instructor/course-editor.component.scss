@@ -110,36 +110,9 @@ button {
   align-items: center;
 }
 
-.chapter-head,
-.content-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.content-title {
-  flex: 1 1 14rem;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 .chapter ul {
   margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
+  padding-left: 1rem;
 }
 
 .chapter li {

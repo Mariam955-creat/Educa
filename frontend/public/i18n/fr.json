@@ -174,11 +174,7 @@
     "updateReview": "Modifier mon avis",
     "noReviews": "Aucun avis écrit pour l'instant.",
     "moreReviews": "Voir plus d'avis",
-    "rateLocked": "🔒 Vous pourrez noter ce cours et donner votre avis après en avoir suivi {{required}} % (progression actuelle : {{progress}} %).",
-    "resumeAt": "Reprendre à",
-    "startWith": "Commencer par",
-    "resume": "Reprendre",
-    "start": "Commencer"
+    "rateLocked": "🔒 Vous pourrez noter ce cours et donner votre avis après en avoir suivi {{required}} % (progression actuelle : {{progress}} %)."
   },
   "chat": {
     "title": "💬 Assistant du cours",
@@ -224,6 +220,7 @@
     "noFinalExam": "Aucun examen final",
     "createFinalExam": "Créer l'examen final",
     "addChapterTitle": "Ajouter un chapitre",
+    "positionField": "Position",
     "add": "Ajouter",
     "addContentTitle": "Ajouter un contenu",
     "chapterField": "Chapitre",
@@ -251,11 +248,7 @@
     "coverReplace": "Remplacer l'image",
     "coverRemove": "Retirer l'image",
     "coverSaved": "Image de couverture enregistrée.",
-    "coverError": "Impossible d'enregistrer l'image.",
-    "moveUp": "Monter",
-    "moveDown": "Descendre",
-    "cancel": "Annuler",
-    "replaceFile": "Remplacer le fichier (facultatif)"
+    "coverError": "Impossible d'enregistrer l'image."
   },
   "instructorDashboard": {
     "title": "Espace formateur",

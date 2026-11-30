@@ -126,30 +126,12 @@ export class CourseApiService {
     return this.http.post<ChapterItem>(`${this.base}/courses/${courseId}/chapters`, body);
   }
 
-  updateChapter(id: number, body: ChapterFormValue): Observable<ChapterItem> {
-    return this.http.put<ChapterItem>(`${this.base}/chapters/${id}`, body);
-  }
-
-  /** `ids` : tous les chapitres du cours, dans le nouvel ordre. */
-  reorderChapters(courseId: number, ids: number[]): Observable<ChapterItem[]> {
-    return this.http.put<ChapterItem[]>(`${this.base}/courses/${courseId}/chapters/order`, { ids });
-  }
-
   deleteChapter(id: number): Observable<void> {
     return this.http.delete<void>(`${this.base}/chapters/${id}`);
   }
 
   addContent(chapterId: number, body: ContentFormValue): Observable<ContentItem> {
     return this.http.post<ContentItem>(`${this.base}/chapters/${chapterId}/contents`, body);
-  }
-
-  updateContent(id: number, body: ContentFormValue): Observable<ContentItem> {
-    return this.http.put<ContentItem>(`${this.base}/contents/${id}`, body);
-  }
-
-  /** `ids` : tous les contenus du chapitre, dans le nouvel ordre. */
-  reorderContents(chapterId: number, ids: number[]): Observable<ContentItem[]> {
-    return this.http.put<ContentItem[]>(`${this.base}/chapters/${chapterId}/contents/order`, { ids });
   }
 
   deleteContent(id: number): Observable<void> {

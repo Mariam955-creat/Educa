@@ -12,7 +12,7 @@
   } @else {
     <div class="list">
       @for (e of enrollments(); track e.courseId) {
-        <a class="enr-card" [routerLink]="['/courses', e.courseSlug]" [queryParams]="{ resume: 1 }">
+        <a class="enr-card" [routerLink]="['/courses', e.courseSlug]">
           <div class="enr-head">
             <strong>{{ e.courseTitle }}</strong>
             <span class="pct">{{ e.progressPercent }} %</span>

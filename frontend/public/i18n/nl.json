@@ -174,11 +174,7 @@
     "updateReview": "Beoordeling wijzigen",
     "noReviews": "Nog geen geschreven beoordelingen.",
     "moreReviews": "Meer beoordelingen tonen",
-    "rateLocked": "🔒 Je kunt deze cursus beoordelen zodra je {{required}}% ervan hebt gevolgd (huidige voortgang: {{progress}}%).",
-    "resumeAt": "Verder met",
-    "startWith": "Beginnen met",
-    "resume": "Verdergaan",
-    "start": "Beginnen"
+    "rateLocked": "🔒 Je kunt deze cursus beoordelen zodra je {{required}}% ervan hebt gevolgd (huidige voortgang: {{progress}}%)."
   },
   "chat": {
     "title": "💬 Cursusassistent",
@@ -224,6 +220,7 @@
     "noFinalExam": "Geen eindexamen",
     "createFinalExam": "Eindexamen aanmaken",
     "addChapterTitle": "Hoofdstuk toevoegen",
+    "positionField": "Positie",
     "add": "Toevoegen",
     "addContentTitle": "Inhoud toevoegen",
     "chapterField": "Hoofdstuk",
@@ -251,11 +248,7 @@
     "coverReplace": "Afbeelding vervangen",
     "coverRemove": "Afbeelding verwijderen",
     "coverSaved": "Omslagafbeelding opgeslagen.",
-    "coverError": "De afbeelding kon niet worden opgeslagen.",
-    "moveUp": "Omhoog",
-    "moveDown": "Omlaag",
-    "cancel": "Annuleren",
-    "replaceFile": "Bestand vervangen (optioneel)"
+    "coverError": "De afbeelding kon niet worden opgeslagen."
   },
   "instructorDashboard": {
     "title": "Docentenruimte",

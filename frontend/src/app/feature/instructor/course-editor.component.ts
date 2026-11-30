@@ -3,10 +3,9 @@ import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { Observable, switchMap } from 'rxjs';
 
 import { CourseApiService } from '../../core/courses/course-api.service';
-import { ChapterItem, ContentItem, ContentType, CourseDetail } from '../../core/courses/course.models';
+import { ContentType, CourseDetail } from '../../core/courses/course.models';
 import { CourseLanguage, LanguageApiService } from '../../core/language/language-api.service';
 import { QuizApiService } from '../../core/quiz/quiz-api.service';
 import { CourseQuizzes, QuizRef } from '../../core/quiz/quiz.models';
@@ -59,11 +58,6 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
   readonly message = signal<string | null>(null);
   readonly messageIsError = signal(false);
   readonly pickedFile = signal<File | null>(null);
-  /** Modification du plan (ajout, déplacement…) en cours. */
-  readonly busy = signal(false);
-  readonly editingChapter = signal<number | null>(null);
-  readonly editingContent = signal<number | null>(null);
-  readonly editFile = signal<File | null>(null);
 
   readonly translationLanguages = signal<string[]>([]);
   readonly selectedTranslationLang = signal('');
@@ -90,14 +84,14 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
 
   readonly chapterForm = this.fb.nonNullable.group({
     title: ['', [Validators.required]],
+    position: [1, [Validators.required, Validators.min(1)]],
   });
-
-  readonly editForm = this.fb.nonNullable.group({ title: ['', [Validators.required]], textBody: [''] });
 
   readonly contentForm = this.fb.nonNullable.group({
     chapterId: [0, [Validators.required, Validators.min(1)]],
     type: ['TEXT' as ContentType, [Validators.required]],
     title: ['', [Validators.required]],
+    position: [1, [Validators.required, Validators.min(1)]],
     textBody: [''],
   });
 
@@ -200,71 +194,16 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
       this.chapterForm.markAllAsTouched();
       return;
     }
-    const { title } = this.chapterForm.getRawValue();
-    this.run(this.api.addChapter(c.id, { title, position: this.nextPosition(c.chapters) }), () => {
-      this.chapterForm.reset();
+    this.api.addChapter(c.id, this.chapterForm.getRawValue()).subscribe(() => {
+      this.chapterForm.reset({ title: '', position: c.chapters.length + 1 });
+      this.loadCourse(c.slug);
     });
   }
 
   deleteChapter(chapterId: number): void {
-    if (!confirm(this.translate.instant('courseEditor.confirmDeleteChapter'))) return;
-    this.run(this.api.deleteChapter(chapterId));
-  }
-
-  /** Ouvre la modification d'un chapitre ; un seul élément à la fois. */
-  editChapter(chapter: ChapterItem): void {
-    this.cancelEdit();
-    this.editingChapter.set(chapter.id);
-    this.editForm.setValue({ title: chapter.title, textBody: '' });
-  }
-
-  editContent(content: ContentItem): void {
-    this.cancelEdit();
-    this.editingContent.set(content.id);
-    this.editForm.setValue({ title: content.title, textBody: content.textBody ?? '' });
-  }
-
-  cancelEdit(): void {
-    this.editingChapter.set(null);
-    this.editingContent.set(null);
-    this.editFile.set(null);
-  }
-
-  saveChapter(chapter: ChapterItem): void {
-    const title = this.editForm.getRawValue().title.trim();
-    if (!title) return;
-    this.run(this.api.updateChapter(chapter.id, { title, position: chapter.position }), () => this.cancelEdit());
-  }
-
-  saveContent(content: ContentItem): void {
-    const { title, textBody } = this.editForm.getRawValue();
-    if (!title.trim()) return;
-    const file = this.editFile();
-    const update$ = this.api.updateContent(content.id, {
-      type: content.type,
-      title: title.trim(),
-      position: content.position,
-      textBody: content.type === 'TEXT' ? textBody : undefined,
-    });
-    const request$: Observable<unknown> =
-      file && content.type !== 'TEXT' ? update$.pipe(switchMap(() => this.api.uploadFile(content.id, file))) : update$;
-    this.run(request$, () => this.cancelEdit());
-  }
-
-  onEditFilePicked(event: Event): void {
-    this.editFile.set((event.target as HTMLInputElement).files?.[0] ?? null);
-  }
-
-  /** Échange un chapitre avec son voisin (`step` : -1 monter, 1 descendre). */
-  moveChapter(index: number, step: number): void {
     const c = this.course();
-    const ids = c && this.moved(c.chapters, index, step);
-    if (ids) this.run(this.api.reorderChapters(c.id, ids));
-  }
-
-  moveContent(chapter: ChapterItem, index: number, step: number): void {
-    const ids = this.moved(chapter.contents, index, step);
-    if (ids) this.run(this.api.reorderContents(chapter.id, ids));
+    if (!c || !confirm(this.translate.instant('courseEditor.confirmDeleteChapter'))) return;
+    this.api.deleteChapter(chapterId).subscribe(() => this.loadCourse(c.slug));
   }
 
   onFilePicked(event: Event): void {
@@ -279,60 +218,27 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
       return;
     }
     const value = this.contentForm.getRawValue();
-    const chapter = c.chapters.find((ch) => ch.id === Number(value.chapterId));
-    const file = this.pickedFile();
-    const add$ = this.api.addContent(value.chapterId, {
-      type: value.type,
-      title: value.title,
-      position: this.nextPosition(chapter?.contents ?? []),
-      textBody: value.type === 'TEXT' ? value.textBody : undefined,
-    });
-    const request$: Observable<unknown> =
-      file && value.type !== 'TEXT'
-        ? add$.pipe(switchMap((content) => this.api.uploadFile(content.id, file)))
-        : add$;
-    this.run(request$, () => {
-      this.contentForm.patchValue({ title: '', textBody: '' });
-      this.pickedFile.set(null);
-    });
+    this.api
+      .addContent(value.chapterId, {
+        type: value.type,
+        title: value.title,
+        position: value.position,
+        textBody: value.type === 'TEXT' ? value.textBody : undefined,
+      })
+      .subscribe((content) => {
+        const file = this.pickedFile();
+        if (value.type !== 'TEXT' && file) {
+          this.api.uploadFile(content.id, file).subscribe(() => this.afterContentAdded(c.slug));
+        } else {
+          this.afterContentAdded(c.slug);
+        }
+      });
   }
 
   deleteContent(contentId: number): void {
-    this.run(this.api.deleteContent(contentId));
-  }
-
-  /**
-   * Exécute une modification du plan puis recharge le cours, aussi en cas d'erreur (un contenu peut être créé
-   * alors que son fichier est refusé). Une seule à la fois : deux déplacements simultanés se marcheraient dessus.
-   */
-  private run(request$: Observable<unknown>, done?: () => void): void {
-    const slug = this.course()?.slug;
-    if (!slug || this.busy()) return;
-    this.busy.set(true);
-    request$.subscribe({
-      next: () => {
-        done?.();
-        this.busy.set(false);
-        this.loadCourse(slug);
-      },
-      error: (err: HttpErrorResponse) => {
-        this.busy.set(false);
-        this.flash(err.error?.message ?? this.translate.instant('courseEditor.saveError'), true);
-        this.loadCourse(slug);
-      },
-    });
-  }
-
-  private nextPosition(items: { position: number }[]): number {
-    return Math.max(0, ...items.map((i) => i.position)) + 1;
-  }
-
-  private moved(items: { id: number }[], index: number, step: number): number[] | null {
-    const target = index + step;
-    if (target < 0 || target >= items.length) return null;
-    const ids = items.map((i) => i.id);
-    [ids[index], ids[target]] = [ids[target], ids[index]];
-    return ids;
+    const c = this.course();
+    if (!c) return;
+    this.api.deleteContent(contentId).subscribe(() => this.loadCourse(c.slug));
   }
 
   selectTranslationLang(lang: string): void {
@@ -404,6 +310,12 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
       next: (list) => this.translationLanguages.set(list),
       error: () => undefined,
     });
+  }
+
+  private afterContentAdded(slug: string): void {
+    this.contentForm.patchValue({ title: '', textBody: '' });
+    this.pickedFile.set(null);
+    this.loadCourse(slug);
   }
 
   /** Recharge le cours (après une soumission ou une publication depuis le bandeau de validation). */

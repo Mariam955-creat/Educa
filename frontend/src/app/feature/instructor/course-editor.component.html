@@ -64,71 +64,29 @@
     @if (c.chapters.length === 0) {
       <p class="muted">{{ 'courseEditor.noChapters' | translate }}</p>
     }
-    @for (ch of c.chapters; track ch.id; let i = $index) {
+    @for (ch of c.chapters; track ch.id) {
       <article class="card chapter">
-        @if (editingChapter() === ch.id) {
-          <form class="edit" [formGroup]="editForm" (ngSubmit)="saveChapter(ch)">
-            <label>{{ 'courseEditor.titleField' | translate }} <input type="text" formControlName="title" maxlength="200" /></label>
-            <div class="actions">
-              <button type="submit" [disabled]="busy() || editForm.invalid">{{ 'courseEditor.save' | translate }}</button>
-              <button type="button" class="ghost" (click)="cancelEdit()">{{ 'courseEditor.cancel' | translate }}</button>
-            </div>
-          </form>
-        } @else {
-          <div class="chapter-head">
-            <strong>{{ i + 1 }}. {{ ch.title }}</strong>
-            <div class="actions">
-              <button type="button" class="ghost" [disabled]="busy() || $first" [attr.aria-label]="'courseEditor.moveUp' | translate" (click)="moveChapter(i, -1)">↑</button>
-              <button type="button" class="ghost" [disabled]="busy() || $last" [attr.aria-label]="'courseEditor.moveDown' | translate" (click)="moveChapter(i, 1)">↓</button>
-              <button type="button" class="ghost" [disabled]="busy()" (click)="editChapter(ch)">{{ 'common.edit' | translate }}</button>
-              <button type="button" class="danger" [disabled]="busy()" (click)="deleteChapter(ch.id)">{{ 'common.delete' | translate }}</button>
-            </div>
-          </div>
-        }
+        <div class="chapter-head">
+          <strong>{{ ch.position }}. {{ ch.title }}</strong>
+          <button type="button" class="danger" (click)="deleteChapter(ch.id)">{{ 'common.delete' | translate }}</button>
+        </div>
         <ul>
-          @for (content of ch.contents; track content.id; let k = $index) {
+          @for (content of ch.contents; track content.id) {
             <li>
-              @if (editingContent() === content.id) {
-                <form class="edit" [formGroup]="editForm" (ngSubmit)="saveContent(content)">
-                  <label>{{ 'courseEditor.titleField' | translate }} <input type="text" formControlName="title" maxlength="200" /></label>
-                  @if (content.type === 'TEXT') {
-                    <label>{{ 'courseEditor.contentField' | translate }} <textarea formControlName="textBody" rows="4"></textarea></label>
-                  } @else {
-                    <label>
-                      {{ (content.hasFile ? 'courseEditor.replaceFile' : 'courseEditor.fileField') | translate }}
-                      <input type="file" (change)="onEditFilePicked($event)" />
-                    </label>
-                  }
-                  <div class="actions">
-                    <button type="submit" [disabled]="busy() || editForm.invalid">{{ 'courseEditor.save' | translate }}</button>
-                    <button type="button" class="ghost" (click)="cancelEdit()">{{ 'courseEditor.cancel' | translate }}</button>
-                  </div>
-                </form>
-              } @else {
-                <div class="content-line">
-                  <span class="content-title">
-                    <span class="type">
-                      {{
-                        (content.type === 'TEXT'
-                          ? 'courseEditor.typeText'
-                          : content.type === 'VIDEO'
-                            ? 'courseEditor.typeVideo'
-                            : 'courseEditor.typeDocument') | translate
-                      }}
-                    </span>
-                    {{ content.title }}
-                    @if (content.hasFile) {
-                      <em>({{ content.fileName }})</em>
-                    }
-                  </span>
-                  <div class="actions">
-                    <button type="button" class="ghost" [disabled]="busy() || $first" [attr.aria-label]="'courseEditor.moveUp' | translate" (click)="moveContent(ch, k, -1)">↑</button>
-                    <button type="button" class="ghost" [disabled]="busy() || $last" [attr.aria-label]="'courseEditor.moveDown' | translate" (click)="moveContent(ch, k, 1)">↓</button>
-                    <button type="button" class="ghost" [disabled]="busy()" (click)="editContent(content)">{{ 'common.edit' | translate }}</button>
-                    <button type="button" class="link-danger" [disabled]="busy()" [attr.aria-label]="'common.delete' | translate" (click)="deleteContent(content.id)">×</button>
-                  </div>
-                </div>
+              <span class="type">
+                {{
+                  (content.type === 'TEXT'
+                    ? 'courseEditor.typeText'
+                    : content.type === 'VIDEO'
+                      ? 'courseEditor.typeVideo'
+                      : 'courseEditor.typeDocument') | translate
+                }}
+              </span>
+              {{ content.title }}
+              @if (content.hasFile) {
+                <em>({{ content.fileName }})</em>
               }
+              <button type="button" class="link-danger" (click)="deleteContent(content.id)">×</button>
             </li>
           }
         </ul>
@@ -158,6 +116,7 @@
       <h3>{{ 'courseEditor.addChapterTitle' | translate }}</h3>
       <div class="row">
         <label>{{ 'courseEditor.titleField' | translate }} <input type="text" formControlName="title" /></label>
+        <label class="narrow">{{ 'courseEditor.positionField' | translate }} <input type="number" formControlName="position" min="1" /></label>
         <button type="submit">{{ 'courseEditor.add' | translate }}</button>
       </div>
     </form>
@@ -170,7 +129,7 @@
             {{ 'courseEditor.chapterField' | translate }}
             <select formControlName="chapterId">
               @for (ch of c.chapters; track ch.id) {
-                <option [value]="ch.id">{{ $index + 1 }}. {{ ch.title }}</option>
+                <option [value]="ch.id">{{ ch.position }}. {{ ch.title }}</option>
               }
             </select>
           </label>
@@ -182,6 +141,7 @@
               <option value="DOCUMENT">{{ 'courseEditor.typeDocument' | translate }}</option>
             </select>
           </label>
+          <label class="narrow">{{ 'courseEditor.positionField' | translate }} <input type="number" formControlName="position" min="1" /></label>
         </div>
         <label>{{ 'courseEditor.titleField' | translate }} <input type="text" formControlName="title" /></label>
         @if (contentForm.controls.type.value === 'TEXT') {

@@ -24,6 +24,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.educa.backend.common.error.ApiException;
 import com.educa.backend.course.dto.ContentDto;
 import com.educa.backend.course.dto.ContentRequest;
+import com.educa.backend.course.dto.OrderRequest;
 import com.educa.backend.enrollment.EnrollmentService;
 import com.educa.backend.security.CurrentUser;
 
@@ -55,6 +56,12 @@ public class ContentController {
     @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
     public ContentDto update(@PathVariable Long id, @Valid @RequestBody ContentRequest request) {
         return contentService.update(id, request);
+    }
+
+    @PutMapping("/chapters/{chapterId}/contents/order")
+    @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+    public List<ContentDto> reorder(@PathVariable Long chapterId, @Valid @RequestBody OrderRequest request) {
+        return contentService.reorder(chapterId, request.ids());
     }
 
     @DeleteMapping("/contents/{id}")

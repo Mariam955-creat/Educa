@@ -220,7 +220,6 @@
     "noFinalExam": "Aucun examen final",
     "createFinalExam": "Créer l'examen final",
     "addChapterTitle": "Ajouter un chapitre",
-    "positionField": "Position",
     "add": "Ajouter",
     "addContentTitle": "Ajouter un contenu",
     "chapterField": "Chapitre",
@@ -248,7 +247,11 @@
     "coverReplace": "Remplacer l'image",
     "coverRemove": "Retirer l'image",
     "coverSaved": "Image de couverture enregistrée.",
-    "coverError": "Impossible d'enregistrer l'image."
+    "coverError": "Impossible d'enregistrer l'image.",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "cancel": "Annuler",
+    "replaceFile": "Remplacer le fichier (facultatif)"
   },
   "instructorDashboard": {
     "title": "Espace formateur",

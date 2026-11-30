@@ -1,5 +1,7 @@
 package com.educa.backend.course;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.educa.backend.course.dto.ChapterDto;
 import com.educa.backend.course.dto.ChapterRequest;
+import com.educa.backend.course.dto.OrderRequest;
 
 import jakarta.validation.Valid;
 
@@ -36,6 +39,11 @@ public class ChapterController {
     @PutMapping("/chapters/{id}")
     public ChapterDto update(@PathVariable Long id, @Valid @RequestBody ChapterRequest request) {
         return chapterService.update(id, request);
+    }
+
+    @PutMapping("/courses/{courseId}/chapters/order")
+    public List<ChapterDto> reorder(@PathVariable Long courseId, @Valid @RequestBody OrderRequest request) {
+        return chapterService.reorder(courseId, request.ids());
     }
 
     @DeleteMapping("/chapters/{id}")

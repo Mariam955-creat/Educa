@@ -4,6 +4,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -47,6 +48,50 @@ class CourseFlowTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.slug").value("introduction-a-python"))
                 .andExpect(jsonPath("$.published").value(false));
+    }
+
+    @Test
+    void formateur_reordonne_chapitres_et_contenus() throws Exception {
+        String prof = instructorToken("prof-ordre@example.com");
+        long courseId = createCourse(prof, "Cours à réordonner");
+        long a = createChapter(prof, courseId, "A", 1);
+        long b = createChapter(prof, courseId, "B", 2);
+        long c = createChapter(prof, courseId, "C", 5);
+        String url = "/api/v1/courses/" + courseId + "/chapters/order";
+
+        mvc.perform(put(url).header("Authorization", "Bearer " + prof).contentType(APPLICATION_JSON)
+                        .content("{\"ids\":[%d,%d,%d]}".formatted(c, a, b)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].title").value("C"))
+                .andExpect(jsonPath("$[0].position").value(1))
+                .andExpect(jsonPath("$[2].title").value("B"))
+                .andExpect(jsonPath("$[2].position").value(3));
+
+        // liste incomplète, doublon, puis chapitre d'un autre cours
+        long other = createChapter(prof, createCourse(prof, "Autre cours ordre"), "X", 1);
+        for (String ids : new String[] {a + "," + b, a + "," + a + "," + b, a + "," + b + "," + other}) {
+            mvc.perform(put(url).header("Authorization", "Bearer " + prof).contentType(APPLICATION_JSON)
+                            .content("{\"ids\":[" + ids + "]}"))
+                    .andExpect(status().isBadRequest());
+        }
+
+        long l1 = createTextContent(prof, a, "Leçon 1", 1);
+        long l2 = createTextContent(prof, a, "Leçon 2", 2);
+        String contentsUrl = "/api/v1/chapters/" + a + "/contents/order";
+        mvc.perform(put(contentsUrl).header("Authorization", "Bearer " + prof).contentType(APPLICATION_JSON)
+                        .content("{\"ids\":[%d,%d]}".formatted(l2, l1)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].title").value("Leçon 2"))
+                .andExpect(jsonPath("$[0].position").value(1));
+
+        // un autre formateur n'y touche pas
+        String intrus = instructorToken("prof-intrus-ordre@example.com");
+        mvc.perform(put(url).header("Authorization", "Bearer " + intrus).contentType(APPLICATION_JSON)
+                        .content("{\"ids\":[%d,%d,%d]}".formatted(a, b, c)))
+                .andExpect(status().isForbidden());
+        mvc.perform(put(contentsUrl).header("Authorization", "Bearer " + intrus).contentType(APPLICATION_JSON)
+                        .content("{\"ids\":[%d,%d]}".formatted(l1, l2)))
+                .andExpect(status().isForbidden());
     }
 
     @Test

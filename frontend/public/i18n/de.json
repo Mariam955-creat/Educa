@@ -220,7 +220,6 @@
     "noFinalExam": "Keine Abschlussprüfung",
     "createFinalExam": "Abschlussprüfung erstellen",
     "addChapterTitle": "Kapitel hinzufügen",
-    "positionField": "Position",
     "add": "Hinzufügen",
     "addContentTitle": "Inhalt hinzufügen",
     "chapterField": "Kapitel",
@@ -248,7 +247,11 @@
     "coverReplace": "Bild ersetzen",
     "coverRemove": "Bild entfernen",
     "coverSaved": "Titelbild gespeichert.",
-    "coverError": "Das Bild konnte nicht gespeichert werden."
+    "coverError": "Das Bild konnte nicht gespeichert werden.",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "cancel": "Abbrechen",
+    "replaceFile": "Datei ersetzen (optional)"
   },
   "instructorDashboard": {
     "title": "Kursleiterbereich",

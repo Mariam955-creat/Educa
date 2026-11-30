@@ -220,7 +220,6 @@
     "noFinalExam": "Geen eindexamen",
     "createFinalExam": "Eindexamen aanmaken",
     "addChapterTitle": "Hoofdstuk toevoegen",
-    "positionField": "Positie",
     "add": "Toevoegen",
     "addContentTitle": "Inhoud toevoegen",
     "chapterField": "Hoofdstuk",
@@ -248,7 +247,11 @@
     "coverReplace": "Afbeelding vervangen",
     "coverRemove": "Afbeelding verwijderen",
     "coverSaved": "Omslagafbeelding opgeslagen.",
-    "coverError": "De afbeelding kon niet worden opgeslagen."
+    "coverError": "De afbeelding kon niet worden opgeslagen.",
+    "moveUp": "Omhoog",
+    "moveDown": "Omlaag",
+    "cancel": "Annuleren",
+    "replaceFile": "Bestand vervangen (optioneel)"
   },
   "instructorDashboard": {
     "title": "Docentenruimte",

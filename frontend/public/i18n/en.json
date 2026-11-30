@@ -220,7 +220,6 @@
     "noFinalExam": "No final exam",
     "createFinalExam": "Create final exam",
     "addChapterTitle": "Add a chapter",
-    "positionField": "Position",
     "add": "Add",
     "addContentTitle": "Add content",
     "chapterField": "Chapter",
@@ -248,7 +247,11 @@
     "coverReplace": "Replace image",
     "coverRemove": "Remove image",
     "coverSaved": "Cover image saved.",
-    "coverError": "Could not save the image."
+    "coverError": "Could not save the image.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "cancel": "Cancel",
+    "replaceFile": "Replace the file (optional)"
   },
   "instructorDashboard": {
     "title": "Instructor area",

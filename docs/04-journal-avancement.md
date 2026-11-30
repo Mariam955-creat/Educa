@@ -1525,3 +1525,14 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 
 **Vérifié** : `./mvnw test` → **138/138** (`CourseReviewTest` 3 : publication refusée sans validation, soumission sans chapitre `400`, notification admin, refus sans motif `400`, refus motivé + notification + email, resoumission, validation = publication + email, retrait/republication libres, droits `403`, admin publie directement) ; `npm run build` + `test:ci` → **29/29** ; backend redémarré (`V23` appliquée) ; `scripts/e2e-mvp.mjs` adapté (CAT-02a/b) → **51/51**. Non vérifié au navigateur.
 - Notification et email de refus d'une candidature formateur → `/account/profile#instructor-request` : à l'arrivée, l'encart défile jusqu'au formulaire prérempli et place le curseur dans la motivation (aussi quand on est déjà sur le profil). Lien de la notification de refus existante corrigé en base (elle pointait encore vers le tableau de bord).
+
+## [2026-11-30] Recherche de cours dans l'en-tête
+
+**Fait**
+- `CourseSearchComponent` (`core/layout`) dans l'en-tête, pour tous : jusqu'à 6 suggestions pendant la saisie (couverture, titre, formateur, prix payé), texte cherché en évidence, flèches / Entrée / Échap, lien vers tous les résultats ; textes FR/EN/DE/NL. Utilise `GET /courses?q=` (aucun changement backend).
+- Page d'un cours : recharge quand l'adresse passe d'un cours à un autre (Angular réutilise le composant).
+- Vérifié : `npm run build`, `npm run test:ci` → 32/32 (3 nouveaux), captures de l'en-tête visiteur à 1280, 820 et 600 px. Suggestions non essayées contre l'API réelle (backend arrêté).
+
+**Limites** : recherche sur le titre et le sous-titre d'origine, accents pris en compte.
+
+**Annulé dans la même journée** : réordonnancement des chapitres et reprise du cours (`c21feb0`, `03373c5`, annulés par `2e1379d`).

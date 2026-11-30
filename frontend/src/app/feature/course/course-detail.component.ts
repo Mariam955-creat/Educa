@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -31,6 +32,7 @@ const ENROLL_RETRIES_AFTER_PAYMENT = 5;
 })
 export class CourseDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
   readonly api = inject(CourseApiService);
   private readonly enrollmentApi = inject(EnrollmentApiService);
   private readonly paymentApi = inject(PaymentApiService);
@@ -66,7 +68,13 @@ export class CourseDetailComponent implements OnInit {
     if (payment === 'success' || payment === 'cancelled') {
       this.paymentNotice.set(payment);
     }
-    this.reload(this.route.snapshot.paramMap.get('slug')!, payment === 'success');
+    // La recherche de l'en-tête mène d'un cours à un autre sans quitter la page : Angular garde ce composant
+    let first = true;
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      if (!first) this.clear();
+      this.reload(params.get('slug')!, first && payment === 'success');
+      first = false;
+    });
   }
 
   enroll(retriesLeft = 0): void {
@@ -164,6 +172,20 @@ export class CourseDetailComponent implements OnInit {
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     });
+  }
+
+  /** Vide la page avant d'afficher un autre cours (recrée aussi les avis, le chatbot…). */
+  private clear(): void {
+    this.course.set(null);
+    this.completedIds.set([]);
+    this.progressPercent.set(0);
+    this.quizzes.set(null);
+    this.grade.set(null);
+    this.error.set(null);
+    this.enrollError.set(null);
+    this.paymentNotice.set(null);
+    this.purchased.set(false);
+    this.subscription.set(null);
   }
 
   private refreshGrade(): void {

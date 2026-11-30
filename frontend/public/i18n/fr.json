@@ -913,5 +913,11 @@
     "submitError": "Action impossible pour le moment.",
     "pendingInfo": "En cours d'examen par l'administration.",
     "submittedOn": "Soumis le {{date}}"
+  },
+  "courseSearch": {
+    "submit": "Lancer la recherche",
+    "suggestions": "Cours suggérés",
+    "empty": "Aucun cours trouvé pour « {{term}} ».",
+    "all": "Voir tous les résultats pour « {{term}} » ({{count}})"
   }
 }

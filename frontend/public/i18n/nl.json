@@ -913,5 +913,11 @@
     "submitError": "Deze actie is nu niet mogelijk.",
     "pendingInfo": "Wordt bekeken door de beheerder.",
     "submittedOn": "Ingediend op {{date}}"
+  },
+  "courseSearch": {
+    "submit": "Zoeken",
+    "suggestions": "Voorgestelde cursussen",
+    "empty": "Geen cursus gevonden voor \"{{term}}\".",
+    "all": "Alle resultaten voor \"{{term}}\" bekijken ({{count}})"
   }
 }

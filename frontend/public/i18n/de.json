@@ -913,5 +913,11 @@
     "submitError": "Diese Aktion ist gerade nicht möglich.",
     "pendingInfo": "Wird von der Administration geprüft.",
     "submittedOn": "Eingereicht am {{date}}"
+  },
+  "courseSearch": {
+    "submit": "Suchen",
+    "suggestions": "Vorgeschlagene Kurse",
+    "empty": "Kein Kurs gefunden für „{{term}}“.",
+    "all": "Alle Ergebnisse für „{{term}}“ anzeigen ({{count}})"
   }
 }

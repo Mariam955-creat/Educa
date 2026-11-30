@@ -1,5 +1,6 @@
 <header class="topbar">
   <a class="brand" [routerLink]="auth.isAuthenticated() ? '/catalog' : '/'">Omnia</a>
+  <app-course-search />
 
   @if (auth.isAuthenticated()) {
     <nav class="nav">

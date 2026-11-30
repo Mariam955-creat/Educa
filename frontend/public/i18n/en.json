@@ -913,5 +913,11 @@
     "submitError": "This action is not possible right now.",
     "pendingInfo": "Being reviewed by the administration.",
     "submittedOn": "Submitted on {{date}}"
+  },
+  "courseSearch": {
+    "submit": "Search",
+    "suggestions": "Suggested courses",
+    "empty": "No course found for \"{{term}}\".",
+    "all": "See all results for \"{{term}}\" ({{count}})"
   }
 }

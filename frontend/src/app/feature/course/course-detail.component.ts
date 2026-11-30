@@ -18,6 +18,7 @@ import { CourseGrade, CourseQuizzes, QuizRef } from '../../core/quiz/quiz.models
 import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
 import { CourseChatComponent } from './course-chat.component';
 import { CoursePresentationComponent } from './course-presentation.component';
+import { CourseResumeComponent } from './course-resume.component';
 import { CourseReviewsComponent } from './course-reviews.component';
 
 const ENROLL_RETRY_DELAY_MS = 2000;
@@ -25,7 +26,7 @@ const ENROLL_RETRIES_AFTER_PAYMENT = 5;
 
 @Component({
   selector: 'app-course-detail',
-  imports: [RouterLink, CourseChatComponent, CoursePresentationComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
+  imports: [RouterLink, CourseChatComponent, CoursePresentationComponent, CourseResumeComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
   templateUrl: './course-detail.component.html',
   styleUrl: './course-detail.component.scss',
 })
@@ -42,6 +43,8 @@ export class CourseDetailComponent implements OnInit {
 
   readonly course = signal<CourseDetail | null>(null);
   readonly completedIds = signal<number[]>([]);
+  /** Progression reçue : l'utilisateur suit ce cours (faux pour son formateur ou un admin non inscrit). */
+  readonly following = signal(false);
   readonly progressPercent = signal(0);
   readonly quizzes = signal<CourseQuizzes | null>(null);
   readonly grade = signal<CourseGrade | null>(null);
@@ -200,6 +203,7 @@ export class CourseDetailComponent implements OnInit {
         if (course.contentsVisible) {
           this.enrollmentApi.courseProgress(course.id).subscribe({
             next: (p) => {
+              this.following.set(true);
               this.completedIds.set(p.completedContentIds);
               this.progressPercent.set(p.progressPercent);
             },

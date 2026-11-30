@@ -174,7 +174,11 @@
     "updateReview": "Modifier mon avis",
     "noReviews": "Aucun avis écrit pour l'instant.",
     "moreReviews": "Voir plus d'avis",
-    "rateLocked": "🔒 Vous pourrez noter ce cours et donner votre avis après en avoir suivi {{required}} % (progression actuelle : {{progress}} %)."
+    "rateLocked": "🔒 Vous pourrez noter ce cours et donner votre avis après en avoir suivi {{required}} % (progression actuelle : {{progress}} %).",
+    "resumeAt": "Reprendre à",
+    "startWith": "Commencer par",
+    "resume": "Reprendre",
+    "start": "Commencer"
   },
   "chat": {
     "title": "💬 Assistant du cours",

@@ -174,7 +174,11 @@
     "updateReview": "Beoordeling wijzigen",
     "noReviews": "Nog geen geschreven beoordelingen.",
     "moreReviews": "Meer beoordelingen tonen",
-    "rateLocked": "🔒 Je kunt deze cursus beoordelen zodra je {{required}}% ervan hebt gevolgd (huidige voortgang: {{progress}}%)."
+    "rateLocked": "🔒 Je kunt deze cursus beoordelen zodra je {{required}}% ervan hebt gevolgd (huidige voortgang: {{progress}}%).",
+    "resumeAt": "Verder met",
+    "startWith": "Beginnen met",
+    "resume": "Verdergaan",
+    "start": "Beginnen"
   },
   "chat": {
     "title": "💬 Cursusassistent",

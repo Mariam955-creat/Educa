@@ -174,7 +174,11 @@
     "updateReview": "Update my review",
     "noReviews": "No written reviews yet.",
     "moreReviews": "Show more reviews",
-    "rateLocked": "🔒 You can rate and review this course once you have completed {{required}}% of it (current progress: {{progress}}%)."
+    "rateLocked": "🔒 You can rate and review this course once you have completed {{required}}% of it (current progress: {{progress}}%).",
+    "resumeAt": "Continue with",
+    "startWith": "Start with",
+    "resume": "Continue",
+    "start": "Start"
   },
   "chat": {
     "title": "💬 Course assistant",

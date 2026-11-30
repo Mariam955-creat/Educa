@@ -109,11 +109,16 @@
         }
       </ol>
     } @else {
+      @let q = quizzes();
+      @let currentGrade = grade();
+      @if (following() && q && currentGrade) {
+        <app-course-resume [course]="c" [completedIds]="completedIds()" [quizzes]="q" [grade]="currentGrade" />
+      }
       @for (ch of c.chapters; track ch.id) {
         <article class="chapter">
-          <h2>{{ ch.position }}. {{ ch.title }}</h2>
+          <h2>{{ $index + 1 }}. {{ ch.title }}</h2>
           @for (content of ch.contents; track content.id) {
-            <div class="content" [class.done]="isDone(content)">
+            <div class="content" [id]="'content-' + content.id" tabindex="-1" [class.done]="isDone(content)">
               <div class="content-head">
                 <span class="type">
                   {{

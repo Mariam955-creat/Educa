@@ -1,0 +1,97 @@
+:host {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+app-assistant-chat {
+  margin-top: -1.5rem; /* la carte porte déjà sa marge haute (page d'un cours) */
+}
+
+nav {
+  display: grid;
+  gap: 0.5rem;
+}
+
+nav h2 {
+  margin: 0.75rem 0 0;
+  color: var(--muted, #6b7280);
+  font-size: 0.85rem;
+}
+
+nav p {
+  margin: 0;
+  color: var(--muted, #6b7280);
+  font-size: 0.88rem;
+}
+
+nav button {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border, #dbe3ef);
+  border-radius: 8px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #1f2937);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+nav button strong {
+  font-size: 0.9rem;
+}
+
+nav button span {
+  color: var(--muted, #6b7280);
+  font-size: 0.8rem;
+}
+
+nav button:hover {
+  border-color: var(--accent, #2563eb);
+}
+
+nav button.active {
+  border-color: var(--accent, #2563eb);
+  background: var(--accent-soft, #eff6ff);
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  app-assistant-chat {
+    margin-top: -1.5rem;
+  }
+
+  /* Les conversations défilent sur une rangée : le chat reste visible sans descendre */
+  nav {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+
+  nav h2 {
+    display: none;
+  }
+
+  nav button,
+  nav p {
+    flex: 0 0 70%;
+    align-content: start;
+  }
+}

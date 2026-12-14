@@ -44,6 +44,7 @@
 <main>
   <router-outlet />
 </main>
+<app-assistant-button />
 
 <footer class="footer">
   <div class="footer-inner">
@@ -91,7 +92,7 @@
       <h3>{{ 'footer.platform' | translate }}</h3>
       <ul class="features">
         <li>{{ 'footer.featCertificates' | translate }}</li>
-        <li>{{ 'footer.featAi' | translate }}</li>
+        <li><a routerLink="/assistant">{{ 'footer.featAi' | translate }}</a></li>
         <li>{{ 'footer.featPayment' | translate }}</li>
       </ul>
     </section>

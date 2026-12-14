@@ -191,7 +191,21 @@
     "clearConfirm": "Effacer toute la conversation ?",
     "clearYes": "Effacer",
     "clearNo": "Annuler",
-    "savedNote": "Votre conversation est enregistrée : vous la retrouverez à votre prochaine visite."
+    "savedNote": "Votre conversation est enregistrée : vous la retrouverez à votre prochaine visite.",
+    "hintGeneral": "Demandez un conseil pour choisir un cours, organiser votre apprentissage ou utiliser Omnia.",
+    "promptsLabel": "Questions toutes prêtes",
+    "prompts": {
+      "explain": "Explique-moi la notion la plus importante de ce cours avec un exemple simple.",
+      "summary": "Résume ce cours en cinq points.",
+      "quizMe": "Fais-moi réviser : pose-moi une question à la fois.",
+      "plan": "Propose-moi un plan de révision sur une semaine.",
+      "choose": "Aide-moi à choisir un cours.",
+      "next": "Que me conseilles-tu de faire maintenant dans mes cours ?",
+      "method": "Comment mieux retenir ce que j'apprends ?",
+      "platform": "Comment obtenir un certificat sur Omnia ?"
+    },
+    "thinking": "L'assistant rédige sa réponse",
+    "caution": "L'IA peut se tromper : vérifiez les informations importantes."
   },
   "courseEditor": {
     "preview": "Vidéo de démo (environ 1 minute)",
@@ -1030,5 +1044,27 @@
       "pending": "La confirmation du paiement n'est pas encore arrivée. Rechargez cette page dans quelques minutes et ne payez pas une seconde fois.",
       "cancelled": "Le paiement a été annulé, aucun montant n'a été débité."
     }
+  },
+  "assistant": {
+    "title": "Assistant pédagogique propulsé par l'IA",
+    "nav": "Assistant IA",
+    "lead": "Posez vos questions à tout moment : l'assistant connaît le catalogue d'Omnia et le contenu des cours que vous suivez.",
+    "uses": {
+      "choose": "Choisir le cours qui correspond à votre objectif",
+      "explain": "Comprendre une notion, expliquée autrement",
+      "practice": "S'entraîner avec des questions avant un contrôle",
+      "organise": "Organiser ses révisions"
+    },
+    "ctaLogin": "Se connecter pour l'utiliser",
+    "example": "Exemple de conversation",
+    "exampleQuestion": "Je mélange « git add » et « git commit ». Tu peux m'expliquer ?",
+    "exampleAnswer": "« git add » choisit les modifications à enregistrer, « git commit » les enregistre. Imaginez un colis : add y met les objets, commit le ferme et colle l'étiquette. Voulez-vous un petit exercice ?",
+    "conversations": "Conversations",
+    "general": "Conseils et orientation",
+    "generalHint": "Choisir un cours, s'organiser, utiliser Omnia",
+    "myCourses": "Mes cours",
+    "progress": "{{percent}} % suivi",
+    "noCourses": "Inscrivez-vous à un cours pour poser des questions sur son contenu.",
+    "coursesError": "Impossible de charger vos cours. Rechargez la page pour réessayer."
   }
 }

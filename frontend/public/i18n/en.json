@@ -191,7 +191,21 @@
     "clearConfirm": "Clear the whole conversation?",
     "clearYes": "Clear",
     "clearNo": "Cancel",
-    "savedNote": "Your conversation is saved: you will find it again on your next visit."
+    "savedNote": "Your conversation is saved: you will find it again on your next visit.",
+    "hintGeneral": "Ask for advice on choosing a course, organising your learning or using Omnia.",
+    "promptsLabel": "Ready-made questions",
+    "prompts": {
+      "explain": "Explain the most important concept of this course with a simple example.",
+      "summary": "Summarise this course in five points.",
+      "quizMe": "Help me revise: ask me one question at a time.",
+      "plan": "Suggest a one-week revision plan.",
+      "choose": "Help me choose a course.",
+      "next": "What should I do next in my courses?",
+      "method": "How can I remember what I learn?",
+      "platform": "How do I get a certificate on Omnia?"
+    },
+    "thinking": "The assistant is writing a reply",
+    "caution": "AI can make mistakes: check important information."
   },
   "courseEditor": {
     "preview": "Preview video (about 1 minute)",
@@ -1030,5 +1044,27 @@
       "pending": "The payment has not been confirmed yet. Reload this page in a few minutes, and do not pay again.",
       "cancelled": "The payment was cancelled, you have not been charged."
     }
+  },
+  "assistant": {
+    "title": "AI-powered learning assistant",
+    "nav": "AI assistant",
+    "lead": "Ask your questions at any time: the assistant knows the Omnia catalogue and the content of the courses you are taking.",
+    "uses": {
+      "choose": "Choose the course that fits your goal",
+      "explain": "Understand a concept, explained another way",
+      "practice": "Practise with questions before a test",
+      "organise": "Organise your revision"
+    },
+    "ctaLogin": "Log in to use it",
+    "example": "Example conversation",
+    "exampleQuestion": "I mix up “git add” and “git commit”. Can you explain?",
+    "exampleAnswer": "“git add” selects the changes to save, “git commit” saves them. Think of a parcel: add puts the items in, commit closes it and sticks on the label. Would you like a short exercise?",
+    "conversations": "Conversations",
+    "general": "Advice and guidance",
+    "generalHint": "Choose a course, get organised, use Omnia",
+    "myCourses": "My courses",
+    "progress": "{{percent}}% completed",
+    "noCourses": "Enrol in a course to ask questions about its content.",
+    "coursesError": "Your courses could not be loaded. Reload the page to try again."
   }
 }

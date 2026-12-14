@@ -191,7 +191,21 @@
     "clearConfirm": "Die gesamte Unterhaltung löschen?",
     "clearYes": "Löschen",
     "clearNo": "Abbrechen",
-    "savedNote": "Ihre Unterhaltung wird gespeichert: Beim nächsten Besuch finden Sie sie wieder."
+    "savedNote": "Ihre Unterhaltung wird gespeichert: Beim nächsten Besuch finden Sie sie wieder.",
+    "hintGeneral": "Fragen Sie nach Rat zur Kurswahl, zur Lernplanung oder zur Nutzung von Omnia.",
+    "promptsLabel": "Vorbereitete Fragen",
+    "prompts": {
+      "explain": "Erkläre mir das wichtigste Konzept dieses Kurses mit einem einfachen Beispiel.",
+      "summary": "Fasse diesen Kurs in fünf Punkten zusammen.",
+      "quizMe": "Übe mit mir: Stelle mir eine Frage nach der anderen.",
+      "plan": "Schlage mir einen Wiederholungsplan für eine Woche vor.",
+      "choose": "Hilf mir, einen Kurs zu wählen.",
+      "next": "Was sollte ich jetzt in meinen Kursen tun?",
+      "method": "Wie behalte ich das Gelernte besser?",
+      "platform": "Wie bekomme ich ein Zertifikat auf Omnia?"
+    },
+    "thinking": "Der Assistent schreibt eine Antwort",
+    "caution": "KI kann Fehler machen: Prüfen Sie wichtige Angaben."
   },
   "courseEditor": {
     "preview": "Vorschauvideo (etwa 1 Minute)",
@@ -1030,5 +1044,27 @@
       "pending": "Die Zahlung wurde noch nicht bestätigt. Laden Sie diese Seite in einigen Minuten neu und bezahlen Sie nicht noch einmal.",
       "cancelled": "Die Zahlung wurde abgebrochen, es wurde nichts abgebucht."
     }
+  },
+  "assistant": {
+    "title": "KI-gestützter Lernassistent",
+    "nav": "KI-Assistent",
+    "lead": "Stellen Sie jederzeit Ihre Fragen: Der Assistent kennt den Omnia-Katalog und die Inhalte Ihrer Kurse.",
+    "uses": {
+      "choose": "Den Kurs wählen, der zu Ihrem Ziel passt",
+      "explain": "Ein Konzept verstehen, anders erklärt",
+      "practice": "Vor einem Test mit Fragen üben",
+      "organise": "Die Wiederholung planen"
+    },
+    "ctaLogin": "Anmelden und nutzen",
+    "example": "Beispielgespräch",
+    "exampleQuestion": "Ich verwechsle „git add“ und „git commit“. Kannst du das erklären?",
+    "exampleAnswer": "„git add“ wählt die Änderungen aus, „git commit“ speichert sie. Wie bei einem Paket: add legt die Dinge hinein, commit schließt es und klebt das Etikett auf. Möchten Sie eine kleine Übung?",
+    "conversations": "Gespräche",
+    "general": "Beratung und Orientierung",
+    "generalHint": "Kurs wählen, planen, Omnia nutzen",
+    "myCourses": "Meine Kurse",
+    "progress": "{{percent}} % abgeschlossen",
+    "noCourses": "Schreiben Sie sich in einen Kurs ein, um Fragen zum Inhalt zu stellen.",
+    "coursesError": "Ihre Kurse konnten nicht geladen werden. Laden Sie die Seite neu."
   }
 }

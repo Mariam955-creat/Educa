@@ -1,0 +1,34 @@
+@if (!auth.isAuthenticated()) {
+  <app-assistant-intro [level]="1" />
+} @else {
+  <h1>{{ 'assistant.title' | translate }}</h1>
+  <div class="layout">
+    <nav [attr.aria-label]="'assistant.conversations' | translate">
+      <button type="button" [class.active]="selected() === null" [attr.aria-current]="selected() === null" (click)="selected.set(null)">
+        <strong>{{ 'assistant.general' | translate }}</strong>
+        <span>{{ 'assistant.generalHint' | translate }}</span>
+      </button>
+      <h2>{{ 'assistant.myCourses' | translate }}</h2>
+      @for (course of courses(); track course.courseId) {
+        <button
+          type="button"
+          [class.active]="selected() === course.courseId"
+          [attr.aria-current]="selected() === course.courseId"
+          (click)="selected.set(course.courseId)"
+        >
+          <strong>{{ course.courseTitle }}</strong>
+          <span>{{ 'assistant.progress' | translate: { percent: course.progressPercent } }}</span>
+        </button>
+      } @empty {
+        <p>{{ (loading() ? 'common.loading' : failed() ? 'assistant.coursesError' : 'assistant.noCourses') | translate }}</p>
+      }
+    </nav>
+
+    @if (!loading()) {
+      <!-- Une seule conversation, recréée quand on en change -->
+      @for (id of [selected()]; track id) {
+        <app-assistant-chat [courseId]="id" [heading]="selectedTitle() ?? ('assistant.general' | translate)" [tall]="true" />
+      }
+    }
+  </div>
+}

@@ -1,0 +1,24 @@
+<div class="intro">
+  <div>
+    @if (level() === 1) {
+      <h1>{{ 'assistant.title' | translate }}</h1>
+    } @else {
+      <h2>{{ 'assistant.title' | translate }}</h2>
+    }
+    <p class="lead">{{ 'assistant.lead' | translate }}</p>
+    <ul>
+      @for (use of uses; track use) {
+        <li>{{ 'assistant.uses.' + use | translate }}</li>
+      }
+    </ul>
+    <div class="actions">
+      <a class="btn primary" routerLink="/login" [queryParams]="{ returnUrl: '/assistant' }">{{ 'assistant.ctaLogin' | translate }}</a>
+      <a class="btn" routerLink="/register" [queryParams]="{ returnUrl: '/assistant' }">{{ 'nav.register' | translate }}</a>
+    </div>
+  </div>
+  <figure>
+    <figcaption>{{ 'assistant.example' | translate }}</figcaption>
+    <p class="bubble me">{{ 'assistant.exampleQuestion' | translate }}</p>
+    <p class="bubble">{{ 'assistant.exampleAnswer' | translate }}</p>
+  </figure>
+</div>

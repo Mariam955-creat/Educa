@@ -7,6 +7,7 @@ import { CourseSummary } from '../../core/courses/course.models';
 import { LanguageService } from '../../core/i18n/language.service';
 import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { PaymentApiService, Subscription } from '../../core/payment/payment-api.service';
+import { AssistantIntroComponent } from '../../shared/assistant-intro/assistant-intro.component';
 import { CourseCardComponent } from '../../shared/course-card/course-card.component';
 
 /** Cours montrés sur l'accueil : deux rangées de quatre sur grand écran. */
@@ -15,7 +16,7 @@ const PREVIEW_SIZE = 8;
 /** Page d'accueil publique : présentation de la plateforme et aperçu du catalogue. */
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, TranslatePipe, MoneyPipe, CourseCardComponent],
+  imports: [RouterLink, TranslatePipe, MoneyPipe, AssistantIntroComponent, CourseCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })

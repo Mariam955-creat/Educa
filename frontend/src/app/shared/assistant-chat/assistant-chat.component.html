@@ -1,6 +1,6 @@
-<section class="chat">
+<section class="chat" [class.tall]="tall()">
   <div class="chat-head">
-    <h2>{{ 'chat.title' | translate }}</h2>
+    <h2>{{ heading() ?? ('chat.title' | translate) }}</h2>
     @if (turns().length > 0 && !pending()) {
       @if (confirmingClear()) {
         <span class="confirm">
@@ -18,22 +18,41 @@
     @if (loadingHistory()) {
       <p class="hint">{{ 'common.loading' | translate }}</p>
     } @else if (turns().length === 0) {
-      <p class="hint">{{ 'chat.hint' | translate }}</p>
+      <p class="hint">{{ (courseId() === null ? 'chat.hintGeneral' : 'chat.hint') | translate }}</p>
     }
     @for (turn of turns(); track $index) {
       <div class="msg" [class.user]="turn.role === 'user'" [class.degraded]="turn.degraded">
         <span class="who">{{ (turn.role === 'user' ? 'chat.you' : 'chat.assistant') | translate }}</span>
-        <p>{{ turn.content }}</p>
+        @if (turn.degraded) {
+          <p>{{ 'chat.unavailable' | translate }}</p>
+        } @else if (turn.role === 'user') {
+          <p>{{ turn.content }}</p>
+        } @else {
+          <div class="md" [innerHTML]="html(turn.content)" (click)="onMessageClick($event)"></div>
+        }
       </div>
     }
     @if (pending()) {
-      <div class="msg"><span class="who">{{ 'chat.assistant' | translate }}</span><p class="typing">…</p></div>
+      <div class="msg"><span class="who">{{ 'chat.assistant' | translate }}</span><p class="typing" [attr.aria-label]="'chat.thinking' | translate">…</p></div>
+    }
+  </div>
+
+  <div class="prompts" role="group" [attr.aria-label]="'chat.promptsLabel' | translate">
+    @for (prompt of prompts(); track prompt) {
+      <button type="button" [disabled]="pending() || loadingHistory()" (click)="usePrompt(prompt)">{{ 'chat.prompts.' + prompt | translate }}</button>
     }
   </div>
 
   <form (submit)="onSubmit($event)">
-    <input type="text" [formControl]="input" [placeholder]="'chat.placeholder' | translate" [disabled]="pending()" />
+    <textarea
+      rows="2"
+      maxlength="2000"
+      [formControl]="input"
+      [placeholder]="'chat.placeholder' | translate"
+      [attr.aria-label]="'chat.placeholder' | translate"
+      (keydown.enter)="onEnter($event)"
+    ></textarea>
     <button type="submit" [disabled]="!canSend()">{{ 'chat.send' | translate }}</button>
   </form>
-  <p class="saved-note">{{ 'chat.savedNote' | translate }}</p>
+  <p class="saved-note">{{ 'chat.savedNote' | translate }} {{ 'chat.caution' | translate }}</p>
 </section>

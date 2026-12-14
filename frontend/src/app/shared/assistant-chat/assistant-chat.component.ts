@@ -1,21 +1,35 @@
 import { Component, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { AiApiService, ChatTurn } from '../../core/ai/ai-api.service';
+import { renderMarkdown } from './markdown';
 
-/** Assistant du cours : la conversation est enregistrée côté serveur et retrouvée à chaque visite. */
+/** Questions toutes prêtes, traduites dans la langue de l'interface (`chat.prompts.*`). */
+const COURSE_PROMPTS = ['explain', 'summary', 'quizMe', 'plan'] as const;
+const GENERAL_PROMPTS = ['choose', 'next', 'method', 'platform'] as const;
+
+/**
+ * Conversation avec l'assistant pédagogique, d'un cours ou générale (`courseId` nul). Elle est enregistrée côté
+ * serveur et retrouvée à chaque visite. Pour changer de conversation, recréer le composant.
+ */
 @Component({
-  selector: 'app-course-chat',
+  selector: 'app-assistant-chat',
   imports: [ReactiveFormsModule, TranslatePipe],
-  templateUrl: './course-chat.component.html',
-  styleUrl: './course-chat.component.scss',
+  templateUrl: './assistant-chat.component.html',
+  styleUrl: './assistant-chat.component.scss',
 })
-export class CourseChatComponent implements OnInit {
-  readonly courseId = input.required<number>();
+export class AssistantChatComponent implements OnInit {
+  readonly courseId = input.required<number | null>();
+  /** Titre affiché ; par défaut « Assistant du cours ». */
+  readonly heading = input<string | null>(null);
+  /** Grande hauteur, pour la page dédiée. */
+  readonly tall = input(false);
 
   private readonly api = inject(AiApiService);
   private readonly translate = inject(TranslateService);
+  private readonly router = inject(Router);
   private readonly messagesBox = viewChild<ElementRef<HTMLElement>>('messages');
 
   readonly turns = signal<ChatTurn[]>([]);
@@ -25,6 +39,8 @@ export class CourseChatComponent implements OnInit {
   readonly input = new FormControl('', { nonNullable: true });
 
   readonly canSend = computed(() => !this.pending());
+  readonly prompts = computed<readonly string[]>(() => (this.courseId() === null ? GENERAL_PROMPTS : COURSE_PROMPTS));
+  readonly html = renderMarkdown;
 
   ngOnInit(): void {
     // L'historique est un confort : s'il ne se charge pas, le chat reste utilisable
@@ -47,6 +63,26 @@ export class CourseChatComponent implements OnInit {
     this.send();
   }
 
+  /** Entrée envoie, Maj+Entrée va à la ligne. */
+  onEnter(event: Event): void {
+    if ((event as KeyboardEvent).shiftKey || (event as KeyboardEvent).isComposing) return;
+    event.preventDefault();
+    this.send();
+  }
+
+  usePrompt(prompt: string): void {
+    this.input.setValue(this.translate.instant('chat.prompts.' + prompt));
+    this.send();
+  }
+
+  /** Lien interne dans une réponse : navigation Angular, sans recharger la page. */
+  onMessageClick(event: MouseEvent): void {
+    const href = (event.target as HTMLElement).closest('a')?.getAttribute('href');
+    if (!href || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    void this.router.navigateByUrl(href);
+  }
+
   send(): void {
     const message = this.input.value.trim();
     if (!message || this.pending()) return;
@@ -65,7 +101,7 @@ export class CourseChatComponent implements OnInit {
       error: () => {
         this.turns.update((t) => [
           ...t,
-          { role: 'assistant', content: this.translate.instant('chat.unavailable'), degraded: true },
+          { role: 'assistant', content: '', degraded: true },
         ]);
         this.pending.set(false);
         this.scrollToBottom();

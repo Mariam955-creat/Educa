@@ -18,7 +18,7 @@ import { QuizApiService } from '../../core/quiz/quiz-api.service';
 import { CourseGrade, CourseQuizzes, QuizRef } from '../../core/quiz/quiz.models';
 import { CartButtonComponent } from '../../shared/cart-button.component';
 import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
-import { CourseChatComponent } from './course-chat.component';
+import { AssistantChatComponent } from '../../shared/assistant-chat/assistant-chat.component';
 import { CoursePresentationComponent } from './course-presentation.component';
 import { CourseReviewsComponent } from './course-reviews.component';
 
@@ -27,7 +27,7 @@ const ENROLL_RETRIES_AFTER_PAYMENT = 5;
 
 @Component({
   selector: 'app-course-detail',
-  imports: [CartButtonComponent, RouterLink, CourseChatComponent, CoursePresentationComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
+  imports: [CartButtonComponent, RouterLink, AssistantChatComponent, CoursePresentationComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
   templateUrl: './course-detail.component.html',
   styleUrl: './course-detail.component.scss',
 })

@@ -21,23 +21,25 @@ export interface AiReply {
   degraded: boolean;
 }
 
+function scope(courseId: number | null): HttpParams {
+  return courseId === null ? new HttpParams() : new HttpParams().set('courseId', courseId);
+}
+
 @Injectable({ providedIn: 'root' })
 export class AiApiService {
   private readonly http = inject(HttpClient);
 
-  /** Pose une question ; le serveur enregistre l'échange et fournit lui-même l'historique au modèle. */
-  chat(courseId: number, message: string): Observable<AiReply> {
+  /** Pose une question (`courseId` nul = conversation générale) ; le serveur enregistre l'échange et fournit lui-même l'historique au modèle. */
+  chat(courseId: number | null, message: string): Observable<AiReply> {
     return this.http.post<AiReply>(`${API_BASE_URL}/ai/chat`, { courseId, message });
   }
 
-  /** Ma conversation avec l'assistant de ce cours (derniers messages, ordre chronologique). */
-  history(courseId: number): Observable<ChatMessage[]> {
-    const params = new HttpParams().set('courseId', courseId);
-    return this.http.get<ChatMessage[]>(`${API_BASE_URL}/ai/chat/history`, { params });
+  /** Ma conversation pour ce cours, ou générale (derniers messages, ordre chronologique). */
+  history(courseId: number | null): Observable<ChatMessage[]> {
+    return this.http.get<ChatMessage[]>(`${API_BASE_URL}/ai/chat/history`, { params: scope(courseId) });
   }
 
-  clearHistory(courseId: number): Observable<void> {
-    const params = new HttpParams().set('courseId', courseId);
-    return this.http.delete<void>(`${API_BASE_URL}/ai/chat/history`, { params });
+  clearHistory(courseId: number | null): Observable<void> {
+    return this.http.delete<void>(`${API_BASE_URL}/ai/chat/history`, { params: scope(courseId) });
   }
 }

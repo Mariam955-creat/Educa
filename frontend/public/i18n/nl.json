@@ -191,7 +191,21 @@
     "clearConfirm": "Het hele gesprek wissen?",
     "clearYes": "Wissen",
     "clearNo": "Annuleren",
-    "savedNote": "Uw gesprek wordt bewaard: bij uw volgende bezoek vindt u het terug."
+    "savedNote": "Uw gesprek wordt bewaard: bij uw volgende bezoek vindt u het terug.",
+    "hintGeneral": "Vraag advies over een cursus kiezen, je leren plannen of Omnia gebruiken.",
+    "promptsLabel": "Kant-en-klare vragen",
+    "prompts": {
+      "explain": "Leg het belangrijkste begrip van deze cursus uit met een eenvoudig voorbeeld.",
+      "summary": "Vat deze cursus samen in vijf punten.",
+      "quizMe": "Help me herhalen: stel me één vraag tegelijk.",
+      "plan": "Stel een herhalingsplan voor één week voor.",
+      "choose": "Help me een cursus te kiezen.",
+      "next": "Wat kan ik nu het best doen in mijn cursussen?",
+      "method": "Hoe onthoud ik beter wat ik leer?",
+      "platform": "Hoe krijg ik een certificaat op Omnia?"
+    },
+    "thinking": "De assistent schrijft een antwoord",
+    "caution": "AI kan fouten maken: controleer belangrijke informatie."
   },
   "courseEditor": {
     "preview": "Demovideo (ongeveer 1 minuut)",
@@ -1030,5 +1044,27 @@
       "pending": "De betaling is nog niet bevestigd. Laad deze pagina over enkele minuten opnieuw en betaal niet nog een keer.",
       "cancelled": "De betaling is geannuleerd, er is niets afgeschreven."
     }
+  },
+  "assistant": {
+    "title": "Leerassistent op basis van AI",
+    "nav": "AI-assistent",
+    "lead": "Stel je vragen wanneer je wilt: de assistent kent de catalogus van Omnia en de inhoud van de cursussen die je volgt.",
+    "uses": {
+      "choose": "De cursus kiezen die bij je doel past",
+      "explain": "Een begrip snappen, op een andere manier uitgelegd",
+      "practice": "Oefenen met vragen voor een toets",
+      "organise": "Je herhaling plannen"
+    },
+    "ctaLogin": "Inloggen om te gebruiken",
+    "example": "Voorbeeldgesprek",
+    "exampleQuestion": "Ik haal ‘git add’ en ‘git commit’ door elkaar. Kun je het uitleggen?",
+    "exampleAnswer": "‘git add’ kiest de wijzigingen, ‘git commit’ slaat ze op. Denk aan een pakket: add stopt de spullen erin, commit sluit het en plakt het etiket erop. Wil je een korte oefening?",
+    "conversations": "Gesprekken",
+    "general": "Advies en oriëntatie",
+    "generalHint": "Een cursus kiezen, plannen, Omnia gebruiken",
+    "myCourses": "Mijn cursussen",
+    "progress": "{{percent}}% gevolgd",
+    "noCourses": "Schrijf je in voor een cursus om vragen over de inhoud te stellen.",
+    "coursesError": "Je cursussen konden niet worden geladen. Laad de pagina opnieuw."
   }
 }

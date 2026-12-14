@@ -30,6 +30,10 @@ export const routes: Routes = [
     loadComponent: () => import('./feature/cart/cart.component').then((m) => m.CartComponent),
   },
   {
+    path: 'assistant', // public : un visiteur y voit la présentation de l'assistant
+    loadComponent: () => import('./feature/assistant/assistant.component').then((m) => m.AssistantComponent),
+  },
+  {
     path: 'courses/:slug',
     canActivate: [authGuard],
     loadComponent: () =>

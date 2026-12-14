@@ -1569,3 +1569,5 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Les cours publiés d'un formateur qui clôture son compte restent en ligne.
 
 **Vérifié** : `./mvnw test` → 148/148 ; `npm run test:ci` → 32/32 ; toutes les pages parcourues au navigateur sur une copie de la base (envoi de photo, réglages, clôture puis connexion refusée), menu vérifié à 390 px.
+
+**Prix et accueil (même jour)** : promotions de démo ramenées entre 7,99 € et 9,99 € (elles allaient de 12,99 € à 19,99 €), sous le prix promotionnel d'appel d'Udemy (environ 9,99 €). L'accueil montre 8 cours au lieu de 4.

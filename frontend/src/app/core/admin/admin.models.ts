@@ -52,7 +52,7 @@ export interface PaymentRegistryEntry {
   id: number;
   userName: string;
   courseTitle: string;
-  provider: 'STRIPE' | 'ORANGE_MONEY';
+  provider: 'STRIPE';
   amount: number;
   currency: string;
   status: 'PENDING' | 'SUCCEEDED' | 'FAILED';

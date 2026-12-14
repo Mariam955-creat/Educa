@@ -71,26 +71,15 @@ educa:
     timeout-ms: ${AI_TIMEOUT_MS:15000}
     max-context-chars: ${AI_MAX_CONTEXT_CHARS:4000}
   subscription:
-    # Abonnement « accès à tous les cours » : pass de N jours renouvelable (Stripe et Orange Money).
+    # Abonnement « accès à tous les cours » : pass de N jours renouvelable.
     monthly-price: ${SUBSCRIPTION_MONTHLY_PRICE:39.99}
     days: ${SUBSCRIPTION_DAYS:30}
   payment:
-    # Origine où l'API est joignable par les prestataires (webhooks serveur-à-serveur).
-    # Distincte de public-base-url (origine du frontend) : en dev les deux diffèrent (:8081 vs :4200).
-    webhook-base-url: ${WEBHOOK_BASE_URL:http://localhost:8081}
     stripe:
       enabled: ${STRIPE_ENABLED:false}
       secret-key: ${STRIPE_SECRET_KEY:}
       webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
       currency: ${STRIPE_CURRENCY:eur}
-    orange-money:
-      # Intégration directe (pas d'agrégateur) — compte marchand Orange Developer pour un pays donné.
-      enabled: ${ORANGE_MONEY_ENABLED:false}
-      client-id: ${ORANGE_MONEY_CLIENT_ID:}
-      client-secret: ${ORANGE_MONEY_CLIENT_SECRET:}
-      merchant-key: ${ORANGE_MONEY_MERCHANT_KEY:}
-      country: ${ORANGE_MONEY_COUNTRY:civ}
-      currency: ${ORANGE_MONEY_CURRENCY:XOF}
 
 logging:
   level:

@@ -61,7 +61,7 @@ type PaymentFilter = 'all' | 'SUCCEEDED' | 'PENDING' | 'FAILED';
                   <td class="muted">{{ p.createdAt | localDate: 'short' : lang.current() }}</td>
                   <td>{{ p.userName }}</td>
                   <td>{{ p.courseTitle }}</td>
-                  <td>{{ p.provider === 'STRIPE' ? 'Stripe' : 'Orange Money' }}</td>
+                  <td>Stripe</td>
                   <td>
                     <span class="badge" [class.ok]="p.status === 'SUCCEEDED'" [class.warn]="p.status === 'PENDING'" [class.ko]="p.status === 'FAILED'">
                       {{ 'admin.payments.status.' + p.status | translate }}

@@ -31,9 +31,6 @@
           <button type="button" (click)="subscribe('STRIPE')" [disabled]="buying() !== null">
             {{ (o.active ? 'subscription.renewStripe' : 'subscription.subscribeStripe') | translate }}
           </button>
-          <button type="button" class="ghost" (click)="subscribe('ORANGE_MONEY')" [disabled]="buying() !== null">
-            {{ (o.active ? 'subscription.renewOrangeMoney' : 'subscription.subscribeOrangeMoney') | translate }}
-          </button>
         </div>
         @if (error()) {
           <p class="error">{{ error() }}</p>

@@ -168,15 +168,6 @@ h1 {
   cursor: default;
 }
 
-.summary button.ghost {
-  background: transparent;
-  color: var(--accent, #2563eb);
-}
-
-.summary button.ghost:hover:not(:disabled) {
-  background: var(--accent-soft, #eff6ff);
-}
-
 .cta {
   display: block;
   padding: 0.65rem 1.1rem;

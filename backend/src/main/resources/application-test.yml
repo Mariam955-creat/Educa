@@ -19,5 +19,3 @@ educa:
   payment:
     stripe:
       enabled: false
-    orange-money:
-      enabled: false

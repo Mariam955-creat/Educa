@@ -3,8 +3,8 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
- * Section « Modes de paiement » : moyens acceptés. Aucune carte n'est enregistrée par Omnia — chaque achat est
- * ponctuel et se paie sur la page du prestataire.
+ * Section « Modes de paiement » : moyen accepté. Aucune carte n'est enregistrée par Omnia — chaque achat est
+ * ponctuel et se paie sur la page de Stripe.
  */
 @Component({
   selector: 'app-account-payment-methods',
@@ -21,10 +21,6 @@ import { TranslatePipe } from '@ngx-translate/core';
         <div>
           <strong>💳 {{ 'settings.payment.card' | translate }}</strong><br />
           <small class="muted">{{ 'settings.payment.cardText' | translate }}</small>
-        </div>
-        <div>
-          <strong>📱 Orange Money</strong><br />
-          <small class="muted">{{ 'settings.payment.orangeText' | translate }}</small>
         </div>
       </div>
       <p><a routerLink="../invoices">{{ 'settings.subscription.invoices' | translate }} →</a></p>

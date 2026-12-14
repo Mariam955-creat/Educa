@@ -55,9 +55,6 @@
             <button type="button" (click)="checkout('STRIPE')" [disabled]="buying() !== null || notice() === 'confirming'">
               {{ 'course.buyStripe' | translate }}
             </button>
-            <button type="button" class="ghost" (click)="checkout('ORANGE_MONEY')" [disabled]="buying() !== null || notice() === 'confirming'">
-              {{ 'course.buyOrangeMoney' | translate }}
-            </button>
             @if (error()) {
               <p class="error" role="alert">{{ error() }}</p>
             }

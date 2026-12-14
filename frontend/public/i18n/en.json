@@ -160,8 +160,7 @@
     "unavailable": "Course unavailable.",
     "enrollError": "Could not enroll right now.",
     "free": "Free",
-    "buyStripe": "Pay by card (Europe)",
-    "buyOrangeMoney": "Pay with Orange Money (Africa)",
+    "buyStripe": "Pay by card",
     "paymentSuccess": "Payment received, thanks! Enrolling…",
     "paymentCancelled": "The payment was cancelled, nothing was charged.",
     "reviews": "({{count}} reviews)",
@@ -506,7 +505,7 @@
     "platform": "The platform",
     "featCertificates": "PDF certificates verifiable by QR code",
     "featAi": "AI-powered learning assistant",
-    "featPayment": "Secure payment with Stripe and Orange Money",
+    "featPayment": "Secure card payment with Stripe",
     "languages": "Interface language",
     "rights": "All rights reserved.",
     "project": "Final-year project"
@@ -848,10 +847,8 @@
     "perMonth": "/ month",
     "days": "{{days}} days of access to every course",
     "activeUntil": "Subscription active until {{date}}",
-    "subscribeStripe": "Subscribe by card (Europe)",
-    "subscribeOrangeMoney": "Subscribe with Orange Money (Africa)",
-    "renewStripe": "Extend by card (Europe)",
-    "renewOrangeMoney": "Extend with Orange Money (Africa)",
+    "subscribeStripe": "Subscribe by card",
+    "renewStripe": "Extend by card",
     "loginHint": "Create an account or sign in to subscribe.",
     "renewHint": "No automatic charge: each payment adds {{days}} days after your current access.",
     "paymentSuccess": "Thank you! Your subscription becomes active as soon as the payment is confirmed (a few seconds).",
@@ -984,7 +981,7 @@
       "data": "Your data",
       "dataPrivate": "Your email, phone and country are never shown to other members.",
       "dataPublic": "If you post a course review, your name appears next to it.",
-      "dataPayment": "Your payments go through Stripe or Orange Money. Omnia keeps a list of your purchases, never your card number.",
+      "dataPayment": "Your payments go through Stripe. Omnia keeps a list of your purchases, never your card number.",
       "dataChat": "Your conversations with the assistant are saved so you can see them again. You can delete them from the course page.",
       "dataClose": "If you close your account, your data is kept until the administration permanently deletes it."
     },
@@ -1001,11 +998,10 @@
     },
     "payment": {
       "none": "No saved card",
-      "noneText": "Omnia does not store any payment method. You choose one for each purchase, and nothing is charged automatically.",
+      "noneText": "Omnia does not store any payment method. You enter your card for each purchase, and nothing is charged automatically.",
       "accepted": "Accepted methods",
       "card": "Bank card",
-      "cardText": "Payment on the secure Stripe page.",
-      "orangeText": "Payment from your phone, in countries where the service is available."
+      "cardText": "Payment on the secure Stripe page."
     }
   },
   "publicProfile": {

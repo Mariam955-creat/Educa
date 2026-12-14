@@ -54,7 +54,6 @@ public class PaymentService {
     private final CourseService courseService;
     private final PdfDocuments pdfDocuments;
     private final PaymentGateway stripeGateway;
-    private final PaymentGateway orangeMoneyGateway;
     private final EducaProperties educaProperties;
     private final SubscriptionUsageProvider subscriptionUsage;
     /** Prix d'un pass d'abonnement et durée d'accès accordée (educa.subscription.*). */
@@ -64,7 +63,6 @@ public class PaymentService {
     public PaymentService(PaymentRepository paymentRepository, UserService userService, CourseService courseService,
                           PdfDocuments pdfDocuments,
                           @Qualifier("stripeGateway") PaymentGateway stripeGateway,
-                          @Qualifier("orangeMoneyGateway") PaymentGateway orangeMoneyGateway,
                           EducaProperties educaProperties, SubscriptionUsageProvider subscriptionUsage,
                           @Value("${educa.subscription.monthly-price:39.99}") BigDecimal subscriptionPrice,
                           @Value("${educa.subscription.days:30}") int subscriptionDays) {
@@ -73,7 +71,6 @@ public class PaymentService {
         this.courseService = courseService;
         this.pdfDocuments = pdfDocuments;
         this.stripeGateway = stripeGateway;
-        this.orangeMoneyGateway = orangeMoneyGateway;
         this.educaProperties = educaProperties;
         this.subscriptionUsage = subscriptionUsage;
         this.subscriptionPrice = subscriptionPrice;
@@ -116,7 +113,7 @@ public class PaymentService {
     private CheckoutResponse checkoutCourses(Long userId, List<Course> courses, PaymentProvider provider,
                                              String returnPath) {
         Instant now = Instant.now();
-        PaymentGateway.CheckoutResult result = gatewayFor(provider).startCheckout(userId,
+        PaymentGateway.CheckoutResult result = stripeGateway.startCheckout(userId,
                 userService.getById(userId).email(),
                 courses.stream()
                         .map(c -> new PaymentGateway.CheckoutItem(c.getId(), c.getTitle(), c.effectivePrice(now)))
@@ -140,7 +137,7 @@ public class PaymentService {
     @Transactional
     public CheckoutResponse startSubscriptionCheckout(Long userId, CheckoutRequest request) {
         UserDto user = userService.getById(userId);
-        PaymentGateway.CheckoutResult result = gatewayFor(request.provider())
+        PaymentGateway.CheckoutResult result = stripeGateway
                 .startCheckout(userId, user.email(), List.of(new PaymentGateway.CheckoutItem(null,
                         "Omnia — abonnement " + subscriptionDays + " jours", subscriptionPrice)), "/subscription");
 
@@ -370,44 +367,6 @@ public class PaymentService {
         payments.stream().filter(p -> p.getStatus() != PaymentStatus.SUCCEEDED).forEach(this::markSucceeded);
     }
 
-    /** Orange Money : paiement ponctuel, pas de prélèvement récurrent — un webhook confirmé suffit à débloquer le cours. */
-    @Transactional
-    public void handleOrangeMoneyWebhook(String orderId, long amount, String payToken) {
-        if (!(orangeMoneyGateway instanceof OrangeMoneyPaymentGateway orangeMoney)) {
-            log.warn("Webhook Orange Money reçu mais Orange Money n'est pas configuré, ignoré");
-            return;
-        }
-        List<Payment> payments = paymentRepository
-                .findByProviderAndProviderReferenceOrderById(PaymentProvider.ORANGE_MONEY, orderId);
-        if (payments.isEmpty()) {
-            log.warn("Webhook Orange Money : transaction {} introuvable localement, ignoré", orderId);
-            return;
-        }
-        if (payments.stream().allMatch(p -> p.getStatus() == PaymentStatus.SUCCEEDED)) {
-            return;
-        }
-        // Le montant du webhook doit correspondre à celui enregistré au moment du checkout — sinon on
-        // ne fait jamais confiance à la seule confirmation de statut du prestataire pour ce montant.
-        long expected = payments.stream().map(Payment::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add)
-                .longValueExact();
-        if (expected != amount) {
-            log.warn("Webhook Orange Money : montant {} ne correspond pas au paiement {} attendu ({}), rejeté",
-                    amount, orderId, expected);
-            markFailed(payments);
-            return;
-        }
-        if (!orangeMoney.isTransactionConfirmed(orderId, amount, payToken)) {
-            markFailed(payments);
-            return;
-        }
-        payments.forEach(this::markSucceeded);
-    }
-
-    private void markFailed(List<Payment> payments) {
-        payments.forEach(p -> p.setStatus(PaymentStatus.FAILED));
-        paymentRepository.saveAll(payments);
-    }
-
     // ---------- privé ----------
 
     /**
@@ -437,10 +396,6 @@ public class PaymentService {
     private String itemTitle(Payment payment) {
         return payment.getKind() == PaymentKind.SUBSCRIPTION ? "Abonnement"
                 : courseService.summary(payment.getCourseId()).title();
-    }
-
-    private PaymentGateway gatewayFor(PaymentProvider provider) {
-        return provider == PaymentProvider.STRIPE ? stripeGateway : orangeMoneyGateway;
     }
 
     /** Numérotation séquentielle par année, même patron que le n° de série des certificats. */

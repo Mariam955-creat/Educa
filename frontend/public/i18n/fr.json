@@ -160,8 +160,7 @@
     "unavailable": "Cours indisponible.",
     "enrollError": "Impossible de s'inscrire pour le moment.",
     "free": "Gratuit",
-    "buyStripe": "Payer par carte (Europe)",
-    "buyOrangeMoney": "Payer avec Orange Money (Afrique)",
+    "buyStripe": "Payer par carte",
     "paymentSuccess": "Paiement reçu, merci ! Inscription en cours…",
     "paymentCancelled": "Le paiement a été annulé, aucun montant n'a été débité.",
     "reviews": "({{count}} avis)",
@@ -506,7 +505,7 @@
     "platform": "La plateforme",
     "featCertificates": "Certificats PDF vérifiables par QR code",
     "featAi": "Assistant pédagogique propulsé par l'IA",
-    "featPayment": "Paiement sécurisé Stripe et Orange Money",
+    "featPayment": "Paiement sécurisé par carte avec Stripe",
     "languages": "Langue de l'interface",
     "rights": "Tous droits réservés.",
     "project": "Projet de fin d'études"
@@ -848,10 +847,8 @@
     "perMonth": "/ mois",
     "days": "{{days}} jours d'accès à tous les cours",
     "activeUntil": "Abonnement actif jusqu'au {{date}}",
-    "subscribeStripe": "S'abonner par carte (Europe)",
-    "subscribeOrangeMoney": "S'abonner avec Orange Money (Afrique)",
-    "renewStripe": "Prolonger par carte (Europe)",
-    "renewOrangeMoney": "Prolonger avec Orange Money (Afrique)",
+    "subscribeStripe": "S'abonner par carte",
+    "renewStripe": "Prolonger par carte",
     "loginHint": "Créez un compte ou connectez-vous pour vous abonner.",
     "renewHint": "Pas de prélèvement automatique : chaque paiement ajoute {{days}} jours, à la suite de l'accès en cours.",
     "paymentSuccess": "Merci ! Votre abonnement sera actif dès la confirmation du paiement (quelques secondes).",
@@ -984,7 +981,7 @@
       "data": "Vos données",
       "dataPrivate": "Votre email, votre téléphone et votre pays ne sont jamais montrés aux autres membres.",
       "dataPublic": "Si vous publiez un avis sur un cours, votre nom apparaît à côté.",
-      "dataPayment": "Vos paiements passent par Stripe ou Orange Money. Omnia garde la liste de vos achats, jamais votre numéro de carte.",
+      "dataPayment": "Vos paiements passent par Stripe. Omnia garde la liste de vos achats, jamais votre numéro de carte.",
       "dataChat": "Vos échanges avec l'assistant sont enregistrés pour vous les réafficher. Vous pouvez les effacer depuis la page du cours.",
       "dataClose": "Si vous clôturez votre compte, vos données restent enregistrées jusqu'à leur suppression définitive par l'administration."
     },
@@ -1001,11 +998,10 @@
     },
     "payment": {
       "none": "Aucune carte enregistrée",
-      "noneText": "Omnia ne garde aucun moyen de paiement. Vous le choisissez à chaque achat, et rien n'est prélevé automatiquement.",
+      "noneText": "Omnia ne garde aucun moyen de paiement. Vous saisissez votre carte à chaque achat, et rien n'est prélevé automatiquement.",
       "accepted": "Moyens acceptés",
       "card": "Carte bancaire",
-      "cardText": "Paiement sur la page sécurisée de Stripe.",
-      "orangeText": "Paiement depuis votre téléphone, dans les pays où le service est ouvert."
+      "cardText": "Paiement sur la page sécurisée de Stripe."
     }
   },
   "publicProfile": {

@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { API_BASE_URL } from '../api';
 import { LanguageService } from '../i18n/language.service';
 
-export type PaymentProvider = 'STRIPE' | 'ORANGE_MONEY';
+export type PaymentProvider = 'STRIPE';
 export type PaymentStatus = 'PENDING' | 'SUCCEEDED' | 'FAILED';
 /** Achat d'un cours, ou pass d'abonnement (accès à tous les cours). */
 export type PaymentKind = 'COURSE' | 'SUBSCRIPTION';

@@ -2,8 +2,8 @@ import { intlLocale } from './intl-locale';
 import { AppLang } from './language.service';
 
 /**
- * Pays proposés (ISO 3166-1 alpha-2) : Europe francophone et voisine, Amérique du Nord, Afrique francophone
- * (public visé par le paiement Orange Money). Les noms sont fournis par `Intl`, dans la langue de l'interface.
+ * Pays proposés (ISO 3166-1 alpha-2) : Europe francophone et voisine, Amérique du Nord, Afrique francophone.
+ * Les noms sont fournis par `Intl`, dans la langue de l'interface.
  */
 const COUNTRY_CODES = [
   'FR', 'BE', 'CH', 'LU', 'MC', 'DE', 'NL', 'AT', 'GB', 'IE', 'ES', 'PT', 'IT', 'PL',

@@ -160,8 +160,7 @@
     "unavailable": "Cursus niet beschikbaar.",
     "enrollError": "Inschrijven is momenteel niet mogelijk.",
     "free": "Gratis",
-    "buyStripe": "Betalen met kaart (Europa)",
-    "buyOrangeMoney": "Betalen met Orange Money (Afrika)",
+    "buyStripe": "Betalen met kaart",
     "paymentSuccess": "Betaling ontvangen, bedankt! Bezig met inschrijven…",
     "paymentCancelled": "De betaling is geannuleerd, er is niets afgeschreven.",
     "reviews": "({{count}} beoordelingen)",
@@ -506,7 +505,7 @@
     "platform": "Het platform",
     "featCertificates": "Pdf-certificaten verifieerbaar via QR-code",
     "featAi": "Leerassistent aangedreven door AI",
-    "featPayment": "Veilig betalen met Stripe en Orange Money",
+    "featPayment": "Veilig met kaart betalen via Stripe",
     "languages": "Taal van de interface",
     "rights": "Alle rechten voorbehouden.",
     "project": "Afstudeerproject"
@@ -848,10 +847,8 @@
     "perMonth": "/ maand",
     "days": "{{days}} dagen toegang tot alle cursussen",
     "activeUntil": "Abonnement actief tot {{date}}",
-    "subscribeStripe": "Abonneren met kaart (Europa)",
-    "subscribeOrangeMoney": "Abonneren met Orange Money (Afrika)",
-    "renewStripe": "Verlengen met kaart (Europa)",
-    "renewOrangeMoney": "Verlengen met Orange Money (Afrika)",
+    "subscribeStripe": "Abonneren met kaart",
+    "renewStripe": "Verlengen met kaart",
     "loginHint": "Maak een account aan of log in om te abonneren.",
     "renewHint": "Geen automatische afschrijving: elke betaling voegt {{days}} dagen toe na je huidige toegang.",
     "paymentSuccess": "Bedankt! Je abonnement is actief zodra de betaling bevestigd is (enkele seconden).",
@@ -984,7 +981,7 @@
       "data": "Je gegevens",
       "dataPrivate": "Je e-mail, telefoon en land worden nooit aan andere leden getoond.",
       "dataPublic": "Als je een cursus beoordeelt, staat je naam erbij.",
-      "dataPayment": "Je betalingen verlopen via Stripe of Orange Money. Omnia bewaart de lijst van je aankopen, nooit je kaartnummer.",
+      "dataPayment": "Je betalingen verlopen via Stripe. Omnia bewaart de lijst van je aankopen, nooit je kaartnummer.",
       "dataChat": "Je gesprekken met de assistent worden bewaard zodat je ze kunt terugzien. Je kunt ze wissen op de cursuspagina.",
       "dataClose": "Als je je account sluit, blijven je gegevens bewaard tot de administratie ze definitief verwijdert."
     },
@@ -1001,11 +998,10 @@
     },
     "payment": {
       "none": "Geen opgeslagen kaart",
-      "noneText": "Omnia bewaart geen betaalmethode. Je kiest ze bij elke aankoop en er wordt niets automatisch afgeschreven.",
+      "noneText": "Omnia bewaart geen betaalmethode. Je voert je kaart bij elke aankoop in en er wordt niets automatisch afgeschreven.",
       "accepted": "Aanvaarde betaalmethoden",
       "card": "Bankkaart",
-      "cardText": "Betaling op de beveiligde pagina van Stripe.",
-      "orangeText": "Betaling via je telefoon, in landen waar de dienst beschikbaar is."
+      "cardText": "Betaling op de beveiligde pagina van Stripe."
     }
   },
   "publicProfile": {

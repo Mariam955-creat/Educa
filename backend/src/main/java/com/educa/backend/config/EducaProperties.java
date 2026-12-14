@@ -28,19 +28,9 @@ public record EducaProperties(
     public record Ai(boolean enabled, String apiKey, String model, int timeoutMs, int maxContextChars) {
     }
 
-    /**
-     * {@code webhookBaseUrl} : origine où l'API est joignable par les prestataires (callbacks
-     * serveur-à-serveur) — distincte de {@code publicBaseUrl} (origine du frontend, pour les
-     * redirections navigateur), les deux diffèrent en dev (:8081 vs :4200).
-     */
-    public record Payment(String webhookBaseUrl, Stripe stripe, OrangeMoney orangeMoney) {
+    public record Payment(Stripe stripe) {
 
         public record Stripe(boolean enabled, String secretKey, String webhookSecret, String currency) {
-        }
-
-        /** Intégration directe (pas d'agrégateur) — un compte marchand Orange Developer, un pays donné. */
-        public record OrangeMoney(boolean enabled, String clientId, String clientSecret, String merchantKey,
-                                  String country, String currency) {
         }
     }
 }

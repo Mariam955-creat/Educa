@@ -160,8 +160,7 @@
     "unavailable": "Kurs nicht verfügbar.",
     "enrollError": "Einschreibung derzeit nicht möglich.",
     "free": "Kostenlos",
-    "buyStripe": "Mit Karte bezahlen (Europa)",
-    "buyOrangeMoney": "Mit Orange Money bezahlen (Afrika)",
+    "buyStripe": "Mit Karte bezahlen",
     "paymentSuccess": "Zahlung erhalten, danke! Einschreibung läuft…",
     "paymentCancelled": "Die Zahlung wurde abgebrochen, es wurde nichts abgebucht.",
     "reviews": "({{count}} Bewertungen)",
@@ -506,7 +505,7 @@
     "platform": "Die Plattform",
     "featCertificates": "Per QR-Code überprüfbare PDF-Zertifikate",
     "featAi": "KI-gestützter Lernassistent",
-    "featPayment": "Sichere Zahlung mit Stripe und Orange Money",
+    "featPayment": "Sichere Kartenzahlung mit Stripe",
     "languages": "Sprache der Oberfläche",
     "rights": "Alle Rechte vorbehalten.",
     "project": "Abschlussprojekt"
@@ -848,10 +847,8 @@
     "perMonth": "/ Monat",
     "days": "{{days}} Tage Zugang zu allen Kursen",
     "activeUntil": "Abonnement aktiv bis {{date}}",
-    "subscribeStripe": "Mit Karte abonnieren (Europa)",
-    "subscribeOrangeMoney": "Mit Orange Money abonnieren (Afrika)",
-    "renewStripe": "Mit Karte verlängern (Europa)",
-    "renewOrangeMoney": "Mit Orange Money verlängern (Afrika)",
+    "subscribeStripe": "Mit Karte abonnieren",
+    "renewStripe": "Mit Karte verlängern",
     "loginHint": "Erstellen Sie ein Konto oder melden Sie sich an, um zu abonnieren.",
     "renewHint": "Keine automatische Abbuchung: Jede Zahlung fügt {{days}} Tage an den laufenden Zugang an.",
     "paymentSuccess": "Danke! Ihr Abonnement ist aktiv, sobald die Zahlung bestätigt ist (wenige Sekunden).",
@@ -984,7 +981,7 @@
       "data": "Ihre Daten",
       "dataPrivate": "Ihre E-Mail, Ihr Telefon und Ihr Land werden anderen Mitgliedern nie gezeigt.",
       "dataPublic": "Wenn Sie einen Kurs bewerten, erscheint Ihr Name daneben.",
-      "dataPayment": "Ihre Zahlungen laufen über Stripe oder Orange Money. Omnia speichert die Liste Ihrer Käufe, nie Ihre Kartennummer.",
+      "dataPayment": "Ihre Zahlungen laufen über Stripe. Omnia speichert die Liste Ihrer Käufe, nie Ihre Kartennummer.",
       "dataChat": "Ihre Unterhaltungen mit dem Assistenten werden gespeichert, damit Sie sie wiederfinden. Sie können sie auf der Kursseite löschen.",
       "dataClose": "Wenn Sie Ihr Konto schließen, bleiben Ihre Daten gespeichert, bis die Verwaltung sie endgültig löscht."
     },
@@ -1001,11 +998,10 @@
     },
     "payment": {
       "none": "Keine gespeicherte Karte",
-      "noneText": "Omnia speichert keine Zahlungsart. Sie wählen sie bei jedem Kauf, und es wird nichts automatisch abgebucht.",
+      "noneText": "Omnia speichert keine Zahlungsart. Sie geben Ihre Karte bei jedem Kauf ein, und es wird nichts automatisch abgebucht.",
       "accepted": "Akzeptierte Zahlungsarten",
       "card": "Bankkarte",
-      "cardText": "Zahlung auf der sicheren Seite von Stripe.",
-      "orangeText": "Zahlung über Ihr Telefon, in Ländern, in denen der Dienst verfügbar ist."
+      "cardText": "Zahlung auf der sicheren Seite von Stripe."
     }
   },
   "publicProfile": {

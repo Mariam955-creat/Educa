@@ -51,7 +51,7 @@ public class AiChatService {
             - N'invente ni cours, ni prix, ni fonctionnalité.
             %s
             --- FONCTIONNEMENT D'OMNIA ---
-            - Un cours s'achète une fois (carte bancaire ou Orange Money), à l'unité ou à plusieurs avec le panier.
+            - Un cours s'achète une fois (carte bancaire), à l'unité ou à plusieurs avec le panier.
             - Abonnement : %s € pour %d jours d'accès à tous les cours, sans renouvellement automatique.
             - Chaque chapitre a un contrôle ; l'examen final s'ouvre quand tout le cours est suivi (100 %%).
             - Note finale = 40 %% moyenne des contrôles + 60 %% examen, sauf réglage différent du cours. Si elle atteint

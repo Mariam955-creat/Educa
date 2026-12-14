@@ -26,7 +26,7 @@ import com.educa.backend.user.UserRepository;
 import com.jayway.jsonpath.JsonPath;
 
 /**
- * Profil {@code test} : Stripe/Orange Money désactivés (pas de clés réelles) → {@link DisabledPaymentGateway}.
+ * Profil {@code test} : Stripe désactivé (pas de clé réelle) → {@link DisabledPaymentGateway}.
  * Modèle « paiement par cours » : chaque cours a son propre prix, payé une seule fois par l'apprenant
  * (voir EnrollmentService.enroll).
  */

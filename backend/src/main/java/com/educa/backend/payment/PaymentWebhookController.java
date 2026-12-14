@@ -5,12 +5,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Callbacks serveur-à-serveur des prestataires — public (voir SecurityConfig : permitAll),
- * authentifiés par signature (Stripe) ou par revérification côté serveur (Orange Money),
+ * Callback serveur-à-serveur de Stripe — public (voir SecurityConfig : permitAll), authentifié par signature,
  * jamais par JWT.
  */
 @RestController
@@ -27,14 +25,6 @@ public class PaymentWebhookController {
     public ResponseEntity<Void> stripe(@RequestBody String payload,
                                        @RequestHeader("Stripe-Signature") String signature) {
         paymentService.handleStripeWebhook(payload, signature);
-        return ResponseEntity.ok().build();
-    }
-
-    @PostMapping("/orange-money")
-    public ResponseEntity<Void> orangeMoney(@RequestParam("order_id") String orderId,
-                                            @RequestParam("amount") long amount,
-                                            @RequestParam("pay_token") String payToken) {
-        paymentService.handleOrangeMoneyWebhook(orderId, amount, payToken);
         return ResponseEntity.ok().build();
     }
 }

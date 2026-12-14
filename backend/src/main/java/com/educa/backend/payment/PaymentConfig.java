@@ -5,13 +5,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.util.StringUtils;
-import org.springframework.web.client.RestClient;
 
 import com.educa.backend.config.EducaProperties;
 import com.stripe.StripeClient;
 
 /**
- * Fabrique les deux passerelles de paiement. Repli {@link DisabledPaymentGateway} si la clé du
+ * Fabrique la passerelle de paiement Stripe. Repli {@link DisabledPaymentGateway} si la clé du
  * prestataire est absente (même patron que {@code AiConfig}/{@code DisabledAiAssistant}) — le bean
  * existe toujours, il répond juste "indisponible" plutôt que d'empêcher le démarrage de l'appli.
  */
@@ -30,18 +29,5 @@ public class PaymentConfig {
         }
         log.info("Paiement Stripe actif");
         return new StripePaymentGateway(new StripeClient(stripe.secretKey()), stripe, properties.publicBaseUrl());
-    }
-
-    @Bean("orangeMoneyGateway")
-    PaymentGateway orangeMoneyGateway(EducaProperties properties) {
-        EducaProperties.Payment.OrangeMoney orangeMoney = properties.payment().orangeMoney();
-        if (!orangeMoney.enabled() || !StringUtils.hasText(orangeMoney.clientId())) {
-            log.info("Paiement Orange Money désactivé (educa.payment.orange-money.enabled={}, clé {}présente)",
-                    orangeMoney.enabled(), StringUtils.hasText(orangeMoney.clientId()) ? "" : "non ");
-            return new DisabledPaymentGateway("Orange Money");
-        }
-        log.info("Paiement Orange Money actif (pays {})", orangeMoney.country());
-        return new OrangeMoneyPaymentGateway(RestClient.create(), orangeMoney, properties.publicBaseUrl(),
-                properties.payment().webhookBaseUrl());
     }
 }

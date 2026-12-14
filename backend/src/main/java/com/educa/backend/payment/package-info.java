@@ -1,7 +1,6 @@
 /**
- * Module <b>payment</b> — achat individuel d'un cours (pas d'abonnement plateforme), deux
- * prestataires : {@code StripePaymentGateway} (Europe) et
- * {@code OrangeMoneyPaymentGateway} (Afrique, intégration directe). Interface
- * {@code PaymentGateway}, repli "désactivé" si clés absentes (voir module {@code ai}).
+ * Module <b>payment</b> — achat de cours (à l'unité ou au panier) et abonnement, par carte bancaire avec Stripe
+ * ({@code StripePaymentGateway}). Interface {@code PaymentGateway}, repli "désactivé" si la clé est absente
+ * (voir module {@code ai}).
  */
 package com.educa.backend.payment;

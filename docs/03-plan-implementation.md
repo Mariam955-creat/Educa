@@ -300,6 +300,7 @@ Hors plan initial. Détail de chaque ligne : entrée correspondante de `docs/04-
 | E.53 | **Recherche de cours dans l'en-tête** (`core/layout/course-search`), sur toutes les pages : suggestions pendant la saisie (dès 2 lettres), clavier, Entrée → `/catalog?q=` ; la page d'un cours se recharge quand on passe d'un cours à un autre | [x] |
 | E.54 | **Nouveau catalogue de démo** : 16 cours originaux remplacent les anciens, chacun avec photo de couverture (Unsplash), présentation complète, contrôles, examen et avis ; textes sortis du code Java vers `resources/demo/courses.json` | [x] |
 | E.55 | **Réglages du compte** dans `/account` : photo, sécurité (mot de passe, déconnexion des autres appareils), abonnements, modes de paiement, confidentialité, préférences de notification, clôture du compte ; page de **profil public** `/users/:id` | [x] |
+| E.56 | **Panier** : ajout depuis les cartes et la page d'un cours, compteur dans l'en-tête, page `/cart` ouverte aux visiteurs, paiement de plusieurs cours en une fois (`POST /cart/checkout`), une facture par cours | [x] |
 
 **Vérifié (dernier état)** : `./mvnw test` → **100/100** (2026-10-04, dont `CourseCardTest` 14, `InstructorSpaceTest` 3, `UserProfileTest` 4, `AdminSpaceTest` 3, `TrashTest` 7), `npm run test:ci` → **27/27**, `scripts/e2e-mvp.mjs` (adapté à la corbeille, non rejoué) → **49/49** (2026-09-29, non rejoué depuis).
 

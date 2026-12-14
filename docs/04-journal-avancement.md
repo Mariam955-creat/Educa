@@ -1575,3 +1575,16 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **En-tête (même jour)** : liens « S'abonner », « Découvrir les cours », « Enseigner sur Omnia », « S'inscrire », « Se connecter » (4 langues), aussi dans le pied de page. Le catalogue (`/catalog`) s'ouvre sans compte ; la page d'un cours demande toujours une connexion. « Enseigner sur Omnia » mène à `/register?teach=1` (candidature formateur cochée) ou, connecté, à la candidature du profil. Liens sur une seconde ligne sous 1100 px.
 
 **En-tête, suite** : « S'abonner » et « Découvrir les cours » passent à gauche, à côté d'Omnia. Le choix de la langue devient un globe avec le code (`shared/globe-icon`, aussi dans le menu du compte) ; la liste native reste dessous.
+
+## [2026-12-14] Panier
+
+**Fait**
+- `POST /cart/checkout` (`{courseIds, provider}`, 20 cours maximum) : une seule redirection chez le prestataire, puis une ligne `payments` et une facture par cours, qui partagent la même référence (`V27` : unicité sur prestataire + référence + cours). `400` si un cours est gratuit ou non publié, `409` s'il est déjà acheté. `PaymentGateway.startCheckout` reçoit désormais une liste d'articles.
+- `GET /courses?ids=` : relit les cours du panier au prix du jour.
+- Frontend : `core/cart/CartService`, `app-cart-link` (en-tête), `shared/cart-button` (cartes, page d'un cours), `feature/cart`. Après le paiement, inscription automatique à chaque cours, comme pour l'achat à l'unité. `/login?returnUrl=` (chemins internes seulement) ramène au panier.
+
+**Décisions**
+- Le panier est gardé dans le navigateur (identifiants seulement, jamais les prix) : il marche sans compte et rejoint celui du compte à la connexion. Il ne suit pas l'utilisateur d'un appareil à l'autre.
+- Pas de panier pour les formateurs et administrateurs, qui ouvrent les cours sans payer.
+
+**Vérifié** : `./mvnw test` → 151/151 ; `npm run test:ci` → 35/35 ; parcours au navigateur sur une copie de la base (visiteur → connexion → session Stripe de test → confirmation signée simulée → inscriptions et factures). Formulaire Stripe non rempli, Orange Money non testé (pas de compte marchand).

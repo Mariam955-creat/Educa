@@ -130,7 +130,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 
 - Périmètre MVP (« Must have ») **complet et démontré de bout en bout**.
 - **Déploiement Docker** (3 conteneurs : `db`/`backend`/`frontend`, reverse-proxy nginx) écrit et **vérifié** (`docker compose build` + `up`, 2026-09-14) — voir `docs/07-deploiement.md`.
-- Extensions déjà réalisées au-delà du MVP : module admin, traductions du contenu des cours, achat de cours (Stripe / Orange Money) + factures PDF, Swagger UI.
+- Extensions déjà réalisées au-delà du MVP : module admin, traductions du contenu des cours, achat de cours (Stripe) + factures PDF, Swagger UI.
 - Extensions identifiées et cadrées : persistance de l'historique de chat, génération de quiz par IA, recommandations, déploiement cloud (VM/PaaS/base managée).
 - Renvoyer vers `docs/01`→`04` pour l'analyse, la conception et le journal de bord.
 

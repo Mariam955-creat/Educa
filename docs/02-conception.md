@@ -20,9 +20,10 @@ Le périmètre **Must have** est intégralement réalisé et vérifié (`docs/06
 | §8 | PDF « à confirmer » ; Swagger UI ; conteneurisation « reportée » | PDF = **`openhtmltopdf-pdfbox` 1.0.10** (figé) ; **Swagger UI intégré** (`springdoc-openapi-starter-webmvc-ui` 3.1.1, compatible Spring Boot 4 — tâche 1.10, 2026-09-15) ; **stack Docker livrée et vérifiée** (`docker compose build`+`up`, 2026-09-14) en Phase 6.6 (`docs/07-deploiement.md`) |
 | §5 | rate limiting `/auth/login` & `/ai/chat` | Should have — non implémenté |
 | §6 / EF-26/27 | Interface FR/EN/AR avec RTL arabe | **FR/EN/DE/NL** depuis le 2026-09-28 (arabe, espagnol, portugais retirés à la demande ; plus de RTL) |
+| §7 | Assistant limité au cours consulté | **assistant général ajouté le 2026-12-14** (`V28`, `course_id` facultatif) : page `/assistant`, conseils d'orientation à partir du catalogue et de l'avancement, une conversation par cours en plus |
 | §3 / §4 | `chat_messages` hors migrations ; `course_id` en `ON DELETE SET NULL` ; `GET /ai/chat/{courseId}/history` ; historique envoyé par le navigateur | **migrée le 2026-11-10** (`V19__chat_messages.sql`) : `course_id` en **`ON DELETE CASCADE`** (une conversation n'a pas de sens sans son cours), colonne **`degraded`** en plus (réponse de repli, affichée mais jamais renvoyée au modèle) ; routes **`GET` / `DELETE /ai/chat/history?courseId=`** ; le serveur reconstruit lui-même le contexte (6 derniers échanges) et **ignore le champ `history`** du client, qui ne peut plus glisser de fausses réponses de l'assistant |
 | §3 / §6.3 | `certificates.pdf_key` / `payments.pdf_key` (PDF mis en cache) | colonnes **supprimées** (`V10__drop_pdf_cache.sql`, 2026-09-26) : certificat et facture régénérés à chaque téléchargement, dans la langue de l'interface |
-| §4 / §11 | Accès gratuit à tous les cours (brief initial) | **achat individuel par cours** (`courses.price`, table `payments`, Stripe + Orange Money, factures) — extension post-MVP, voir §11 |
+| §4 / §11 | Accès gratuit à tous les cours (brief initial) | **achat individuel par cours** (`courses.price`, table `payments`, Stripe, factures) — extension post-MVP, voir §11 |
 | §4 | Suppression d'un cours | **corbeille depuis le 2026-10-04** : `DELETE /courses/{id}` met à la corbeille (dépublie) ; la suppression **définitive** (`DELETE /courses/{id}/permanent`, depuis la corbeille) reste refusée en **`409`** si le cours a des inscrits (`CourseDeletionGuard`) |
 | §1.1 / §3 / §4 | Pas d'image de cours ni de notes | **ajoutés le 2026-10-04** : image de couverture téléversée par le formateur (`courses.cover_image_key`/`cover_image_type`, `V12`), notes 1 à 5 + avis écrit facultatif des inscrits (nouveau module `rating`, table `course_ratings`, `V12`/`V13`), modération admin ; les cartes du catalogue affichent couverture, nombre d'inscrits et note moyenne |
 
@@ -114,7 +115,7 @@ com.educa.backend
 ├── admin/                # module sans entité : tableau de bord (AdminStatsController) assemblant les compteurs exposés par les services des autres modules
 ├── rating/               # module : notes 1–5 + avis écrits des inscrits (CourseRating), RatingController (public en lecture), AdminReviewController (modération)
 └── payment/              # module : achat individuel de cours — Payment (+ facture), interface PaymentGateway
-                          #   (StripePaymentGateway Europe, OrangeMoneyPaymentGateway Afrique, DisabledPaymentGateway)
+                          #   (StripePaymentGateway, DisabledPaymentGateway)
                           #   CourseCheckoutController, PaymentController (factures), PaymentWebhookController,
                           #   AdminPaymentController — voir §11
 ```
@@ -435,7 +436,7 @@ courses.preview_video_type  VARCHAR(100)  NULL  -- type détecté (video/mp4, vi
 ```
 
 - Prix payé = `Course.effectivePrice(now)` : prix promo s'il est défini et pas encore terminé, sinon prix normal
-  (paiement Stripe / Orange Money et achat de démo). Le montant payé reste figé dans `payments.amount`.
+  (paiement Stripe et achat de démo). Le montant payé reste figé dans `payments.amount`.
 - Vidéo de démo : `POST/DELETE /courses/{id}/preview` (propriétaire/ADMIN), `GET` public si le cours est publié
   (lecture par `<video>`, sans jeton ; requêtes `Range` gérées par Spring).
 
@@ -449,7 +450,7 @@ enrollments.via_subscription BOOLEAN NOT NULL DEFAULT false   -- inscription obt
 ```
 
 - Pass de 30 jours (`educa.subscription.days`) à 19,99 € (`educa.subscription.monthly-price`), sans prélèvement
-  automatique (Orange Money ne le permet pas) : chaque paiement confirmé prolonge l'accès à la suite de l'accès en cours.
+  automatique : chaque paiement confirmé prolonge l'accès à la suite de l'accès en cours.
 - Accès à un cours payant : achat du cours **ou** abonnement actif. Une inscription `via_subscription` ne donne accès
   au contenu que tant que l'abonnement court (ou si le cours a été acheté depuis) ; sinon `402`.
 - Écart assumé avec le choix du 2026-09-22 (achat à l'unité seul) : les deux modèles coexistent.
@@ -986,16 +987,13 @@ par le projet.
 
 ### 11.1 Prestataires
 
-- **Europe — Stripe** : cartes Visa/Mastercard, Apple Pay/Google Pay, SEPA. Stripe Checkout en mode
+- **Stripe** : cartes Visa/Mastercard, Apple Pay/Google Pay, SEPA. Stripe Checkout en mode
   `payment` (achat unique) avec `price_data` inline (pas besoin de Produits/Prix pré-créés dans le
   dashboard) ; webhook `checkout.session.completed` confirme le paiement.
-- **Afrique — Orange Money** : intégration **directe** (pas d'agrégateur), un compte marchand Orange
-  Developer pour un pays donné (`educa.payment.orange-money.country`). Paiement ponctuel : pas de
-  prélèvement récurrent à gérer (contrairement à l'ancien modèle d'abonnement), un webhook confirmé
-  suffit à débloquer le cours — le montant reçu est revérifié contre celui enregistré au checkout avant
-  toute confirmation (jamais de confiance aveugle en un webhook public non authentifié par JWT).
-- Aucun numéro de carte ne transite par nos serveurs : tout passe par les pages hébergées des deux
-  prestataires (Stripe Checkout, page de paiement Orange Money).
+- **Orange Money** (Afrique) : développé le 2026-09-16, **retiré le 2026-12-14** sur demande,
+  jamais utilisé faute de compte marchand. La contrainte SQL accepte encore la valeur, inutilisée.
+- Aucun numéro de carte ne transite par nos serveurs : tout passe par les pages hébergées de Stripe
+  (Stripe Checkout).
 
 ### 11.2 Modèle d'accès
 
@@ -1011,7 +1009,7 @@ déjà délivrés restent accessibles indéfiniment (module `certificate` indép
 
 - `courses.price` : `NUMERIC(10,2)`, défaut `0`.
 - `payments` (recréée par `V7`, scindée sur `course_id` au lieu de `subscription_id`) : `user_id`,
-  `course_id`, `provider` (STRIPE/ORANGE_MONEY), `provider_reference` (unique par prestataire),
+  `course_id`, `provider` (STRIPE), `provider_reference` (unique par prestataire),
   `amount`, `currency`, `status` (PENDING/SUCCEEDED/FAILED), `invoice_number` (`V8`, unique, assigné à
   la confirmation du paiement). La colonne `pdf_key` ajoutée par `V8` a été supprimée par `V10` (voir §11.4).
 - Table `subscriptions` supprimée par `V7` (plus de récurrence à suivre).
@@ -1019,20 +1017,17 @@ déjà délivrés restent accessibles indéfiniment (module `certificate` indép
 ### 11.4 Factures
 
 Un paiement réussi = une facture, même patron que les certificats (`CertificateService`) : numéro
-séquentiel par année (`INV-<année>-<séquence>`) assigné dès la confirmation du paiement (webhook Stripe
-ou Orange Money), PDF (openhtmltopdf) généré **à chaque téléchargement**, dans la langue de l'interface (depuis le
+séquentiel par année (`INV-<année>-<séquence>`) assigné dès la confirmation du paiement (webhook
+Stripe), PDF (openhtmltopdf) généré **à chaque téléchargement**, dans la langue de l'interface (depuis le
 2026-09-26, `V10__drop_pdf_cache.sql` — auparavant mis en cache via `StorageService`/`pdf_key`). `PaymentController` (`GET /payments/me`, `GET
 /payments/{id}/invoice/download`) — propriétaire ou ADMIN uniquement. Frontend :
 `feature/payment/my-invoices.component`, accessible depuis la nav (« Mes achats »).
 
 ### 11.5 Config & repli
 
-Même patron que le module `ai` : `educa.payment.stripe.enabled` / `educa.payment.orange-money.enabled`
+Même patron que le module `ai` : `educa.payment.stripe.enabled`
 (défaut `false`), repli propre sur `DisabledPaymentGateway` (503 explicite) si la clé du prestataire
 est absente — l'application démarre et fonctionne sans clés réelles, paiement juste indisponible.
-`educa.payment.webhook-base-url` (origine où l'API est joignable par les prestataires) est **distincte**
-de `educa.public-base-url` (origine du frontend, redirections navigateur) : en dev les deux diffèrent
-(`:8081` vs `:4200`).
 
 ### 11.6 Écart de conception assumé
 

@@ -13,7 +13,7 @@ Dernière mise à jour : 2026-09-30.
 > **Écarts par rapport à cette analyse** :
 > - **Langues** : l'interface est livrée en **FR / EN / DE / NL** (décision du 2026-09-28). L'arabe, et avec lui le
 >   RTL (EF-27, ENF-03, persona arabophone, risques R2/R6), a été retiré ; ces passages décrivent l'analyse initiale.
-> - **Paiement** : hors brief initial, ajout d'un **achat individuel par cours** (Stripe, Orange Money, factures PDF)
+> - **Paiement** : hors brief initial, ajout d'un **achat individuel par cours** (Stripe, factures PDF)
 >   — voir `docs/02-conception.md` §11.
 
 ---

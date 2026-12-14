@@ -1588,3 +1588,21 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Pas de panier pour les formateurs et administrateurs, qui ouvrent les cours sans payer.
 
 **Vérifié** : `./mvnw test` → 151/151 ; `npm run test:ci` → 35/35 ; parcours au navigateur sur une copie de la base (visiteur → connexion → session Stripe de test → confirmation signée simulée → inscriptions et factures). Formulaire Stripe non rempli, Orange Money non testé (pas de compte marchand).
+
+## [2026-12-14] Assistant pédagogique propulsé par l'IA
+
+**Fait**
+- `POST /ai/chat` et `GET`/`DELETE /ai/chat/history` acceptent l'absence de `courseId` : conversation générale, ouverte à tout compte connecté (`V28` : `chat_messages.course_id` facultatif). Le modèle reçoit le catalogue publié, le fonctionnement d'Omnia et l'avancement de la personne, sans son nom ni son adresse email.
+- Consignes du modèle revues : explications et exercices, une question à la fois pour réviser, pas de réponse directe aux contrôles et à l'examen.
+- Frontend : page `/assistant` (`feature/assistant`), conversation partagée avec la page d'un cours (`shared/assistant-chat`, ancien `course-chat`), questions toutes prêtes, mise en forme des réponses (`markdown.ts` : texte échappé, liens internes seulement), bouton flottant (`core/layout/assistant-button`), présentation sur l'accueil et pour les visiteurs, liens dans le pied de page et le menu du compte.
+
+**Décisions**
+- Pas de bouton flottant pendant un quiz, ni dans les espaces formateur et administration.
+- Sans vraie clé Anthropic, l'assistant affiche un message d'indisponibilité : aucune fausse réponse.
+
+**Vérifié** : `./mvnw test` → 153/153 ; `npm run test:ci` → 37/37 ; parcours au navigateur sur une copie de la base, avec un faux serveur Claude. Non vérifié : la qualité des réponses du vrai modèle (pas de clé).
+
+## [2026-12-14] Retrait d'Orange Money
+
+- Paiement par carte avec Stripe uniquement : boutons, passerelle, webhook, réglages et textes d'Orange Money retirés, ainsi que `WEBHOOK_BASE_URL`, qui ne servait qu'à lui. Jamais utilisé (aucun compte marchand, aucun paiement en base).
+- Les migrations déjà jouées ne changent pas : la contrainte SQL accepte encore `ORANGE_MONEY`, sans effet. Les lignes `ORANGE_MONEY_*` d'un `.env` existant sont ignorées.

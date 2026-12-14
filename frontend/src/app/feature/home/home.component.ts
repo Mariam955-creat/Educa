@@ -9,6 +9,9 @@ import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { PaymentApiService, Subscription } from '../../core/payment/payment-api.service';
 import { CourseCardComponent } from '../../shared/course-card/course-card.component';
 
+/** Cours montrés sur l'accueil : deux rangées de quatre sur grand écran. */
+const PREVIEW_SIZE = 8;
+
 /** Page d'accueil publique : présentation de la plateforme et aperçu du catalogue. */
 @Component({
   selector: 'app-home',
@@ -30,7 +33,7 @@ export class HomeComponent implements OnInit {
   ngOnInit(): void {
     // L'aperçu est facultatif : en cas d'erreur, la section reste simplement masquée
     this.api.catalog().subscribe({
-      next: (page) => this.courses.set(page.content.slice(0, 4)),
+      next: (page) => this.courses.set(page.content.slice(0, PREVIEW_SIZE)),
       error: () => this.courses.set([]),
     });
     this.paymentApi.subscription().subscribe({

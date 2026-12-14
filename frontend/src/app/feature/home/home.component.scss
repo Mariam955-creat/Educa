@@ -161,7 +161,7 @@ h3 {
   font-weight: 700;
 }
 
-/* --- Aperçu du catalogue : 4 cartes, 2 colonnes sur tablette, 1 sur téléphone --- */
+/* --- Aperçu du catalogue : 4 colonnes, 2 sur tablette, 1 sur téléphone --- */
 .courses {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }

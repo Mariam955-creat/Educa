@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Currency;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -34,6 +35,7 @@ import com.educa.backend.config.EducaProperties;
 import com.educa.backend.course.Course;
 import com.educa.backend.course.CourseService;
 import com.educa.backend.payment.dto.AdminPaymentDto;
+import com.educa.backend.payment.dto.CartCheckoutRequest;
 import com.educa.backend.payment.dto.CheckoutRequest;
 import com.educa.backend.payment.dto.CheckoutResponse;
 import com.educa.backend.payment.dto.InstructorSaleDto;
@@ -80,29 +82,57 @@ public class PaymentService {
 
     @Transactional
     public CheckoutResponse startCheckout(Long userId, Long courseId, CheckoutRequest request) {
-        UserDto user = userService.getById(userId);
+        Course course = requirePurchasable(courseId);
+        return checkoutCourses(userId, List.of(course), request.provider(), "/courses/" + course.getSlug());
+    }
+
+    /**
+     * Démarre le paiement du panier : une seule redirection chez le prestataire, puis un paiement (et une facture)
+     * par cours. Refusé si l'apprenant a déjà acheté l'un des cours, pour ne pas le lui facturer deux fois.
+     */
+    @Transactional
+    public CheckoutResponse startCartCheckout(Long userId, CartCheckoutRequest request) {
+        List<Course> courses = new LinkedHashSet<>(request.courseIds()).stream().map(this::requirePurchasable).toList();
+        for (Course course : courses) {
+            if (hasSucceededPayment(userId, course.getId())) {
+                throw new ApiException(HttpStatus.CONFLICT, "Vous avez déjà accès au cours « " + course.getTitle() + " »");
+            }
+        }
+        return checkoutCourses(userId, courses, request.provider(), "/cart");
+    }
+
+    private Course requirePurchasable(Long courseId) {
         Course course = courseService.requireCourse(courseId);
         if (!course.isPublished()) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Ce cours n'est pas publié");
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Le cours « " + course.getTitle() + " » n'est pas publié");
         }
         if (course.getPrice().signum() <= 0) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Ce cours est gratuit, inscris-toi directement");
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "Le cours « " + course.getTitle() + " » est gratuit, inscrivez-vous directement");
         }
+        return course;
+    }
 
-        PaymentGateway.CheckoutResult result = gatewayFor(request.provider())
-                .startCheckout(userId, user.email(), courseId, course.getTitle(), course.effectivePrice(Instant.now()),
-                        "/courses/" + course.getSlug());
-
-        Payment payment = new Payment();
-        payment.setUserId(userId);
-        payment.setCourseId(courseId);
-        payment.setProvider(request.provider());
-        payment.setProviderReference(result.providerReference());
-        payment.setAmount(result.amount());
-        payment.setCurrency(result.currency());
-        payment.setStatus(PaymentStatus.PENDING);
-        paymentRepository.save(payment);
-
+    private CheckoutResponse checkoutCourses(Long userId, List<Course> courses, PaymentProvider provider,
+                                             String returnPath) {
+        Instant now = Instant.now();
+        PaymentGateway.CheckoutResult result = gatewayFor(provider).startCheckout(userId,
+                userService.getById(userId).email(),
+                courses.stream()
+                        .map(c -> new PaymentGateway.CheckoutItem(c.getId(), c.getTitle(), c.effectivePrice(now)))
+                        .toList(),
+                returnPath);
+        for (int i = 0; i < courses.size(); i++) {
+            Payment payment = new Payment();
+            payment.setUserId(userId);
+            payment.setCourseId(courses.get(i).getId());
+            payment.setProvider(provider);
+            payment.setProviderReference(result.providerReference());
+            payment.setAmount(result.amounts().get(i));
+            payment.setCurrency(result.currency());
+            payment.setStatus(PaymentStatus.PENDING);
+            paymentRepository.save(payment);
+        }
         return new CheckoutResponse(result.checkoutUrl());
     }
 
@@ -111,15 +141,15 @@ public class PaymentService {
     public CheckoutResponse startSubscriptionCheckout(Long userId, CheckoutRequest request) {
         UserDto user = userService.getById(userId);
         PaymentGateway.CheckoutResult result = gatewayFor(request.provider())
-                .startCheckout(userId, user.email(), null, "Omnia — abonnement " + subscriptionDays + " jours",
-                        subscriptionPrice, "/subscription");
+                .startCheckout(userId, user.email(), List.of(new PaymentGateway.CheckoutItem(null,
+                        "Omnia — abonnement " + subscriptionDays + " jours", subscriptionPrice)), "/subscription");
 
         Payment payment = new Payment();
         payment.setUserId(userId);
         payment.setKind(PaymentKind.SUBSCRIPTION);
         payment.setProvider(request.provider());
         payment.setProviderReference(result.providerReference());
-        payment.setAmount(result.amount());
+        payment.setAmount(result.amounts().get(0));
         payment.setCurrency(result.currency());
         payment.setStatus(PaymentStatus.PENDING);
         paymentRepository.save(payment);
@@ -330,16 +360,14 @@ public class PaymentService {
     }
 
     private void confirmCheckout(PaymentProvider provider, String providerReference) {
-        Payment payment = paymentRepository.findByProviderAndProviderReference(provider, providerReference)
-                .orElseThrow(() -> {
-                    log.warn("Webhook {} : référence {} introuvable localement, nouvelle tentative demandée",
-                            provider, providerReference);
-                    return new ApiException(HttpStatus.CONFLICT, "Paiement local pas encore visible, réessayer");
-                });
-        if (payment.getStatus() == PaymentStatus.SUCCEEDED) {
-            return;
+        List<Payment> payments = paymentRepository.findByProviderAndProviderReferenceOrderById(provider,
+                providerReference);
+        if (payments.isEmpty()) {
+            log.warn("Webhook {} : référence {} introuvable localement, nouvelle tentative demandée",
+                    provider, providerReference);
+            throw new ApiException(HttpStatus.CONFLICT, "Paiement local pas encore visible, réessayer");
         }
-        markSucceeded(payment);
+        payments.stream().filter(p -> p.getStatus() != PaymentStatus.SUCCEEDED).forEach(this::markSucceeded);
     }
 
     /** Orange Money : paiement ponctuel, pas de prélèvement récurrent — un webhook confirmé suffit à débloquer le cours. */
@@ -349,31 +377,35 @@ public class PaymentService {
             log.warn("Webhook Orange Money reçu mais Orange Money n'est pas configuré, ignoré");
             return;
         }
-        Payment payment = paymentRepository
-                .findByProviderAndProviderReference(PaymentProvider.ORANGE_MONEY, orderId)
-                .orElse(null);
-        if (payment == null) {
+        List<Payment> payments = paymentRepository
+                .findByProviderAndProviderReferenceOrderById(PaymentProvider.ORANGE_MONEY, orderId);
+        if (payments.isEmpty()) {
             log.warn("Webhook Orange Money : transaction {} introuvable localement, ignoré", orderId);
             return;
         }
-        if (payment.getStatus() == PaymentStatus.SUCCEEDED) {
+        if (payments.stream().allMatch(p -> p.getStatus() == PaymentStatus.SUCCEEDED)) {
             return;
         }
         // Le montant du webhook doit correspondre à celui enregistré au moment du checkout — sinon on
         // ne fait jamais confiance à la seule confirmation de statut du prestataire pour ce montant.
-        if (payment.getAmount().longValueExact() != amount) {
+        long expected = payments.stream().map(Payment::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add)
+                .longValueExact();
+        if (expected != amount) {
             log.warn("Webhook Orange Money : montant {} ne correspond pas au paiement {} attendu ({}), rejeté",
-                    amount, orderId, payment.getAmount());
-            payment.setStatus(PaymentStatus.FAILED);
-            paymentRepository.save(payment);
+                    amount, orderId, expected);
+            markFailed(payments);
             return;
         }
         if (!orangeMoney.isTransactionConfirmed(orderId, amount, payToken)) {
-            payment.setStatus(PaymentStatus.FAILED);
-            paymentRepository.save(payment);
+            markFailed(payments);
             return;
         }
-        markSucceeded(payment);
+        payments.forEach(this::markSucceeded);
+    }
+
+    private void markFailed(List<Payment> payments) {
+        payments.forEach(p -> p.setStatus(PaymentStatus.FAILED));
+        paymentRepository.saveAll(payments);
     }
 
     // ---------- privé ----------

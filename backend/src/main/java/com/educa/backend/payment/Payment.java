@@ -19,7 +19,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "payments", uniqueConstraints = @UniqueConstraint(columnNames = { "provider", "provider_reference" }))
+@Table(name = "payments", uniqueConstraints = @UniqueConstraint(columnNames = { "provider", "provider_reference", "course_id" }))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -49,6 +49,7 @@ public class Payment {
     @Column(nullable = false, length = 20)
     private PaymentProvider provider;
 
+    /** Référence chez le prestataire ; commune aux paiements d'un même panier. */
     @Column(name = "provider_reference", nullable = false)
     private String providerReference;
 

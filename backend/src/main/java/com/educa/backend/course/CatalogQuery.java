@@ -1,6 +1,7 @@
 package com.educa.backend.course;
 
 import java.math.BigDecimal;
+import java.util.Set;
 
 /**
  * Critères de recherche du catalogue public. Tous facultatifs ({@code null} = pas de filtre).
@@ -11,6 +12,7 @@ import java.math.BigDecimal;
  * @param minRating  note moyenne minimale (sur 5) ; un cours sans note est exclu
  * @param promoOnly  seulement les cours dont la promotion est en cours
  * @param instructorId seulement les cours de ce formateur (page de profil public)
+ * @param ids        seulement ces cours (contenu du panier)
  * @param sort       ordre des résultats ({@link CatalogSort#NEWEST} si {@code null})
  */
 public record CatalogQuery(
@@ -22,6 +24,7 @@ public record CatalogQuery(
         Double minRating,
         boolean promoOnly,
         Long instructorId,
+        Set<Long> ids,
         CatalogSort sort) {
 
     /** Ordre des résultats du catalogue. */

@@ -10,7 +10,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
-    Optional<Payment> findByProviderAndProviderReference(PaymentProvider provider, String providerReference);
+    /** Paiements d'une même référence : un seul en général, un par cours pour un panier. */
+    List<Payment> findByProviderAndProviderReferenceOrderById(PaymentProvider provider, String providerReference);
 
     boolean existsByUserIdAndCourseIdAndStatus(Long userId, Long courseId, PaymentStatus status);
 

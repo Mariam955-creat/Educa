@@ -168,6 +168,7 @@ public class CourseService {
                 .filter(course -> query.maxPrice() == null
                         || course.effectivePrice(now).compareTo(query.maxPrice()) <= 0)
                 .filter(course -> query.instructorId() == null || query.instructorId().equals(course.getInstructorId()))
+                .filter(course -> query.ids() == null || query.ids().contains(course.getId()))
                 .filter(course -> !query.promoOnly() || course.isPromoActive(now))
                 .toList();
         CourseStats stats = statsFor(matching);

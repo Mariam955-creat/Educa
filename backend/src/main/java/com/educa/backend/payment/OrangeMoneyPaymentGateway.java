@@ -3,6 +3,7 @@ package com.educa.backend.payment;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Base64;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.nio.charset.StandardCharsets;
@@ -46,10 +47,14 @@ public class OrangeMoneyPaymentGateway implements PaymentGateway {
 
     @Override
     @SuppressWarnings("unchecked")
-    public CheckoutResult startCheckout(Long userId, String userEmail, Long courseId, String itemName,
-            BigDecimal amount, String returnPath) {
+    public CheckoutResult startCheckout(Long userId, String userEmail, List<CheckoutItem> items, String returnPath) {
         String currency = config.currency();
-        long amountValue = amount.setScale(0, RoundingMode.HALF_UP).longValueExact();
+        // Montants entiers : arrondis article par article, pour que leur somme soit exactement le total demandé
+        List<BigDecimal> amounts = items.stream()
+                .map(item -> item.amount().setScale(0, RoundingMode.HALF_UP))
+                .toList();
+        long amountValue = amounts.stream().reduce(BigDecimal.ZERO, BigDecimal::add).longValueExact();
+        String reference = items.size() == 1 ? items.get(0).name() : "Omnia — " + items.size() + " cours";
         String orderId = "educa-" + userId + "-" + UUID.randomUUID();
         String accessToken = fetchAccessToken();
 
@@ -62,7 +67,7 @@ public class OrangeMoneyPaymentGateway implements PaymentGateway {
                 "cancel_url", publicBaseUrl + returnPath + "?payment=cancelled",
                 "notif_url", webhookBaseUrl + "/api/v1/payments/webhooks/orange-money",
                 "lang", "fr",
-                "reference", itemName);
+                "reference", reference);
 
         try {
             Map<String, Object> response = restClient.post()
@@ -76,7 +81,7 @@ public class OrangeMoneyPaymentGateway implements PaymentGateway {
                 log.error("Réponse Orange Money sans payment_url : {}", response);
                 throw new ApiException(HttpStatus.BAD_GATEWAY, "Paiement Orange Money indisponible pour le moment");
             }
-            return new CheckoutResult(paymentUrl, orderId, BigDecimal.valueOf(amountValue), currency);
+            return new CheckoutResult(paymentUrl, orderId, amounts, currency);
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {

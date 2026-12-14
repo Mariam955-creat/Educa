@@ -1,6 +1,6 @@
 package com.educa.backend.payment;
 
-import java.math.BigDecimal;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 
@@ -16,8 +16,7 @@ public class DisabledPaymentGateway implements PaymentGateway {
     }
 
     @Override
-    public CheckoutResult startCheckout(Long userId, String userEmail, Long courseId, String itemName,
-            BigDecimal amount, String returnPath) {
+    public CheckoutResult startCheckout(Long userId, String userEmail, List<CheckoutItem> items, String returnPath) {
         throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
                 "Paiement " + providerLabel + " indisponible pour le moment");
     }

@@ -20,7 +20,8 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
     List<Payment> findByCourseIdInAndStatusOrderByCreatedAtDesc(Collection<Long> courseIds, PaymentStatus status);
 
-    long countByInvoiceNumberIsNotNull();
+    /** Paiement au plus grand numéro de facture commençant par {@code prefix} (numéros à largeur fixe). */
+    Optional<Payment> findFirstByInvoiceNumberStartingWithOrderByInvoiceNumberDesc(String prefix);
 
     List<Payment> findByKindAndStatus(PaymentKind kind, PaymentStatus status);
 

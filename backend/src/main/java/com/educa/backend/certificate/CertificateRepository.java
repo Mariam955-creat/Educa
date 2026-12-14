@@ -13,6 +13,9 @@ public interface CertificateRepository extends JpaRepository<Certificate, Long> 
 
     Optional<Certificate> findByVerificationCode(String verificationCode);
 
+    /** Certificat au plus grand n° de série commençant par {@code prefix} (numéros à largeur fixe). */
+    Optional<Certificate> findFirstBySerialNumberStartingWithOrderBySerialNumberDesc(String prefix);
+
     List<Certificate> findByUserIdOrderByIssuedAtDesc(Long userId);
 
     Page<Certificate> findAllByOrderByIssuedAtDesc(Pageable pageable);

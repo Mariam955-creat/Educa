@@ -5,7 +5,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.security.SecureRandom;
-import java.time.Year;
 import java.util.Base64;
 import java.util.EnumMap;
 import java.util.HexFormat;
@@ -27,6 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.educa.backend.certificate.dto.CertificateDto;
 import com.educa.backend.certificate.dto.CertificateVerificationDto;
+import com.educa.backend.common.YearlySequence;
 import com.educa.backend.common.error.ApiException;
 import com.educa.backend.common.error.ResourceNotFoundException;
 import com.educa.backend.common.pdf.PdfDocuments;
@@ -132,7 +132,6 @@ public class CertificateService {
 
     private Long create(Long userId, Long courseId, Long finalExamAttemptId,
                         BigDecimal controlsAverage, BigDecimal finalExamScore, BigDecimal finalGrade) {
-        long sequence = certificateRepository.count() + 1;
 
         Certificate certificate = new Certificate();
         certificate.setUserId(userId);
@@ -144,7 +143,9 @@ public class CertificateService {
         certificate.setFinalExamScore(finalExamScore);
         certificate.setFinalGrade(finalGrade);
         certificate.setVerificationCode(randomHex());
-        certificate.setSerialNumber("EDUCA-" + Year.now().getValue() + "-" + String.format("%06d", sequence));
+        certificate.setSerialNumber(YearlySequence.next("EDUCA", prefix -> certificateRepository
+                .findFirstBySerialNumberStartingWithOrderBySerialNumberDesc(prefix)
+                .map(Certificate::getSerialNumber)));
         certificateRepository.save(certificate);
         return certificate.getId();
     }

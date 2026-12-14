@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.NumberFormat;
 import java.time.Instant;
-import java.time.Year;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Currency;
@@ -27,6 +26,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.educa.backend.common.YearlySequence;
 import com.educa.backend.common.error.ApiException;
 import com.educa.backend.common.error.ResourceNotFoundException;
 import com.educa.backend.common.pdf.PdfDocuments;
@@ -413,8 +413,9 @@ public class PaymentService {
 
     /** Numérotation séquentielle par année, même patron que le n° de série des certificats. */
     private String nextInvoiceNumber() {
-        long sequence = paymentRepository.countByInvoiceNumberIsNotNull() + 1;
-        return "INV-" + Year.now().getValue() + "-" + String.format("%06d", sequence);
+        return YearlySequence.next("INV", prefix -> paymentRepository
+                .findFirstByInvoiceNumberStartingWithOrderByInvoiceNumberDesc(prefix)
+                .map(Payment::getInvoiceNumber));
     }
 
     private byte[] renderInvoicePdf(Payment payment, String buyerName, String lang) {

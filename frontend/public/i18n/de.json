@@ -521,7 +521,11 @@
       "certificates": "Meine Zertifikate",
       "invoices": "Meine Käufe",
       "reviews": "Meine Bewertungen",
-      "instructorSpace": "Kursleiterbereich"
+      "instructorSpace": "Kursleiterbereich",
+      "learning": "Lernen",
+      "settings": "Konto",
+      "security": "Kontosicherheit",
+      "close": "Konto schließen"
     },
     "overview": {
       "subscriptionActive": "Abonniert",
@@ -919,5 +923,23 @@
     "suggestions": "Vorgeschlagene Kurse",
     "empty": "Kein Kurs gefunden für „{{term}}“.",
     "all": "Alle Ergebnisse für „{{term}}“ anzeigen ({{count}})"
+  },
+  "settings": {
+    "error": "Die Aktion ist fehlgeschlagen. Versuchen Sie es gleich noch einmal.",
+    "security": {
+      "sessions": "Andere Geräte",
+      "sessionsText": "Irgendwo nicht abgemeldet? Schließen Sie alle Sitzungen außer dieser. Ein bereits geöffnetes Gerät kann noch einige Minuten angemeldet bleiben.",
+      "sessionsAction": "Andere Geräte abmelden",
+      "sessionsDone": "Ihre anderen Geräte sind abgemeldet."
+    },
+    "close": {
+      "admin": "Ein Administratorkonto kann nur von einer anderen Administratorin oder einem anderen Administrator auf der Seite „Benutzer“ gelöscht werden.",
+      "warning": "Wenn Sie Ihr Konto schließen:",
+      "login": "werden Sie überall abgemeldet und können sich nicht mehr anmelden;",
+      "courses": "verlieren Sie den Zugriff auf Ihre Kurse, auch gekaufte, und auf Ihr Abonnement: Laden Sie zuerst Ihre Zertifikate und Rechnungen herunter;",
+      "instructor": "bleiben Ihre veröffentlichten Kurse für Ihre Lernenden online;",
+      "restore": "kann nur die Omnia-Verwaltung dieses Konto wieder öffnen.",
+      "password": "Mit Ihrem Passwort bestätigen"
+    }
   }
 }

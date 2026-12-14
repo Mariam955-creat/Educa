@@ -12,6 +12,8 @@ export interface DrawerLink {
   labelKey: string;
   /** Pastille de compteur à droite du lien (ex. demandes en attente) ; masquée si absente ou nulle. */
   badge?: number;
+  /** Titre de groupe affiché au-dessus de ce lien (premier lien du groupe). */
+  headingKey?: string;
 }
 
 /**

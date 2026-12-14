@@ -175,3 +175,13 @@ textarea {
 .card .actions {
   margin-top: 0;
 }
+
+button.danger {
+  background: var(--danger, #b91c1c);
+}
+
+.card ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  line-height: 1.6;
+}

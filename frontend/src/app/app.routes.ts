@@ -54,6 +54,16 @@ export const routes: Routes = [
           import('./feature/account/account-profile.component').then((m) => m.AccountProfileComponent),
       },
       {
+        path: 'security',
+        loadComponent: () =>
+          import('./feature/account/account-security.component').then((m) => m.AccountSecurityComponent),
+      },
+      {
+        path: 'close',
+        loadComponent: () =>
+          import('./feature/account/account-close.component').then((m) => m.AccountCloseComponent),
+      },
+      {
         path: 'courses',
         loadComponent: () =>
           import('./feature/dashboard/learner-dashboard.component').then((m) => m.LearnerDashboardComponent),

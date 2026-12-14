@@ -521,7 +521,11 @@
       "certificates": "Mijn certificaten",
       "invoices": "Mijn aankopen",
       "reviews": "Mijn beoordelingen",
-      "instructorSpace": "Docentenruimte"
+      "instructorSpace": "Docentenruimte",
+      "learning": "Leren",
+      "settings": "Account",
+      "security": "Accountbeveiliging",
+      "close": "Account sluiten"
     },
     "overview": {
       "subscriptionActive": "Geabonneerd",
@@ -919,5 +923,23 @@
     "suggestions": "Voorgestelde cursussen",
     "empty": "Geen cursus gevonden voor \"{{term}}\".",
     "all": "Alle resultaten voor \"{{term}}\" bekijken ({{count}})"
+  },
+  "settings": {
+    "error": "De actie is mislukt. Probeer het zo opnieuw.",
+    "security": {
+      "sessions": "Andere apparaten",
+      "sessionsText": "Ergens vergeten uit te loggen? Sluit al je sessies behalve deze. Een apparaat dat al open is, kan nog enkele minuten ingelogd blijven.",
+      "sessionsAction": "Andere apparaten uitloggen",
+      "sessionsDone": "Je andere apparaten zijn uitgelogd."
+    },
+    "close": {
+      "admin": "Een beheerdersaccount kan alleen door een andere beheerder worden verwijderd, via de pagina Gebruikers.",
+      "warning": "Als je je account sluit:",
+      "login": "word je overal uitgelogd en kun je niet meer inloggen;",
+      "courses": "verlies je de toegang tot je cursussen, ook gekochte, en tot je abonnement: download eerst je certificaten en facturen;",
+      "instructor": "blijven je gepubliceerde cursussen online voor je cursisten;",
+      "restore": "kan alleen de administratie van Omnia dit account heropenen.",
+      "password": "Bevestig met je wachtwoord"
+    }
   }
 }

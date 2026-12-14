@@ -521,7 +521,11 @@
       "certificates": "My certificates",
       "invoices": "My purchases",
       "reviews": "My reviews",
-      "instructorSpace": "Instructor space"
+      "instructorSpace": "Instructor space",
+      "learning": "Learning",
+      "settings": "Account",
+      "security": "Account security",
+      "close": "Close account"
     },
     "overview": {
       "subscriptionActive": "Subscribed",
@@ -919,5 +923,23 @@
     "suggestions": "Suggested courses",
     "empty": "No course found for \"{{term}}\".",
     "all": "See all results for \"{{term}}\" ({{count}})"
+  },
+  "settings": {
+    "error": "Something went wrong. Try again in a moment.",
+    "security": {
+      "sessions": "Other devices",
+      "sessionsText": "Forgot to sign out somewhere? Close all your sessions except this one. A device that is already open may stay signed in for a few minutes.",
+      "sessionsAction": "Sign out other devices",
+      "sessionsDone": "Your other devices are signed out."
+    },
+    "close": {
+      "admin": "An administrator account can only be deleted by another administrator, from the Users page.",
+      "warning": "If you close your account:",
+      "login": "you will be signed out everywhere and will no longer be able to sign in;",
+      "courses": "you will lose access to your courses, including purchased ones, and to your subscription: download your certificates and invoices first;",
+      "instructor": "your published courses will stay online for your learners;",
+      "restore": "only the Omnia administration will be able to reopen this account.",
+      "password": "Confirm with your password"
+    }
   }
 }

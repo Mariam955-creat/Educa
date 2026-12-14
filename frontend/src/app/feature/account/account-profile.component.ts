@@ -7,7 +7,6 @@ import { RoleName } from '../../core/auth/auth.models';
 import { AuthService } from '../../core/auth/auth.service';
 import { countryOptions } from '../../core/i18n/countries';
 import { AppLang, LanguageService } from '../../core/i18n/language.service';
-import { PASSWORD_PATTERN, PasswordFieldComponent, passwordsMatch } from '../../shared/password/password-field.component';
 import { BecomeInstructorComponent } from './become-instructor.component';
 
 const ROLE_KEYS: Record<RoleName, string> = {
@@ -19,12 +18,12 @@ const ROLE_KEYS: Record<RoleName, string> = {
 const PHONE_PATTERN = /^[+0-9 ().-]{6,30}$/;
 
 /**
- * Section « Mon profil » : identité (nom, titre, biographie), coordonnées (téléphone, pays), préférences
- * (langue) et sécurité (changement de mot de passe).
+ * Section « Mon profil » : identité (nom, titre, biographie), coordonnées (téléphone, pays) et préférences
+ * (langue). Le mot de passe se change dans « Sécurité du compte ».
  */
 @Component({
   selector: 'app-account-profile',
-  imports: [ReactiveFormsModule, TranslatePipe, PasswordFieldComponent, BecomeInstructorComponent],
+  imports: [ReactiveFormsModule, TranslatePipe, BecomeInstructorComponent],
   templateUrl: './account-profile.component.html',
   styleUrl: './account-profile.component.scss',
 })
@@ -44,20 +43,9 @@ export class AccountProfileComponent {
     country: [this.user?.country ?? ''],
   });
 
-  readonly passwordForm = this.fb.nonNullable.group(
-    {
-      currentPassword: ['', [Validators.required]],
-      password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100), Validators.pattern(PASSWORD_PATTERN)]],
-      confirmPassword: ['', [Validators.required]],
-    },
-    { validators: passwordsMatch },
-  );
-
   readonly saving = signal(false);
-  readonly savingPassword = signal(false);
   readonly message = signal<string | null>(null);
   readonly messageIsError = signal(false);
-  readonly passwordError = signal<string | null>(null);
 
   readonly roleKeys = computed(() => (this.auth.user()?.roles ?? []).map((r) => ROLE_KEYS[r]));
   readonly isInstructor = computed(() => this.auth.hasAnyRole(['INSTRUCTOR', 'ADMIN']));
@@ -90,27 +78,6 @@ export class AccountProfileComponent {
           this.flash(err.error?.message ?? this.translate.instant('account.saveError'), true);
         },
       });
-  }
-
-  changePassword(): void {
-    if (this.passwordForm.invalid) {
-      this.passwordForm.markAllAsTouched();
-      return;
-    }
-    const { currentPassword, password } = this.passwordForm.getRawValue();
-    this.savingPassword.set(true);
-    this.passwordError.set(null);
-    this.auth.changePassword(currentPassword, password).subscribe({
-      next: () => {
-        this.savingPassword.set(false);
-        this.passwordForm.reset();
-        this.flash(this.translate.instant('profile.passwordChanged'));
-      },
-      error: (err: HttpErrorResponse) => {
-        this.savingPassword.set(false);
-        this.passwordError.set(err.error?.message ?? this.translate.instant('account.saveError'));
-      },
-    });
   }
 
   changeLang(code: string): void {

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.educa.backend.security.CurrentUser;
 import com.educa.backend.user.dto.ChangePasswordRequest;
+import com.educa.backend.user.dto.CloseAccountRequest;
 import com.educa.backend.user.dto.LoginRequest;
 import com.educa.backend.user.dto.RefreshRequest;
 import com.educa.backend.user.dto.RegisterRequest;
@@ -68,5 +69,19 @@ public class AuthController {
     @PostMapping("/me/password")
     public TokenResponse changePassword(@Valid @RequestBody ChangePasswordRequest request) {
         return authService.changePassword(CurrentUser.id(), request);
+    }
+
+    /** Déconnecte les autres appareils ; la session du jeton transmis reste ouverte. */
+    @PostMapping("/me/sessions/revoke-others")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void revokeOtherSessions(@Valid @RequestBody RefreshRequest request) {
+        authService.revokeOtherSessions(CurrentUser.id(), request.refreshToken());
+    }
+
+    /** Clôture son propre compte (corbeille : restaurable par un admin). */
+    @PostMapping("/me/close")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void closeAccount(@Valid @RequestBody CloseAccountRequest request) {
+        authService.closeAccount(CurrentUser.id(), request.password());
     }
 }

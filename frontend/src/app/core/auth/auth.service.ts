@@ -58,6 +58,21 @@ export class AuthService {
       .pipe(tap((res) => this.store(res)));
   }
 
+  /** Déconnecte les autres appareils ; cette session reste ouverte. */
+  revokeOtherSessions(): Observable<void> {
+    return this.http.post<void>(`${API_BASE_URL}/auth/me/sessions/revoke-others`, { refreshToken: this.refreshToken });
+  }
+
+  /** Clôture le compte, puis ferme la session locale et revient à l'accueil. */
+  closeAccount(password: string): Observable<void> {
+    return this.http.post<void>(`${API_BASE_URL}/auth/me/close`, { password }).pipe(
+      tap(() => {
+        this.clear();
+        void this.router.navigate(['/']);
+      }),
+    );
+  }
+
   private updateMe(body: ProfileUpdate): Observable<User> {
     return this.http.patch<User>(`${API_BASE_URL}/auth/me`, body).pipe(
       tap((user) => {

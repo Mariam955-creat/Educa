@@ -19,11 +19,13 @@ export class AccountLayoutComponent {
 
   readonly links: DrawerLink[] = [
     { path: 'overview', icon: '📊', labelKey: 'account.nav.overview' },
-    { path: 'profile', icon: '👤', labelKey: 'account.nav.profile' },
-    { path: 'courses', icon: '📚', labelKey: 'account.nav.courses' },
+    { path: 'courses', icon: '📚', labelKey: 'account.nav.courses', headingKey: 'account.nav.learning' },
     { path: 'certificates', icon: '🎓', labelKey: 'account.nav.certificates' },
     { path: 'invoices', icon: '🧾', labelKey: 'account.nav.invoices' },
     { path: 'reviews', icon: '⭐', labelKey: 'account.nav.reviews' },
+    { path: 'profile', icon: '👤', labelKey: 'account.nav.profile', headingKey: 'account.nav.settings' },
+    { path: 'security', icon: '🔒', labelKey: 'account.nav.security' },
+    { path: 'close', icon: '🚪', labelKey: 'account.nav.close' },
   ];
 
   readonly footerLinks = computed<DrawerLink[]>(() => [

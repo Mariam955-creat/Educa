@@ -123,6 +123,35 @@ public class AuthService {
         return issueTokens(user);
     }
 
+    /** Révoque toutes les sessions de l'utilisateur sauf celle du jeton transmis. */
+    @Transactional
+    public void revokeOtherSessions(Long userId, String currentRefreshToken) {
+        String current = sha256(currentRefreshToken);
+        refreshTokenRepository.findByUser_IdAndRevokedFalse(userId).stream()
+                .filter(token -> !token.getTokenHash().equals(current))
+                .forEach(token -> token.setRevoked(true));
+    }
+
+    /**
+     * Clôture demandée par la personne elle-même : même effet que la mise à la corbeille par un admin (connexion
+     * refusée, sessions révoquées, restaurable). Un administrateur doit passer par un autre administrateur, pour ne
+     * jamais laisser la plateforme sans admin.
+     */
+    @Transactional
+    public void closeAccount(Long userId, String password) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Utilisateur introuvable"));
+        if (!passwordEncoder.matches(password, user.getPasswordHash())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Mot de passe incorrect");
+        }
+        if (user.getRoles().stream().anyMatch(role -> role.getName() == RoleName.ADMIN)) {
+            throw new ConflictException("Un compte administrateur ne peut être supprimé que par un autre administrateur");
+        }
+        user.setDeletedAt(Instant.now());
+        user.setEnabled(false);
+        refreshTokenRepository.findByUser_IdAndRevokedFalse(userId).forEach(token -> token.setRevoked(true));
+    }
+
     @Transactional
     public void logout(String rawRefreshToken) {
         refreshTokenRepository.findByTokenHash(sha256(rawRefreshToken)).ifPresent(token -> {

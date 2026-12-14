@@ -169,6 +169,14 @@
   text-transform: uppercase;
 }
 
+.drawer-heading {
+  margin: 0.9rem 0 0.2rem;
+  padding: 0 0.75rem;
+  color: var(--muted, #6b7280);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 .drawer-nav {
   gap: 0.15rem;
 }

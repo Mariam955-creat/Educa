@@ -93,37 +93,5 @@
         <small class="muted">{{ 'profile.languageHint' | translate }}</small>
       </label>
     </div>
-
-    <h2>{{ 'profile.security' | translate }}</h2>
-    <form class="card" [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>
-      <label for="current-password">{{ 'profile.currentPassword' | translate }}</label>
-      <app-password-field inputId="current-password" [control]="passwordForm.controls.currentPassword" autocomplete="current-password" />
-
-      <div class="two-cols">
-        <div class="field">
-          <label for="new-password">{{ 'profile.newPassword' | translate }}</label>
-          <app-password-field inputId="new-password" [control]="passwordForm.controls.password" autocomplete="new-password" [showStrength]="true" />
-        </div>
-        <div class="field">
-          <label for="confirm-password">{{ 'password.confirm' | translate }}</label>
-          <app-password-field inputId="confirm-password" [control]="passwordForm.controls.confirmPassword" autocomplete="new-password" />
-        </div>
-      </div>
-      @if (passwordForm.controls.password.touched && passwordForm.controls.password.invalid) {
-        <small class="field-error">{{ 'password.rules' | translate }}</small>
-      } @else {
-        <small class="muted">{{ 'password.rules' | translate }}</small>
-      }
-      @if (passwordForm.controls.confirmPassword.touched && passwordForm.hasError('passwordMismatch')) {
-        <small class="field-error">{{ 'password.mismatch' | translate }}</small>
-      }
-      @if (passwordError()) {
-        <p class="flash error">{{ passwordError() }}</p>
-      }
-      <small class="muted">{{ 'profile.passwordSessionsHint' | translate }}</small>
-      <div class="actions">
-        <button type="submit" [disabled]="savingPassword()">{{ 'profile.changePassword' | translate }}</button>
-      </div>
-    </form>
   }
 </section>

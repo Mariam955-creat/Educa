@@ -521,7 +521,11 @@
       "certificates": "Mes certificats",
       "invoices": "Mes achats",
       "reviews": "Mes avis",
-      "instructorSpace": "Espace formateur"
+      "instructorSpace": "Espace formateur",
+      "learning": "Apprentissage",
+      "settings": "Compte",
+      "security": "Sécurité du compte",
+      "close": "Clôturer le compte"
     },
     "overview": {
       "subscriptionActive": "Abonné",
@@ -919,5 +923,23 @@
     "suggestions": "Cours suggérés",
     "empty": "Aucun cours trouvé pour « {{term}} ».",
     "all": "Voir tous les résultats pour « {{term}} » ({{count}})"
+  },
+  "settings": {
+    "error": "L'action a échoué. Réessayez dans un instant.",
+    "security": {
+      "sessions": "Autres appareils",
+      "sessionsText": "Vous avez oublié de vous déconnecter ailleurs ? Fermez toutes vos sessions, sauf celle-ci. Un appareil déjà ouvert peut rester connecté quelques minutes.",
+      "sessionsAction": "Déconnecter les autres appareils",
+      "sessionsDone": "Vos autres appareils sont déconnectés."
+    },
+    "close": {
+      "admin": "Un compte administrateur ne peut être supprimé que par un autre administrateur, depuis la page Utilisateurs.",
+      "warning": "Si vous clôturez votre compte :",
+      "login": "vous serez déconnecté partout et vous ne pourrez plus vous connecter ;",
+      "courses": "vous perdrez l'accès à vos cours, même achetés, et à votre abonnement : téléchargez d'abord vos certificats et vos factures ;",
+      "instructor": "vos cours publiés resteront en ligne pour vos apprenants ;",
+      "restore": "seule l'administration d'Omnia pourra rouvrir ce compte.",
+      "password": "Confirmez avec votre mot de passe"
+    }
   }
 }

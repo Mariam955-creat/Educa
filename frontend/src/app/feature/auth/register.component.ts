@@ -11,6 +11,7 @@ import { InstructorApplicationComponent } from '../../shared/instructor-applicat
 import { countryOptions } from '../../core/i18n/countries';
 import { AppLang, LanguageService } from '../../core/i18n/language.service';
 import { PASSWORD_PATTERN, PasswordFieldComponent, passwordsMatch } from '../../shared/password/password-field.component';
+import { returnUrl } from './return-url';
 
 @Component({
   selector: 'app-register',
@@ -22,6 +23,7 @@ export class RegisterComponent {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly translate = inject(TranslateService);
   readonly lang = inject(LanguageService);
 
@@ -61,8 +63,8 @@ export class RegisterComponent {
 
   constructor() {
     // Lien « Enseigner sur Omnia » (?teach=1) : la candidature formateur est déjà ouverte
-    inject(ActivatedRoute)
-      .queryParamMap.pipe(takeUntilDestroyed())
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed())
       .subscribe((params) => {
         this.step.set('account');
         this.form.controls.wantsToTeach.setValue(params.has('teach'));
@@ -110,7 +112,7 @@ export class RegisterComponent {
           this.auth.login(email.trim(), password).subscribe({
             next: () => {
               if (!application) {
-                this.router.navigateByUrl(this.auth.homePathForRole());
+                this.router.navigateByUrl(returnUrl(this.route) ?? this.auth.homePathForRole());
                 return;
               }
               this.instructorRequests.submit(application).subscribe({

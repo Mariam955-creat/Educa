@@ -1005,5 +1005,30 @@
     "about": "Over",
     "noBio": "Je hebt nog geen biografie. Voeg er een toe in je profiel.",
     "courses": "Cursussen"
+  },
+  "cart": {
+    "title": "Winkelmandje",
+    "linkLabel": "Winkelmandje ({{count}})",
+    "add": "In winkelmandje",
+    "view": "Naar winkelmandje",
+    "full": "Winkelmandje vol",
+    "countOne": "1 cursus in je winkelmandje",
+    "count": "{{count}} cursussen in je winkelmandje",
+    "remove": "Verwijderen",
+    "total": "Totaal",
+    "empty": "Je winkelmandje is leeg.",
+    "loginToPay": "Aanmelden om te betalen",
+    "loginHint": "Je winkelmandje blijft bewaard.",
+    "invoiceHint": "Eén betaling, één factuur per cursus.",
+    "myCourses": "Naar mijn cursussen",
+    "removed": "Een of meer cursussen zijn niet meer te koop en zijn uit je winkelmandje verwijderd.",
+    "loadError": "Je winkelmandje kan nu niet worden getoond.",
+    "checkoutError": "Betalen is momenteel niet mogelijk.",
+    "notice": {
+      "confirming": "Betaling ontvangen, je wordt ingeschreven voor je cursussen…",
+      "success": "Bedankt! Je cursussen staan klaar.",
+      "pending": "De betaling is nog niet bevestigd. Laad deze pagina over enkele minuten opnieuw en betaal niet nog een keer.",
+      "cancelled": "De betaling is geannuleerd, er is niets afgeschreven."
+    }
   }
 }

@@ -1,5 +1,6 @@
 @let c = course();
-<a class="card" [routerLink]="['/courses', c.slug]">
+<article class="card">
+<a class="link" [routerLink]="['/courses', c.slug]">
   <div class="cover" [style.background]="coverSrc() ? null : fallback()">
     @if (coverSrc(); as src) {
       <img [src]="src" alt="" loading="lazy" />
@@ -70,3 +71,5 @@
     </div>
   </div>
 </a>
+<app-cart-button class="cart" [course]="c" />
+</article>

@@ -118,6 +118,13 @@ app-course-search {
   }
 }
 
+/* Tablette : la recherche se resserre pour laisser la place au panier, à la cloche et au compte */
+@media (min-width: 761px) and (max-width: 1100px) {
+  app-course-search {
+    flex-basis: 10rem;
+  }
+}
+
 /* Téléphone : marque + langue, recherche, puis les deux rangées de liens */
 @media (max-width: 760px) {
   .brand {

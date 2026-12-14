@@ -79,6 +79,7 @@
               {{ 'course.buyOrangeMoney' | translate }}
             </button>
           </div>
+          <app-cart-button class="cart" [course]="c" />
           @if (subscription(); as s) {
             <p class="sub-offer">
               {{ 'course.orSubscribe' | translate }}

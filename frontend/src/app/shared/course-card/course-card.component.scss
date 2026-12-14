@@ -11,8 +11,6 @@
   border: 1px solid var(--border, #dbe3ef);
   border-radius: 12px;
   background: var(--surface, #ffffff);
-  color: inherit;
-  text-decoration: none;
   box-shadow: var(--shadow-card, 0 1px 2px rgba(31, 41, 55, 0.05));
   transition:
     transform 0.15s,
@@ -20,8 +18,21 @@
     border-color 0.15s;
 }
 
+.link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.cart:not(:empty) {
+  padding: 0 1.1rem 1.1rem;
+}
+
 .card:hover,
-.card:focus-visible {
+.card:has(.link:focus-visible) {
   transform: translateY(-4px);
   border-color: transparent;
   box-shadow: var(--shadow-raised, 0 10px 24px rgba(17, 24, 39, 0.12));
@@ -281,8 +292,12 @@ h3 {
 
 /* --- Téléphone : carte horizontale, vignette à gauche --- */
 @media (max-width: 560px) {
-  .card {
+  .link {
     flex-direction: row;
+  }
+
+  .cart:not(:empty) {
+    padding: 0.7rem 0.9rem 0.8rem;
   }
 
   .cover {

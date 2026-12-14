@@ -49,6 +49,11 @@ export class PaymentApiService {
     return this.http.post<CheckoutResponse>(`${this.base}/courses/${courseId}/checkout`, { provider });
   }
 
+  /** Paie plusieurs cours en une fois ; le serveur applique ses propres prix. */
+  checkoutCart(courseIds: number[], provider: PaymentProvider): Observable<CheckoutResponse> {
+    return this.http.post<CheckoutResponse>(`${this.base}/cart/checkout`, { courseIds, provider });
+  }
+
   subscription(): Observable<Subscription> {
     return this.http.get<Subscription>(`${this.base}/subscription`);
   }

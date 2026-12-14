@@ -8,6 +8,7 @@ import { CourseSummary, discountPercent } from '../../core/courses/course.models
 import { intlLocale } from '../../core/i18n/intl-locale';
 import { LanguageService } from '../../core/i18n/language.service';
 import { MoneyPipe } from '../../core/i18n/money.pipe';
+import { CartButtonComponent } from '../cart-button.component';
 import { fallbackCover } from '../course-cover';
 import { StarRatingComponent } from '../star-rating/star-rating.component';
 
@@ -28,7 +29,7 @@ const CATEGORY_ICONS: Record<string, string> = {
  */
 @Component({
   selector: 'app-course-card',
-  imports: [RouterLink, UpperCasePipe, TranslatePipe, MoneyPipe, StarRatingComponent],
+  imports: [RouterLink, UpperCasePipe, TranslatePipe, MoneyPipe, StarRatingComponent, CartButtonComponent],
   templateUrl: './course-card.component.html',
   styleUrl: './course-card.component.scss',
 })

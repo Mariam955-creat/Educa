@@ -45,6 +45,11 @@
   flex-wrap: wrap;
 }
 
+.cart {
+  max-width: 22rem;
+  margin-top: 0.6rem;
+}
+
 .buy-buttons button.ghost {
   background: transparent;
   color: var(--accent, #2563eb);

@@ -18,6 +18,7 @@
       }
     </nav>
 
+    <app-cart-link />
     <app-notification-bell />
     <app-user-menu />
   } @else {
@@ -26,6 +27,7 @@
       <a routerLink="/register" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.register' | translate }}</a>
       <a routerLink="/login" routerLinkActive="active">{{ 'nav.login' | translate }}</a>
     </nav>
+    <app-cart-link />
     <!-- La liste native, transparente, recouvre l'icône : clavier et téléphone restent gérés par le navigateur -->
     <div class="lang" [attr.title]="'lang.label' | translate">
       <app-globe-icon />

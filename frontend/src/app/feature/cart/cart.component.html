@@ -1,0 +1,80 @@
+<section class="page">
+  <h1>{{ 'cart.title' | translate }}</h1>
+
+  @if (notice(); as n) {
+    <p class="notice" [class.ok]="n === 'success'" role="status">
+      {{ 'cart.notice.' + n | translate }}
+      @if (n === 'success') {
+        <a routerLink="/account/courses">{{ 'cart.myCourses' | translate }} →</a>
+      }
+    </p>
+  }
+  @if (removedNotice()) {
+    <p class="notice" role="status">{{ 'cart.removed' | translate }}</p>
+  }
+
+  @let list = courses();
+  @if (loadError()) {
+    <p class="error">{{ 'cart.loadError' | translate }}</p>
+  } @else if (list) {
+    @if (list.length > 0) {
+      <div class="layout">
+        <div>
+          <p class="count">{{ (list.length === 1 ? 'cart.countOne' : 'cart.count') | translate: { count: list.length } }}</p>
+          <ul class="items">
+            @for (c of list; track c.id) {
+              <li>
+                <span class="thumb" [style.background]="cover(c)" aria-hidden="true"></span>
+                <div class="text">
+                  <a [routerLink]="['/courses', c.slug]">{{ c.title }}</a>
+                  <span class="by">{{ c.instructorName }}</span>
+                  <button type="button" class="remove" [attr.aria-label]="('cart.remove' | translate) + ' : ' + c.title" (click)="cart.remove(c.id)">
+                    {{ 'cart.remove' | translate }}
+                  </button>
+                </div>
+                <div class="amount">
+                  <strong>{{ priceOf(c) | money: 'EUR' : lang.current() }}</strong>
+                  @if (priceOf(c) < c.price) {
+                    <s>{{ c.price | money: 'EUR' : lang.current() }}</s>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <aside class="summary">
+          <h2>{{ 'cart.total' | translate }}</h2>
+          <p class="total">
+            {{ total() | money: 'EUR' : lang.current() }}
+            @if (total() < fullTotal()) {
+              <s>{{ fullTotal() | money: 'EUR' : lang.current() }}</s>
+            }
+          </p>
+          @if (auth.isAuthenticated()) {
+            <button type="button" (click)="checkout('STRIPE')" [disabled]="buying() !== null || notice() === 'confirming'">
+              {{ 'course.buyStripe' | translate }}
+            </button>
+            <button type="button" class="ghost" (click)="checkout('ORANGE_MONEY')" [disabled]="buying() !== null || notice() === 'confirming'">
+              {{ 'course.buyOrangeMoney' | translate }}
+            </button>
+            @if (error()) {
+              <p class="error" role="alert">{{ error() }}</p>
+            }
+            <p class="hint">{{ 'cart.invoiceHint' | translate }}</p>
+          } @else {
+            <a class="cta" routerLink="/login" [queryParams]="{ returnUrl: '/cart' }">{{ 'cart.loginToPay' | translate }}</a>
+            <p class="hint">{{ 'cart.loginHint' | translate }}</p>
+          }
+        </aside>
+      </div>
+    } @else {
+      <div class="empty">
+        <p>{{ 'cart.empty' | translate }}</p>
+        <a class="cta" routerLink="/catalog">{{ 'nav.discover' | translate }}</a>
+      </div>
+    }
+  } @else {
+    <p class="hint">{{ 'common.loading' | translate }}</p>
+  }
+</section>

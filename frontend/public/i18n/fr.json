@@ -1005,5 +1005,30 @@
     "about": "À propos",
     "noBio": "Vous n'avez pas encore de biographie. Ajoutez-en une dans votre profil.",
     "courses": "Cours"
+  },
+  "cart": {
+    "title": "Panier",
+    "linkLabel": "Panier ({{count}})",
+    "add": "Ajouter au panier",
+    "view": "Voir le panier",
+    "full": "Panier plein",
+    "countOne": "1 cours dans le panier",
+    "count": "{{count}} cours dans le panier",
+    "remove": "Retirer",
+    "total": "Total",
+    "empty": "Votre panier est vide.",
+    "loginToPay": "Se connecter pour payer",
+    "loginHint": "Votre panier est conservé.",
+    "invoiceHint": "Un seul paiement, une facture par cours.",
+    "myCourses": "Voir mes cours",
+    "removed": "Un ou plusieurs cours ne sont plus en vente et ont été retirés du panier.",
+    "loadError": "Impossible d'afficher le panier pour le moment.",
+    "checkoutError": "Le paiement est indisponible pour le moment.",
+    "notice": {
+      "confirming": "Paiement reçu, inscription à vos cours…",
+      "success": "Merci ! Vos cours sont prêts.",
+      "pending": "La confirmation du paiement n'est pas encore arrivée. Rechargez cette page dans quelques minutes et ne payez pas une seconde fois.",
+      "cancelled": "Le paiement a été annulé, aucun montant n'a été débité."
+    }
   }
 }

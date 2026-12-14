@@ -26,6 +26,10 @@ export const routes: Routes = [
     loadComponent: () => import('./feature/catalog/catalog.component').then((m) => m.CatalogComponent),
   },
   {
+    path: 'cart', // public : la connexion n'est demandée qu'au moment de payer
+    loadComponent: () => import('./feature/cart/cart.component').then((m) => m.CartComponent),
+  },
+  {
     path: 'courses/:slug',
     canActivate: [authGuard],
     loadComponent: () =>

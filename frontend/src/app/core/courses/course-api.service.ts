@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 import { API_BASE_URL } from '../api';
 import { LanguageService } from '../i18n/language.service';
@@ -49,6 +49,15 @@ export class CourseApiService {
     if (filters.instructorId != null) params = params.set('instructorId', filters.instructorId);
     if (filters.sort) params = params.set('sort', filters.sort);
     return this.http.get<Page<CourseSummary>>(`${this.base}/courses`, { params });
+  }
+
+  /** Cours en ligne parmi `ids` (contenu du panier) ; ceux qui ne sont plus publiés sont absents. */
+  byIds(ids: number[]): Observable<CourseSummary[]> {
+    const params = new HttpParams()
+      .set('ids', ids.join(','))
+      .set('size', 100)
+      .set('displayLanguage', this.displayLanguage);
+    return this.http.get<Page<CourseSummary>>(`${this.base}/courses`, { params }).pipe(map((page) => page.content));
   }
 
   /**

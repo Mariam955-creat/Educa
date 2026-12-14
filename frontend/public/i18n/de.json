@@ -1005,5 +1005,30 @@
     "about": "Über mich",
     "noBio": "Sie haben noch keine Biografie. Ergänzen Sie sie in Ihrem Profil.",
     "courses": "Kurse"
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "linkLabel": "Warenkorb ({{count}})",
+    "add": "In den Warenkorb",
+    "view": "Zum Warenkorb",
+    "full": "Warenkorb voll",
+    "countOne": "1 Kurs im Warenkorb",
+    "count": "{{count}} Kurse im Warenkorb",
+    "remove": "Entfernen",
+    "total": "Gesamt",
+    "empty": "Ihr Warenkorb ist leer.",
+    "loginToPay": "Zum Bezahlen anmelden",
+    "loginHint": "Ihr Warenkorb bleibt erhalten.",
+    "invoiceHint": "Eine Zahlung, eine Rechnung pro Kurs.",
+    "myCourses": "Zu meinen Kursen",
+    "removed": "Ein oder mehrere Kurse sind nicht mehr erhältlich und wurden aus dem Warenkorb entfernt.",
+    "loadError": "Der Warenkorb kann gerade nicht angezeigt werden.",
+    "checkoutError": "Die Zahlung ist derzeit nicht möglich.",
+    "notice": {
+      "confirming": "Zahlung erhalten, Sie werden in Ihre Kurse eingeschrieben…",
+      "success": "Vielen Dank! Ihre Kurse sind bereit.",
+      "pending": "Die Zahlung wurde noch nicht bestätigt. Laden Sie diese Seite in einigen Minuten neu und bezahlen Sie nicht noch einmal.",
+      "cancelled": "Die Zahlung wurde abgebrochen, es wurde nichts abgebucht."
+    }
   }
 }

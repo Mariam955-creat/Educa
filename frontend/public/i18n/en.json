@@ -1005,5 +1005,30 @@
     "about": "About",
     "noBio": "You have no bio yet. Add one in your profile.",
     "courses": "Courses"
+  },
+  "cart": {
+    "title": "Cart",
+    "linkLabel": "Cart ({{count}})",
+    "add": "Add to cart",
+    "view": "View cart",
+    "full": "Cart is full",
+    "countOne": "1 course in your cart",
+    "count": "{{count}} courses in your cart",
+    "remove": "Remove",
+    "total": "Total",
+    "empty": "Your cart is empty.",
+    "loginToPay": "Sign in to pay",
+    "loginHint": "Your cart is kept.",
+    "invoiceHint": "One payment, one invoice per course.",
+    "myCourses": "Go to my courses",
+    "removed": "One or more courses are no longer for sale and were removed from your cart.",
+    "loadError": "Your cart cannot be displayed right now.",
+    "checkoutError": "Payment is unavailable right now.",
+    "notice": {
+      "confirming": "Payment received, enrolling you in your courses…",
+      "success": "Thank you! Your courses are ready.",
+      "pending": "The payment has not been confirmed yet. Reload this page in a few minutes, and do not pay again.",
+      "cancelled": "The payment was cancelled, you have not been charged."
+    }
   }
 }

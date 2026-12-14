@@ -114,8 +114,10 @@ public class DevDataInitializer implements ApplicationRunner {
         User designer = seedUser("claire@educa.dev", "Claire Dubois", RoleName.INSTRUCTOR);
         User manager = seedUser("ousmane@educa.dev", "Ousmane Diallo", RoleName.INSTRUCTOR);
         User trainer = seedUser("hannah@educa.dev", "Hannah Janssens", RoleName.INSTRUCTOR);
+        User spanishTeacher = seedUser("diego@educa.dev", "Diego Morales", RoleName.INSTRUCTOR);
         Map<String, User> owners = Map.of(
-                "karim", instructor, "claire", designer, "ousmane", manager, "hannah", trainer);
+                "karim", instructor, "claire", designer, "ousmane", manager, "hannah", trainer,
+                "diego", spanishTeacher);
         List<CourseSpec> catalog = DemoCatalog.load();
         for (CourseSpec spec : catalog) {
             seedCourse(owners.get(spec.owner()), spec);
@@ -141,6 +143,9 @@ public class DevDataInitializer implements ApplicationRunner {
                 Formatrice en entreprise depuis douze ans, j'aide les équipes à écrire, téléphoner et présenter en \
                 anglais. Peu de grammaire, beaucoup de mises en situation tirées de vraies réunions.""",
                 "NL");
+        seedInstructorProfile(spanishTeacher, "Professeur d'espagnol", """
+                J'enseigne l'espagnol à des adultes débutants depuis neuf ans. Mes élèves parlent dès le premier \
+                cours, avec des situations simples : un café, une gare, une rencontre.""", "ES");
         seedReviews(catalog);
     }
 

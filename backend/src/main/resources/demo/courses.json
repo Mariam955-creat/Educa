@@ -310,5 +310,109 @@
     ],
     "exam": [{"q": "Quelle ligne crée correctement une variable ?", "ok": ["prix = 12.5"], "ko": ["float prix := 12.5;", "12.5 = prix"]}, {"q": "Que renvoie len([4, 8, 15]) ?", "ok": ["3"], "ko": ["15", "27"]}, {"q": "Parmi ces types, lesquels contiennent plusieurs éléments ?", "ok": ["list", "dict"], "ko": ["int", "bool"]}, {"q": "Le mot-clé def définit une fonction.", "tf": true}],
     "reviews": [{"by": "lucas", "stars": 5, "text": "Parfait pour démarrer : chaque notion est suivie d'un petit programme utile."}, {"by": "sophie", "stars": 5, "text": "Je n'avais jamais codé. Le jeu de devinette m'a donné envie de continuer."}, {"by": "fatou", "stars": 4, "text": "Très clair. Il me tarde d'avoir une suite."}]
+  },
+  {
+    "slug": "reseaux-informatiques-comprendre-et-depanner",
+    "title": "Réseaux informatiques : comprendre et dépanner",
+    "subtitle": "Adresses IP, Wi-Fi, DNS : sachez enfin ce qui se passe quand « Internet ne marche pas »",
+    "description": "Que se passe-t-il entre le moment où vous tapez une adresse et celui où la page s'affiche ? Ce cours suit ce trajet pas à pas, puis vous donne une méthode simple pour trouver l'origine d'une panne à la maison ou au bureau.",
+    "owner": "karim", "category": "NETWORK_SECURITY", "level": "INTERMEDIATE", "hours": "6", "price": "34.99", "promo": "17.99",
+    "objectives": ["Expliquer le rôle du routeur, du commutateur et du point d'accès", "Lire une adresse IP et son masque", "Comprendre ce que font DHCP, DNS et les ports", "Dépanner une connexion avec une méthode en étapes"],
+    "prerequisites": ["Savoir utiliser un ordinateur et ouvrir un terminal"],
+    "audience": "Étudiants en informatique, techniciens débutants et curieux qui gèrent un petit réseau.",
+    "chapters": [
+      {"title": "Les bases d'un réseau", "lessons": [
+        ["Commutateur, routeur, point d'accès", "Un commutateur (switch) relie les appareils d'un même réseau local. Un routeur relie des réseaux différents, par exemple votre maison et Internet. Un point d'accès donne l'accès au réseau en Wi-Fi.\n\nLa box de votre fournisseur réunit souvent les trois dans un seul boîtier. Exercice : dessinez le réseau de votre logement avec tous les appareils connectés."],
+        ["L'adresse IP et le masque", "Une adresse IPv4 identifie un appareil sur le réseau : 192.168.1.25, par exemple. Avec le masque 255.255.255.0 (noté aussi /24), les trois premiers nombres désignent le réseau et le dernier désigne l'appareil.\n\nUn réseau /24 peut accueillir 254 appareils : la première adresse (.0) désigne le réseau et la dernière (.255) sert à parler à tous en même temps."]],
+       "quiz": [{"q": "Quel appareil relie votre réseau local à Internet ?", "ok": ["Le routeur"], "ko": ["Le commutateur", "L'imprimante"]}, {"q": "Un réseau /24 peut accueillir 254 appareils.", "tf": true}]},
+      {"title": "Les services indispensables", "lessons": [
+        ["DHCP et DNS", "DHCP attribue automatiquement une adresse IP à chaque appareil qui se connecte. Sans lui, il faudrait la saisir à la main.\n\nDNS traduit un nom comme exemple.com en adresse IP, un peu comme un répertoire téléphonique. Si le DNS ne répond pas, les sites semblent en panne alors que la connexion fonctionne."],
+        ["TCP, UDP et les ports", "TCP vérifie que tout est bien arrivé et renvoie ce qui manque : parfait pour une page web ou un fichier. UDP envoie sans vérifier : plus rapide, il convient aux appels vidéo et aux jeux.\n\nLe port indique à quel service on s'adresse sur une machine : 443 pour un site en HTTPS, 22 pour une connexion SSH."]],
+       "quiz": [{"q": "À quoi sert le DNS ?", "ok": ["À traduire un nom de site en adresse IP"], "ko": ["À accélérer le Wi-Fi", "À bloquer les virus"]}, {"q": "TCP renvoie les données qui ne sont pas arrivées.", "tf": true}]},
+      {"title": "Dépanner avec méthode", "lessons": [
+        ["Avancer du plus proche au plus lointain", "Vérifiez dans l'ordre : le câble ou le Wi-Fi, votre adresse IP (« ipconfig » sous Windows, « ip addr » sous Linux), puis le routeur avec « ping 192.168.1.1 ».\n\nTestez ensuite Internet avec « ping 1.1.1.1 », et enfin un nom de site. La première étape qui échoue vous indique où chercher."],
+        ["Interpréter les résultats", "Le ping vers 1.1.1.1 répond, mais pas les sites ? Le DNS est le premier suspect. Le routeur ne répond pas ? Le problème est chez vous : Wi-Fi, câble ou box.\n\nUne adresse qui commence par 169.254 signifie que votre appareil n'a pas reçu de réponse du DHCP. Changez une seule chose à la fois et notez le résultat."]],
+       "quiz": [{"q": "Le ping vers 1.1.1.1 fonctionne, mais aucun site ne s'ouvre. Que vérifier d'abord ?", "ok": ["Le DNS"], "ko": ["Le câble d'alimentation", "L'écran"]}, {"q": "Pour dépanner vite, il faut changer plusieurs réglages en même temps.", "tf": false}]}
+    ],
+    "exam": [{"q": "Quel service attribue automatiquement une adresse IP ?", "ok": ["DHCP"], "ko": ["DNS", "HTTPS"]}, {"q": "Quel port utilise un site en HTTPS ?", "ok": ["443"], "ko": ["22", "254"]}, {"q": "Pour quels usages UDP convient-il bien ?", "ok": ["Un appel vidéo", "Un jeu en ligne"], "ko": ["Le téléchargement d'un document", "L'envoi d'un e-mail"]}, {"q": "Une adresse en 169.254 indique souvent une absence de réponse du DHCP.", "tf": true}],
+    "reviews": [{"by": "mehdi", "stars": 5, "text": "La méthode de dépannage en étapes m'a déjà servi deux fois au bureau."}, {"by": "lucas", "stars": 4, "text": "Clair et progressif. Un exercice de plus sur les masques serait bienvenu."}]
+  },
+  {
+    "slug": "espagnol-debutant-se-debrouiller-en-voyage",
+    "title": "Espagnol débutant : se débrouiller en voyage",
+    "subtitle": "Saluer, commander, demander son chemin : parlez dès la première leçon",
+    "description": "Pas de longues listes de verbes : ce cours part des situations que vous vivrez vraiment en voyage. Vous apprenez des phrases complètes, vous comprenez comment elles sont construites, puis vous les adaptez.",
+    "owner": "diego", "category": "LANGUAGES", "level": "BEGINNER", "hours": "5", "price": "24.99", "promo": null,
+    "objectives": ["Se présenter et poser des questions simples", "Choisir entre « ser » et « estar » dans les cas courants", "Commander au restaurant et demander l'addition", "Demander son chemin et comprendre la réponse"],
+    "prerequisites": ["Aucun : le cours commence à zéro"],
+    "audience": "Voyageurs et débutants complets qui veulent parler rapidement.",
+    "chapters": [
+      {"title": "Premiers échanges", "lessons": [
+        ["Saluer et se présenter", "« Hola » convient partout. Plus formel : « Buenos días » le matin, « Buenas tardes » l'après-midi et « Buenas noches » le soir.\n\nPour vous présenter : « Me llamo Ana » (je m'appelle Ana), « Soy de Bélgica » (je viens de Belgique). Pour l'âge, on utilise « tener » (avoir) : « Tengo veinte años ». Répétez à voix haute avec vos propres informations."],
+        ["Ser ou estar ?", "Le verbe « être » a deux traductions. « Ser » décrit l'identité ou l'origine : « Soy estudiante » (je suis étudiant). « Estar » décrit un état ou un lieu : « Estoy cansado » (je suis fatigué), « Estoy en Madrid » (je suis à Madrid).\n\nAstuce : pour dire où se trouve une personne ou un objet, choisissez « estar »."]],
+       "quiz": [{"q": "Comment dire « Je suis à Madrid » ?", "ok": ["Estoy en Madrid"], "ko": ["Soy en Madrid", "Tengo en Madrid"]}, {"q": "« Me llamo Ana » signifie « Je m'appelle Ana ».", "tf": true}]},
+      {"title": "Au restaurant", "lessons": [
+        ["Commander", "« Quisiera un café, por favor » (je voudrais un café, s'il vous plaît) est poli et passe partout. Dans un bar, « Para mí, una tortilla » (pour moi, une tortilla) est tout aussi naturel.\n\nPour demander un conseil : « ¿Qué me recomienda? » (que me recommandez-vous ?)."],
+        ["Préciser et payer", "« Sin » veut dire sans, « con » veut dire avec : « sin cebolla » (sans oignon), « con hielo » (avec des glaçons). En cas d'allergie : « Soy alérgico a… » ou « Soy alérgica a… ».\n\nPour payer : « La cuenta, por favor » (l'addition, s'il vous plaît), puis « ¿Puedo pagar con tarjeta? » (puis-je payer par carte ?)."]],
+       "quiz": [{"q": "Comment demander l'addition ?", "ok": ["La cuenta, por favor"], "ko": ["La carta, por favor", "Buenas noches"]}, {"q": "« Sin cebolla » signifie « avec des oignons ».", "tf": false}]},
+      {"title": "Se déplacer", "lessons": [
+        ["Demander son chemin", "« ¿Dónde está la estación? » (où est la gare ?) fonctionne avec n'importe quel lieu : « la farmacia », « el hotel », « el baño ».\n\nCommencez par « Perdone » (excusez-moi), et n'hésitez pas à dire « Más despacio, por favor » (plus lentement, s'il vous plaît)."],
+        ["Comprendre la réponse", "Retenez trois directions : « a la derecha » (à droite), « a la izquierda » (à gauche) et « todo recto » (tout droit). « Cerca » veut dire près, « lejos » veut dire loin.\n\nAttention au piège : « derecha » signifie droite, alors que « todo recto » signifie tout droit. Répétez la direction à votre interlocuteur pour vérifier."]],
+       "quiz": [{"q": "Que signifie « todo recto » ?", "ok": ["Tout droit"], "ko": ["À droite", "Très loin"]}, {"q": "« A la izquierda » signifie « à gauche ».", "tf": true}]}
+    ],
+    "exam": [{"q": "Comment dire son âge en espagnol ?", "ok": ["Tengo veinte años"], "ko": ["Soy veinte años", "Estoy veinte años"]}, {"q": "Quelles phrases sont utiles au restaurant ?", "ok": ["Quisiera un café, por favor", "La cuenta, por favor"], "ko": ["Todo recto", "Soy de Bélgica"]}, {"q": "On utilise « estar » pour dire où se trouve une personne.", "tf": true}, {"q": "Comment demander où est la gare ?", "ok": ["¿Dónde está la estación?"], "ko": ["¿Qué me recomienda?", "¿Puedo pagar con tarjeta?"]}],
+    "reviews": [{"by": "julie", "stars": 5, "text": "Trois jours à Séville et j'ai pu commander sans passer à l'anglais !"}, {"by": "sophie", "stars": 4, "text": null}]
+  },
+  {
+    "slug": "budget-personnel-reprendre-le-controle-de-son-argent",
+    "title": "Budget personnel : reprendre le contrôle de son argent",
+    "subtitle": "Une méthode simple pour savoir où part votre argent et commencer à épargner",
+    "description": "À la fin du mois, vous vous demandez où l'argent est passé ? Ce cours vous aide à faire le point, à construire un budget que vous tiendrez vraiment, puis à préparer vos projets et les imprévus. Il ne donne pas de conseils d'investissement.",
+    "owner": "ousmane", "category": "BUSINESS", "level": "BEGINNER", "hours": "3", "price": "19.99", "promo": null,
+    "objectives": ["Calculer ce qu'il vous reste vraiment chaque mois", "Construire un budget réaliste", "Constituer une épargne de précaution", "Comprendre le coût réel d'un crédit"],
+    "prerequisites": ["Avoir accès à ses relevés de compte des trois derniers mois"],
+    "audience": "Étudiants, jeunes actifs et familles qui veulent mieux gérer leur budget.",
+    "chapters": [
+      {"title": "Faire le point", "lessons": [
+        ["Dépenses fixes et variables", "Les dépenses fixes reviennent chaque mois : loyer, assurance, abonnements. Les dépenses variables changent : courses, sorties, vêtements.\n\nExercice : reprenez trois mois de relevés et classez chaque ligne. Trois mois donnent une moyenne plus fiable qu'un seul."],
+        ["Calculer son reste à vivre", "Le reste à vivre est ce qui reste après les dépenses fixes. Avec 1 900 € de revenus et 1 150 € de dépenses fixes, il est de 750 €.\n\nPensez aux dépenses annuelles : une assurance de 360 € par an représente 30 € par mois à mettre de côté."]],
+       "quiz": [{"q": "Laquelle de ces dépenses est fixe ?", "ok": ["Le loyer"], "ko": ["Une sortie au cinéma", "Un achat de vêtements"]}, {"q": "Une facture de 360 € par an représente 30 € par mois.", "tf": true}]},
+      {"title": "Construire son budget", "lessons": [
+        ["La règle 50/30/20", "Cette règle répartit les revenus en trois parts : environ 50 % pour les besoins, 30 % pour les envies et 20 % pour l'épargne ou le remboursement de dettes.\n\nC'est un repère, pas une obligation. Si votre loyer est élevé, adaptez les parts : épargner 5 % régulièrement vaut mieux que viser 20 % et abandonner."],
+        ["Tenir son budget", "Faites un point de dix minutes par semaine, toujours le même jour. Comparez le prévu et le réel, puis ajustez la semaine suivante.\n\nPrévoyez une petite somme pour les plaisirs : un budget trop strict ne dure pas."]],
+       "quiz": [{"q": "Dans la règle 50/30/20, à quoi correspondent les 20 % ?", "ok": ["À l'épargne ou au remboursement de dettes"], "ko": ["Aux loisirs", "Au loyer"]}, {"q": "La règle 50/30/20 doit être appliquée à l'identique par tout le monde.", "tf": false}]},
+      {"title": "Épargner et emprunter", "lessons": [
+        ["L'épargne de précaution", "Cette réserve couvre les imprévus : une réparation, une perte de revenus. Un objectif courant est de trois mois de dépenses, gardés sur un compte accessible à tout moment.\n\nProgrammez un virement automatique le jour du salaire : vous épargnez avant de dépenser, même une petite somme."],
+        ["Le coût réel d'un crédit", "Ne regardez pas seulement la mensualité, mais le total remboursé. Un achat de 1 000 € payé en 24 mensualités de 47 € coûte 1 128 €, soit 128 € de plus.\n\nComparez les offres avec le taux annuel effectif global (TAEG) : il comprend les intérêts et les frais obligatoires."]],
+       "quiz": [{"q": "24 mensualités de 47 € : quel est le total remboursé ?", "ok": ["1 128 €"], "ko": ["1 000 €", "1 047 €"]}, {"q": "L'épargne de précaution doit rester facilement accessible.", "tf": true}]}
+    ],
+    "exam": [{"q": "Revenus de 2 000 €, dépenses fixes de 1 300 € : quel est le reste à vivre ?", "ok": ["700 €"], "ko": ["1 300 €", "3 300 €"]}, {"q": "Que faut-il comparer pour choisir un crédit ?", "ok": ["Le TAEG", "Le total remboursé"], "ko": ["La couleur de la brochure", "Uniquement la mensualité"]}, {"q": "Un virement automatique le jour du salaire aide à épargner.", "tf": true}, {"q": "Pourquoi étudier trois mois de relevés ?", "ok": ["Pour obtenir une moyenne plus fiable"], "ko": ["Pour payer moins d'impôts", "Pour fermer son compte"]}],
+    "reviews": [{"by": "fatou", "stars": 5, "text": "Le point de dix minutes par semaine a tout changé pour moi."}, {"by": "julie", "stars": 5, "text": "Simple, honnête et sans jugement."}, {"by": "lucas", "stars": 4, "text": null}]
+  },
+  {
+    "slug": "prise-de-parole-en-public-convaincre-avec-assurance",
+    "title": "Prise de parole en public : convaincre avec assurance",
+    "subtitle": "Préparez un discours clair et gérez votre trac, de la réunion à la soutenance",
+    "description": "Bien parler en public n'est pas un don : cela se prépare. Ce cours vous guide de l'idée principale jusqu'aux questions du public, avec des exercices courts à faire seul devant un téléphone ou un miroir.",
+    "owner": "hannah", "category": "OTHER", "level": "ALL_LEVELS", "hours": "4", "price": "29.99", "promo": "14.99",
+    "objectives": ["Construire un message clair en trois points", "Capter l'attention dès les premières phrases", "Utiliser sa voix, ses silences et son regard", "Apprivoiser le trac et répondre aux questions"],
+    "prerequisites": ["Aucun : un téléphone pour s'enregistrer suffit"],
+    "audience": "Étudiants qui préparent une soutenance, salariés, entrepreneurs et responsables associatifs.",
+    "chapters": [
+      {"title": "Préparer son message", "lessons": [
+        ["Une idée principale, trois points", "Avant d'ouvrir un logiciel de présentation, terminez cette phrase : « Si le public ne retient qu'une chose, c'est que… »\n\nSoutenez cette idée avec trois points, chacun illustré par un exemple ou un chiffre. Ce qui ne sert pas l'idée principale peut être supprimé."],
+        ["Réussir son ouverture", "Évitez « Bonjour, je vais vous parler de… ». Commencez par une question, un chiffre surprenant ou une courte histoire vécue.\n\nPréparez aussi votre dernière phrase : c'est celle que le public gardera en tête. Écrivez ces deux moments mot à mot, et le reste sous forme de mots-clés."]],
+       "quiz": [{"q": "Par quoi commencer la préparation ?", "ok": ["Par l'idée principale à retenir"], "ko": ["Par le choix des couleurs", "Par les animations"]}, {"q": "Une courte histoire peut être une bonne ouverture.", "tf": true}]},
+      {"title": "La voix et le corps", "lessons": [
+        ["Ralentir et marquer des silences", "Le stress accélère la parole. Parlez un peu plus lentement que dans une conversation et terminez vos phrases.\n\nUn silence de deux secondes après une idée importante laisse le temps de la comprendre. Exercice : enregistrez-vous une minute et comptez les « euh ». Remplacez-les par un silence."],
+        ["Le regard et les gestes", "Posez les deux pieds au sol et gardez les mains visibles. Regardez une personne le temps d'une phrase, puis une autre, ailleurs dans la salle.\n\nVos diapositives soutiennent votre discours, elles ne le remplacent pas : quelques mots ou une image, jamais un texte que vous lisez."]],
+       "quiz": [{"q": "Par quoi remplacer les « euh » ?", "ok": ["Par un silence"], "ko": ["Par un autre mot répété", "Par la lecture des diapositives"]}, {"q": "Il faut écrire tout son discours sur les diapositives.", "tf": false}]},
+      {"title": "Le trac et les questions", "lessons": [
+        ["Apprivoiser le trac", "Le trac est normal, même chez les personnes expérimentées. Avant de commencer, respirez lentement : inspirez quatre secondes, expirez six secondes, cinq fois de suite.\n\nRien ne rassure autant que la répétition : entraînez-vous au moins trois fois à voix haute, debout et avec un chronomètre."],
+        ["Répondre aux questions", "Écoutez la question jusqu'au bout, reformulez-la brièvement, puis répondez en une ou deux phrases.\n\nVous ne savez pas ? Dites-le simplement : « Je n'ai pas ce chiffre, je peux vous le transmettre demain. » C'est plus crédible qu'une réponse inventée."]],
+       "quiz": [{"q": "Que faire si l'on ne connaît pas la réponse ?", "ok": ["Le dire simplement et proposer de revenir avec l'information"], "ko": ["Inventer un chiffre", "Ignorer la question"]}, {"q": "Répéter à voix haute aide à réduire le trac.", "tf": true}]}
+    ],
+    "exam": [{"q": "Combien de points principaux ce cours conseille-t-il pour soutenir son idée ?", "ok": ["Trois"], "ko": ["Dix", "Aucun"]}, {"q": "Quelles ouvertures captent l'attention ?", "ok": ["Une question au public", "Un chiffre surprenant"], "ko": ["Des excuses pour son trac", "La lecture du plan mot à mot"]}, {"q": "Un silence après une idée importante aide le public à la comprendre.", "tf": true}, {"q": "Comment bien répondre à une question ?", "ok": ["Écouter, reformuler, répondre brièvement"], "ko": ["Interrompre la personne", "Changer de sujet"]}],
+    "reviews": [{"by": "sophie", "stars": 5, "text": "J'ai préparé ma soutenance avec ce cours : ouverture et fin apprises, le reste en mots-clés. Ça marche."}, {"by": "mehdi", "stars": 4, "text": "L'exercice d'enregistrement est dur à regarder, mais très efficace."}, {"by": "fatou", "stars": 5, "text": null}]
   }
 ]

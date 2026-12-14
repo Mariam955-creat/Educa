@@ -18,3 +18,7 @@ Identifiant de l'image sur `images.unsplash.com` :
 | Intelligence artificielle | `photo-1677442136019-21780ecad995` |
 | Développement web | `photo-1542831371-29b0f74f9713` |
 | Python | `photo-1526379095098-d400fd0bf935` |
+| Réseaux informatiques | `photo-1544197150-b99a580bb7a8` |
+| Espagnol débutant | `photo-1543783207-ec64e4d95325` |
+| Budget personnel | `photo-1579621970563-ebec7560ff3e` |
+| Prise de parole en public | `photo-1475721027785-f74eccf877e2` |

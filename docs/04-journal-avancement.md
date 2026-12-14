@@ -1548,3 +1548,7 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Effet de la suppression** : achats à l'unité, factures, certificats, inscriptions et avis liés aux anciens cours supprimés aussi, dont le cours « Les fondamentaux de JavaScript » créé par un compte hors démo. Comptes et abonnements conservés. Sauvegarde faite avant (`pg_dump`, hors dépôt).
 
 **Vérifié** : opération répétée sur une copie de la base avant la vraie ; `./mvnw test` → 138/138 ; 12 couvertures servies par l'API ; captures de l'accueil, du catalogue (1280 et 390 px) et de la page Python.
+
+**Ajout le même jour** : 4 cours de plus (réseaux informatiques, espagnol débutant, budget personnel, prise de parole en public), même format, soit 16 au total ; nouveau formateur `diego@educa.dev` (espagnol). Le catalogue affiche 12 cours par page, donc deux pages.
+
+**Corrigé** : les numéros de facture et de certificat étaient calculés en comptant les lignes existantes ; après la suppression des anciens cours, tout nouvel achat retombait sur un numéro déjà pris (contrainte unique). `common/YearlySequence` part maintenant du plus grand numéro de l'année. `./mvnw test` → 140/140.

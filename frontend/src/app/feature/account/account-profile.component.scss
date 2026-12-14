@@ -185,3 +185,25 @@ button.danger {
   padding-inline-start: 1.2rem;
   line-height: 1.6;
 }
+
+.photo {
+  align-items: center;
+  text-align: center;
+}
+
+.photo p {
+  margin: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+button.ghost {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+}

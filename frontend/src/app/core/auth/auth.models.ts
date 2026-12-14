@@ -11,6 +11,7 @@ export interface User {
   /** Code pays ISO 3166-1 alpha-2. */
   country?: string;
   phone?: string;
+  photoUrl?: string;
 }
 
 /** Mise à jour partielle du profil : un champ absent reste inchangé, une chaîne vide l'efface. */

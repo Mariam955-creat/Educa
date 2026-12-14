@@ -8,7 +8,7 @@
     [attr.aria-label]="'userMenu.open' | translate"
     (click)="toggle()"
   >
-    <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+    <app-avatar [name]="user.fullName" [photoUrl]="user.photoUrl" />
     <span class="who">{{ user.fullName }}</span>
     <span class="caret" aria-hidden="true">▾</span>
   </button>
@@ -16,7 +16,7 @@
   @if (open()) {
     <div class="menu" role="menu">
       <div class="identity">
-        <span class="avatar big" aria-hidden="true">{{ initials() }}</span>
+        <app-avatar [name]="user.fullName" [photoUrl]="user.photoUrl" [size]="44" />
         <div class="identity-text">
           <strong>{{ user.fullName }}</strong>
           <span class="email">{{ user.email }}</span>

@@ -39,6 +39,7 @@ public record CourseDetailDto(
         String targetAudience,
         String instructorHeadline,
         String instructorBio,
+        String instructorPhotoUrl,
         BigDecimal promoPrice,
         Instant promoEndsAt,
         boolean promoActive,

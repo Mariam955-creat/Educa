@@ -295,7 +295,7 @@ public class CourseService {
                 rating != null ? rating.average() : null, rating != null ? rating.count() : 0,
                 course.getSubtitle(), course.getCategory(), course.getLevel(), course.getDurationHours(),
                 splitLines(course.getObjectives()), splitLines(course.getPrerequisites()), course.getTargetAudience(),
-                instructor.headline(), instructor.bio(),
+                instructor.headline(), instructor.bio(), instructor.photoUrl(),
                 course.getPromoPrice(), course.getPromoEndsAt(), course.isPromoActive(Instant.now()), previewVideoUrl(course),
                 course.getReviewStatus(), isOwnerOrAdmin(course) ? course.getReviewReason() : null, course.getSubmittedAt());
     }

@@ -525,7 +525,8 @@
       "learning": "Apprentissage",
       "settings": "Compte",
       "security": "Sécurité du compte",
-      "close": "Clôturer le compte"
+      "close": "Clôturer le compte",
+      "photo": "Photo"
     },
     "overview": {
       "subscriptionActive": "Abonné",
@@ -940,6 +941,16 @@
       "instructor": "vos cours publiés resteront en ligne pour vos apprenants ;",
       "restore": "seule l'administration d'Omnia pourra rouvrir ce compte.",
       "password": "Confirmez avec votre mot de passe"
+    },
+    "photo": {
+      "text": "Votre photo apparaît dans l'en-tête et sur votre profil. Si vous êtes formateur, elle s'affiche aussi sur vos cours.",
+      "add": "Choisir une photo",
+      "replace": "Changer la photo",
+      "remove": "Retirer la photo",
+      "formats": "PNG, JPEG, WEBP ou GIF, 5 Mo maximum.",
+      "tooLarge": "Cette photo dépasse 5 Mo. Choisissez-en une plus légère.",
+      "saved": "Photo mise à jour.",
+      "removed": "Photo retirée."
     }
   }
 }

@@ -131,6 +131,7 @@ export interface CourseDetail extends CoursePresentation, CourseOffer, CourseRev
   targetAudience?: string;
   instructorHeadline?: string;
   instructorBio?: string;
+  instructorPhotoUrl?: string;
   /** URL de l'image de couverture (chemin API), absente si le formateur n'en a pas mis. */
   coverImageUrl?: string;
   learnerCount: number;

@@ -525,7 +525,8 @@
       "learning": "Lernen",
       "settings": "Konto",
       "security": "Kontosicherheit",
-      "close": "Konto schließen"
+      "close": "Konto schließen",
+      "photo": "Foto"
     },
     "overview": {
       "subscriptionActive": "Abonniert",
@@ -940,6 +941,16 @@
       "instructor": "bleiben Ihre veröffentlichten Kurse für Ihre Lernenden online;",
       "restore": "kann nur die Omnia-Verwaltung dieses Konto wieder öffnen.",
       "password": "Mit Ihrem Passwort bestätigen"
+    },
+    "photo": {
+      "text": "Ihr Foto erscheint in der Kopfzeile und in Ihrem Profil. Wenn Sie Kurse geben, wird es auch dort angezeigt.",
+      "add": "Foto auswählen",
+      "replace": "Foto ändern",
+      "remove": "Foto entfernen",
+      "formats": "PNG, JPEG, WEBP oder GIF, maximal 5 MB.",
+      "tooLarge": "Dieses Foto ist größer als 5 MB. Wählen Sie ein kleineres.",
+      "saved": "Foto aktualisiert.",
+      "removed": "Foto entfernt."
     }
   }
 }

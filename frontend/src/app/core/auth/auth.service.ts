@@ -74,12 +74,22 @@ export class AuthService {
   }
 
   private updateMe(body: ProfileUpdate): Observable<User> {
-    return this.http.patch<User>(`${API_BASE_URL}/auth/me`, body).pipe(
-      tap((user) => {
-        this._user.set(user);
-        localStorage.setItem(USER_KEY, JSON.stringify(user));
-      }),
-    );
+    return this.http.patch<User>(`${API_BASE_URL}/auth/me`, body).pipe(tap((user) => this.storeUser(user)));
+  }
+
+  uploadPhoto(file: File): Observable<User> {
+    const body = new FormData();
+    body.append('file', file);
+    return this.http.post<User>(`${API_BASE_URL}/auth/me/photo`, body).pipe(tap((user) => this.storeUser(user)));
+  }
+
+  removePhoto(): Observable<User> {
+    return this.http.delete<User>(`${API_BASE_URL}/auth/me/photo`).pipe(tap((user) => this.storeUser(user)));
+  }
+
+  private storeUser(user: User): void {
+    this._user.set(user);
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
   }
 
   logout(): void {

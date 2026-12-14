@@ -24,6 +24,7 @@ export class AccountLayoutComponent {
     { path: 'invoices', icon: '🧾', labelKey: 'account.nav.invoices' },
     { path: 'reviews', icon: '⭐', labelKey: 'account.nav.reviews' },
     { path: 'profile', icon: '👤', labelKey: 'account.nav.profile', headingKey: 'account.nav.settings' },
+    { path: 'photo', icon: '📷', labelKey: 'account.nav.photo' },
     { path: 'security', icon: '🔒', labelKey: 'account.nav.security' },
     { path: 'close', icon: '🚪', labelKey: 'account.nav.close' },
   ];

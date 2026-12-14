@@ -61,6 +61,13 @@ public class User {
     @Column(length = 30)
     private String phone;
 
+    /** Photo de profil : clé de stockage {@code avatars/<uuid>.<ext>}, {@code null} si aucune. */
+    @Column(name = "photo_key", unique = true, length = 200)
+    private String photoKey;
+
+    @Column(name = "photo_type", length = 50)
+    private String photoType;
+
     /** Date de mise à la corbeille (compte supprimé par un admin, restaurable) ; {@code null} = compte actif. */
     @Column(name = "deleted_at")
     private Instant deletedAt;

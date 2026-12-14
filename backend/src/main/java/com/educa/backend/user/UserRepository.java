@@ -13,6 +13,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByEmailIgnoreCase(String email);
 
+    Optional<User> findByPhotoKeyAndDeletedAtIsNull(String photoKey);
+
     long countByRoles_NameAndDeletedAtIsNull(RoleName name);
 
     /** Comptes actifs d'un rôle (ex. les administrateurs à notifier). */

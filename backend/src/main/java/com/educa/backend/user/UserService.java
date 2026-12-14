@@ -82,8 +82,9 @@ public class UserService {
     @Transactional(readOnly = true)
     public PublicProfileDto publicProfile(Long id) {
         return userRepository.findById(id)
-                .map(u -> new PublicProfileDto(u.getFullName(), u.getHeadline(), u.getBio()))
-                .orElse(new PublicProfileDto("—", null, null));
+                .map(u -> new PublicProfileDto(u.getFullName(), u.getHeadline(), u.getBio(),
+                        UserPhotoService.photoUrl(u)))
+                .orElse(new PublicProfileDto("—", null, null, null));
     }
 
     private static String blankToNull(String value) {

@@ -525,7 +525,8 @@
       "learning": "Leren",
       "settings": "Account",
       "security": "Accountbeveiliging",
-      "close": "Account sluiten"
+      "close": "Account sluiten",
+      "photo": "Foto"
     },
     "overview": {
       "subscriptionActive": "Geabonneerd",
@@ -940,6 +941,16 @@
       "instructor": "blijven je gepubliceerde cursussen online voor je cursisten;",
       "restore": "kan alleen de administratie van Omnia dit account heropenen.",
       "password": "Bevestig met je wachtwoord"
+    },
+    "photo": {
+      "text": "Je foto verschijnt bovenaan de site en op je profiel. Als je docent bent, staat ze ook bij je cursussen.",
+      "add": "Foto kiezen",
+      "replace": "Foto wijzigen",
+      "remove": "Foto verwijderen",
+      "formats": "PNG, JPEG, WEBP of GIF, maximaal 5 MB.",
+      "tooLarge": "Deze foto is groter dan 5 MB. Kies een kleinere.",
+      "saved": "Foto bijgewerkt.",
+      "removed": "Foto verwijderd."
     }
   }
 }

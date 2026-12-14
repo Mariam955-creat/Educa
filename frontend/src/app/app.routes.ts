@@ -54,6 +54,11 @@ export const routes: Routes = [
           import('./feature/account/account-profile.component').then((m) => m.AccountProfileComponent),
       },
       {
+        path: 'photo',
+        loadComponent: () =>
+          import('./feature/account/account-photo.component').then((m) => m.AccountPhotoComponent),
+      },
+      {
         path: 'security',
         loadComponent: () =>
           import('./feature/account/account-security.component').then((m) => m.AccountSecurityComponent),

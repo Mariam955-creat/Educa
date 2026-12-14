@@ -4,12 +4,13 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 
 import { AuthService } from '../auth/auth.service';
+import { AvatarComponent } from '../../shared/avatar/avatar.component';
 import { AppLang, LanguageService } from '../i18n/language.service';
 
 /** Avatar de l'en-tête et son menu déroulant : compte, cours, achats, langue, déconnexion. */
 @Component({
   selector: 'app-user-menu',
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, AvatarComponent],
   templateUrl: './user-menu.component.html',
   styleUrl: './user-menu.component.scss',
 })
@@ -19,15 +20,6 @@ export class UserMenuComponent {
   private readonly host = inject(ElementRef<HTMLElement>);
 
   readonly open = signal(false);
-
-  /** Initiales du nom (« Amina Bah » → « AB »), à défaut la première lettre de l'email. */
-  readonly initials = computed(() => {
-    const user = this.auth.user();
-    if (!user) return '';
-    const words = user.fullName.trim().split(/\s+/).filter(Boolean);
-    const letters = words.length > 1 ? words[0][0] + words[words.length - 1][0] : (words[0]?.[0] ?? user.email[0]);
-    return letters.toUpperCase();
-  });
 
   /** Rôle le plus élevé, affiché sous le nom. */
   readonly roleKey = computed(() => {

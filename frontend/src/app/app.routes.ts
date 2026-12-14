@@ -22,8 +22,7 @@ export const routes: Routes = [
   { path: 'certificates', pathMatch: 'full', redirectTo: 'account/certificates' },
   { path: 'invoices', pathMatch: 'full', redirectTo: 'account/invoices' },
   {
-    path: 'catalog',
-    canActivate: [authGuard],
+    path: 'catalog', // public : un visiteur peut découvrir les cours
     loadComponent: () => import('./feature/catalog/catalog.component').then((m) => m.CatalogComponent),
   },
   {

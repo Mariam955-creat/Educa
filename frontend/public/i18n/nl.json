@@ -16,7 +16,10 @@
     "admin": "Beheer",
     "logout": "Afmelden",
     "login": "Aanmelden",
-    "register": "Registreren"
+    "register": "Registreren",
+    "subscribe": "Abonneren",
+    "discover": "Cursussen ontdekken",
+    "teach": "Lesgeven op Omnia"
   },
   "common": {
     "loading": "Laden…",

@@ -15,8 +15,11 @@
     "instructor": "Formateur",
     "admin": "Admin",
     "logout": "Déconnexion",
-    "login": "Connexion",
-    "register": "Inscription"
+    "login": "Se connecter",
+    "register": "S'inscrire",
+    "subscribe": "S'abonner",
+    "discover": "Découvrir les cours",
+    "teach": "Enseigner sur Omnia"
   },
   "common": {
     "loading": "Chargement…",

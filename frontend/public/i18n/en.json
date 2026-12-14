@@ -16,7 +16,10 @@
     "admin": "Admin",
     "logout": "Sign out",
     "login": "Sign in",
-    "register": "Sign up"
+    "register": "Sign up",
+    "subscribe": "Subscribe",
+    "discover": "Explore courses",
+    "teach": "Teach on Omnia"
   },
   "common": {
     "loading": "Loading…",

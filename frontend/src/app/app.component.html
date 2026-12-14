@@ -4,9 +4,12 @@
 
   @if (auth.isAuthenticated()) {
     <nav class="nav">
-      <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscription' | translate }}</a>
+      <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscribe' | translate }}</a>
+      <a routerLink="/catalog" routerLinkActive="active">{{ 'nav.discover' | translate }}</a>
       @if (auth.hasAnyRole(['INSTRUCTOR', 'ADMIN'])) {
         <a routerLink="/instructor" routerLinkActive="active">{{ 'nav.instructor' | translate }}</a>
+      } @else {
+        <a routerLink="/account/profile" fragment="instructor-request">{{ 'nav.teach' | translate }}</a>
       }
       @if (auth.hasRole('ADMIN')) {
         <a routerLink="/admin" routerLinkActive="active">{{ 'nav.admin' | translate }}</a>
@@ -17,9 +20,11 @@
     <app-user-menu />
   } @else {
     <nav class="nav">
-      <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscription' | translate }}</a>
+      <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscribe' | translate }}</a>
+      <a routerLink="/catalog" routerLinkActive="active">{{ 'nav.discover' | translate }}</a>
+      <a routerLink="/register" [queryParams]="{ teach: 1 }" routerLinkActive="active">{{ 'nav.teach' | translate }}</a>
+      <a routerLink="/register" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.register' | translate }}</a>
       <a routerLink="/login" routerLinkActive="active">{{ 'nav.login' | translate }}</a>
-      <a routerLink="/register" routerLinkActive="active">{{ 'nav.register' | translate }}</a>
     </nav>
     <select class="lang" [value]="lang.current()" (change)="changeLang($any($event.target).value)">
       @for (code of lang.supported; track code) {
@@ -55,15 +60,16 @@
 
     <nav class="footer-col" [attr.aria-label]="'footer.learn' | translate">
       <h3>{{ 'footer.learn' | translate }}</h3>
-      <a routerLink="/subscription">{{ 'nav.subscription' | translate }}</a>
+      <a routerLink="/subscription">{{ 'nav.subscribe' | translate }}</a>
+      <a routerLink="/catalog">{{ 'nav.discover' | translate }}</a>
       @if (auth.isAuthenticated()) {
-        <a routerLink="/catalog">{{ 'nav.catalog' | translate }}</a>
         <a routerLink="/account/courses">{{ 'nav.dashboard' | translate }}</a>
         <a routerLink="/account/certificates">{{ 'nav.certificates' | translate }}</a>
         <a routerLink="/account/invoices">{{ 'nav.invoices' | translate }}</a>
       } @else {
-        <a routerLink="/login">{{ 'nav.login' | translate }}</a>
+        <a routerLink="/register" [queryParams]="{ teach: 1 }">{{ 'nav.teach' | translate }}</a>
         <a routerLink="/register">{{ 'nav.register' | translate }}</a>
+        <a routerLink="/login">{{ 'nav.login' | translate }}</a>
       }
       @if (auth.hasAnyRole(['INSTRUCTOR', 'ADMIN'])) {
         <h3 class="sub">{{ 'footer.teach' | translate }}</h3>

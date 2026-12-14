@@ -1,8 +1,8 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { AuthService } from '../../core/auth/auth.service';
@@ -58,6 +58,16 @@ export class RegisterComponent {
   );
   private readonly application = viewChild(InstructorApplicationComponent);
   private readonly instructorRequests = inject(InstructorRequestApiService);
+
+  constructor() {
+    // Lien « Enseigner sur Omnia » (?teach=1) : la candidature formateur est déjà ouverte
+    inject(ActivatedRoute)
+      .queryParamMap.pipe(takeUntilDestroyed())
+      .subscribe((params) => {
+        this.step.set('account');
+        this.form.controls.wantsToTeach.setValue(params.has('teach'));
+      });
+  }
 
   /** La langue choisie dans le formulaire s'applique tout de suite à l'interface. */
   onLanguageChange(code: string): void {

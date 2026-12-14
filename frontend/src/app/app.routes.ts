@@ -70,9 +70,24 @@ export const routes: Routes = [
           import('./feature/account/account-security.component').then((m) => m.AccountSecurityComponent),
       },
       {
+        path: 'subscription',
+        loadComponent: () =>
+          import('./feature/account/account-subscription.component').then((m) => m.AccountSubscriptionComponent),
+      },
+      {
+        path: 'payment-methods',
+        loadComponent: () =>
+          import('./feature/account/account-payment-methods.component').then((m) => m.AccountPaymentMethodsComponent),
+      },
+      {
         path: 'privacy',
         loadComponent: () =>
           import('./feature/account/account-privacy.component').then((m) => m.AccountPrivacyComponent),
+      },
+      {
+        path: 'notifications',
+        loadComponent: () =>
+          import('./feature/account/account-notifications.component').then((m) => m.AccountNotificationsComponent),
       },
       {
         path: 'close',

@@ -225,3 +225,13 @@ label.check small {
   display: block;
   margin-top: 0.2rem;
 }
+
+.button-link {
+  align-self: flex-start;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--accent, #2563eb);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}

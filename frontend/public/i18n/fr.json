@@ -528,7 +528,10 @@
       "close": "Clôturer le compte",
       "photo": "Photo",
       "publicProfile": "Voir le profil public",
-      "privacy": "Confidentialité"
+      "privacy": "Confidentialité",
+      "notifications": "Préférences de notification",
+      "subscription": "Abonnements",
+      "paymentMethods": "Modes de paiement"
     },
     "overview": {
       "subscriptionActive": "Abonné",
@@ -967,6 +970,25 @@
       "dataPayment": "Vos paiements passent par Stripe ou Orange Money. Omnia garde la liste de vos achats, jamais votre numéro de carte.",
       "dataChat": "Vos échanges avec l'assistant sont enregistrés pour vous les réafficher. Vous pouvez les effacer depuis la page du cours.",
       "dataClose": "Si vous clôturez votre compte, vos données restent enregistrées jusqu'à leur suppression définitive par l'administration."
+    },
+    "notifications": {
+      "email": "Recevoir les décisions par email",
+      "emailHint": "Réponse à votre candidature de formateur, validation ou refus d'un cours. Envoi à {{email}}.",
+      "app": "Recevoir les notifications dans Omnia",
+      "appHint": "Toujours actif : elles s'affichent dans la cloche de l'en-tête."
+    },
+    "subscription": {
+      "see": "Voir l'abonnement",
+      "renew": "Prolonger l'abonnement",
+      "invoices": "Mes achats et factures"
+    },
+    "payment": {
+      "none": "Aucune carte enregistrée",
+      "noneText": "Omnia ne garde aucun moyen de paiement. Vous le choisissez à chaque achat, et rien n'est prélevé automatiquement.",
+      "accepted": "Moyens acceptés",
+      "card": "Carte bancaire",
+      "cardText": "Paiement sur la page sécurisée de Stripe.",
+      "orangeText": "Paiement depuis votre téléphone, dans les pays où le service est ouvert."
     }
   },
   "publicProfile": {

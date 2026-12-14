@@ -29,7 +29,10 @@ export class AccountLayoutComponent {
     { path: 'profile', icon: '👤', labelKey: 'account.nav.profile' },
     { path: 'photo', icon: '📷', labelKey: 'account.nav.photo' },
     { path: 'security', icon: '🔒', labelKey: 'account.nav.security' },
+    { path: 'subscription', icon: '🔁', labelKey: 'account.nav.subscription' },
+    { path: 'payment-methods', icon: '💳', labelKey: 'account.nav.paymentMethods' },
     { path: 'privacy', icon: '🛡️', labelKey: 'account.nav.privacy' },
+    { path: 'notifications', icon: '🔔', labelKey: 'account.nav.notifications' },
     { path: 'close', icon: '🚪', labelKey: 'account.nav.close' },
   ];
 

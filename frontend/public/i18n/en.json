@@ -528,7 +528,10 @@
       "close": "Close account",
       "photo": "Photo",
       "publicProfile": "View public profile",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "notifications": "Notification preferences",
+      "subscription": "Subscriptions",
+      "paymentMethods": "Payment methods"
     },
     "overview": {
       "subscriptionActive": "Subscribed",
@@ -967,6 +970,25 @@
       "dataPayment": "Your payments go through Stripe or Orange Money. Omnia keeps a list of your purchases, never your card number.",
       "dataChat": "Your conversations with the assistant are saved so you can see them again. You can delete them from the course page.",
       "dataClose": "If you close your account, your data is kept until the administration permanently deletes it."
+    },
+    "notifications": {
+      "email": "Receive decisions by email",
+      "emailHint": "Reply to your instructor application, approval or rejection of a course. Sent to {{email}}.",
+      "app": "Receive notifications in Omnia",
+      "appHint": "Always on: they appear in the bell in the header."
+    },
+    "subscription": {
+      "see": "See the subscription",
+      "renew": "Extend the subscription",
+      "invoices": "My purchases and invoices"
+    },
+    "payment": {
+      "none": "No saved card",
+      "noneText": "Omnia does not store any payment method. You choose one for each purchase, and nothing is charged automatically.",
+      "accepted": "Accepted methods",
+      "card": "Bank card",
+      "cardText": "Payment on the secure Stripe page.",
+      "orangeText": "Payment from your phone, in countries where the service is available."
     }
   },
   "publicProfile": {

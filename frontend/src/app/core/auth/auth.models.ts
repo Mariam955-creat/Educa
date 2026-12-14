@@ -14,6 +14,8 @@ export interface User {
   photoUrl?: string;
   /** Profil visible des autres membres (celui d'un formateur l'est toujours). */
   profilePublic?: boolean;
+  /** Recevoir aussi les notifications par email. */
+  emailNotifications?: boolean;
 }
 
 /** Page de profil public d'un membre. */
@@ -38,6 +40,7 @@ export interface ProfileUpdate {
   country?: string;
   phone?: string;
   profilePublic?: boolean;
+  emailNotifications?: boolean;
 }
 
 export interface TokenResponse {

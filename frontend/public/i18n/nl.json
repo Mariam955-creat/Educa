@@ -528,7 +528,10 @@
       "close": "Account sluiten",
       "photo": "Foto",
       "publicProfile": "Openbaar profiel bekijken",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "notifications": "Meldingsvoorkeuren",
+      "subscription": "Abonnementen",
+      "paymentMethods": "Betaalmethoden"
     },
     "overview": {
       "subscriptionActive": "Geabonneerd",
@@ -967,6 +970,25 @@
       "dataPayment": "Je betalingen verlopen via Stripe of Orange Money. Omnia bewaart de lijst van je aankopen, nooit je kaartnummer.",
       "dataChat": "Je gesprekken met de assistent worden bewaard zodat je ze kunt terugzien. Je kunt ze wissen op de cursuspagina.",
       "dataClose": "Als je je account sluit, blijven je gegevens bewaard tot de administratie ze definitief verwijdert."
+    },
+    "notifications": {
+      "email": "Beslissingen per e-mail ontvangen",
+      "emailHint": "Antwoord op je aanvraag als docent, goedkeuring of weigering van een cursus. Verzonden naar {{email}}.",
+      "app": "Meldingen in Omnia ontvangen",
+      "appHint": "Altijd aan: ze verschijnen bij de bel bovenaan."
+    },
+    "subscription": {
+      "see": "Abonnement bekijken",
+      "renew": "Abonnement verlengen",
+      "invoices": "Mijn aankopen en facturen"
+    },
+    "payment": {
+      "none": "Geen opgeslagen kaart",
+      "noneText": "Omnia bewaart geen betaalmethode. Je kiest ze bij elke aankoop en er wordt niets automatisch afgeschreven.",
+      "accepted": "Aanvaarde betaalmethoden",
+      "card": "Bankkaart",
+      "cardText": "Betaling op de beveiligde pagina van Stripe.",
+      "orangeText": "Betaling via je telefoon, in landen waar de dienst beschikbaar is."
     }
   },
   "publicProfile": {

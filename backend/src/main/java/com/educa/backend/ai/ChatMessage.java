@@ -37,7 +37,8 @@ public class ChatMessage {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    @Column(name = "course_id", nullable = false)
+    /** {@code null} = conversation générale avec l'assistant. */
+    @Column(name = "course_id")
     private Long courseId;
 
     @Enumerated(EnumType.STRING)

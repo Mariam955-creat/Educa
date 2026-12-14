@@ -26,22 +26,22 @@ public class AiController {
         this.aiChatService = aiChatService;
     }
 
-    /** Chatbot pédagogique borné au cours consulté. Réponse : {@code {reply, degraded}}. L'échange est enregistré. */
+    /** Assistant pédagogique : borné au cours si {@code courseId} est fourni, général sinon. Réponse : {@code {reply, degraded}}. L'échange est enregistré. */
     @PostMapping("/chat")
     public AiReply chat(@Valid @RequestBody AiChatRequest request) {
         return aiChatService.chat(CurrentUser.id(), request);
     }
 
-    /** Ma conversation avec le chatbot de ce cours (50 derniers messages, ordre chronologique). */
+    /** Ma conversation pour ce cours, ou la conversation générale sans {@code courseId} (50 derniers messages, ordre chronologique). */
     @GetMapping("/chat/history")
-    public List<ChatMessageDto> history(@RequestParam Long courseId) {
+    public List<ChatMessageDto> history(@RequestParam(required = false) Long courseId) {
         return aiChatService.history(CurrentUser.id(), courseId);
     }
 
-    /** Efface ma conversation avec le chatbot de ce cours. */
+    /** Efface ma conversation pour ce cours, ou la conversation générale sans {@code courseId}. */
     @DeleteMapping("/chat/history")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void clearHistory(@RequestParam Long courseId) {
+    public void clearHistory(@RequestParam(required = false) Long courseId) {
         aiChatService.clearHistory(CurrentUser.id(), courseId);
     }
 }

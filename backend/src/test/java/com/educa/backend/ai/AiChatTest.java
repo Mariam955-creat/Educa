@@ -151,11 +151,11 @@ class AiChatTest {
     }
 
     @Test
-    void chat_rejette_une_requete_sans_courseId() throws Exception {
-        String eleve = learnerToken("ai-eleve-nocourse@example.com");
+    void chat_rejette_une_requete_sans_message() throws Exception {
+        String eleve = learnerToken("ai-eleve-nomessage@example.com");
         mvc.perform(post("/api/v1/ai/chat").header("Authorization", "Bearer " + eleve)
                         .contentType(APPLICATION_JSON)
-                        .content("{\"message\":\"Bonjour\"}"))
+                        .content("{\"courseId\":1}"))
                 .andExpect(status().isBadRequest());
     }
 

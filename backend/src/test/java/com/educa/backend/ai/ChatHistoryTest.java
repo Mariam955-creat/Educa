@@ -128,6 +128,40 @@ class ChatHistoryTest {
     }
 
     @Test
+    void la_conversation_generale_connait_le_catalogue_et_les_cours_suivis() throws Exception {
+        when(aiAssistant.ask(anyString(), any())).thenReturn(AiReply.ok("Conseil"), AiReply.ok("Reponse cours"));
+        long courseId = createPublishedCourse(instructorToken("chat-prof4@example.com"));
+        String eleve = enrolledLearnerToken("chat-eleve5@example.com", courseId);
+
+        general(eleve, "Quel cours choisir ?").andExpect(status().isOk())
+                .andExpect(jsonPath("$.reply").value("Conseil"));
+        chat(eleve, courseId, "Question du cours").andExpect(status().isOk());
+
+        ArgumentCaptor<String> prompt = ArgumentCaptor.forClass(String.class);
+        ArgumentCaptor<AiChatRequest> sent = ArgumentCaptor.forClass(AiChatRequest.class);
+        verify(aiAssistant, times(2)).ask(prompt.capture(), sent.capture());
+        assertThat(prompt.getAllValues().getFirst())
+                .contains("Cours chat | /courses/", "0 % suivi", "100 %)")
+                .doesNotContain("chat-eleve5");
+        // Les deux conversations ne se mélangent pas
+        assertThat(sent.getAllValues().get(1).history()).isEmpty();
+        generalHistory(eleve).andExpect(jsonPath("$[*].content", contains("Quel cours choisir ?", "Conseil")));
+        history(eleve, courseId).andExpect(jsonPath("$[*].content", contains("Question du cours", "Reponse cours")));
+
+        // Effacer la conversation générale laisse celle du cours
+        mvc.perform(delete("/api/v1/ai/chat/history").header("Authorization", "Bearer " + eleve))
+                .andExpect(status().isNoContent());
+        generalHistory(eleve).andExpect(jsonPath("$.length()").value(0));
+        history(eleve, courseId).andExpect(jsonPath("$.length()").value(2));
+    }
+
+    @Test
+    void la_conversation_generale_exige_un_compte() throws Exception {
+        mvc.perform(post("/api/v1/ai/chat").contentType(APPLICATION_JSON).content("{\"message\":\"Bonjour\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void l_historique_exige_d_etre_connecte() throws Exception {
         mvc.perform(get("/api/v1/ai/chat/history").param("courseId", "1")).andExpect(status().isUnauthorized());
     }
@@ -138,6 +172,15 @@ class ChatHistoryTest {
         return mvc.perform(post("/api/v1/ai/chat").header("Authorization", "Bearer " + token)
                 .contentType(APPLICATION_JSON)
                 .content("{\"courseId\":" + courseId + ",\"message\":\"" + message.replace("\"", "\\\"") + "\"}"));
+    }
+
+    private ResultActions general(String token, String message) throws Exception {
+        return mvc.perform(post("/api/v1/ai/chat").header("Authorization", "Bearer " + token)
+                .contentType(APPLICATION_JSON).content("{\"message\":\"" + message + "\"}"));
+    }
+
+    private ResultActions generalHistory(String token) throws Exception {
+        return mvc.perform(get("/api/v1/ai/chat/history").header("Authorization", "Bearer " + token));
     }
 
     private ResultActions history(String token, long courseId) throws Exception {

@@ -1552,3 +1552,20 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Ajout le même jour** : 4 cours de plus (réseaux informatiques, espagnol débutant, budget personnel, prise de parole en public), même format, soit 16 au total ; nouveau formateur `diego@educa.dev` (espagnol). Le catalogue affiche 12 cours par page, donc deux pages.
 
 **Corrigé** : les numéros de facture et de certificat étaient calculés en comptant les lignes existantes ; après la suppression des anciens cours, tout nouvel achat retombait sur un numéro déjà pris (contrainte unique). `common/YearlySequence` part maintenant du plus grand numéro de l'année. `./mvnw test` → 140/140.
+
+## [2026-12-14] Réglages du compte et profil public
+
+**Fait**
+- Menu « Mon compte » en deux groupes (Apprentissage, Compte). Nouvelles sections : photo, sécurité du compte, abonnements, modes de paiement, confidentialité, préférences de notification, clôture du compte. Le changement de mot de passe quitte « Mon profil » pour « Sécurité du compte ».
+- `POST /auth/me/sessions/revoke-others`, `POST /auth/me/close` (mot de passe redemandé ; compte mis à la corbeille, restaurable par un admin ; `409` pour un admin).
+- Photo : `POST/DELETE /auth/me/photo`, `GET /avatars/{fichier}` (public, adresse aléatoire), type réel vérifié, 5 Mo maximum ; `V24`. Affichée dans l'en-tête, le profil et la page des cours du formateur (`shared/avatar`).
+- Profil public `/users/:id` (membres connectés) : `GET /users/{id}/profile`, cours du formateur via `GET /courses?instructorId=` ; `V25`.
+- Emails de décision désactivables (`users.email_notifications`, `V26`).
+
+**Décisions**
+- Profil d'un apprenant masqué par défaut ; celui d'un formateur toujours visible.
+- « Modes de paiement » est une page d'information : aucun moyen de paiement n'est enregistré, les achats sont ponctuels.
+- « Clients API » (menu d'Udemy) non repris : Omnia n'a pas d'API partenaire.
+- Les cours publiés d'un formateur qui clôture son compte restent en ligne.
+
+**Vérifié** : `./mvnw test` → 148/148 ; `npm run test:ci` → 32/32 ; toutes les pages parcourues au navigateur sur une copie de la base (envoi de photo, réglages, clôture puis connexion refusée), menu vérifié à 390 px.

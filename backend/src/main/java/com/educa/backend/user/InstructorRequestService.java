@@ -198,8 +198,10 @@ public class InstructorRequestService {
                 .orElseThrow(() -> new IllegalStateException("Rôle INSTRUCTOR absent — vérifier les migrations")));
         decide(request, Status.APPROVED, null);
         notificationService.notify(user.getId(), NotificationType.INSTRUCTOR_REQUEST_APPROVED, null, "/instructor");
-        afterCommit(() -> emailService.send(user.getEmail(), user.getPreferredLanguage(), "instructorApproved",
-                user.getFullName(), publicBaseUrl + "/instructor"));
+        if (user.isEmailNotifications()) {
+            afterCommit(() -> emailService.send(user.getEmail(), user.getPreferredLanguage(), "instructorApproved",
+                    user.getFullName(), publicBaseUrl + "/instructor"));
+        }
         return toDtos(List.of(request)).get(0);
     }
 
@@ -212,8 +214,10 @@ public class InstructorRequestService {
         decide(request, Status.REJECTED, motive);
         notificationService.notify(user.getId(), NotificationType.INSTRUCTOR_REQUEST_REJECTED, motive,
                 "/account/profile#instructor-request");
-        afterCommit(() -> emailService.send(user.getEmail(), user.getPreferredLanguage(), "instructorRejected",
-                user.getFullName(), motive, publicBaseUrl + "/account/profile#instructor-request"));
+        if (user.isEmailNotifications()) {
+            afterCommit(() -> emailService.send(user.getEmail(), user.getPreferredLanguage(), "instructorRejected",
+                    user.getFullName(), motive, publicBaseUrl + "/account/profile#instructor-request"));
+        }
         return toDtos(List.of(request)).get(0);
     }
 

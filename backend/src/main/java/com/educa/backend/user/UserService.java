@@ -76,6 +76,7 @@ public class UserService {
         if (request.bio() != null) user.setBio(blankToNull(request.bio()));
         if (request.country() != null) user.setCountry(blankToNull(request.country()));
         if (request.phone() != null) user.setPhone(blankToNull(request.phone()));
+        if (request.emailNotifications() != null) user.setEmailNotifications(request.emailNotifications());
         if (request.profilePublic() != null) user.setProfilePublic(request.profilePublic());
         return userMapper.toDto(userRepository.save(user));
     }

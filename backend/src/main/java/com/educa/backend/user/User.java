@@ -72,6 +72,10 @@ public class User {
     @Column(name = "profile_public", nullable = false)
     private boolean profilePublic;
 
+    /** Recevoir aussi les notifications par email. */
+    @Column(name = "email_notifications", nullable = false)
+    private boolean emailNotifications = true;
+
     /** Date de mise à la corbeille (compte supprimé par un admin, restaurable) ; {@code null} = compte actif. */
     @Column(name = "deleted_at")
     private Instant deletedAt;

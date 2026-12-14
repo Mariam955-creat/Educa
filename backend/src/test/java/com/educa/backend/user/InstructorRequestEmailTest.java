@@ -3,6 +3,7 @@ package com.educa.backend.user;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -103,6 +104,23 @@ class InstructorRequestEmailTest {
         Mail mail = RecordingMail.SENT.get(0);
         assertThat(mail.to()).isEqualTo(candidate);
         assertThat(mail.body()).contains("Motif : CV incomplet").contains("n'a pas été retenue");
+    }
+
+    @Test
+    void aucun_email_si_le_candidat_les_a_desactives() throws Exception {
+        String suffix = String.valueOf(System.nanoTime());
+        String adminTok = adminToken("mail-admin3-" + suffix + "@example.com");
+        String candidate = "mail-off-" + suffix + "@example.com";
+        String token = learnerToken(candidate);
+        submit(token);
+        mvc.perform(patch("/api/v1/auth/me").header("Authorization", "Bearer " + token)
+                        .contentType(APPLICATION_JSON).content("{\"emailNotifications\":false}"))
+                .andExpect(status().isOk());
+
+        mvc.perform(post("/api/v1/admin/instructor-requests/" + pendingRequestId(candidate) + "/approve")
+                .header("Authorization", "Bearer " + adminTok)).andExpect(status().isOk());
+
+        assertThat(RecordingMail.SENT).isEmpty();
     }
 
     private void submit(String token) throws Exception {

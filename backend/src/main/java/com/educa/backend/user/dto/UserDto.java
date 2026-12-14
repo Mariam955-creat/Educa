@@ -15,5 +15,6 @@ public record UserDto(
         String phone,
         /** URL de la photo de profil, {@code null} si aucune. */
         String photoUrl,
-        boolean profilePublic) {
+        boolean profilePublic,
+        boolean emailNotifications) {
 }

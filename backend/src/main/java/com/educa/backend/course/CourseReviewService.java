@@ -95,8 +95,10 @@ public class CourseReviewService {
                 link);
         UserDto instructor = userService.getById(course.getInstructorId());
         String title = course.getTitle();
-        afterCommit(() -> emailService.send(instructor.email(), instructor.preferredLanguage(), "courseApproved",
-                instructor.fullName(), title, publicBaseUrl + link));
+        if (instructor.emailNotifications()) {
+            afterCommit(() -> emailService.send(instructor.email(), instructor.preferredLanguage(), "courseApproved",
+                    instructor.fullName(), title, publicBaseUrl + link));
+        }
         return courseService.summary(course.getId());
     }
 
@@ -113,8 +115,10 @@ public class CourseReviewService {
                 motive, link);
         UserDto instructor = userService.getById(course.getInstructorId());
         String title = course.getTitle();
-        afterCommit(() -> emailService.send(instructor.email(), instructor.preferredLanguage(), "courseRejected",
-                instructor.fullName(), title, motive, publicBaseUrl + link));
+        if (instructor.emailNotifications()) {
+            afterCommit(() -> emailService.send(instructor.email(), instructor.preferredLanguage(), "courseRejected",
+                    instructor.fullName(), title, motive, publicBaseUrl + link));
+        }
         return courseService.summary(course.getId());
     }
 

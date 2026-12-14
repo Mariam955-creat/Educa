@@ -14,5 +14,6 @@ public record UpdateMeRequest(
         @Size(max = 1000) String bio,
         @Pattern(regexp = "|[A-Z]{2}", message = "code pays invalide") String country,
         @Pattern(regexp = "|[+0-9 ().-]{6,30}", message = "numéro de téléphone invalide") String phone,
-        Boolean profilePublic) {
+        Boolean profilePublic,
+        Boolean emailNotifications) {
 }

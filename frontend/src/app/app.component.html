@@ -1,11 +1,13 @@
 <header class="topbar">
   <a class="brand" [routerLink]="auth.isAuthenticated() ? '/catalog' : '/'">Omnia</a>
+  <nav class="nav nav-main">
+    <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscribe' | translate }}</a>
+    <a routerLink="/catalog" routerLinkActive="active">{{ 'nav.discover' | translate }}</a>
+  </nav>
   <app-course-search />
 
   @if (auth.isAuthenticated()) {
     <nav class="nav">
-      <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscribe' | translate }}</a>
-      <a routerLink="/catalog" routerLinkActive="active">{{ 'nav.discover' | translate }}</a>
       @if (auth.hasAnyRole(['INSTRUCTOR', 'ADMIN'])) {
         <a routerLink="/instructor" routerLinkActive="active">{{ 'nav.instructor' | translate }}</a>
       } @else {
@@ -20,17 +22,20 @@
     <app-user-menu />
   } @else {
     <nav class="nav">
-      <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscribe' | translate }}</a>
-      <a routerLink="/catalog" routerLinkActive="active">{{ 'nav.discover' | translate }}</a>
       <a routerLink="/register" [queryParams]="{ teach: 1 }" routerLinkActive="active">{{ 'nav.teach' | translate }}</a>
       <a routerLink="/register" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.register' | translate }}</a>
       <a routerLink="/login" routerLinkActive="active">{{ 'nav.login' | translate }}</a>
     </nav>
-    <select class="lang" [value]="lang.current()" (change)="changeLang($any($event.target).value)">
-      @for (code of lang.supported; track code) {
-        <option [value]="code">{{ 'lang.' + code | translate }}</option>
-      }
-    </select>
+    <!-- La liste native, transparente, recouvre l'icône : clavier et téléphone restent gérés par le navigateur -->
+    <div class="lang" [attr.title]="'lang.label' | translate">
+      <app-globe-icon />
+      <span aria-hidden="true">{{ lang.current() | uppercase }}</span>
+      <select [attr.aria-label]="'lang.label' | translate" (change)="changeLang($any($event.target).value)">
+        @for (code of lang.supported; track code) {
+          <option [value]="code" [selected]="lang.current() === code">{{ 'lang.' + code | translate }}</option>
+        }
+      </select>
+    </div>
   }
 </header>
 

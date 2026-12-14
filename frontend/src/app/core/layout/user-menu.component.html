@@ -40,7 +40,7 @@
       </nav>
 
       <div class="languages">
-        <span class="section-label"><span class="icon" aria-hidden="true">🌐</span>{{ 'userMenu.languages' | translate }}</span>
+        <span class="section-label"><app-globe-icon class="icon" />{{ 'userMenu.languages' | translate }}</span>
         <div class="lang-pills" role="group" [attr.aria-label]="'userMenu.languages' | translate">
           @for (code of lang.supported; track code) {
             <button

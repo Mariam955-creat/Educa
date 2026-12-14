@@ -1573,3 +1573,5 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Prix et accueil (même jour)** : promotions de démo ramenées entre 7,99 € et 9,99 € (elles allaient de 12,99 € à 19,99 €), sous le prix promotionnel d'appel d'Udemy (environ 9,99 €). L'accueil montre 8 cours au lieu de 4.
 
 **En-tête (même jour)** : liens « S'abonner », « Découvrir les cours », « Enseigner sur Omnia », « S'inscrire », « Se connecter » (4 langues), aussi dans le pied de page. Le catalogue (`/catalog`) s'ouvre sans compte ; la page d'un cours demande toujours une connexion. « Enseigner sur Omnia » mène à `/register?teach=1` (candidature formateur cochée) ou, connecté, à la candidature du profil. Liens sur une seconde ligne sous 1100 px.
+
+**En-tête, suite** : « S'abonner » et « Découvrir les cours » passent à gauche, à côté d'Omnia. Le choix de la langue devient un globe avec le code (`shared/globe-icon`, aussi dans le menu du compte) ; la liste native reste dessous.

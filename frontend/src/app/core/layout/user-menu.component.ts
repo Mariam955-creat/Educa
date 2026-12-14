@@ -5,12 +5,13 @@ import { filter } from 'rxjs';
 
 import { AuthService } from '../auth/auth.service';
 import { AvatarComponent } from '../../shared/avatar/avatar.component';
+import { GlobeIconComponent } from '../../shared/globe-icon.component';
 import { AppLang, LanguageService } from '../i18n/language.service';
 
 /** Avatar de l'en-tête et son menu déroulant : compte, cours, achats, langue, déconnexion. */
 @Component({
   selector: 'app-user-menu',
-  imports: [RouterLink, TranslatePipe, AvatarComponent],
+  imports: [RouterLink, TranslatePipe, AvatarComponent, GlobeIconComponent],
   templateUrl: './user-menu.component.html',
   styleUrl: './user-menu.component.scss',
 })

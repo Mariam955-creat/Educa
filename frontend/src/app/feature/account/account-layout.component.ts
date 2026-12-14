@@ -17,15 +17,19 @@ import { DrawerLayoutComponent, DrawerLink } from '../../shared/drawer-layout/dr
 export class AccountLayoutComponent {
   private readonly auth = inject(AuthService);
 
+  private readonly publicProfilePath = `/users/${this.auth.user()?.id}`;
+
   readonly links: DrawerLink[] = [
     { path: 'overview', icon: '📊', labelKey: 'account.nav.overview' },
     { path: 'courses', icon: '📚', labelKey: 'account.nav.courses', headingKey: 'account.nav.learning' },
     { path: 'certificates', icon: '🎓', labelKey: 'account.nav.certificates' },
     { path: 'invoices', icon: '🧾', labelKey: 'account.nav.invoices' },
     { path: 'reviews', icon: '⭐', labelKey: 'account.nav.reviews' },
-    { path: 'profile', icon: '👤', labelKey: 'account.nav.profile', headingKey: 'account.nav.settings' },
+    { path: this.publicProfilePath, icon: '🪪', labelKey: 'account.nav.publicProfile', headingKey: 'account.nav.settings' },
+    { path: 'profile', icon: '👤', labelKey: 'account.nav.profile' },
     { path: 'photo', icon: '📷', labelKey: 'account.nav.photo' },
     { path: 'security', icon: '🔒', labelKey: 'account.nav.security' },
+    { path: 'privacy', icon: '🛡️', labelKey: 'account.nav.privacy' },
     { path: 'close', icon: '🚪', labelKey: 'account.nav.close' },
   ];
 

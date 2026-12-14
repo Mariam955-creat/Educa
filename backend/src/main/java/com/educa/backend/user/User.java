@@ -68,6 +68,10 @@ public class User {
     @Column(name = "photo_type", length = 50)
     private String photoType;
 
+    /** Profil visible des autres membres (celui d'un formateur l'est toujours). */
+    @Column(name = "profile_public", nullable = false)
+    private boolean profilePublic;
+
     /** Date de mise à la corbeille (compte supprimé par un admin, restaurable) ; {@code null} = compte actif. */
     @Column(name = "deleted_at")
     private Instant deletedAt;

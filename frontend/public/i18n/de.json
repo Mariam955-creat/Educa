@@ -526,7 +526,9 @@
       "settings": "Konto",
       "security": "Kontosicherheit",
       "close": "Konto schließen",
-      "photo": "Foto"
+      "photo": "Foto",
+      "publicProfile": "Öffentliches Profil ansehen",
+      "privacy": "Datenschutz"
     },
     "overview": {
       "subscriptionActive": "Abonniert",
@@ -951,6 +953,32 @@
       "tooLarge": "Dieses Foto ist größer als 5 MB. Wählen Sie ein kleineres.",
       "saved": "Foto aktualisiert.",
       "removed": "Foto entfernt."
+    },
+    "saved": "Einstellung gespeichert.",
+    "privacy": {
+      "profile": "Öffentliches Profil",
+      "show": "Mein Profil angemeldeten Mitgliedern zeigen",
+      "showHint": "Ihr Name, Ihr Foto, Ihr Titel und Ihre Biografie. Sonst sehen nur Sie diese Seite.",
+      "instructor": "Das Profil von Kursleitenden ist immer sichtbar: Lernende sollen wissen, wer den Kurs gibt.",
+      "preview": "Mein öffentliches Profil ansehen",
+      "data": "Ihre Daten",
+      "dataPrivate": "Ihre E-Mail, Ihr Telefon und Ihr Land werden anderen Mitgliedern nie gezeigt.",
+      "dataPublic": "Wenn Sie einen Kurs bewerten, erscheint Ihr Name daneben.",
+      "dataPayment": "Ihre Zahlungen laufen über Stripe oder Orange Money. Omnia speichert die Liste Ihrer Käufe, nie Ihre Kartennummer.",
+      "dataChat": "Ihre Unterhaltungen mit dem Assistenten werden gespeichert, damit Sie sie wiederfinden. Sie können sie auf der Kursseite löschen.",
+      "dataClose": "Wenn Sie Ihr Konto schließen, bleiben Ihre Daten gespeichert, bis die Verwaltung sie endgültig löscht."
     }
+  },
+  "publicProfile": {
+    "notFound": "Profil nicht gefunden",
+    "notFoundText": "Dieses Mitglied existiert nicht oder möchte sein Profil nicht zeigen.",
+    "hidden": "Nur Sie sehen diese Seite: Ihr Profil ist für andere Mitglieder verborgen.",
+    "change": "Einstellung ändern",
+    "memberSince": "Mitglied seit {{date}}",
+    "instructorSince": "Kursleitung · Mitglied seit {{date}}",
+    "edit": "Mein Profil bearbeiten",
+    "about": "Über mich",
+    "noBio": "Sie haben noch keine Biografie. Ergänzen Sie sie in Ihrem Profil.",
+    "courses": "Kurse"
   }
 }

@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 
 import { API_BASE_URL } from '../api';
-import { ProfileUpdate, RegisterRequest, RoleName, TokenResponse, User } from './auth.models';
+import { MemberProfile, ProfileUpdate, RegisterRequest, RoleName, TokenResponse, User } from './auth.models';
 
 const ACCESS_KEY = 'educa.accessToken';
 const REFRESH_KEY = 'educa.refreshToken';
@@ -75,6 +75,10 @@ export class AuthService {
 
   private updateMe(body: ProfileUpdate): Observable<User> {
     return this.http.patch<User>(`${API_BASE_URL}/auth/me`, body).pipe(tap((user) => this.storeUser(user)));
+  }
+
+  memberProfile(id: number): Observable<MemberProfile> {
+    return this.http.get<MemberProfile>(`${API_BASE_URL}/users/${id}/profile`);
   }
 
   uploadPhoto(file: File): Observable<User> {

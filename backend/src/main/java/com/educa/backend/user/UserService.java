@@ -16,6 +16,7 @@ import com.educa.backend.common.error.ConflictException;
 import com.educa.backend.common.error.ResourceNotFoundException;
 import com.educa.backend.security.CurrentUser;
 import com.educa.backend.user.dto.AdminUserDto;
+import com.educa.backend.user.dto.MemberProfileDto;
 import com.educa.backend.user.dto.PublicProfileDto;
 import com.educa.backend.user.dto.TrashedUserDto;
 import com.educa.backend.user.dto.UpdateMeRequest;
@@ -75,7 +76,26 @@ public class UserService {
         if (request.bio() != null) user.setBio(blankToNull(request.bio()));
         if (request.country() != null) user.setCountry(blankToNull(request.country()));
         if (request.phone() != null) user.setPhone(blankToNull(request.phone()));
+        if (request.profilePublic() != null) user.setProfilePublic(request.profilePublic());
         return userMapper.toDto(userRepository.save(user));
+    }
+
+    /**
+     * Page de profil d'un membre, vue par {@code viewerId}. Un profil masqué ou un compte fermé répond {@code 404},
+     * comme un membre inexistant, sauf pour la personne elle-même.
+     */
+    @Transactional(readOnly = true)
+    public MemberProfileDto memberProfile(Long id, Long viewerId) {
+        User user = userRepository.findById(id)
+                .filter(u -> u.isEnabled() && u.getDeletedAt() == null)
+                .orElseThrow(() -> new ResourceNotFoundException("Profil introuvable"));
+        boolean instructor = user.getRoles().stream().anyMatch(role -> role.getName() == RoleName.INSTRUCTOR);
+        boolean visible = instructor || user.isProfilePublic();
+        if (!visible && !id.equals(viewerId)) {
+            throw new ResourceNotFoundException("Profil introuvable");
+        }
+        return new MemberProfileDto(user.getId(), user.getFullName(), user.getHeadline(), user.getBio(),
+                UserPhotoService.photoUrl(user), instructor, user.getCreatedAt(), visible);
     }
 
     /** Profil public (formateur d'un cours) : nom, titre et biographie — jamais d'email ni de téléphone. */

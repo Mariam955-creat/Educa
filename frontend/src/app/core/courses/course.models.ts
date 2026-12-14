@@ -39,6 +39,8 @@ export interface CatalogFilters {
   minRating?: number;
   /** Seulement les cours en promotion. */
   promo?: boolean;
+  /** Seulement les cours de ce formateur. */
+  instructorId?: number;
   sort?: CatalogSort;
 }
 
@@ -129,6 +131,7 @@ export interface CourseDetail extends CoursePresentation, CourseOffer, CourseRev
   objectives: string[];
   prerequisites: string[];
   targetAudience?: string;
+  instructorId: number;
   instructorHeadline?: string;
   instructorBio?: string;
   instructorPhotoUrl?: string;

@@ -46,6 +46,7 @@ export class CourseApiService {
     if (filters.maxPrice != null) params = params.set('maxPrice', filters.maxPrice);
     if (filters.minRating != null) params = params.set('minRating', filters.minRating);
     if (filters.promo) params = params.set('promo', true);
+    if (filters.instructorId != null) params = params.set('instructorId', filters.instructorId);
     if (filters.sort) params = params.set('sort', filters.sort);
     return this.http.get<Page<CourseSummary>>(`${this.base}/courses`, { params });
   }

@@ -49,12 +49,13 @@ public class CourseController {
             @RequestParam(required = false) BigDecimal maxPrice,
             @RequestParam(required = false) Double minRating,
             @RequestParam(defaultValue = "false") boolean promo,
+            @RequestParam(required = false) Long instructorId,
             @RequestParam(defaultValue = "NEWEST") CatalogQuery.CatalogSort sort,
             @RequestParam(required = false) String displayLanguage,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         int safeSize = Math.min(Math.max(size, 1), 100);
-        CatalogQuery query = new CatalogQuery(q, language, category, level, maxPrice, minRating, promo, sort);
+        CatalogQuery query = new CatalogQuery(q, language, category, level, maxPrice, minRating, promo, instructorId, sort);
         return PageResponse.of(
                 courseService.catalog(query, displayLanguage, PageRequest.of(Math.max(page, 0), safeSize)));
     }

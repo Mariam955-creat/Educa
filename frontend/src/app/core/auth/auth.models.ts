@@ -12,6 +12,21 @@ export interface User {
   country?: string;
   phone?: string;
   photoUrl?: string;
+  /** Profil visible des autres membres (celui d'un formateur l'est toujours). */
+  profilePublic?: boolean;
+}
+
+/** Page de profil public d'un membre. */
+export interface MemberProfile {
+  id: number;
+  fullName: string;
+  headline?: string;
+  bio?: string;
+  photoUrl?: string;
+  instructor: boolean;
+  memberSince: string;
+  /** `false` : la personne consulte son propre profil, masqué aux autres. */
+  visible: boolean;
 }
 
 /** Mise à jour partielle du profil : un champ absent reste inchangé, une chaîne vide l'efface. */
@@ -22,6 +37,7 @@ export interface ProfileUpdate {
   bio?: string;
   country?: string;
   phone?: string;
+  profilePublic?: boolean;
 }
 
 export interface TokenResponse {

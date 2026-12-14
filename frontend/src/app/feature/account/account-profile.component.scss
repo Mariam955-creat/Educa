@@ -207,3 +207,21 @@ button.ghost {
   background: transparent;
   color: inherit;
 }
+
+label.check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+}
+
+label.check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.1rem 0 0;
+}
+
+label.check small {
+  display: block;
+  margin-top: 0.2rem;
+}

@@ -167,6 +167,7 @@ public class CourseService {
                         query.category(), query.level()).stream()
                 .filter(course -> query.maxPrice() == null
                         || course.effectivePrice(now).compareTo(query.maxPrice()) <= 0)
+                .filter(course -> query.instructorId() == null || query.instructorId().equals(course.getInstructorId()))
                 .filter(course -> !query.promoOnly() || course.isPromoActive(now))
                 .toList();
         CourseStats stats = statsFor(matching);
@@ -289,7 +290,7 @@ public class CourseService {
         PublicProfileDto instructor = userService.publicProfile(course.getInstructorId());
 
         return new CourseDetailDto(course.getId(), course.getSlug(), title, description,
-                course.getLanguage(), course.isPublished(), instructor.fullName(),
+                course.getLanguage(), course.isPublished(), course.getInstructorId(), instructor.fullName(),
                 course.getControlWeight(), course.getExamWeight(), course.getPassThreshold(), showContents, chapters,
                 course.getPrice(), coverImageUrl(course), stats.learners(course.getId()),
                 rating != null ? rating.average() : null, rating != null ? rating.count() : 0,

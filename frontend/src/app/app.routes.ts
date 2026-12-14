@@ -33,6 +33,12 @@ export const routes: Routes = [
       import('./feature/course/course-detail.component').then((m) => m.CourseDetailComponent),
   },
   {
+    path: 'users/:id',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./feature/profile/public-profile.component').then((m) => m.PublicProfileComponent),
+  },
+  {
     path: 'quizzes/:id',
     canActivate: [authGuard],
     loadComponent: () => import('./feature/quiz/quiz-take.component').then((m) => m.QuizTakeComponent),
@@ -62,6 +68,11 @@ export const routes: Routes = [
         path: 'security',
         loadComponent: () =>
           import('./feature/account/account-security.component').then((m) => m.AccountSecurityComponent),
+      },
+      {
+        path: 'privacy',
+        loadComponent: () =>
+          import('./feature/account/account-privacy.component').then((m) => m.AccountPrivacyComponent),
       },
       {
         path: 'close',

@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { CourseDetail } from '../../core/courses/course.models';
@@ -7,7 +8,7 @@ import { AvatarComponent } from '../../shared/avatar/avatar.component';
 /** Page cours : « Ce que vous apprendrez », prérequis et public visé (affichés seulement s'ils sont renseignés). */
 @Component({
   selector: 'app-course-presentation',
-  imports: [AvatarComponent, TranslatePipe],
+  imports: [AvatarComponent, RouterLink, TranslatePipe],
   template: `
     @if (course().objectives.length) {
       <section class="learn">
@@ -46,7 +47,7 @@ import { AvatarComponent } from '../../shared/avatar/avatar.component';
       <div class="instructor-head">
         <app-avatar [name]="course().instructorName" [photoUrl]="course().instructorPhotoUrl" [size]="48" />
         <div>
-          <strong>{{ course().instructorName }}</strong>
+          <a class="name" [routerLink]="['/users', course().instructorId]">{{ course().instructorName }}</a>
           @if (course().instructorHeadline) {
             <span>{{ course().instructorHeadline }}</span>
           }
@@ -69,6 +70,7 @@ import { AvatarComponent } from '../../shared/avatar/avatar.component';
     p { margin: 0; font-size: 0.92rem; line-height: 1.55; white-space: pre-line; }
     .instructor { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
     .instructor-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
+    .name { font-weight: 700; }
     .instructor-head div { display: flex; flex-direction: column; }
     .instructor-head span { color: var(--muted); font-size: 0.85rem; }
   `,

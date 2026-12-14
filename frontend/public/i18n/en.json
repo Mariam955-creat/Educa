@@ -526,7 +526,9 @@
       "settings": "Account",
       "security": "Account security",
       "close": "Close account",
-      "photo": "Photo"
+      "photo": "Photo",
+      "publicProfile": "View public profile",
+      "privacy": "Privacy"
     },
     "overview": {
       "subscriptionActive": "Subscribed",
@@ -951,6 +953,32 @@
       "tooLarge": "This photo is larger than 5 MB. Choose a smaller one.",
       "saved": "Photo updated.",
       "removed": "Photo removed."
+    },
+    "saved": "Preference saved.",
+    "privacy": {
+      "profile": "Public profile",
+      "show": "Show my profile to signed-in members",
+      "showHint": "Your name, photo, headline and bio. Otherwise, only you can see this page.",
+      "instructor": "An instructor profile is always visible: learners need to know who teaches the course.",
+      "preview": "View my public profile",
+      "data": "Your data",
+      "dataPrivate": "Your email, phone and country are never shown to other members.",
+      "dataPublic": "If you post a course review, your name appears next to it.",
+      "dataPayment": "Your payments go through Stripe or Orange Money. Omnia keeps a list of your purchases, never your card number.",
+      "dataChat": "Your conversations with the assistant are saved so you can see them again. You can delete them from the course page.",
+      "dataClose": "If you close your account, your data is kept until the administration permanently deletes it."
     }
+  },
+  "publicProfile": {
+    "notFound": "Profile not found",
+    "notFoundText": "This member does not exist or has chosen not to show their profile.",
+    "hidden": "Only you can see this page: your profile is hidden from other members.",
+    "change": "Change this setting",
+    "memberSince": "Member since {{date}}",
+    "instructorSince": "Instructor · member since {{date}}",
+    "edit": "Edit my profile",
+    "about": "About",
+    "noBio": "You have no bio yet. Add one in your profile.",
+    "courses": "Courses"
   }
 }

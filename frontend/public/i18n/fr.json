@@ -526,7 +526,9 @@
       "settings": "Compte",
       "security": "Sécurité du compte",
       "close": "Clôturer le compte",
-      "photo": "Photo"
+      "photo": "Photo",
+      "publicProfile": "Voir le profil public",
+      "privacy": "Confidentialité"
     },
     "overview": {
       "subscriptionActive": "Abonné",
@@ -951,6 +953,32 @@
       "tooLarge": "Cette photo dépasse 5 Mo. Choisissez-en une plus légère.",
       "saved": "Photo mise à jour.",
       "removed": "Photo retirée."
+    },
+    "saved": "Préférence enregistrée.",
+    "privacy": {
+      "profile": "Profil public",
+      "show": "Montrer mon profil aux membres connectés",
+      "showHint": "Votre nom, votre photo, votre titre et votre biographie. Sinon, vous seul voyez cette page.",
+      "instructor": "Le profil d'un formateur est toujours visible : les apprenants doivent savoir qui donne le cours.",
+      "preview": "Voir mon profil public",
+      "data": "Vos données",
+      "dataPrivate": "Votre email, votre téléphone et votre pays ne sont jamais montrés aux autres membres.",
+      "dataPublic": "Si vous publiez un avis sur un cours, votre nom apparaît à côté.",
+      "dataPayment": "Vos paiements passent par Stripe ou Orange Money. Omnia garde la liste de vos achats, jamais votre numéro de carte.",
+      "dataChat": "Vos échanges avec l'assistant sont enregistrés pour vous les réafficher. Vous pouvez les effacer depuis la page du cours.",
+      "dataClose": "Si vous clôturez votre compte, vos données restent enregistrées jusqu'à leur suppression définitive par l'administration."
     }
+  },
+  "publicProfile": {
+    "notFound": "Profil introuvable",
+    "notFoundText": "Ce membre n'existe pas ou a choisi de ne pas montrer son profil.",
+    "hidden": "Vous seul voyez cette page : votre profil est masqué aux autres membres.",
+    "change": "Changer ce réglage",
+    "memberSince": "Membre depuis le {{date}}",
+    "instructorSince": "Formateur · membre depuis le {{date}}",
+    "edit": "Modifier mon profil",
+    "about": "À propos",
+    "noBio": "Vous n'avez pas encore de biographie. Ajoutez-en une dans votre profil.",
+    "courses": "Cours"
   }
 }

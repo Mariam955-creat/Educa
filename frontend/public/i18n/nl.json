@@ -526,7 +526,9 @@
       "settings": "Account",
       "security": "Accountbeveiliging",
       "close": "Account sluiten",
-      "photo": "Foto"
+      "photo": "Foto",
+      "publicProfile": "Openbaar profiel bekijken",
+      "privacy": "Privacy"
     },
     "overview": {
       "subscriptionActive": "Geabonneerd",
@@ -951,6 +953,32 @@
       "tooLarge": "Deze foto is groter dan 5 MB. Kies een kleinere.",
       "saved": "Foto bijgewerkt.",
       "removed": "Foto verwijderd."
+    },
+    "saved": "Voorkeur opgeslagen.",
+    "privacy": {
+      "profile": "Openbaar profiel",
+      "show": "Mijn profiel tonen aan ingelogde leden",
+      "showHint": "Je naam, foto, titel en biografie. Anders zie alleen jij deze pagina.",
+      "instructor": "Het profiel van een docent is altijd zichtbaar: cursisten moeten weten wie de cursus geeft.",
+      "preview": "Mijn openbaar profiel bekijken",
+      "data": "Je gegevens",
+      "dataPrivate": "Je e-mail, telefoon en land worden nooit aan andere leden getoond.",
+      "dataPublic": "Als je een cursus beoordeelt, staat je naam erbij.",
+      "dataPayment": "Je betalingen verlopen via Stripe of Orange Money. Omnia bewaart de lijst van je aankopen, nooit je kaartnummer.",
+      "dataChat": "Je gesprekken met de assistent worden bewaard zodat je ze kunt terugzien. Je kunt ze wissen op de cursuspagina.",
+      "dataClose": "Als je je account sluit, blijven je gegevens bewaard tot de administratie ze definitief verwijdert."
     }
+  },
+  "publicProfile": {
+    "notFound": "Profiel niet gevonden",
+    "notFoundText": "Dit lid bestaat niet of wil het profiel niet tonen.",
+    "hidden": "Alleen jij ziet deze pagina: je profiel is verborgen voor andere leden.",
+    "change": "Deze instelling wijzigen",
+    "memberSince": "Lid sinds {{date}}",
+    "instructorSince": "Docent · lid sinds {{date}}",
+    "edit": "Mijn profiel bewerken",
+    "about": "Over",
+    "noBio": "Je hebt nog geen biografie. Voeg er een toe in je profiel.",
+    "courses": "Cursussen"
   }
 }

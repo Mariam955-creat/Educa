@@ -19,6 +19,7 @@ public record CourseDetailDto(
         String description,
         String language,
         boolean published,
+        Long instructorId,
         String instructorName,
         int controlWeight,
         int examWeight,

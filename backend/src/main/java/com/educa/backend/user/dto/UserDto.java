@@ -14,5 +14,6 @@ public record UserDto(
         String country,
         String phone,
         /** URL de la photo de profil, {@code null} si aucune. */
-        String photoUrl) {
+        String photoUrl,
+        boolean profilePublic) {
 }

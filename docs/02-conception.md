@@ -1036,9 +1036,8 @@ de `educa.public-base-url` (origine du frontend, redirections navigateur) : en d
 
 ### 11.6 Écart de conception assumé
 
-Les cours de démo (`DevDataInitializer`) sont **tous payants** (« Introduction à Python » 29,99 €,
-« Les bases de Git » 19,99 € ; depuis le 2026-09-29 aussi SQL 34,99 €, algorithmique 24,99 €,
-cybersécurité 14,99 €, Java 39,99 €) — aucun cours n'est gratuit sans décision explicite du formateur (le
+Les cours de démo (`DevDataInitializer`, textes dans `resources/demo/courses.json` depuis le 2026-12-14) sont
+**tous payants** (de 19,99 € à 39,99 €, hors promotions) — aucun cours n'est gratuit sans décision explicite du formateur (le
 formulaire de `course-editor` n'a plus de prix par défaut : le formateur doit le saisir, `0` restant
 possible). Pour que le parcours pré-joué du compte `diplome@educa.dev` (inscription → progression →
 certificat) fonctionne sans prestataire réel, le seed lui enregistre un achat `SUCCEEDED` avec facture

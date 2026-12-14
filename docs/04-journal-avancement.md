@@ -1536,3 +1536,15 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Limites** : recherche sur le titre et le sous-titre d'origine, accents pris en compte.
 
 **Annulé dans la même journée** : réordonnancement des chapitres et reprise du cours (`c21feb0`, `03373c5`, annulés par `2e1379d`).
+
+## [2026-12-14] Nouveau catalogue de démo avec photos
+
+**Fait**
+- Les 16 cours de la base `educa` sont supprimés et remplacés par 12 cours originaux : Python, développement web, IA générative, design UI/UX, SQL et analyse de données, marketing digital, photographie, gestion de projet agile, anglais professionnel, Excel, cybersécurité, Git et GitHub. Chacun a une photo, 3 chapitres, 6 leçons, 3 contrôles, un examen final et des avis.
+- `DemoCatalog` lit `resources/demo/courses.json` ; `DevDataInitializer` passe de 1128 à moins de 400 lignes. Photos Unsplash en 1280 × 720 dans `resources/demo/covers`, crédits dans `CREDITS.md`.
+- Nouvelle formatrice de démo `hannah@educa.dev` (anglais) : `emma@educa.dev` est dans la corbeille de la base locale et n'est plus seedée.
+- Réponses des quiz mélangées (ordre stable) : la bonne réponse n'est plus toujours la première.
+
+**Effet de la suppression** : achats à l'unité, factures, certificats, inscriptions et avis liés aux anciens cours supprimés aussi, dont le cours « Les fondamentaux de JavaScript » créé par un compte hors démo. Comptes et abonnements conservés. Sauvegarde faite avant (`pg_dump`, hors dépôt).
+
+**Vérifié** : opération répétée sur une copie de la base avant la vraie ; `./mvnw test` → 138/138 ; 12 couvertures servies par l'API ; captures de l'accueil, du catalogue (1280 et 390 px) et de la page Python.

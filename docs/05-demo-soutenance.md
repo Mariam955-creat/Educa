@@ -14,7 +14,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 | 0.2 | `.env` présent à la racine avec `POSTGRES_PASSWORD` renseigné | `cat .env` |
 | 0.3 | Backend lancé : `cd backend && ./mvnw spring-boot:run` | log « Started BackendApplication », Flyway `V1`→`V11`, API sur `:8081` |
 | 0.4 | Frontend lancé : `cd frontend && npm start` | `http://localhost:4200` s'ouvre |
-| 0.5 | (Optionnel) Base propre : rejouer le seed en repartant d'une base vide (`flyway:clean` dev puis redémarrage backend) | 4 comptes + cours « Introduction à Python » et « Les bases de Git » recréés |
+| 0.5 | (Optionnel) Base propre : rejouer le seed en repartant d'une base vide (`flyway:clean` dev puis redémarrage backend) | comptes + 12 cours de démo avec photos recréés |
 | 0.6 | Onglets navigateur prêts : 1 fenêtre normale (formateur) + 1 fenêtre privée (apprenant) pour éviter les collisions de session | — |
 | 0.7 | *(Alternative)* Lancer toute la stack en un seul bloc via Docker au lieu de 0.3+0.4, **sans toucher au `.env` local** : `WEB_PORT=8090 BACKEND_PROFILE=dev docker compose --env-file .env.docker.example up -d --build` | Appli sur `http://localhost:8090` (frontend + reverse-proxy `/api`) ; `docker compose logs -f backend` → « Started BackendApplication » ; **build + démarrage vérifiés le 2026-09-14** |
 
@@ -30,9 +30,9 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 | Administrateur | `admin@educa.dev` | espace admin |
 | Formateur | `formateur@educa.dev` | crée/publie les cours, consulte les résultats |
 | Apprenant | compte **neuf** créé via « Inscription » (les comptes seedés sur une base existante peuvent déjà être inscrits) | déroule le parcours en direct (achat → inscription → certificat) |
-| Apprenant certifié | `diplome@educa.dev` | « Sara Diplômée » a déjà terminé « Les bases de Git » — certificat prêt sans rien dérouler |
+| Apprenant certifié | `diplome@educa.dev` | « Sara Diplômée » a déjà terminé « Git et GitHub : travailler en équipe sur du code » — certificat prêt sans rien dérouler |
 
-**Cours seedés** (formateur de démo, publiés) : « Introduction à Python » (29,99 €) et « Les bases de Git » (19,99 €), tous deux **payants** — chacun 2 chapitres, 4 contenus, 1 contrôle, 1 examen final. Quatre autres cours payants complètent le catalogue — « SQL et bases de données relationnelles » (34,99 €), « Algorithmique : les fondamentaux » (24,99 €), « Cybersécurité : les bons réflexes » (14,99 €) et « Java : programmation orientée objet » (39,99 €) — chacun 3 chapitres, 6 contenus, un contrôle par chapitre et un examen final.
+**Cours seedés** : Douze cours publiés et payants sont seedés, chacun avec une photo de couverture, 3 chapitres, 6 leçons, un contrôle par chapitre, un examen final et des avis : Python : apprendre à programmer par la pratique (39,99 €, en promotion à 13,99 €) ; Développement web : HTML, CSS et JavaScript (39,99 €, en promotion à 14,99 €) ; Intelligence artificielle : comprendre et utiliser l'IA générative (34,99 €, en promotion à 15,99 €) ; Design UI/UX : concevoir une interface de A à Z (39,99 €, en promotion à 16,99 €) ; SQL et analyse de données : de la requête au tableau de bord (34,99 €, en promotion à 17,99 €) ; Marketing digital : trouver ses premiers clients (34,99 €, en promotion à 14,99 €) ; Photographie : maîtriser son appareil et la lumière (24,99 €) ; Gestion de projet agile : Scrum et Kanban (39,99 €, en promotion à 19,99 €) ; Anglais professionnel : réunions, e-mails et présentations (29,99 €) ; Excel : tableaux, formules et graphiques pour le travail (29,99 €, en promotion à 12,99 €) ; Cybersécurité : protéger ses comptes et ses données (19,99 €) ; Git et GitHub : travailler en équipe sur du code (24,99 €). Textes : `backend/src/main/resources/demo/courses.json` ; photos Unsplash : `demo/covers/` (crédits dans `CREDITS.md`).
 
 **Paiement en démo** : les cours étant payants, lancer avant la démo (clé `sk_test_…` et `STRIPE_ENABLED=true` dans `.env`) : `stripe listen --api-key <sk_test_…> --events checkout.session.completed --forward-to localhost:8081/api/v1/payments/webhooks/stripe` — le secret `whsec_…` affiché doit être celui de `STRIPE_WEBHOOK_SECRET`. Sans ce relais, le paiement aboutit côté Stripe mais le cours n'est jamais débloqué. (`--events` est obligatoire depuis Stripe CLI 1.51.) Si un paiement est resté « en attente » faute de relais : `stripe events resend <evt_…>` renvoie sa confirmation — la page du cours propose alors « S'inscrire » au lieu de faire repayer.
 
@@ -59,7 +59,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 | 2.6 | Formateur | Ajouter l'**examen final** du cours : 2 questions, `max_attempts` = 3 | 1 seul examen final par cours (contrainte base) |
 | 2.7 | Formateur | **Publier** le cours | Tant que non publié : invisible au catalogue, inscription impossible |
 
-> Repli si le temps manque : utiliser directement le cours seedé « Introduction à Python » (déjà chapitres + contrôle + examen).
+> Repli si le temps manque : utiliser directement le cours seedé « Python : apprendre à programmer par la pratique » (déjà chapitres + contrôle + examen).
 
 ---
 
@@ -68,7 +68,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 | # | Acteur | Action | À souligner |
 |---|---|---|---|
 | 3.1 | Apprenant (fenêtre privée) | Créer un compte **neuf** (« Inscription ») → **Catalogue** | Seuls les cours publiés apparaissent ; recherche avec debounce |
-| 3.2 | Apprenant | Ouvrir « Introduction à Python » → contenus **masqués** | Détail public mais corps des contenus caché tant que non inscrit |
+| 3.2 | Apprenant | Ouvrir « Python : apprendre à programmer par la pratique » → contenus **masqués** | Détail public mais corps des contenus caché tant que non inscrit |
 | 3.3 | Apprenant | **Acheter** le cours (bouton Stripe, carte de test `4242 4242 4242 4242`, `12/34`, CVC `123`) → retour sur la page, inscription automatique → les contenus apparaissent | Inscription refusée (`402`) tant que le paiement n'est pas confirmé par le webhook Stripe signé ; facture PDF dans « Mes achats » ; unicité de l'inscription (une 2ᵉ tentative → 409) |
 | 3.4 | Apprenant | Lire les contenus, cliquer « Marquer comme terminé » sur chacun | Barre de progression = contenus vus / total |
 | 3.5 | Apprenant | Passer le **contrôle** du chapitre 1 | Correction automatique ; question juste = ensemble des options cochées == bonnes réponses ; score = points obtenus / total |
@@ -78,7 +78,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 
 ## 4. Certification (2 min)
 
-> **Raccourci si le temps manque** : se connecter en `diplome@educa.dev` (« Sara Diplômée ») → « Mes certificats » : le certificat de « Les bases de Git » est déjà là. Passer directement à 4.4 (télécharger le PDF) et 4.5 (vérification publique).
+> **Raccourci si le temps manque** : se connecter en `diplome@educa.dev` (« Sara Diplômée ») → « Mes certificats » : le certificat de « Git et GitHub : travailler en équipe sur du code » est déjà là. Passer directement à 4.4 (télécharger le PDF) et 4.5 (vérification publique).
 
 | # | Acteur | Action | À souligner |
 |---|---|---|---|

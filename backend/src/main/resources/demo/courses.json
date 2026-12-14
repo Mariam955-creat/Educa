@@ -1,0 +1,314 @@
+[
+  {
+    "slug": "git-et-github-travailler-en-equipe",
+    "title": "Git et GitHub : travailler en équipe sur du code",
+    "subtitle": "Gardez l'historique de votre projet et collaborez sans écraser le travail des autres",
+    "description": "Vous avez déjà des dossiers nommés « projet_final_v3_vrai » ? Ce cours vous apprend à suivre chaque modification avec Git, à travailler à plusieurs grâce aux branches et à proposer vos changements sur GitHub avec une pull request.",
+    "owner": "karim", "category": "DEVELOPMENT", "level": "BEGINNER", "hours": "4", "price": "24.99", "promo": null,
+    "objectives": ["Enregistrer l'historique d'un projet avec des commits clairs", "Créer, fusionner et supprimer des branches", "Publier un projet sur GitHub et ouvrir une pull request", "Résoudre un conflit et annuler une erreur"],
+    "prerequisites": ["Savoir ouvrir un terminal et se déplacer dans un dossier"],
+    "audience": "Étudiants, développeurs débutants et toute personne qui écrit du code à plusieurs.",
+    "chapters": [
+      {"title": "Enregistrer son travail", "lessons": [
+        ["Le dépôt, l'index et le commit", "Git suit votre projet dans un dépôt, créé avec « git init ». Une modification passe par trois étapes : elle existe d'abord dans votre dossier, puis vous la placez dans l'index avec « git add », et enfin vous l'enregistrez avec « git commit -m \"message\" ».\n\nUn commit est un instantané du projet : vous pourrez toujours y revenir. Exercice : créez un dossier, ajoutez un fichier texte et faites votre premier commit."],
+        ["Écrire de bons messages de commit", "Un bon message dit ce que le commit change, en une ligne courte : « Corrige le calcul de la TVA » plutôt que « modifs ». Faites un commit par idée : il sera plus simple à relire et à annuler.\n\n« git log --oneline » affiche l'historique en une ligne par commit, et « git status » montre ce qui n'est pas encore enregistré."]],
+       "quiz": [{"q": "Que fait « git add » ?", "ok": ["Place une modification dans l'index"], "ko": ["Envoie le code sur GitHub", "Crée une branche"]}, {"q": "Un commit est un instantané du projet auquel on peut revenir.", "tf": true}]},
+      {"title": "Travailler avec des branches", "lessons": [
+        ["Créer et fusionner une branche", "Une branche est une ligne de travail séparée. « git switch -c connexion » crée la branche « connexion » et vous y place. Vos commits n'affectent pas la branche « main ».\n\nQuand la fonction est prête, revenez sur « main » avec « git switch main », puis fusionnez avec « git merge connexion »."],
+        ["Résoudre un conflit", "Un conflit apparaît quand deux branches modifient les mêmes lignes. Git marque la zone avec « <<<<<<< », « ======= » et « >>>>>>> ».\n\nGardez la bonne version (ou combinez les deux), supprimez les marques, puis terminez avec « git add » et « git commit ». Un conflit n'est pas une erreur : c'est une question que Git vous pose."]],
+       "quiz": [{"q": "Quelle commande crée une branche et s'y place ?", "ok": ["git switch -c ma-branche"], "ko": ["git merge ma-branche", "git log ma-branche"]}, {"q": "Un conflit signifie que le projet est perdu.", "tf": false}]},
+      {"title": "Collaborer sur GitHub", "lessons": [
+        ["Envoyer et récupérer du code", "GitHub héberge une copie distante du dépôt. « git clone » la télécharge, « git push » envoie vos commits et « git pull » récupère ceux des autres.\n\nBonne habitude : faites un « git pull » avant de commencer à travailler."],
+        ["La pull request", "Une pull request propose vos changements à l'équipe. Les autres relisent, commentent et approuvent avant la fusion.\n\nDécrivez ce que vous avez changé, pourquoi, et comment le tester. Une petite pull request est relue plus vite et mieux qu'une grande."]],
+       "quiz": [{"q": "Quelle commande récupère les commits des autres ?", "ok": ["git pull"], "ko": ["git push", "git init"]}, {"q": "Une pull request permet de faire relire son code avant la fusion.", "tf": true}]}
+    ],
+    "exam": [{"q": "Quel est le bon ordre pour enregistrer une modification ?", "ok": ["modifier, git add, git commit"], "ko": ["git commit, modifier, git add", "git push, git add, modifier"]}, {"q": "Parmi ces commandes, lesquelles communiquent avec le dépôt distant ?", "ok": ["git push", "git pull"], "ko": ["git add", "git commit"]}, {"q": "Les branches permettent de développer une fonction sans toucher à main.", "tf": true}, {"q": "Que faut-il faire après avoir corrigé un conflit ?", "ok": ["git add puis git commit"], "ko": ["Supprimer le dépôt", "Recréer la branche main"]}],
+    "reviews": [{"by": "mehdi", "stars": 5, "text": "Enfin compris les branches ! Les exemples collent à ce qu'on vit en projet."}, {"by": "julie", "stars": 4, "text": "Court et efficace, idéal avant un premier projet de groupe."}]
+  },
+  {
+    "slug": "cybersecurite-proteger-ses-comptes-et-ses-donnees",
+    "title": "Cybersécurité : protéger ses comptes et ses données",
+    "subtitle": "Les bons réflexes contre le piratage, expliqués sans jargon",
+    "description": "La plupart des piratages commencent par un mot de passe trop simple ou un e-mail trop convaincant. En trois chapitres, vous sécurisez vos comptes, vous apprenez à repérer les pièges et vous savez quoi faire si le pire arrive.",
+    "owner": "karim", "category": "NETWORK_SECURITY", "level": "BEGINNER", "hours": "3", "price": "19.99", "promo": null,
+    "objectives": ["Créer des mots de passe solides et les gérer facilement", "Activer la double authentification", "Reconnaître un message d'hameçonnage", "Réagir vite après un piratage"],
+    "prerequisites": ["Aucun : le cours s'adresse à tous"],
+    "audience": "Particuliers, salariés et indépendants qui veulent se protéger au quotidien.",
+    "chapters": [
+      {"title": "Des comptes bien protégés", "lessons": [
+        ["Un mot de passe long et unique", "La longueur compte plus que les symboles : une phrase de quatre ou cinq mots au hasard résiste bien mieux que « P@ssw0rd ».\n\nUtilisez un mot de passe différent par site. Si l'un d'eux est piraté, les autres restent protégés. Un gestionnaire de mots de passe les retient pour vous."],
+        ["La double authentification", "Avec la double authentification, votre mot de passe ne suffit plus : il faut aussi un code ou une validation sur votre téléphone.\n\nActivez-la d'abord sur votre messagerie, car elle permet de réinitialiser tous vos autres comptes. Une application d'authentification est plus sûre qu'un SMS."]],
+       "quiz": [{"q": "Quel mot de passe est le plus solide ?", "ok": ["Une suite de cinq mots choisis au hasard"], "ko": ["Azerty123!", "Le prénom d'un proche et sa date de naissance"]}, {"q": "Il vaut mieux utiliser le même mot de passe partout pour ne pas l'oublier.", "tf": false}]},
+      {"title": "Repérer les pièges", "lessons": [
+        ["Reconnaître un hameçonnage", "Un message d'hameçonnage imite une banque, un livreur ou un collègue pour vous faire cliquer. Trois signes doivent vous alerter : l'urgence (« votre compte sera fermé »), une adresse d'expéditeur étrange et une demande d'informations personnelles.\n\nEn cas de doute, ne cliquez pas : ouvrez vous-même le site officiel."],
+        ["Télécharger et se connecter sans risque", "Téléchargez vos logiciels sur le site de l'éditeur ou dans la boutique officielle. Faites les mises à jour : elles corrigent des failles déjà connues des pirates.\n\nLe cadenas du navigateur indique que la connexion est chiffrée, pas que le site est honnête."]],
+       "quiz": [{"q": "Votre banque vous demande votre code par e-mail. Que faites-vous ?", "ok": ["Je ne réponds pas et je contacte la banque moi-même"], "ko": ["Je réponds vite pour éviter la fermeture", "Je clique pour vérifier le lien"]}, {"q": "Le cadenas du navigateur garantit que le site est honnête.", "tf": false}]},
+      {"title": "Sauvegarder et réagir", "lessons": [
+        ["La règle de sauvegarde 3-2-1", "Gardez trois copies de vos données importantes, sur deux supports différents, dont une copie ailleurs que chez vous (dans le cloud, par exemple).\n\nTestez de temps en temps la restauration : une sauvegarde qu'on ne sait pas relire ne sert à rien."],
+        ["Que faire après un piratage", "Changez tout de suite le mot de passe du compte touché depuis un appareil sain, puis déconnectez les autres sessions. Prévenez vos contacts et, pour un moyen de paiement, votre banque.\n\nConservez les preuves (captures, messages) et portez plainte si vous avez subi une perte."]],
+       "quiz": [{"q": "Dans la règle 3-2-1, que signifie le 1 ?", "ok": ["Une copie conservée ailleurs"], "ko": ["Une seule sauvegarde par an", "Un seul fichier"]}, {"q": "Après un piratage, il faut d'abord changer le mot de passe du compte touché.", "tf": true}]}
+    ],
+    "exam": [{"q": "Quel compte faut-il protéger en premier ?", "ok": ["La messagerie, qui permet de réinitialiser les autres"], "ko": ["Un compte de jeu inutilisé", "Aucun en particulier"]}, {"q": "Quels signes font penser à un hameçonnage ?", "ok": ["Un ton très urgent", "Une adresse d'expéditeur étrange"], "ko": ["Un message sans lien ni pièce jointe d'un ami", "Une facture attendue, vue sur le site officiel"]}, {"q": "Les mises à jour corrigent des failles de sécurité.", "tf": true}, {"q": "À quoi sert un gestionnaire de mots de passe ?", "ok": ["À retenir un mot de passe différent par site"], "ko": ["À accélérer la connexion Internet", "À supprimer les virus"]}],
+    "reviews": [{"by": "sophie", "stars": 5, "text": "Accessible même sans connaissances techniques. J'ai changé tous mes mots de passe dans la foulée !"}, {"by": "lucas", "stars": 4, "text": null}, {"by": "fatou", "stars": 5, "text": "Je l'ai fait suivre à mes parents, c'est très clair."}]
+  },
+  {
+    "slug": "excel-tableaux-formules-et-graphiques",
+    "title": "Excel : tableaux, formules et graphiques pour le travail",
+    "subtitle": "Gagnez du temps chaque semaine sur vos tableaux, même en partant de zéro",
+    "description": "Un cours pratique pour passer du tableau bricolé au classeur clair et automatique. Vous suivez un exemple du début à la fin : le suivi des ventes d'une petite entreprise, de la saisie au graphique présenté en réunion.",
+    "owner": "ousmane", "category": "OFFICE", "level": "BEGINNER", "hours": "6", "price": "29.99", "promo": "12.99",
+    "objectives": ["Construire un tableau propre, facile à trier et à filtrer", "Calculer avec SOMME, MOYENNE, SI et RECHERCHEX", "Résumer des centaines de lignes avec un tableau croisé dynamique", "Choisir le bon graphique pour présenter un résultat"],
+    "prerequisites": ["Avoir Excel ou un tableur gratuit (LibreOffice, Google Sheets)"],
+    "audience": "Salariés, étudiants et indépendants qui utilisent des tableaux au quotidien.",
+    "chapters": [
+      {"title": "Un tableau bien construit", "lessons": [
+        ["Une ligne, une information", "Un bon tableau suit une règle simple : une ligne par élément (une vente) et une colonne par information (date, client, montant). Évitez les cellules fusionnées et les lignes vides : elles bloquent le tri.\n\nTransformez ensuite la plage avec Ctrl + T (« Mettre sous forme de tableau ») : les filtres et la mise en forme suivent vos ajouts."],
+        ["Trier, filtrer, figer", "Le filtre affiche seulement les lignes utiles, par exemple les ventes de mars. Le tri range par date ou par montant.\n\nFigez la ligne des titres avec Affichage > Figer les volets : elle reste visible quand vous descendez."]],
+       "quiz": [{"q": "Dans un tableau de ventes, que représente une ligne ?", "ok": ["Une vente"], "ko": ["Un mois entier", "Un type de graphique"]}, {"q": "Les cellules fusionnées facilitent le tri.", "tf": false}]},
+      {"title": "Les formules qui font gagner du temps", "lessons": [
+        ["SOMME, MOYENNE et SI", "Une formule commence toujours par le signe =. « =SOMME(C2:C50) » additionne, « =MOYENNE(C2:C50) » calcule la moyenne.\n\n« =SI(C2>=1000;\"Objectif atteint\";\"À relancer\") » affiche un texte selon une condition. Écrivez la formule une fois, puis recopiez-la vers le bas."],
+        ["Références et RECHERCHEX", "Quand vous recopiez une formule, les références bougent. Le signe $ les bloque : « $B$1 » désigne toujours la même cellule, pratique pour un taux de TVA.\n\n« =RECHERCHEX(A2;Clients[Code];Clients[Nom]) » retrouve le nom d'un client à partir de son code. Dans une version plus ancienne, utilisez RECHERCHEV."]],
+       "quiz": [{"q": "À quoi sert le signe $ dans $B$1 ?", "ok": ["À garder la même cellule quand on recopie la formule"], "ko": ["À afficher un montant en dollars", "À masquer la cellule"]}, {"q": "Une formule commence toujours par le signe =.", "tf": true}]},
+      {"title": "Résumer et présenter", "lessons": [
+        ["Le tableau croisé dynamique", "Il résume un grand tableau en quelques clics. Cliquez dans vos données, puis Insertion > Tableau croisé dynamique. Placez le vendeur en lignes, le mois en colonnes et le montant en valeurs.\n\nSi les données changent, faites un clic droit puis Actualiser."],
+        ["Choisir le bon graphique", "Une courbe montre une évolution dans le temps, un histogramme compare des catégories, un secteur montre une répartition de quelques parts seulement.\n\nDonnez un titre qui énonce le résultat : « Les ventes ont augmenté de 12 % en mars » dit plus que « Ventes »."]],
+       "quiz": [{"q": "Quel graphique montre le mieux une évolution sur douze mois ?", "ok": ["Une courbe"], "ko": ["Un secteur", "Un tableau vide"]}, {"q": "Un tableau croisé dynamique doit être actualisé si les données changent.", "tf": true}]}
+    ],
+    "exam": [{"q": "Quelle formule additionne les cellules A1 à A10 ?", "ok": ["=SOMME(A1:A10)"], "ko": ["=MOYENNE(A1:A10)", "SOMME A1 A10"]}, {"q": "Que fait RECHERCHEX ?", "ok": ["Elle retrouve une valeur liée à un code"], "ko": ["Elle corrige l'orthographe", "Elle crée un graphique"]}, {"q": "Quelles pratiques rendent un tableau facile à trier ?", "ok": ["Une information par colonne", "Aucune ligne vide"], "ko": ["Des cellules fusionnées", "Des titres au milieu des données"]}, {"q": "Un histogramme sert à comparer des catégories.", "tf": true}],
+    "reviews": [{"by": "julie", "stars": 5, "text": "L'exemple des ventes suivi du début à la fin change tout. J'ai refait mes tableaux au bureau dès le lendemain."}, {"by": "sophie", "stars": 4, "text": "Très clair sur les références avec $, mon gros point faible."}]
+  },
+  {
+    "slug": "anglais-professionnel-reunions-e-mails-presentations",
+    "title": "Anglais professionnel : réunions, e-mails et présentations",
+    "subtitle": "Les expressions qui servent vraiment au travail, à réutiliser tout de suite",
+    "description": "Vous comprenez l'anglais mais vous hésitez à l'utiliser au travail ? Ce cours vous donne des phrases prêtes à l'emploi pour écrire un e-mail, prendre la parole en réunion et présenter un projet avec assurance.",
+    "owner": "hannah", "category": "LANGUAGES", "level": "INTERMEDIATE", "hours": "6", "price": "29.99", "promo": null,
+    "objectives": ["Écrire un e-mail clair et poli", "Donner son avis et faire répéter en réunion", "Structurer une présentation de cinq minutes", "Éviter les faux amis les plus courants"],
+    "prerequisites": ["Un niveau d'anglais scolaire (A2)"],
+    "audience": "Professionnels et étudiants qui travaillent avec des interlocuteurs anglophones.",
+    "chapters": [
+      {"title": "Des e-mails clairs", "lessons": [
+        ["Ouvrir et conclure", "Pour quelqu'un que vous connaissez peu : « Dear Ms Smith, » et « Kind regards, ». Pour un collègue : « Hi John, » et « Best, ».\n\nAnnoncez le sujet dès la première phrase : « I'm writing to confirm our meeting on Monday. » Votre lecteur sait tout de suite de quoi il s'agit."],
+        ["Demander poliment", "« I want the report » paraît sec. Préférez « Could you send me the report by Friday? » ou « Would it be possible to move the meeting? ».\n\nPour relancer sans agacer : « Just a quick reminder about… ». Pour joindre un fichier : « Please find attached the report. »"]],
+       "quiz": [{"q": "Quelle formule convient pour conclure un e-mail à un client ?", "ok": ["Kind regards,"], "ko": ["See ya,", "Dear Ms Smith,"]}, {"q": "« Could you send me the report? » est plus poli que « I want the report ».", "tf": true}]},
+      {"title": "Prendre la parole en réunion", "lessons": [
+        ["Donner son avis", "Pour proposer : « I suggest we start with the budget. » Pour être d'accord : « I agree with Anna on this point. » Pour nuancer : « I see your point, but I think we need more time. »\n\nCes trois tournures suffisent pour participer à la plupart des réunions."],
+        ["Faire répéter et reformuler", "Ne pas comprendre est normal. Dites « Sorry, could you say that again, please? » ou « Could you speak a little more slowly? ».\n\nVérifiez ensuite : « So, if I understand correctly, the deadline is Friday. » Reformuler évite bien des malentendus."]],
+       "quiz": [{"q": "Comment faire répéter poliment ?", "ok": ["Could you say that again, please?"], "ko": ["What?", "Repeat now."]}, {"q": "« I see your point, but… » sert à nuancer un désaccord.", "tf": true}]},
+      {"title": "Présenter un projet", "lessons": [
+        ["Une structure simple", "Annoncez votre plan : « First, I'll talk about the problem. Then, our solution. Finally, the next steps. »\n\nMarquez les passages : « Let's move on to… ». Et concluez : « To sum up… ». Votre public suit même si votre accent n'est pas parfait."],
+        ["Les faux amis à éviter", "« Actually » veut dire « en fait », pas « actuellement » (currently). « Eventually » veut dire « finalement », pas « éventuellement » (possibly). « To assist » signifie « aider » : pour « assister à une réunion », dites « to attend a meeting ».\n\nNotez ceux qui vous piègent et relisez la liste avant de présenter."]],
+       "quiz": [{"q": "Que signifie « actually » ?", "ok": ["En fait"], "ko": ["Actuellement", "Activement"]}, {"q": "Pour dire « assister à une réunion », on dit « to attend a meeting ».", "tf": true}]}
+    ],
+    "exam": [{"q": "Comment demander un délai poliment ?", "ok": ["Would it be possible to move the deadline?"], "ko": ["Change the deadline.", "I want more time now."]}, {"q": "Quelle phrase annonce une conclusion ?", "ok": ["To sum up…"], "ko": ["Let's move on to…", "First, I'll talk about…"]}, {"q": "« Eventually » signifie « éventuellement ».", "tf": false}, {"q": "Quelles formules conviennent pour ouvrir un e-mail ?", "ok": ["Dear Ms Smith,", "Hi John,"], "ko": ["Kind regards,", "Best,"]}],
+    "reviews": [{"by": "fatou", "stars": 5, "text": "J'ai utilisé les phrases de réunion dès la semaine suivante. Très concret."}, {"by": "mehdi", "stars": 4, "text": "La partie sur les faux amis m'a évité quelques gaffes !"}]
+  },
+  {
+    "slug": "gestion-de-projet-agile-scrum-et-kanban",
+    "title": "Gestion de projet agile : Scrum et Kanban",
+    "subtitle": "Livrez par petites étapes et gardez une équipe alignée",
+    "description": "Pourquoi tant de projets dépassent-ils les délais ? Parce qu'on découvre les problèmes trop tard. Ce cours vous montre comment découper le travail, organiser des sprints et utiliser un tableau Kanban pour avancer avec visibilité.",
+    "owner": "ousmane", "category": "BUSINESS", "level": "INTERMEDIATE", "hours": "7", "price": "39.99", "promo": "19.99",
+    "objectives": ["Expliquer les principes agiles et quand les appliquer", "Organiser un sprint Scrum complet", "Écrire des user stories utiles à l'équipe", "Limiter le travail en cours avec Kanban"],
+    "prerequisites": ["Avoir déjà participé à un projet, même petit"],
+    "audience": "Chefs de projet, développeurs, entrepreneurs et étudiants qui travaillent en équipe.",
+    "chapters": [
+      {"title": "Penser agile", "lessons": [
+        ["Livrer tôt pour apprendre tôt", "Dans une approche classique, on planifie tout puis on livre à la fin. En agile, on livre une petite partie utile toutes les une à quatre semaines, on recueille des retours et on ajuste.\n\nL'agilité convient quand le besoin évolue. Pour un projet très stable et réglementé, un plan classique peut rester préférable."],
+        ["Écrire une user story", "Une user story décrit un besoin du point de vue de l'utilisateur : « En tant qu'apprenant, je veux télécharger ma facture afin de me faire rembourser. »\n\nAjoutez des critères d'acceptation vérifiables : « Le PDF contient la date, le montant et le numéro de facture. »"]],
+       "quiz": [{"q": "Que contient une user story ?", "ok": ["Un utilisateur, un besoin et un but"], "ko": ["Le code de la fonction", "Le salaire de l'équipe"]}, {"q": "En agile, on livre seulement à la toute fin du projet.", "tf": false}]},
+      {"title": "Organiser un sprint Scrum", "lessons": [
+        ["Les trois responsabilités", "Le Product Owner décide des priorités. Le Scrum Master aide l'équipe à bien appliquer Scrum et à lever les obstacles. Les développeurs réalisent le travail et s'organisent entre eux.\n\nUne seule personne décide des priorités : c'est ce qui évite les demandes contradictoires."],
+        ["Les rendez-vous du sprint", "La planification choisit l'objectif du sprint. La mêlée quotidienne, quinze minutes au plus, permet à l'équipe d'ajuster sa journée. La revue présente le résultat et recueille des retours.\n\nEnfin, la rétrospective répond à une question : qu'améliore-t-on au prochain sprint ?"]],
+       "quiz": [{"q": "Qui décide des priorités en Scrum ?", "ok": ["Le Product Owner"], "ko": ["Le Scrum Master", "Le client le plus bruyant"]}, {"q": "La mêlée quotidienne dure quinze minutes au maximum.", "tf": true}]},
+      {"title": "Fluidifier avec Kanban", "lessons": [
+        ["Visualiser le travail", "Un tableau Kanban affiche chaque tâche sur une carte qui avance de gauche à droite : « À faire », « En cours », « À vérifier », « Terminé ».\n\nToute l'équipe voit immédiatement où le travail s'accumule."],
+        ["Limiter le travail en cours", "Dix tâches commencées valent moins que deux tâches terminées. Fixez une limite par colonne, par exemple trois cartes « En cours ».\n\nQuand la limite est atteinte, on aide à terminer avant de commencer autre chose. Le délai moyen diminue, sans travailler davantage."]],
+       "quiz": [{"q": "Pourquoi limiter le travail en cours ?", "ok": ["Pour terminer les tâches plus vite"], "ko": ["Pour réduire la taille de l'équipe", "Pour supprimer les réunions"]}, {"q": "Un tableau Kanban montre où le travail s'accumule.", "tf": true}]}
+    ],
+    "exam": [{"q": "Quel rendez-vous sert à améliorer la façon de travailler ?", "ok": ["La rétrospective"], "ko": ["La planification", "La revue"]}, {"q": "Que faire quand la limite « En cours » est atteinte ?", "ok": ["Aider à terminer une tâche commencée"], "ko": ["Commencer une nouvelle tâche", "Supprimer la colonne"]}, {"q": "Quels éléments appartiennent à Scrum ?", "ok": ["Le sprint", "Le Product Owner"], "ko": ["Le cahier des charges figé", "Une livraison unique en fin d'année"]}, {"q": "Un critère d'acceptation doit être vérifiable.", "tf": true}],
+    "reviews": [{"by": "lucas", "stars": 5, "text": "Nous avons mis en place la limite de travail en cours : effet visible en deux semaines."}, {"by": "julie", "stars": 5, "text": null}, {"by": "mehdi", "stars": 4, "text": "Bonne synthèse. Un modèle de tableau à télécharger serait un plus."}]
+  },
+  {
+    "slug": "photographie-maitriser-son-appareil-et-la-lumiere",
+    "title": "Photographie : maîtriser son appareil et la lumière",
+    "subtitle": "Quittez le mode automatique et réussissez enfin vos photos",
+    "description": "Ouverture, vitesse, ISO : trois réglages qui font peur, jusqu'au jour où l'on comprend ce qu'ils font. Ce cours les explique avec des situations concrètes, puis vous apprend à composer une image et à utiliser la lumière naturelle.",
+    "owner": "claire", "category": "DESIGN", "level": "BEGINNER", "hours": "5", "price": "24.99", "promo": null,
+    "objectives": ["Régler l'ouverture, la vitesse et les ISO", "Composer une image équilibrée", "Utiliser la lumière naturelle à toute heure", "Réussir un portrait et une scène en mouvement"],
+    "prerequisites": ["Un appareil photo ou un téléphone avec un mode manuel"],
+    "audience": "Débutants, voyageurs et créateurs de contenu qui veulent des photos plus fortes.",
+    "chapters": [
+      {"title": "Comprendre l'exposition", "lessons": [
+        ["L'ouverture et la profondeur de champ", "L'ouverture règle la quantité de lumière qui entre par l'objectif. Un petit chiffre (f/1.8) ouvre grand : beaucoup de lumière et un arrière-plan flou, idéal pour un portrait. Un grand chiffre (f/11) garde tout le paysage net.\n\nExercice : photographiez le même sujet à f/2.8, f/5.6 et f/11, puis comparez le fond."],
+        ["La vitesse et les ISO", "La vitesse fige ou étire le mouvement : 1/1000 s fige un coureur, 1/4 s transforme une cascade en voile. À main levée, évitez de descendre sous 1/60 s.\n\nLes ISO règlent la sensibilité. Gardez-les bas en plein jour (100) et montez-les quand la lumière manque, en acceptant un peu de grain."]],
+       "quiz": [{"q": "Quelle ouverture donne un arrière-plan flou ?", "ok": ["f/1.8"], "ko": ["f/11", "f/22"]}, {"q": "Monter les ISO ajoute du grain à l'image.", "tf": true}]},
+      {"title": "Composer une image", "lessons": [
+        ["La règle des tiers", "Imaginez deux lignes verticales et deux horizontales qui divisent l'image en neuf. Placez le sujet sur une intersection plutôt qu'au centre : l'image gagne en dynamisme.\n\nAffichez la grille de votre appareil pour vous entraîner, puis oubliez la règle quand le centre fonctionne mieux."],
+        ["Lignes et arrière-plan", "Une route, une rampe ou un quai guident le regard vers le sujet. Avant de déclencher, regardez aussi le fond : un poteau qui sort d'une tête gâche un portrait.\n\nUn simple pas de côté suffit souvent à nettoyer l'image."]],
+       "quiz": [{"q": "Où placer le sujet selon la règle des tiers ?", "ok": ["Sur une intersection des lignes"], "ko": ["Toujours au centre", "Hors du cadre"]}, {"q": "Des lignes dans l'image peuvent guider le regard vers le sujet.", "tf": true}]},
+      {"title": "Utiliser la lumière naturelle", "lessons": [
+        ["L'heure dorée", "Juste après le lever et juste avant le coucher du soleil, la lumière est basse, chaude et douce. C'est le meilleur moment pour les portraits et les paysages.\n\nÀ midi, le soleil creuse les ombres du visage : placez votre sujet à l'ombre claire d'un bâtiment."],
+        ["Lumière de face, de côté, de dos", "De face, la lumière révèle les couleurs. De côté, elle souligne les textures et le relief. De dos, elle dessine une silhouette ou un contour lumineux.\n\nTournez autour du sujet avant de choisir : la lumière change plus l'image que le matériel."]],
+       "quiz": [{"q": "Pourquoi photographier à l'heure dorée ?", "ok": ["La lumière est douce et chaude"], "ko": ["Le soleil est au plus haut", "Il n'y a plus d'ombres"]}, {"q": "Une lumière de côté souligne les textures.", "tf": true}]}
+    ],
+    "exam": [{"q": "Quelle vitesse fige un coureur ?", "ok": ["1/1000 s"], "ko": ["1/4 s", "2 s"]}, {"q": "Quels réglages déterminent l'exposition ?", "ok": ["L'ouverture", "La vitesse", "Les ISO"], "ko": ["La marque du sac"]}, {"q": "En plein jour, on garde plutôt des ISO bas.", "tf": true}, {"q": "Que faire pour un portrait en plein soleil de midi ?", "ok": ["Placer le sujet à l'ombre claire"], "ko": ["Monter les ISO au maximum", "Le faire regarder le soleil"]}],
+    "reviews": [{"by": "sophie", "stars": 5, "text": "Les exercices avec les trois ouvertures m'ont fait comprendre en dix minutes ce que je ratais depuis des années."}, {"by": "fatou", "stars": 4, "text": null}]
+  },
+  {
+    "slug": "marketing-digital-trouver-ses-premiers-clients",
+    "title": "Marketing digital : trouver ses premiers clients",
+    "subtitle": "Une méthode simple pour être visible en ligne, même avec un petit budget",
+    "description": "Être partout en ligne ne sert à rien si personne n'achète. Ce cours vous aide à choisir votre cible, à créer un message qui lui parle, à utiliser les bons canaux et à mesurer ce qui fonctionne vraiment.",
+    "owner": "ousmane", "category": "BUSINESS", "level": "ALL_LEVELS", "hours": "7", "price": "34.99", "promo": "14.99",
+    "objectives": ["Définir une cible précise et une promesse claire", "Choisir deux canaux adaptés à son activité", "Améliorer sa position dans les moteurs de recherche", "Calculer un taux de conversion et décider à partir des chiffres"],
+    "prerequisites": ["Avoir un projet, un produit ou un service à faire connaître"],
+    "audience": "Entrepreneurs, commerçants, associations et indépendants qui se lancent.",
+    "chapters": [
+      {"title": "Parler à la bonne personne", "lessons": [
+        ["Définir sa cible", "« Tout le monde » n'est pas une cible. Décrivez une personne précise : sa situation, son problème, ce qui la freine et où elle s'informe.\n\nLe plus efficace reste de parler à cinq clients possibles. Notez leurs mots exacts : ils deviendront vos meilleurs titres."],
+        ["Formuler sa promesse", "Votre promesse tient en une phrase : « J'aide [qui] à [résultat] grâce à [moyen]. » Exemple : « J'aide les restaurants de quartier à remplir leurs tables en semaine grâce à Instagram. »\n\nSi un concurrent peut dire exactement la même chose, soyez plus précis."]],
+       "quiz": [{"q": "Quelle cible est la mieux définie ?", "ok": ["Les parents d'enfants de 6 à 10 ans qui cherchent une aide aux devoirs"], "ko": ["Tout le monde", "Les gens sur Internet"]}, {"q": "Parler à de vrais clients aide à trouver les bons mots.", "tf": true}]},
+      {"title": "Être visible", "lessons": [
+        ["Choisir ses canaux", "Choisissez deux canaux, pas six. Instagram et TikTok conviennent aux produits visuels, LinkedIn aux services pour entreprises, l'e-mail pour garder le contact avec ceux qui vous connaissent déjà.\n\nMieux vaut deux publications utiles par semaine pendant six mois que dix en une semaine."],
+        ["Le référencement naturel", "Le référencement (SEO) aide vos pages à apparaître dans les résultats de recherche. Écrivez une page par question que se posent vos clients, avec un titre clair et une vraie réponse.\n\nPour un commerce local, complétez d'abord votre fiche d'établissement : horaires, photos et avis."]],
+       "quiz": [{"q": "Quel canal convient le mieux à un service pour entreprises ?", "ok": ["LinkedIn"], "ko": ["TikTok uniquement", "Aucun"]}, {"q": "Le SEO désigne la publicité payante.", "tf": false}]},
+      {"title": "Mesurer et améliorer", "lessons": [
+        ["Le taux de conversion", "Le taux de conversion est la part des visiteurs qui font l'action attendue. Si 200 personnes visitent votre page et que 6 achètent, il est de 3 %.\n\nAvant d'attirer plus de visiteurs, améliorez ce taux : un titre plus clair ou un formulaire plus court suffit parfois."],
+        ["Tester une chose à la fois", "Un test A/B compare deux versions d'une page ou d'un e-mail. Changez un seul élément, sinon vous ne saurez pas ce qui a compté.\n\nAttendez d'avoir assez de visites avant de conclure, et gardez une trace de chaque test."]],
+       "quiz": [{"q": "200 visiteurs, 6 achats : quel est le taux de conversion ?", "ok": ["3 %"], "ko": ["6 %", "12 %"]}, {"q": "Dans un test A/B, on change tout en même temps.", "tf": false}]}
+    ],
+    "exam": [{"q": "Que contient une bonne promesse ?", "ok": ["Une cible et un résultat"], "ko": ["La liste de tous les réseaux sociaux", "Le prix des concurrents"]}, {"q": "500 visiteurs et 10 ventes donnent un taux de conversion de…", "ok": ["2 %"], "ko": ["5 %", "10 %"]}, {"q": "Quelles actions aident un commerce local à être trouvé ?", "ok": ["Compléter sa fiche d'établissement", "Répondre aux avis"], "ko": ["Masquer ses horaires", "Publier sans jamais répondre"]}, {"q": "Deux canaux bien tenus valent mieux que six abandonnés.", "tf": true}],
+    "reviews": [{"by": "lucas", "stars": 4, "text": "La formule de la promesse m'a obligé à clarifier mon offre. Utile."}, {"by": "sophie", "stars": 5, "text": "Enfin un cours de marketing avec des chiffres simples et sans blabla."}]
+  },
+  {
+    "slug": "sql-et-analyse-de-donnees",
+    "title": "SQL et analyse de données : de la requête au tableau de bord",
+    "subtitle": "Interrogez une base de données et transformez les chiffres en décisions",
+    "description": "Les données d'une entreprise sont souvent là, mais personne ne sait les interroger. Apprenez SQL avec une base de ventes : filtrer, relier des tables, calculer des indicateurs, puis présenter le résultat dans un tableau de bord lisible.",
+    "owner": "karim", "category": "DATA", "level": "BEGINNER", "hours": "8", "price": "34.99", "promo": "17.99",
+    "objectives": ["Écrire des requêtes SELECT avec filtres et tris", "Relier plusieurs tables avec des jointures", "Calculer des indicateurs avec GROUP BY", "Choisir les bons indicateurs pour un tableau de bord"],
+    "prerequisites": ["Aucune connaissance en programmation n'est requise"],
+    "audience": "Analystes, gestionnaires, étudiants et développeurs qui doivent exploiter des données.",
+    "chapters": [
+      {"title": "Interroger une table", "lessons": [
+        ["SELECT, FROM et WHERE", "« SELECT nom, ville FROM clients WHERE pays = 'Belgique'; » se lit presque comme une phrase : quelles colonnes, dans quelle table, avec quelle condition.\n\nÉvitez « SELECT * » dans un vrai rapport : demandez seulement les colonnes utiles."],
+        ["Trier et limiter", "« ORDER BY montant DESC » range du plus grand au plus petit, et « LIMIT 10 » garde les dix premières lignes. Ensemble, ils donnent un « top 10 ».\n\nAttention : « NULL » signifie « valeur inconnue ». On le teste avec « IS NULL », jamais avec « = NULL »."]],
+       "quiz": [{"q": "Quel mot-clé filtre les lignes ?", "ok": ["WHERE"], "ko": ["ORDER BY", "FROM"]}, {"q": "On teste une valeur inconnue avec = NULL.", "tf": false}]},
+      {"title": "Relier les tables", "lessons": [
+        ["Clé primaire et clé étrangère", "Chaque client a un identifiant unique : c'est la clé primaire. La table des commandes contient « client_id », qui pointe vers ce client : c'est une clé étrangère.\n\nOn évite ainsi de recopier le nom du client dans chaque commande."],
+        ["INNER JOIN et LEFT JOIN", "« SELECT c.nom, o.montant FROM clients c INNER JOIN commandes o ON o.client_id = c.id; » affiche les clients qui ont commandé.\n\nAvec « LEFT JOIN », les clients sans commande apparaissent aussi, avec des valeurs NULL. Pratique pour trouver qui relancer."]],
+       "quiz": [{"q": "Quelle jointure garde les clients sans commande ?", "ok": ["LEFT JOIN depuis la table clients"], "ko": ["INNER JOIN", "ORDER BY"]}, {"q": "Une clé étrangère pointe vers une ligne d'une autre table.", "tf": true}]},
+      {"title": "Calculer et présenter", "lessons": [
+        ["Regrouper avec GROUP BY", "« SELECT ville, COUNT(*) AS nb, SUM(montant) AS total FROM ventes GROUP BY ville; » calcule un résultat par ville.\n\n« WHERE » filtre les lignes avant le regroupement, « HAVING » filtre les groupes après : « HAVING SUM(montant) > 1000 »."],
+        ["Un tableau de bord utile", "Partez d'une décision à prendre, pas des données disponibles. Trois à cinq indicateurs suffisent, chacun comparé à une référence : le mois dernier ou l'objectif.\n\nUn chiffre seul ne dit rien : « 1 200 ventes » devient utile avec « +8 % par rapport à mars »."]],
+       "quiz": [{"q": "Que filtre HAVING ?", "ok": ["Les groupes, après le regroupement"], "ko": ["Les colonnes", "Les lignes avant le regroupement"]}, {"q": "Un indicateur est plus utile quand on le compare à une référence.", "tf": true}]}
+    ],
+    "exam": [{"q": "Quelle requête donne les dix plus grosses ventes ?", "ok": ["SELECT * FROM ventes ORDER BY montant DESC LIMIT 10"], "ko": ["SELECT * FROM ventes LIMIT 10", "SELECT * FROM ventes WHERE montant = 10"]}, {"q": "Quelles fonctions calculent un résultat sur un groupe de lignes ?", "ok": ["SUM", "COUNT"], "ko": ["WHERE", "FROM"]}, {"q": "INNER JOIN affiche aussi les clients sans commande.", "tf": false}, {"q": "Par quoi commencer un tableau de bord ?", "ok": ["Par la décision à prendre"], "ko": ["Par les couleurs", "Par toutes les données disponibles"]}],
+    "reviews": [{"by": "julie", "stars": 5, "text": "Les jointures étaient mon point faible, c'est maintenant acquis."}, {"by": "lucas", "stars": 4, "text": "Bonne progression. Le chapitre sur le tableau de bord est le plus utile au travail."}, {"by": "mehdi", "stars": 5, "text": null}]
+  },
+  {
+    "slug": "design-ui-ux-concevoir-une-interface",
+    "title": "Design UI/UX : concevoir une interface de A à Z",
+    "subtitle": "Du besoin de l'utilisateur au prototype testé, une étape après l'autre",
+    "description": "Une belle interface que personne ne comprend est une mauvaise interface. Vous suivez la conception d'une application de réservation, depuis les premiers entretiens jusqu'au prototype mis entre les mains de vrais utilisateurs.",
+    "owner": "claire", "category": "DESIGN", "level": "BEGINNER", "hours": "8", "price": "39.99", "promo": "16.99",
+    "objectives": ["Comprendre les besoins réels des utilisateurs", "Dessiner des wireframes et organiser un écran", "Choisir couleurs et typographie lisibles par tous", "Tester un prototype et corriger ce qui bloque"],
+    "prerequisites": ["Aucun : du papier et un crayon suffisent pour commencer"],
+    "audience": "Curieux du design, développeurs, chefs de projet et créateurs d'entreprise.",
+    "chapters": [
+      {"title": "Comprendre l'utilisateur", "lessons": [
+        ["UX et UI, quelle différence ?", "L'UX (expérience utilisateur) s'occupe du parcours : la personne arrive-t-elle à réserver sans effort ? L'UI (interface) s'occupe de ce qu'elle voit : boutons, couleurs, textes.\n\nLes deux se complètent : un bouton magnifique placé au mauvais endroit reste introuvable."],
+        ["Mener un entretien", "Interrogez cinq personnes concernées. Demandez ce qu'elles ont fait la dernière fois, pas ce qu'elles feraient : « Racontez-moi votre dernière réservation. »\n\nÉvitez de vendre votre idée. Vous cherchez leurs difficultés, pas leur approbation."]],
+       "quiz": [{"q": "De quoi s'occupe l'UX ?", "ok": ["Du parcours de l'utilisateur"], "ko": ["Uniquement des couleurs", "Du serveur"]}, {"q": "En entretien, il vaut mieux parler d'expériences passées que d'intentions.", "tf": true}]},
+      {"title": "Dessiner les écrans", "lessons": [
+        ["Le wireframe", "Un wireframe est un croquis sans couleur ni décor. Il montre ce qui apparaît à l'écran et dans quel ordre. Dessinez trois versions rapides sur papier avant d'en choisir une.\n\nMoins le dessin est fini, plus on ose le critiquer : c'est justement l'intérêt."],
+        ["Hiérarchie, couleur et contraste", "La taille, la graisse et l'espace indiquent ce qui compte. Gardez une seule action principale par écran.\n\nVérifiez le contraste du texte : les règles d'accessibilité demandent un rapport d'au moins 4,5 pour 1 pour un texte courant. N'utilisez jamais la couleur seule pour signaler une erreur."]],
+       "quiz": [{"q": "À quoi sert un wireframe ?", "ok": ["À organiser l'écran avant de le décorer"], "ko": ["À choisir les photos", "À publier l'application"]}, {"q": "Un message d'erreur peut reposer uniquement sur la couleur rouge.", "tf": false}]},
+      {"title": "Prototyper et tester", "lessons": [
+        ["Créer un prototype cliquable", "Un outil comme Figma relie vos écrans entre eux pour simuler l'application, sans écrire de code. Limitez-vous au parcours principal : chercher, choisir, confirmer.\n\nUtilisez de vrais textes : « Lorem ipsum » cache les problèmes."],
+        ["Observer un test utilisateur", "Donnez une tâche (« réservez une table pour quatre, samedi soir »), puis taisez-vous. Notez où la personne hésite, revient en arrière ou se trompe.\n\nCinq tests révèlent souvent l'essentiel des problèmes. Corrigez, puis recommencez."]],
+       "quiz": [{"q": "Que faire pendant un test utilisateur ?", "ok": ["Observer sans aider"], "ko": ["Expliquer chaque bouton", "Cliquer à la place de la personne"]}, {"q": "Un prototype cliquable demande de savoir programmer.", "tf": false}]}
+    ],
+    "exam": [{"q": "Combien d'actions principales prévoir par écran ?", "ok": ["Une"], "ko": ["Cinq", "Autant que possible"]}, {"q": "Quel rapport de contraste minimum pour un texte courant ?", "ok": ["4,5 pour 1"], "ko": ["1 pour 1", "2 pour 1"]}, {"q": "Quelles étapes précèdent le prototype ?", "ok": ["Les entretiens", "Le wireframe"], "ko": ["La mise en production", "La campagne publicitaire"]}, {"q": "Les vrais textes aident à repérer les problèmes d'un écran.", "tf": true}],
+    "reviews": [{"by": "fatou", "stars": 5, "text": "Le fil rouge de l'application de réservation rend tout concret. J'ai testé mon premier prototype sur cinq amis."}, {"by": "lucas", "stars": 5, "text": "Développeur, je regarde maintenant mes écrans autrement."}]
+  },
+  {
+    "slug": "intelligence-artificielle-comprendre-et-utiliser-ia-generative",
+    "title": "Intelligence artificielle : comprendre et utiliser l'IA générative",
+    "subtitle": "Comment ça marche, ce que ça vaut, et comment bien s'en servir",
+    "description": "L'IA générative écrit, résume et programme, mais elle se trompe aussi avec assurance. Ce cours explique simplement comment elle fonctionne, vous apprend à formuler de bonnes demandes et à vérifier ses réponses.",
+    "owner": "karim", "category": "DATA", "level": "ALL_LEVELS", "hours": "5", "price": "34.99", "promo": "15.99",
+    "objectives": ["Expliquer simplement le fonctionnement d'un modèle de langage", "Rédiger des demandes précises et efficaces", "Repérer une réponse fausse ou biaisée", "Utiliser l'IA en protégeant ses données"],
+    "prerequisites": ["Savoir naviguer sur Internet"],
+    "audience": "Toute personne qui veut utiliser l'IA au travail ou dans ses études avec un regard critique.",
+    "chapters": [
+      {"title": "Comprendre l'IA", "lessons": [
+        ["Apprendre à partir d'exemples", "Un programme classique suit des règles écrites par un humain. Avec l'apprentissage automatique, la machine déduit elle-même des règles à partir de nombreux exemples : des milliers d'e-mails déjà triés lui apprennent à reconnaître un spam.\n\nLa qualité du résultat dépend donc beaucoup de la qualité des exemples."],
+        ["Comment un modèle écrit un texte", "Un modèle de langage produit un texte morceau par morceau, en choisissant à chaque fois une suite probable d'après ce qu'il a appris.\n\nIl ne consulte pas forcément une source. C'est pourquoi il peut inventer un fait ou une référence : on parle d'hallucination."]],
+       "quiz": [{"q": "Comment l'apprentissage automatique trouve-t-il ses règles ?", "ok": ["À partir d'exemples"], "ko": ["Au hasard", "En lisant les pensées"]}, {"q": "Un modèle de langage peut inventer une référence.", "tf": true}]},
+      {"title": "Bien formuler ses demandes", "lessons": [
+        ["Contexte, tâche, format", "Une bonne demande précise le contexte, la tâche et le format attendu. Au lieu de « écris un e-mail », essayez : « Je suis gérant d'un garage. Écris un e-mail poli de 100 mots pour rappeler un rendez-vous demain à 9 h. »\n\nAjoutez un exemple de ce que vous aimez : c'est souvent plus efficace qu'une longue explication."],
+        ["Améliorer par étapes", "La première réponse est un brouillon. Demandez « plus court », « plus concret », ou « donne trois variantes ».\n\nPour une tâche complexe, découpez : d'abord le plan, puis chaque partie. Vous gardez le contrôle et vous repérez plus vite les erreurs."]],
+       "quiz": [{"q": "Quels éléments améliorent une demande ?", "ok": ["Le contexte", "Le format attendu"], "ko": ["Une demande la plus vague possible", "Des mots en majuscules au hasard"]}, {"q": "Il faut toujours garder la première réponse.", "tf": false}]},
+      {"title": "Garder l'esprit critique", "lessons": [
+        ["Vérifier une réponse", "Contrôlez les chiffres, les dates, les citations et les noms dans une source fiable. Plus la décision est importante, plus la vérification doit l'être : santé, droit et argent demandent un professionnel.\n\nUn ton assuré ne prouve rien."],
+        ["Confidentialité et honnêteté", "Ne collez pas de données personnelles, médicales ou confidentielles dans un outil sans savoir ce qu'il en fait. Remplacez les noms par des initiales.\n\nPour un travail scolaire ou professionnel, suivez les règles de votre établissement et signalez l'aide reçue si elle est demandée."]],
+       "quiz": [{"q": "Que faut-il vérifier en priorité ?", "ok": ["Les chiffres, dates et citations"], "ko": ["La police d'écriture", "Rien, si le ton est assuré"]}, {"q": "On peut coller sans risque des données confidentielles dans n'importe quel outil.", "tf": false}]}
+    ],
+    "exam": [{"q": "Qu'est-ce qu'une hallucination de l'IA ?", "ok": ["Une information fausse présentée comme vraie"], "ko": ["Une panne d'électricité", "Une image floue"]}, {"q": "Quelle demande est la plus efficace ?", "ok": ["Résume ce texte en cinq points pour un lycéen"], "ko": ["Fais un truc avec ce texte", "Texte"]}, {"q": "La qualité des exemples influence la qualité du modèle.", "tf": true}, {"q": "Quelles habitudes protègent vos données ?", "ok": ["Retirer les noms et données sensibles", "Vérifier ce que l'outil fait des données"], "ko": ["Coller son dossier médical complet", "Partager son mot de passe"]}],
+    "reviews": [{"by": "sophie", "stars": 5, "text": "Explique clairement sans faire peur ni vendre du rêve. Le chapitre sur la vérification devrait être obligatoire."}, {"by": "julie", "stars": 5, "text": "Mes demandes sont bien plus précises, et je gagne du temps."}, {"by": "mehdi", "stars": 4, "text": null}]
+  },
+  {
+    "slug": "developpement-web-html-css-javascript",
+    "title": "Développement web : HTML, CSS et JavaScript",
+    "subtitle": "Créez votre premier site interactif, lisible sur ordinateur et téléphone",
+    "description": "Les trois langages du web dans un seul projet : votre page personnelle. Vous construisez la structure avec HTML, la mise en forme avec CSS, puis vous la rendez interactive avec JavaScript.",
+    "owner": "claire", "category": "DEVELOPMENT", "level": "BEGINNER", "hours": "10", "price": "39.99", "promo": "14.99",
+    "objectives": ["Structurer une page avec des balises HTML adaptées", "Mettre en page avec Flexbox", "Adapter un site aux téléphones", "Réagir aux clics et valider un formulaire avec JavaScript"],
+    "prerequisites": ["Un ordinateur, un navigateur et un éditeur de texte gratuit"],
+    "audience": "Débutants complets, futurs développeurs et entrepreneurs qui veulent comprendre leur site.",
+    "chapters": [
+      {"title": "Structurer avec HTML", "lessons": [
+        ["Les balises essentielles", "HTML décrit le contenu : « <h1> » pour le titre principal, « <p> » pour un paragraphe, « <a href=\"…\"> » pour un lien et « <img src=\"…\" alt=\"…\"> » pour une image.\n\nL'attribut « alt » décrit l'image : il aide les personnes aveugles et s'affiche si l'image ne charge pas."],
+        ["Une page bien organisée", "Les balises « <header> », « <nav> », « <main> » et « <footer> » donnent un sens à chaque zone. Les moteurs de recherche et les lecteurs d'écran s'en servent.\n\nExercice : créez un fichier « index.html » avec votre nom en titre, un paragraphe et un lien, puis ouvrez-le dans votre navigateur."]],
+       "quiz": [{"q": "Quelle balise crée un lien ?", "ok": ["<a>"], "ko": ["<p>", "<img>"]}, {"q": "L'attribut alt décrit une image.", "tf": true}]},
+      {"title": "Mettre en forme avec CSS", "lessons": [
+        ["Sélecteurs et modèle de boîte", "Une règle CSS associe un sélecteur à des propriétés : « .carte { padding: 16px; border-radius: 8px; } ».\n\nChaque élément est une boîte : le contenu, la marge intérieure (« padding »), la bordure, puis la marge extérieure (« margin »)."],
+        ["Flexbox et écrans mobiles", "« display: flex » aligne des éléments en ligne, et « gap » règle l'espace entre eux. Avec « flex-wrap: wrap », ils passent à la ligne quand la place manque.\n\nPour les téléphones, « @media (max-width: 600px) » applique des règles seulement sur les petits écrans."]],
+       "quiz": [{"q": "Quelle propriété règle la marge intérieure ?", "ok": ["padding"], "ko": ["margin", "color"]}, {"q": "Une media query permet d'adapter le style à la taille de l'écran.", "tf": true}]},
+      {"title": "Rendre la page interactive", "lessons": [
+        ["Variables et fonctions", "« let score = 0; » crée une variable modifiable, « const nom = \"Aya\"; » une valeur fixe. Une fonction regroupe des instructions : « function saluer(nom) { return \"Bonjour \" + nom; } ».\n\nOuvrez la console du navigateur (touche F12) pour essayer ces lignes immédiatement."],
+        ["Réagir à un clic", "« const bouton = document.querySelector(\"#menu\"); » récupère un élément, puis « bouton.addEventListener(\"click\", ouvrirMenu); » appelle votre fonction à chaque clic.\n\nC'est le principe de toute page interactive : un événement, une fonction, un changement à l'écran."]],
+       "quiz": [{"q": "Quel mot-clé crée une variable qu'on ne réaffecte pas ?", "ok": ["const"], "ko": ["let", "function"]}, {"q": "addEventListener permet de réagir à un clic.", "tf": true}]}
+    ],
+    "exam": [{"q": "Associez le bon rôle à CSS.", "ok": ["La mise en forme de la page"], "ko": ["La structure du contenu", "Le stockage des données"]}, {"q": "Quelles balises structurent une page ?", "ok": ["<header>", "<main>"], "ko": ["<couleur>", "<clic>"]}, {"q": "display: flex permet d'aligner des éléments.", "tf": true}, {"q": "Que fait document.querySelector(\"#menu\") ?", "ok": ["Il récupère l'élément dont l'identifiant est menu"], "ko": ["Il supprime la page", "Il change la couleur du texte"]}],
+    "reviews": [{"by": "lucas", "stars": 5, "text": "Une vraie page en ligne à la fin, et je comprends chaque ligne."}, {"by": "fatou", "stars": 4, "text": "Très bon rythme. J'aurais aimé un chapitre de plus sur JavaScript."}, {"by": "julie", "stars": 5, "text": null}]
+  },
+  {
+    "slug": "python-apprendre-a-programmer-par-la-pratique",
+    "title": "Python : apprendre à programmer par la pratique",
+    "subtitle": "Votre premier programme dès la première heure, sans aucune expérience",
+    "description": "Python est l'un des langages les plus simples pour débuter, et l'un des plus utilisés en entreprise. Vous apprenez en écrivant de petits programmes utiles : un calcul de prix, un jeu de devinette et un carnet de dépenses.",
+    "owner": "karim", "category": "DEVELOPMENT", "level": "BEGINNER", "hours": "9", "price": "39.99", "promo": "13.99",
+    "objectives": ["Installer Python et lancer un programme", "Utiliser variables, conditions et boucles", "Organiser son code avec des fonctions", "Manipuler des listes et des dictionnaires"],
+    "prerequisites": ["Savoir utiliser un ordinateur et installer un logiciel"],
+    "audience": "Toute personne curieuse de programmation : étudiants, reconversion, autodidactes.",
+    "chapters": [
+      {"title": "Premiers pas", "lessons": [
+        ["Installer Python et dire bonjour", "Téléchargez Python sur python.org, puis vérifiez l'installation avec « python --version » dans un terminal.\n\nCréez un fichier « bonjour.py » qui contient « print(\"Bonjour !\") » et lancez-le avec « python bonjour.py ». Votre premier programme fonctionne."],
+        ["Variables et types", "Une variable garde une valeur : « age = 25 ». Les types courants sont « int » (entier), « float » (nombre à virgule), « str » (texte) et « bool » (vrai ou faux).\n\n« input() » renvoie toujours du texte. Pour calculer, convertissez : « age = int(input(\"Votre âge : \")) »."]],
+       "quiz": [{"q": "Quel type contient le texte \"Bonjour\" ?", "ok": ["str"], "ko": ["int", "bool"]}, {"q": "input() renvoie directement un nombre.", "tf": false}]},
+      {"title": "Décider et répéter", "lessons": [
+        ["Les conditions", "« if », « elif » et « else » exécutent du code selon une condition :\n\nif age >= 18:\n    print(\"Majeur\")\nelse:\n    print(\"Mineur\")\n\nLe décalage au début de la ligne n'est pas décoratif : il indique à Python ce qui appartient à la condition."],
+        ["Les boucles", "« for i in range(5): » répète cinq fois, avec i qui vaut 0, 1, 2, 3 puis 4. « while » répète tant qu'une condition reste vraie.\n\nMini-projet : choisissez un nombre secret et demandez à l'utilisateur de le deviner, en répondant « plus grand » ou « plus petit »."]],
+       "quiz": [{"q": "Combien de fois for i in range(5) se répète-t-il ?", "ok": ["5 fois"], "ko": ["4 fois", "6 fois"]}, {"q": "En Python, l'indentation délimite les blocs de code.", "tf": true}]},
+      {"title": "Organiser son code", "lessons": [
+        ["Les fonctions", "Une fonction évite de se répéter :\n\ndef prix_ttc(prix_ht, taux=0.21):\n    return prix_ht * (1 + taux)\n\n« prix_ttc(100) » renvoie 121. Le paramètre « taux » a une valeur par défaut, que l'on peut changer : « prix_ttc(100, 0.06) »."],
+        ["Listes et dictionnaires", "Une liste garde des éléments dans l'ordre : « courses = [\"pain\", \"lait\"] », puis « courses.append(\"riz\") ». Le premier élément est « courses[0] ».\n\nUn dictionnaire associe une clé à une valeur : « depenses = {\"loyer\": 650, \"transport\": 49} ». « sum(depenses.values()) » calcule le total."]],
+       "quiz": [{"q": "Comment lire le premier élément d'une liste ?", "ok": ["courses[0]"], "ko": ["courses[1]", "courses.first"]}, {"q": "Un dictionnaire associe des clés à des valeurs.", "tf": true}]}
+    ],
+    "exam": [{"q": "Quelle ligne crée correctement une variable ?", "ok": ["prix = 12.5"], "ko": ["float prix := 12.5;", "12.5 = prix"]}, {"q": "Que renvoie len([4, 8, 15]) ?", "ok": ["3"], "ko": ["15", "27"]}, {"q": "Parmi ces types, lesquels contiennent plusieurs éléments ?", "ok": ["list", "dict"], "ko": ["int", "bool"]}, {"q": "Le mot-clé def définit une fonction.", "tf": true}],
+    "reviews": [{"by": "lucas", "stars": 5, "text": "Parfait pour démarrer : chaque notion est suivie d'un petit programme utile."}, {"by": "sophie", "stars": 5, "text": "Je n'avais jamais codé. Le jeu de devinette m'a donné envie de continuer."}, {"by": "fatou", "stars": 4, "text": "Très clair. Il me tarde d'avoir une suite."}]
+  }
+]

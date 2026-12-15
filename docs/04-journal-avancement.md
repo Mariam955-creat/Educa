@@ -1614,3 +1614,5 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Vérifié** : `./mvnw test` → 153/153 ; `npm run test:ci` → 37/37 ; `node scripts/e2e-mvp.mjs` → 51/51, rejoué sur un backend démarré à partir du code actuel (port 8082).
 
 **Constaté** : le backend lancé depuis VS Code (:8081) répondait `500` à la création d'un cours et à quelques routes d'authentification, alors que le même code démarré à neuf passe tout. Cause probable : `./mvnw test` recompile `target/classes` pendant que ce serveur charge ses classes dans le même dossier. Un redémarrage suffit ; éviter de lancer `./mvnw test` pendant une démo.
+
+**Script bout-en-bout (même jour)** : `scripts/e2e-mvp.mjs` couvre désormais l'assistant général (sans `courseId`) — `401` sans jeton, réponse de repli propre pour un compte non inscrit, historique enregistré, séparé de celui d'un cours, effacement (`204`, puis vide). **56/56**, rejoué sur un backend démarré à neuf (port 8082).

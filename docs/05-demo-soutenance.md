@@ -126,7 +126,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 - **Uploads** : taille bornée (`413`), liste blanche MIME (`415`), téléchargement en `attachment` par défaut + `X-Content-Type-Options: nosniff`.
 - **Erreurs** : `GlobalExceptionHandler` homogène (`400/401/403/404/409/413/415/500`).
 - **Intégrité** : un cours qui a des inscrits ne peut pas être supprimé (`409`) — la suppression effacerait en cascade leurs certificats et factures ; le formateur le dépublie.
-- **Tests** : backend **153** (`./mvnw test`), frontend **37** (`npm run test:ci`), parcours bout-en-bout **51/51** (`node scripts/e2e-mvp.mjs`). `/security-review` → **0 finding**.
+- **Tests** : backend **153** (`./mvnw test`), frontend **37** (`npm run test:ci`), parcours bout-en-bout **56/56** (`node scripts/e2e-mvp.mjs`). `/security-review` → **0 finding**.
 - **Migrations** : Flyway append-only (`V1` → `V28`).
 
 ---
@@ -149,5 +149,5 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 | Port 8081 occupé | Adapter `SERVER_PORT` dans `.env` + `core/api.ts` côté frontend |
 | Frontend ne compile pas | `npm ci` dans `frontend/` ; vérifier Node ≥ 24.12 et Angular CLI 19.2 |
 | Assistant muet | Comportement attendu sans clé réelle : montrer le message d'indisponibilité et expliquer l'architecture de repli |
-| Démo « à froid » | Lancer `node scripts/e2e-mvp.mjs` (backend up) → 51 contrôles verts qui rejouent tout le parcours ; ou montrer `QuizFlowTest` (parcours complet contrôle → examen → certificat → vérification) |
+| Démo « à froid » | Lancer `node scripts/e2e-mvp.mjs` (backend up) → 56 contrôles verts qui rejouent tout le parcours ; ou montrer `QuizFlowTest` (parcours complet contrôle → examen → certificat → vérification) |
 | PostgreSQL local capricieux / poste de secours | Basculer sur Docker (voir 0.7) : `WEB_PORT=8090 BACKEND_PROFILE=dev docker compose --env-file .env.docker.example up -d --build` démarre `db`+`backend`+`frontend` sans dépendre de l'install PostgreSQL locale ; appli sur `http://localhost:8090` (le 8080 est pris par `mysqld` local) |

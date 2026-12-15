@@ -8,7 +8,8 @@
 // comptes uniques créés à la volée ; le slug du cours est unique par exécution (horodatage).
 // Couvre : auth/JWT (rotation, logout), CRUD formation + publication, catalogue, inscription,
 // progression, contrôle + examen final, déverrouillage, note pondérée 40/60 + seuil, certificat
-// (PDF + vérification publique), résultats formateur, RBAC, chatbot (403 + repli dégradé).
+// (PDF + vérification publique), résultats formateur, RBAC, assistant IA du cours (403 + repli
+// dégradé) et assistant général (401, repli, historique séparé, effacement).
 
 const BASE = 'http://localhost:8081/api/v1';
 const PW = 'password123';
@@ -261,6 +262,32 @@ async function req(method, path, { token, body, raw } = {}) {
   r = await req('POST', '/ai/chat', { token: learnerTok, body: { courseId, message: 'Résume-moi le chapitre 1.' } });
   check('AI-02 chat inscrit : réponse dégradée propre (jamais 500)', r.status === 200 && r.json?.degraded === true && !!r.json?.reply,
     `HTTP ${r.status} degraded=${r.json?.degraded}`);
+
+  // Assistant pédagogique général (sans courseId) : tout compte connecté, historique séparé de celui des cours.
+  r = await req('POST', '/ai/chat', { body: { message: 'Bonjour' } });
+  check('AI-03 assistant général sans jeton → 401', r.status === 401, `HTTP ${r.status}`);
+
+  r = await req('POST', '/ai/chat', { token: t2, body: { message: 'Quel cours me conseilles-tu ?' } });
+  check('AI-04 assistant général, compte non inscrit : réponse dégradée propre', r.status === 200 && r.json?.degraded === true && !!r.json?.reply,
+    `HTTP ${r.status} degraded=${r.json?.degraded}`);
+
+  r = await req('GET', '/ai/chat/history', { token: t2 });
+  const generalHistory = Array.isArray(r.json) ? r.json : [];
+  check('AI-05 historique général enregistré (question + réponse)',
+    r.status === 200 && generalHistory.length === 2 && generalHistory[0]?.role === 'user' && generalHistory[1]?.role === 'assistant',
+    `HTTP ${r.status} n=${generalHistory.length}`);
+
+  r = await req('GET', '/ai/chat/history', { token: learnerTok });
+  const learnerGeneral = Array.isArray(r.json) ? r.json.length : -1;
+  r = await req('GET', `/ai/chat/history?courseId=${courseId}`, { token: learnerTok });
+  const learnerCourse = Array.isArray(r.json) ? r.json.length : -1;
+  check('AI-06 historiques cours et général séparés', learnerGeneral === 0 && learnerCourse === 2,
+    `général=${learnerGeneral} cours=${learnerCourse}`);
+
+  r = await req('DELETE', '/ai/chat/history', { token: t2 });
+  const cleared = (await req('GET', '/ai/chat/history', { token: t2 })).json;
+  check('AI-07 effacer la conversation générale (204, puis vide)', r.status === 204 && Array.isArray(cleared) && cleared.length === 0,
+    `HTTP ${r.status} restant=${Array.isArray(cleared) ? cleared.length : '?'}`);
 
   // ---------- PONDÉRATION 40/60 + SEUIL (cas non certifiant) ----------
   const learner3 = `e2e-fail-${SUFFIX}@educa.test`;

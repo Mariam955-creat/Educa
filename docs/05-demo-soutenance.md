@@ -2,7 +2,7 @@
 
 Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique l'acteur, l'action et le point à souligner devant le jury.
 
-> Dernière mise à jour : 2026-09-29 (répétition : parcours rejoué, 49/49).
+> Dernière mise à jour : 2026-12-15 (ajout du panier et de l'assistant pédagogique, retrait d'Orange Money).
 
 ---
 
@@ -12,7 +12,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 |---|---|---|
 | 0.1 | PostgreSQL local démarré (port 5432), bases `educa` et `educa_test` présentes | `psql -l` |
 | 0.2 | `.env` présent à la racine avec `POSTGRES_PASSWORD` renseigné | `cat .env` |
-| 0.3 | Backend lancé : `cd backend && ./mvnw spring-boot:run` | log « Started BackendApplication », Flyway `V1`→`V11`, API sur `:8081` |
+| 0.3 | Backend lancé : `cd backend && ./mvnw spring-boot:run` | log « Started BackendApplication », Flyway `V1`→`V28`, API sur `:8081` |
 | 0.4 | Frontend lancé : `cd frontend && npm start` | `http://localhost:4200` s'ouvre |
 | 0.5 | (Optionnel) Base propre : rejouer le seed en repartant d'une base vide (`flyway:clean` dev puis redémarrage backend) | comptes + 16 cours de démo avec photos recréés |
 | 0.6 | Onglets navigateur prêts : 1 fenêtre normale (formateur) + 1 fenêtre privée (apprenant) pour éviter les collisions de session | — |
@@ -41,7 +41,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 ## 1. Introduction (1 min — sans écran ou sur le README)
 
 - **Sujet** : plateforme e-learning, 3 rôles, parcours certifiant.
-- **Différenciateurs** : interface multilingue FR/EN/DE/NL, chatbot pédagogique borné au cours (API Claude).
+- **Différenciateurs** : interface multilingue FR/EN/DE/NL, assistant pédagogique propulsé par l'IA (API Claude), général ou limité à un cours.
 - **Stack** : Angular 19 + Spring Boot 4 (Java 25) + PostgreSQL, architecture *package-by-feature*, sécurité JWT/RBAC.
 - Annoncer le plan de la démo : côté formateur → côté apprenant → certification → volets multilingue & IA → sécurité.
 
@@ -72,6 +72,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 | 3.3 | Apprenant | **Acheter** le cours (bouton Stripe, carte de test `4242 4242 4242 4242`, `12/34`, CVC `123`) → retour sur la page, inscription automatique → les contenus apparaissent | Inscription refusée (`402`) tant que le paiement n'est pas confirmé par le webhook Stripe signé ; facture PDF dans « Mes achats » ; unicité de l'inscription (une 2ᵉ tentative → 409) |
 | 3.4 | Apprenant | Lire les contenus, cliquer « Marquer comme terminé » sur chacun | Barre de progression = contenus vus / total |
 | 3.5 | Apprenant | Passer le **contrôle** du chapitre 1 | Correction automatique ; question juste = ensemble des options cochées == bonnes réponses ; score = points obtenus / total |
+| 3.3 bis | Apprenant | *(Variante)* Ajouter deux cours au **panier** depuis leurs cartes (icône de l'en-tête) → « Panier » → payer en une seule fois | Une seule redirection Stripe, puis un paiement, une facture et une inscription par cours ; prix relus côté serveur (le panier du navigateur ne garde que les identifiants) ; un cours déjà acheté → `409` |
 | 3.6 | Apprenant | Revenir à la page cours → progression **100 %** | Examen final déverrouillé seulement quand : 100 % des contenus vus **ET** tous les contrôles tentés |
 
 ---
@@ -102,15 +103,19 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 
 ---
 
-## 6. Volet chatbot pédagogique (1,5 min)
+## 6. Assistant pédagogique propulsé par l'IA (2 min)
 
 | # | Action | À souligner |
 |---|---|---|
-| 6.1 | Sur la page d'un cours **où l'apprenant est inscrit** : widget « Assistant du cours » | Visible seulement si inscrit (ou propriétaire / ADMIN) — sinon `403` |
-| 6.2 | Poser une question dans le périmètre du cours | Contexte borné : titre + description + chapitres + contenus TEXT tronqués (`max-context-chars`) ; system prompt « répondre uniquement dans le périmètre du cours » |
-| 6.3 | Expliquer le repli | Sans clé Anthropic réelle → réponse `{degraded:true}` propre, **jamais** d'erreur 500. Isolation derrière l'interface `AiAssistant` (`ClaudeAiAssistant` / `DisabledAiAssistant` selon la config) |
+| 6.1 | Apprenant connecté : bouton flottant de l'assistant (en bas à droite) ou lien « Assistant IA » → page `/assistant` | Conversation générale, ouverte à tout compte connecté. Pas de bouton pendant un quiz ni dans les espaces formateur et administration |
+| 6.2 | Cliquer une question toute prête (ex. demander un cours à suivre) | Le modèle reçoit le catalogue publié, le fonctionnement d'Omnia et l'avancement de l'apprenant, **sans son nom ni son email** ; il ne recommande que des cours du catalogue, avec un lien vers leur page |
+| 6.3 | Ouvrir un cours **où l'apprenant est inscrit** : l'assistant y est limité au contenu du cours | Accès réservé aux inscrits (ou propriétaire / ADMIN), sinon `403` ; contexte borné (titre, chapitres, contenus texte tronqués à `max-context-chars`) |
+| 6.4 | Demander la réponse d'une question du contrôle | L'assistant explique et propose des exercices, mais **ne donne pas** les réponses des contrôles et de l'examen |
+| 6.5 | Recharger la page | Historique conservé en base (`chat_messages`) ; contexte du modèle reconstruit côté serveur ; la conversation peut être effacée |
+| 6.6 | Expliquer le repli | Sans clé Anthropic réelle → message « assistant indisponible », **jamais** de fausse réponse ni d'erreur 500. Isolation derrière l'interface `AiAssistant` (`ClaudeAiAssistant` / `DisabledAiAssistant` selon la config) |
+| 6.7 | *(Formateur, si le temps le permet)* Éditeur de quiz → suggestion de questions par l'IA | Questions générées à partir du chapitre, à relire avant enregistrement (rien n'est enregistré automatiquement) ; `503` sans clé |
 
-> Si une vraie `ANTHROPIC_API_KEY` est disponible le jour J : la mettre dans `.env`, redémarrer le backend, aucune autre modification.
+> Si une vraie `ANTHROPIC_API_KEY` est disponible le jour J : la mettre dans `.env`, redémarrer le backend, aucune autre modification. **À répéter avant la soutenance** : la qualité des réponses du vrai modèle n'a jamais été vérifiée faute de clé.
 
 ---
 
@@ -121,8 +126,8 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 - **Uploads** : taille bornée (`413`), liste blanche MIME (`415`), téléchargement en `attachment` par défaut + `X-Content-Type-Options: nosniff`.
 - **Erreurs** : `GlobalExceptionHandler` homogène (`400/401/403/404/409/413/415/500`).
 - **Intégrité** : un cours qui a des inscrits ne peut pas être supprimé (`409`) — la suppression effacerait en cascade leurs certificats et factures ; le formateur le dépublie.
-- **Tests** : backend **69** (`./mvnw test`), frontend **22** (`npm run test:ci`), parcours bout-en-bout **49/49** (`node scripts/e2e-mvp.mjs`). `/security-review` → **0 finding**.
-- **Migrations** : Flyway append-only (`V1` → `V11`).
+- **Tests** : backend **153** (`./mvnw test`), frontend **37** (`npm run test:ci`), parcours bout-en-bout **51/51** (`node scripts/e2e-mvp.mjs`). `/security-review` → **0 finding**.
+- **Migrations** : Flyway append-only (`V1` → `V28`).
 
 ---
 
@@ -130,8 +135,8 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 
 - Périmètre MVP (« Must have ») **complet et démontré de bout en bout**.
 - **Déploiement Docker** (3 conteneurs : `db`/`backend`/`frontend`, reverse-proxy nginx) écrit et **vérifié** (`docker compose build` + `up`, 2026-09-14) — voir `docs/07-deploiement.md`.
-- Extensions déjà réalisées au-delà du MVP : module admin, traductions du contenu des cours, achat de cours (Stripe) + factures PDF, Swagger UI.
-- Extensions identifiées et cadrées : persistance de l'historique de chat, génération de quiz par IA, recommandations, déploiement cloud (VM/PaaS/base managée).
+- Extensions déjà réalisées au-delà du MVP : module admin, validation des cours, traductions du contenu des cours, achat de cours et panier (Stripe) + factures PDF, abonnement mensuel, notes et avis, notifications et emails, assistant pédagogique général avec historique, suggestion de questions de quiz par IA, Swagger UI.
+- Extensions identifiées : recommandations personnalisées, déploiement cloud (VM/PaaS/base managée).
 - Renvoyer vers `docs/01`→`04` pour l'analyse, la conception et le journal de bord.
 
 ---
@@ -143,6 +148,6 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 | Backend ne démarre pas (PostgreSQL) | Vérifier le service PostgreSQL + `POSTGRES_PASSWORD` dans `.env` ; `flyway:clean` puis redémarrer |
 | Port 8081 occupé | Adapter `SERVER_PORT` dans `.env` + `core/api.ts` côté frontend |
 | Frontend ne compile pas | `npm ci` dans `frontend/` ; vérifier Node ≥ 24.12 et Angular CLI 19.2 |
-| Chatbot muet | Comportement attendu sans clé réelle : montrer la réponse `degraded` et expliquer l'architecture de repli |
-| Démo « à froid » | Lancer `node scripts/e2e-mvp.mjs` (backend up) → 49 contrôles verts qui rejouent tout le parcours ; ou montrer `QuizFlowTest` (parcours complet contrôle → examen → certificat → vérification) |
+| Assistant muet | Comportement attendu sans clé réelle : montrer le message d'indisponibilité et expliquer l'architecture de repli |
+| Démo « à froid » | Lancer `node scripts/e2e-mvp.mjs` (backend up) → 51 contrôles verts qui rejouent tout le parcours ; ou montrer `QuizFlowTest` (parcours complet contrôle → examen → certificat → vérification) |
 | PostgreSQL local capricieux / poste de secours | Basculer sur Docker (voir 0.7) : `WEB_PORT=8090 BACKEND_PROFILE=dev docker compose --env-file .env.docker.example up -d --build` démarre `db`+`backend`+`frontend` sans dépendre de l'install PostgreSQL locale ; appli sur `http://localhost:8090` (le 8080 est pris par `mysqld` local) |

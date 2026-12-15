@@ -1606,3 +1606,11 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 
 - Paiement par carte avec Stripe uniquement : boutons, passerelle, webhook, réglages et textes d'Orange Money retirés, ainsi que `WEBHOOK_BASE_URL`, qui ne servait qu'à lui. Jamais utilisé (aucun compte marchand, aucun paiement en base).
 - Les migrations déjà jouées ne changent pas : la contrainte SQL accepte encore `ORANGE_MONEY`, sans effet. Les lignes `ORANGE_MONEY_*` d'un `.env` existant sont ignorées.
+
+## [2026-12-15] Scénario de soutenance et vérification complète
+
+- `docs/05-demo-soutenance.md` mis à jour : panier (étape 3.3 bis), section 6 réécrite pour l'assistant pédagogique (conversation générale, assistant d'un cours, refus de donner les réponses, historique, repli sans clé, suggestion de questions de quiz), migrations `V1`→`V28`, extensions réalisées, chiffres des tests.
+
+**Vérifié** : `./mvnw test` → 153/153 ; `npm run test:ci` → 37/37 ; `node scripts/e2e-mvp.mjs` → 51/51, rejoué sur un backend démarré à partir du code actuel (port 8082).
+
+**Constaté** : le backend lancé depuis VS Code (:8081) répondait `500` à la création d'un cours et à quelques routes d'authentification, alors que le même code démarré à neuf passe tout. Cause probable : `./mvnw test` recompile `target/classes` pendant que ce serveur charge ses classes dans le même dossier. Un redémarrage suffit ; éviter de lancer `./mvnw test` pendant une démo.

@@ -1,0 +1,56 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  ArrowColor #374151
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BorderColor #1F2937
+  FontStyle bold
+}
+skinparam arrowColor #374151
+title Diagramme de cas d'utilisation — Apprenant
+
+actor "Apprenant" as A
+actor "Stripe\n(paiement)" as ST
+
+rectangle "Plateforme Omnia" {
+  usecase "Se connecter" as UC0
+  usecase "Consulter les formations" as UC1
+  usecase "S'inscrire à une formation" as UC2
+  usecase "Payer la formation" as UC2p
+  usecase "Accéder aux cours" as UC3
+  usecase "Télécharger les supports" as UC4
+  usecase "Effectuer les exercices\n(contrôle de chapitre)" as UC5
+  usecase "Passer les examens\n(examen final, débloqué à 100 %)" as UC6
+  usecase "Consulter les résultats\n(40 % contrôles + 60 % examen)" as UC7
+  usecase "Télécharger le certificat" as UC7c
+  usecase "Consulter sa progression" as UC8
+  usecase "S'authentifier" as UCa
+}
+
+A -- UC0
+A -- UC1
+A -- UC2
+A -- UC3
+A -- UC5
+A -- UC6
+A -- UC7
+A -- UC8
+UC2 ..> UCa : <<include>>
+UC3 ..> UCa : <<include>>
+UC2 <.. UC2p : <<extend>>\n(formation payante)
+UC3 <.. UC4 : <<extend>>
+UC7 <.. UC7c : <<extend>>\n(note ≥ seuil)
+UC2p -- ST
+@enduml

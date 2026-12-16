@@ -1,0 +1,53 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  ArrowColor #374151
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BorderColor #1F2937
+  FontStyle bold
+}
+skinparam arrowColor #374151
+title Diagramme de cas d'utilisation — Administrateur
+
+actor "Administrateur" as AD
+
+rectangle "Plateforme Omnia" {
+  usecase "Gérer les utilisateurs\n(rechercher, activer, désactiver)" as UC1
+  usecase "Gérer les comptes\n(corbeille, restauration)" as UC2
+  usecase "Gérer les rôles\net permissions" as UC3
+  usecase "Traiter les demandes\nde formateur" as UC3d
+  usecase "Gérer les formations" as UC4
+  usecase "Valider ou refuser\nun cours" as UC4v
+  usecase "Modérer les contenus\n(avis des apprenants)" as UC5
+  usecase "Gérer la plateforme" as UC6
+  usecase "Gérer les langues" as UC6l
+  usecase "Consulter les registres\n(paiements, certificats)" as UC6r
+  usecase "Consulter les statistiques" as UC6s
+  usecase "S'authentifier" as UCa
+}
+
+AD -- UC1
+AD -- UC2
+AD -- UC3
+AD -- UC4
+AD -- UC5
+AD -- UC6
+UC1 ..> UCa : <<include>>
+UC3 <.. UC3d : <<extend>>
+UC4 <.. UC4v : <<extend>>
+UC6 <.. UC6l : <<extend>>
+UC6 <.. UC6r : <<extend>>
+UC6 <.. UC6s : <<extend>>
+@enduml

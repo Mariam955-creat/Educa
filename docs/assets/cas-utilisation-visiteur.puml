@@ -1,0 +1,43 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  ArrowColor #374151
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BorderColor #1F2937
+  FontStyle bold
+}
+skinparam arrowColor #374151
+title Diagramme de cas d'utilisation — Visiteur
+
+actor "Visiteur" as V
+
+rectangle "Plateforme Omnia" {
+  usecase "Consulter la page d'accueil" as UC1
+  usecase "Consulter le catalogue\ndes formations" as UC2
+  usecase "Rechercher et filtrer\nles formations" as UC2b
+  usecase "Consulter les détails\nd'une formation" as UC3
+  usecase "Créer un compte" as UC4
+  usecase "Demander le rôle\nde formateur" as UC4b
+  usecase "Se connecter" as UC5
+}
+
+V -- UC1
+V -- UC2
+V -- UC3
+V -- UC4
+V -- UC5
+UC2 <.. UC2b : <<extend>>
+UC4 <.. UC4b : <<extend>>
+@enduml

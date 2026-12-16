@@ -1,0 +1,77 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  ArrowColor #374151
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BorderColor #1F2937
+  FontStyle bold
+}
+skinparam arrowColor #374151
+title Diagramme de cas d'utilisation global — Plateforme Omnia
+
+actor "Visiteur" as V
+actor "Utilisateur\nauthentifié" as U
+actor "Apprenant" as A
+actor "Formateur" as F
+actor "Administrateur" as AD
+
+U <|-- A
+U <|-- F
+U <|-- AD
+
+rectangle "Plateforme Omnia" {
+  usecase "Consulter la page d'accueil" as V1
+  usecase "Consulter le catalogue" as V2
+  usecase "Consulter les détails\nd'une formation" as V3
+  usecase "Créer un compte" as V4
+  usecase "Se connecter" as LOG
+
+  usecase "S'inscrire à une formation" as A1
+  usecase "Accéder aux cours\net télécharger les supports" as A2
+  usecase "Effectuer les exercices\net passer les examens" as A3
+  usecase "Consulter résultats\net progression" as A4
+
+  usecase "Créer et modifier\nune formation" as F1
+  usecase "Ajouter des documents\net vidéos" as F2
+  usecase "Créer des exercices\net examens" as F3
+  usecase "Publier des cours" as F4
+  usecase "Consulter les résultats\ndes apprenants" as F5
+
+  usecase "Gérer utilisateurs,\ncomptes et rôles" as D1
+  usecase "Gérer et valider\nles formations" as D2
+  usecase "Modérer les contenus" as D3
+  usecase "Gérer la plateforme" as D4
+}
+
+V -- V1
+V -- V2
+V -- V3
+V -- V4
+V -- LOG
+U -- LOG
+A -- A1
+A -- A2
+A -- A3
+A -- A4
+F -- F1
+F -- F2
+F -- F3
+F -- F4
+F -- F5
+AD -- D1
+AD -- D2
+AD -- D3
+AD -- D4
+@enduml

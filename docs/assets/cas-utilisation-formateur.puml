@@ -1,0 +1,54 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  ArrowColor #374151
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BorderColor #1F2937
+  FontStyle bold
+}
+skinparam arrowColor #374151
+title Diagramme de cas d'utilisation — Formateur
+
+actor "Formateur" as F
+actor "Administrateur" as AD
+
+rectangle "Plateforme Omnia" {
+  usecase "Se connecter" as UC0
+  usecase "Créer une formation" as UC1
+  usecase "Modifier une formation" as UC2
+  usecase "Ajouter des documents\net vidéos" as UC4
+  usecase "Créer des exercices\net examens" as UC5
+  usecase "Suggérer des questions\navec l'IA" as UC5i
+  usecase "Publier des cours" as UC3
+  usecase "Soumettre le cours\nà validation" as UC3v
+  usecase "Corriger les travaux\n(correction automatique)" as UC6
+  usecase "Consulter les résultats\ndes apprenants" as UC7
+  usecase "S'authentifier" as UCa
+}
+
+F -- UC0
+F -- UC1
+F -- UC2
+F -- UC4
+F -- UC5
+F -- UC3
+F -- UC6
+F -- UC7
+UC1 ..> UCa : <<include>>
+UC2 ..> UCa : <<include>>
+UC3 ..> UC3v : <<include>>
+UC5 <.. UC5i : <<extend>>
+UC3v -- AD
+@enduml

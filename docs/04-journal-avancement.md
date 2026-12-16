@@ -1616,3 +1616,9 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Constaté** : le backend lancé depuis VS Code (:8081) répondait `500` à la création d'un cours et à quelques routes d'authentification, alors que le même code démarré à neuf passe tout. Cause probable : `./mvnw test` recompile `target/classes` pendant que ce serveur charge ses classes dans le même dossier. Un redémarrage suffit ; éviter de lancer `./mvnw test` pendant une démo.
 
 **Script bout-en-bout (même jour)** : `scripts/e2e-mvp.mjs` couvre désormais l'assistant général (sans `courseId`) — `401` sans jeton, réponse de repli propre pour un compte non inscrit, historique enregistré, séparé de celui d'un cours, effacement (`204`, puis vide). **56/56**, rejoué sur un backend démarré à neuf (port 8082).
+
+## [2026-12-16] Diagrammes de cas d'utilisation
+
+- Cinq diagrammes dans `docs/assets/` : vue d'ensemble, visiteur, apprenant, formateur, administrateur (sources `.puml`, rendus `.svg` et `.png` à 200 dpi pour le mémoire). Ils reprennent la liste des fonctionnalités par acteur, complétée de ce que l'application fait réellement : paiement Stripe (acteur secondaire, «extend» de l'inscription pour un cours payant), certificat si la note atteint le seuil, validation du cours par l'administrateur avant publication, suggestion de questions par l'IA, demande du rôle de formateur.
+- « Corriger les travaux » est représenté comme une **correction automatique** des quiz : il n'y a pas de correction manuelle dans l'application.
+- Outil : **PlantUML** 1.2024.7 (jar Maven Central, moteur `smetana`, sans Graphviz) plutôt que Mermaid, qui n'a ni acteurs UML ni flèche d'héritage. Renvoi ajouté dans `01-analyse.md` §3 ; procédure dans `assets/README.md`.

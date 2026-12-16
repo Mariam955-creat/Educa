@@ -87,6 +87,22 @@ et d'un chatbot pédagogique s'appuyant sur une API d'IA générative.
 - US-D4 : En tant qu'administrateur, je veux consulter le registre des certificats émis, afin d'en garantir l'authenticité.
 - US-D5 : En tant qu'administrateur, je veux gérer la liste des langues actives, afin de piloter le périmètre multilingue.
 
+### Diagrammes de cas d'utilisation
+
+Quatre acteurs : le **visiteur** (non connecté), puis l'**apprenant**, le **formateur** et l'**administrateur**, qui héritent tous trois de l'*utilisateur authentifié*. Le paiement passe par **Stripe** (acteur secondaire) ; la publication d'un cours passe par la validation de l'administrateur.
+
+| Diagramme | Image |
+|---|---|
+| Vue d'ensemble (tous les acteurs) | [`assets/cas-utilisation-global.png`](assets/cas-utilisation-global.png) |
+| Visiteur | [`assets/cas-utilisation-visiteur.png`](assets/cas-utilisation-visiteur.png) |
+| Apprenant | [`assets/cas-utilisation-apprenant.png`](assets/cas-utilisation-apprenant.png) |
+| Formateur | [`assets/cas-utilisation-formateur.png`](assets/cas-utilisation-formateur.png) |
+| Administrateur | [`assets/cas-utilisation-administrateur.png`](assets/cas-utilisation-administrateur.png) |
+
+Sources PlantUML et versions SVG dans `assets/` (procédure : `assets/README.md`).
+
+![Cas d'utilisation — vue d'ensemble](assets/cas-utilisation-global.png)
+
 ---
 
 ## 4. Exigences fonctionnelles

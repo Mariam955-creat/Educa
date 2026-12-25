@@ -1,7 +1,7 @@
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { debounceTime } from 'rxjs';
 
@@ -32,7 +32,7 @@ const PAGE_SIZE = 12;
  */
 @Component({
   selector: 'app-catalog',
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, MoneyPipe, CourseCardComponent, PagerComponent, CatalogExtrasComponent],
+  imports: [ReactiveFormsModule, TranslatePipe, MoneyPipe, CourseCardComponent, PagerComponent, CatalogExtrasComponent],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.scss',
 })

@@ -1,29 +1,6 @@
-<header class="catalog-head">
-  <div class="catalog-head-inner">
-    <h1>{{ 'catalog.title' | translate }}</h1>
-    <p class="head-subtitle">{{ 'catalog.subtitle' | translate }}</p>
-    <input
-      class="search"
-      type="search"
-      [formControl]="search"
-      [placeholder]="'catalog.searchPlaceholder' | translate"
-      [attr.aria-label]="'catalog.searchPlaceholder' | translate"
-    />
-    @if (!auth.isAuthenticated()) {
-      <div class="head-actions">
-        <a class="btn primary" routerLink="/register">{{ 'home.ctaRegister' | translate }}</a>
-        <a class="btn ghost" routerLink="/login">{{ 'home.ctaLogin' | translate }}</a>
-      </div>
-      <ul class="trust">
-        <li>{{ 'home.trustLanguages' | translate }}</li>
-        <li>{{ 'home.trustCertificate' | translate }}</li>
-        <li>{{ 'home.trustPayment' | translate }}</li>
-      </ul>
-    }
-  </div>
-</header>
 
 <section class="page">
+  <h1 class="sr-only">{{ 'catalog.title' | translate }}</h1>
   <div class="toolbar">
     <button type="button" class="filters-toggle" [attr.aria-expanded]="filtersOpen()" aria-controls="catalog-filters" (click)="toggleFilters()">
       {{ 'catalog.filters.title' | translate }}

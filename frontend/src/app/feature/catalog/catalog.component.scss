@@ -4,90 +4,14 @@
   padding: 2rem 1rem;
 }
 
-/* --- Bandeau du catalogue : titre, accroche et recherche --- */
-.catalog-head {
-  background: var(--brand-gradient, linear-gradient(135deg, #2563eb, #1e40af));
-  color: #fff;
-}
-
-.catalog-head-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 2.5rem 1rem;
-}
-
-h1 {
-  margin: 0 0 0.4rem;
-  font-size: clamp(1.5rem, 3.5vw, 2rem);
-  letter-spacing: -0.01em;
-}
-
-.head-subtitle {
-  margin: 0 0 1.25rem;
-  color: #dbeafe;
-}
-
-.search {
-  width: 100%;
-  max-width: 460px;
-  padding: 0.75rem 1rem;
-  border: 0;
-  border-radius: 999px;
-  font: inherit;
-  color: var(--text, #1f2937);
-  background: var(--surface, #ffffff);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
-}
-
-.search:focus {
-  outline: 3px solid var(--warning, #f59e0b);
-  outline-offset: 1px;
-}
-
-/* Visiteur : inscription, connexion et garanties sous la recherche */
-.head-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-
-.btn {
-  display: inline-block;
-  padding: 0.7rem 1.3rem;
-  border-radius: 8px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.btn.primary {
-  background: var(--warning, #f59e0b);
-  color: var(--text, #1f2937);
-}
-
-.btn.ghost {
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  color: #fff;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-  color: #dbeafe;
-  font-size: 0.85rem;
-}
-
-.trust li::before {
-  content: '✓ ';
-  font-weight: 700;
+/* Titre de la page, lu par les lecteurs d'écran seulement (la recherche est dans l'en-tête) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .muted {
@@ -312,7 +236,4 @@ h1 {
     width: 100%;
   }
 
-  .catalog-head-inner {
-    padding: 1.75rem 0.85rem;
-  }
 }

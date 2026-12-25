@@ -1,5 +1,6 @@
 <header class="topbar">
   <a class="brand" routerLink="/">Omnia</a>
+  <app-course-search />
   <nav class="nav nav-main">
     @if (auth.isSchoolStudent()) {
       <a routerLink="/school-courses" routerLinkActive="active">{{ 'school.access.nav' | translate }}</a>
@@ -30,7 +31,7 @@
   } @else {
     <nav class="nav">
       <a routerLink="/register" [queryParams]="{ teach: 1 }" routerLinkActive="active">{{ 'nav.teach' | translate }}</a>
-      <a routerLink="/register" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.register' | translate }}</a>
+      <a class="cta" routerLink="/register" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.register' | translate }}</a>
       <a routerLink="/login" routerLinkActive="active">{{ 'nav.login' | translate }}</a>
     </nav>
     <app-cart-link />

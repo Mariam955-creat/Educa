@@ -22,7 +22,7 @@ main {
 }
 
 /*
- * Disposition de l'en-tête : marque « Omnia » à gauche ; à droite tous les liens côte à côte (« S'abonner »,
+ * Disposition de l'en-tête : marque « Omnia » et recherche à gauche ; à droite tous les liens côte à côte (« S'abonner »,
  * « Découvrir les cours », « Écoles », « Enseigner », « S'inscrire », « Se connecter »), puis panier, langue et compte.
  * Marque de l'en-tête (le pied de page a sa propre couleur, voir .footer .brand).
  */
@@ -32,7 +32,25 @@ main {
   letter-spacing: -0.01em;
   color: var(--accent, #2563eb);
   text-decoration: none;
-  margin-right: auto; /* la marque seule à gauche, tout le reste à droite */
+}
+
+/* Recherche de cours juste après la marque ; tout le reste à droite */
+app-course-search {
+  margin-right: auto;
+}
+
+/* « S'inscrire » : bouton jaune */
+.nav a.cta {
+  padding: 0.4rem 0.95rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--warning, #f59e0b);
+  color: var(--text, #1f2937);
+}
+
+.nav a.cta:hover {
+  background: #d97706;
+  color: var(--text, #1f2937);
 }
 
 /* Les liens principaux et ceux du compte se suivent, à droite avec le panier, la langue et le compte */
@@ -62,6 +80,10 @@ main {
 .nav a.active {
   color: var(--accent, #2563eb);
   border-bottom-color: var(--warning, #f59e0b);
+}
+
+.nav a.cta.active {
+  color: var(--text, #1f2937);
 }
 
 .lang {
@@ -120,7 +142,14 @@ main {
   }
 }
 
-/* Téléphone : marque + langue, puis les deux rangées de liens */
+/* Tablette : la recherche se resserre pour laisser la place aux liens et au compte */
+@media (min-width: 761px) and (max-width: 1100px) {
+  app-course-search {
+    flex-basis: 10rem;
+  }
+}
+
+/* Téléphone : marque + langue, recherche, puis les deux rangées de liens */
 @media (max-width: 760px) {
   .brand {
     margin-right: auto;

@@ -599,7 +599,10 @@
     "featPayment": "Veilig met kaart betalen via Stripe",
     "languages": "Taal van de interface",
     "rights": "Alle rechten voorbehouden.",
-    "project": "Afstudeerproject"
+    "project": "Afstudeerproject",
+    "assistant": "Leerassistent",
+    "forSchools": "Schoollicenties",
+    "top": "Naar boven"
   },
   "userMenu": {
     "open": "Accountmenu openen",

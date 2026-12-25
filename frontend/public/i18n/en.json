@@ -599,7 +599,10 @@
     "featPayment": "Secure card payment with Stripe",
     "languages": "Interface language",
     "rights": "All rights reserved.",
-    "project": "Final-year project"
+    "project": "Final-year project",
+    "assistant": "Learning assistant",
+    "forSchools": "School licences",
+    "top": "Back to top"
   },
   "userMenu": {
     "open": "Open account menu",

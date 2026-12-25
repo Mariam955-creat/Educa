@@ -599,7 +599,10 @@
     "featPayment": "Paiement sécurisé par carte avec Stripe",
     "languages": "Langue de l'interface",
     "rights": "Tous droits réservés.",
-    "project": "Projet de fin d'études"
+    "project": "Projet de fin d'études",
+    "assistant": "Assistant pédagogique",
+    "forSchools": "Licences école",
+    "top": "Haut de page"
   },
   "userMenu": {
     "open": "Ouvrir le menu du compte",

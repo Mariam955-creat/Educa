@@ -6,6 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthService } from './core/auth/auth.service';
 import { AssistantButtonComponent } from './core/layout/assistant-button.component';
+import { FooterComponent } from './core/layout/footer.component';
 import { CourseSearchComponent } from './core/layout/course-search.component';
 import { CartLinkComponent } from './core/layout/cart-link.component';
 import { NotificationBellComponent } from './core/layout/notification-bell.component';
@@ -15,14 +16,13 @@ import { GlobeIconComponent } from './shared/globe-icon.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, UpperCasePipe, AssistantButtonComponent, CartLinkComponent, CourseSearchComponent, GlobeIconComponent, NotificationBellComponent, UserMenuComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, UpperCasePipe, AssistantButtonComponent, CartLinkComponent, CourseSearchComponent, FooterComponent, GlobeIconComponent, NotificationBellComponent, UserMenuComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
   readonly auth = inject(AuthService);
   readonly lang = inject(LanguageService);
-  readonly year = new Date().getFullYear();
 
   constructor() {
     this.lang.init();

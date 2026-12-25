@@ -599,7 +599,10 @@
     "featPayment": "Sichere Kartenzahlung mit Stripe",
     "languages": "Sprache der Oberfläche",
     "rights": "Alle Rechte vorbehalten.",
-    "project": "Abschlussprojekt"
+    "project": "Abschlussprojekt",
+    "assistant": "Lernassistent",
+    "forSchools": "Schullizenzen",
+    "top": "Nach oben"
   },
   "userMenu": {
     "open": "Kontomenü öffnen",

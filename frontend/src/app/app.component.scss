@@ -22,7 +22,7 @@ main {
 }
 
 /*
- * Disposition de l'en-tête : marque « Omnia », recherche, puis tous les liens côte à côte (« S'abonner »,
+ * Disposition de l'en-tête : marque « Omnia », puis tous les liens côte à côte (« S'abonner »,
  * « Découvrir les cours », « Écoles », « Enseigner », « S'inscrire », « Se connecter ») ; panier, langue et compte à droite.
  * Marque de l'en-tête (le pied de page a sa propre couleur, voir .footer .brand).
  */
@@ -120,14 +120,7 @@ main {
   }
 }
 
-/* Tablette : la recherche se resserre pour laisser la place au panier, à la cloche et au compte */
-@media (min-width: 761px) and (max-width: 1100px) {
-  app-course-search {
-    flex-basis: 10rem;
-  }
-}
-
-/* Téléphone : marque + langue, recherche, puis les deux rangées de liens */
+/* Téléphone : marque + langue, puis les deux rangées de liens */
 @media (max-width: 760px) {
   .brand {
     margin-right: auto;

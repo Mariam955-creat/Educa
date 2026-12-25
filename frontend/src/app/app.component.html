@@ -1,6 +1,5 @@
 <header class="topbar">
   <a class="brand" [routerLink]="auth.isAuthenticated() ? '/catalog' : '/'">Omnia</a>
-  <app-course-search />
   <nav class="nav nav-main">
     @if (auth.isSchoolStudent()) {
       <a routerLink="/school-courses" routerLinkActive="active">{{ 'school.access.nav' | translate }}</a>

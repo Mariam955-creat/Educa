@@ -221,6 +221,24 @@ public class CourseService {
         return rating == null ? 0 : rating.count();
     }
 
+    /** Cours proposés aux élèves d'un niveau scolaire (licences école), les plus récents d'abord. */
+    @Transactional(readOnly = true)
+    public List<CourseSummaryDto> schoolCatalog(Long gradeLevelId, String displayLanguage) {
+        List<Course> courses = courseRepository.findPublished(null, null, null, null).stream()
+                .filter(course -> course.isOpenToSchoolLevel(gradeLevelId))
+                .sorted(catalogOrder(null, null, Instant.now()))
+                .toList();
+        CourseStats stats = statsFor(courses);
+        Map<Long, CourseTranslation> translations = courseTranslationsFor(courses, displayLanguage);
+        return courses.stream().map(course -> toSummary(course, translations.get(course.getId()), stats)).toList();
+    }
+
+    /** Le cours est proposé aux élèves de ce niveau (voir {@link Course#isOpenToSchoolLevel}). */
+    @Transactional(readOnly = true)
+    public boolean isOpenToSchoolLevel(Long courseId, Long gradeLevelId) {
+        return courseRepository.findById(courseId).map(course -> course.isOpenToSchoolLevel(gradeLevelId)).orElse(false);
+    }
+
     @Transactional(readOnly = true)
     public java.util.List<CourseSummaryDto> listByInstructor(Long instructorId) {
         List<Course> courses = courseRepository.findByInstructorIdAndDeletedAtIsNullOrderByCreatedAtDesc(instructorId);

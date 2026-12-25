@@ -122,6 +122,7 @@ public class SchoolService {
      */
     @Transactional
     public MySchoolDto register(Long userId, SchoolRequest request) {
+        userService.forbidManagedAccount(userId, "Un compte élève ne peut pas inscrire d'école");
         if (schoolRepository.findByManagerUserId(userId).isPresent()) {
             throw new ConflictException("Vous gérez déjà une école");
         }
@@ -288,12 +289,15 @@ public class SchoolService {
 
     /** Places de la licence en cours (0 sans licence en cours). */
     int currentSeats(School school) {
+        return currentLicense(school).map(SchoolLicense::getSeats).orElse(0);
+    }
+
+    /** Licence en cours (celle qui finit le plus tard si plusieurs se chevauchent). */
+    java.util.Optional<SchoolLicense> currentLicense(School school) {
         Instant now = Instant.now();
         return licenseRepository.findBySchoolIdOrderByStartsAtDesc(school.getId()).stream()
                 .filter(license -> license.isCurrent(now))
-                .max(Comparator.comparing(SchoolLicense::getEndsAt))
-                .map(SchoolLicense::getSeats)
-                .orElse(0);
+                .max(Comparator.comparing(SchoolLicense::getEndsAt));
     }
 
     School requireManaged(Long userId) {

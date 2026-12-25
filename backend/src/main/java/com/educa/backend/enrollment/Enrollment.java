@@ -45,4 +45,8 @@ public class Enrollment {
     /** Inscription obtenue grâce à l'abonnement (pas d'achat) : l'accès au contenu suit l'abonnement. */
     @Column(name = "via_subscription", nullable = false)
     private boolean viaSubscription;
+
+    /** Inscription obtenue grâce à la licence de l'école de l'élève : accès tant que la licence le permet. */
+    @Column(name = "via_school", nullable = false)
+    private boolean viaSchool;
 }

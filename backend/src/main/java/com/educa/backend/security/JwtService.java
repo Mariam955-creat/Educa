@@ -31,16 +31,27 @@ public class JwtService {
         this.accessTtlSeconds = properties.jwt().accessTtlSeconds();
     }
 
+    /** Claim des jetons émis avec un mot de passe provisoire. */
+    public static final String PASSWORD_CHANGE_CLAIM = "pwc";
+
     public long getAccessTtlSeconds() {
         return accessTtlSeconds;
     }
 
-    public String generateAccessToken(Long userId, String email, List<String> roles) {
+    /**
+     * @param mustChangePassword mot de passe provisoire : le jeton ne sert alors qu'à le changer (claim {@code pwc},
+     *                           voir {@link JwtAuthenticationFilter})
+     */
+    public String generateAccessToken(Long userId, String email, List<String> roles, boolean mustChangePassword) {
         Instant now = Instant.now();
-        return Jwts.builder()
+        var builder = Jwts.builder()
                 .subject(String.valueOf(userId))
                 .claim("email", email)
-                .claim("roles", roles)
+                .claim("roles", roles);
+        if (mustChangePassword) {
+            builder.claim(PASSWORD_CHANGE_CLAIM, true);
+        }
+        return builder
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plusSeconds(accessTtlSeconds)))
                 .signWith(key, Jwts.SIG.HS256)

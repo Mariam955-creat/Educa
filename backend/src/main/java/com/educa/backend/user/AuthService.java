@@ -148,6 +148,9 @@ public class AuthService {
         if (user.getRoles().stream().anyMatch(role -> role.getName() == RoleName.ADMIN)) {
             throw new ConflictException("Un compte administrateur ne peut être supprimé que par un autre administrateur");
         }
+        if (user.getUsername() != null) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Ton compte est géré par ton école : demande-lui de l'archiver");
+        }
         user.setDeletedAt(Instant.now());
         user.setEnabled(false);
         refreshTokenRepository.findByUser_IdAndRevokedFalse(userId).forEach(token -> token.setRevoked(true));
@@ -163,7 +166,8 @@ public class AuthService {
 
     private TokenResponse issueTokens(User user) {
         List<String> roles = user.getRoles().stream().map(r -> r.getName().name()).toList();
-        String accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail(), roles);
+        String accessToken = jwtService.generateAccessToken(user.getId(), user.getEmail(), roles,
+                user.isMustChangePassword());
 
         String rawRefresh = generateRawToken();
         RefreshToken refreshToken = new RefreshToken();

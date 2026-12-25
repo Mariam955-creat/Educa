@@ -13,6 +13,8 @@ public interface SchoolStudentRepository extends JpaRepository<SchoolStudent, Lo
 
     long countBySchoolIdAndActiveTrue(Long schoolId);
 
+    Optional<SchoolStudent> findByUserId(Long userId);
+
     long countBySchoolId(Long schoolId);
 
     boolean existsBySchoolIdAndMatriculeIgnoreCase(Long schoolId, String matricule);

@@ -119,6 +119,22 @@ public class UserService {
                         user.getUsername(), user.isMustChangePassword(), user.isEnabled())));
     }
 
+    /**
+     * Compte élève créé par une école : accès limité aux cours de la licence (pas d'achat, pas de profil public, pas
+     * d'avis, pas de candidature formateur ; le compte est géré par l'école).
+     */
+    @Transactional(readOnly = true)
+    public boolean isManagedAccount(Long userId) {
+        return userRepository.findById(userId).map(user -> user.getUsername() != null).orElse(false);
+    }
+
+    /** Refuse l'action à un compte élève ({@code 403}), avec le message donné. */
+    public void forbidManagedAccount(Long userId, String message) {
+        if (isManagedAccount(userId)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, message);
+        }
+    }
+
     /** Compte n'ayant pas encore remplacé son mot de passe provisoire. */
     @Transactional(readOnly = true)
     public boolean mustChangePassword(Long userId) {
@@ -165,7 +181,12 @@ public class UserService {
         if (request.country() != null) user.setCountry(blankToNull(request.country()));
         if (request.phone() != null) user.setPhone(blankToNull(request.phone()));
         if (request.emailNotifications() != null) user.setEmailNotifications(request.emailNotifications());
-        if (request.profilePublic() != null) user.setProfilePublic(request.profilePublic());
+        if (request.profilePublic() != null) {
+            if (request.profilePublic() && user.getUsername() != null) {
+                throw new ApiException(HttpStatus.FORBIDDEN, "Le profil d'un compte élève reste privé");
+            }
+            user.setProfilePublic(request.profilePublic());
+        }
         return userMapper.toDto(userRepository.save(user));
     }
 

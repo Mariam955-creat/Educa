@@ -84,6 +84,7 @@ public class PaymentService {
 
     @Transactional
     public CheckoutResponse startCheckout(Long userId, Long courseId, CheckoutRequest request) {
+        userService.forbidManagedAccount(userId, "Un compte élève ne peut pas acheter : crée un compte personnel pour acheter d'autres cours");
         Course course = requirePurchasable(courseId);
         return checkoutCourses(userId, List.of(course), request.provider(), "/courses/" + course.getSlug());
     }
@@ -94,6 +95,7 @@ public class PaymentService {
      */
     @Transactional
     public CheckoutResponse startCartCheckout(Long userId, CartCheckoutRequest request) {
+        userService.forbidManagedAccount(userId, "Un compte élève ne peut pas acheter : crée un compte personnel pour acheter d'autres cours");
         List<Course> courses = new LinkedHashSet<>(request.courseIds()).stream().map(this::requirePurchasable).toList();
         for (Course course : courses) {
             if (hasSucceededPayment(userId, course.getId())) {
@@ -141,6 +143,7 @@ public class PaymentService {
     /** Démarre l'achat d'un pass d'abonnement (accès à tous les cours pendant {@code subscriptionDays} jours). */
     @Transactional
     public CheckoutResponse startSubscriptionCheckout(Long userId, CheckoutRequest request) {
+        userService.forbidManagedAccount(userId, "Un compte élève ne peut pas acheter : crée un compte personnel pour acheter d'autres cours");
         UserDto user = userService.getById(userId);
         PaymentGateway.CheckoutResult result = stripeGateway
                 .startCheckout(userId, user.email(), List.of(new PaymentGateway.CheckoutItem(null,

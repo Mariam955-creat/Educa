@@ -144,6 +144,12 @@ public class Course {
     private Instant deletedAt;
 
     /** Promotion en cours à l'instant {@code now} (définie, moins chère, pas encore terminée). */
+    /** Proposé aux élèves de ce niveau : publié, ouvert aux écoles et confirmé par l'administration. */
+    public boolean isOpenToSchoolLevel(Long gradeLevelId) {
+        return published && deletedAt == null && schoolEligible && schoolAccessConfirmed
+                && gradeLevelId != null && gradeLevelIds.contains(gradeLevelId);
+    }
+
     public boolean isPromoActive(Instant now) {
         return promoPrice != null && promoPrice.compareTo(price) < 0
                 && (promoEndsAt == null || now.isBefore(promoEndsAt));

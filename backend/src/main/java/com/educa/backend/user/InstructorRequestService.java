@@ -85,6 +85,9 @@ public class InstructorRequestService {
     public InstructorRequestDto submit(Long userId, String motivation, MultipartFile diploma, MultipartFile cv,
             MultipartFile idDocument) {
         User user = loadUser(userId);
+        if (user.getUsername() != null) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Un compte élève ne peut pas devenir formateur : crée un compte personnel");
+        }
         if (user.getRoles().stream().anyMatch(r -> r.getName() != RoleName.LEARNER)) {
             throw new ConflictException("Ce compte a déjà le rôle de formateur");
         }

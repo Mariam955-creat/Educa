@@ -24,10 +24,12 @@ public class EnrollmentService {
     private final CourseService courseService;
     private final ContentService contentService;
     private final PaymentService paymentService;
+    private final SchoolLicenseAccess schoolAccess;
 
     public EnrollmentService(EnrollmentRepository enrollmentRepository, ProgressRepository progressRepository,
                              CourseService courseService, ContentService contentService,
-                             PaymentService paymentService) {
+                             PaymentService paymentService, SchoolLicenseAccess schoolAccess) {
+        this.schoolAccess = schoolAccess;
         this.enrollmentRepository = enrollmentRepository;
         this.progressRepository = progressRepository;
         this.courseService = courseService;
@@ -40,6 +42,10 @@ public class EnrollmentService {
         Course course = courseService.requireCourse(courseId);
         if (!course.isPublished()) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Ce cours n'est pas publié");
+        }
+        java.util.Optional<SchoolLicenseAccess.Decision> school = schoolAccess.decide(userId, courseId);
+        if (school.isPresent()) {
+            return enrollViaSchool(userId, courseId, school.get());
         }
         boolean paid = course.getPrice().signum() > 0;
         boolean purchased = !paid || paymentService.hasSucceededPayment(userId, courseId);
@@ -63,6 +69,31 @@ public class EnrollmentService {
         enrollment.setViaSubscription(!purchased);
         enrollmentRepository.save(enrollment);
         return toDto(enrollment);
+    }
+
+    /** Élève d'école : seuls les cours de sa licence, gratuitement ; aucun achat possible sur ce compte. */
+    private EnrollmentDto enrollViaSchool(Long userId, Long courseId, SchoolLicenseAccess.Decision decision) {
+        switch (decision) {
+            case NOT_INCLUDED -> throw new ApiException(HttpStatus.FORBIDDEN,
+                    "Ce cours n'est pas inclus dans la licence de ton école");
+            case LICENSE_INACTIVE -> throw new ApiException(HttpStatus.PAYMENT_REQUIRED,
+                    "La licence de ton école n'est plus active : rapproche-toi de ton école");
+            case INCLUDED -> {
+                // Inscription traitée plus bas
+            }
+        }
+        Enrollment enrollment = enrollmentRepository.findByUserIdAndCourseId(userId, courseId).orElse(null);
+        if (enrollment != null && enrollment.getStatus() != EnrollmentStatus.CANCELLED && hasAccess(enrollment)) {
+            throw new ApiException(HttpStatus.CONFLICT, "Vous êtes déjà inscrit à ce cours");
+        }
+        if (enrollment == null) {
+            enrollment = new Enrollment();
+            enrollment.setUserId(userId);
+            enrollment.setCourseId(courseId);
+        }
+        enrollment.setViaSchool(true);
+        enrollment.setViaSubscription(false);
+        return toDto(enrollmentRepository.save(enrollment));
     }
 
     @Transactional(readOnly = true)
@@ -159,8 +190,9 @@ public class EnrollmentService {
             throw new ApiException(HttpStatus.FORBIDDEN, "Inscription annulée");
         }
         if (!hasAccess(enrollment)) {
-            throw new ApiException(HttpStatus.PAYMENT_REQUIRED,
-                    "Votre abonnement est terminé : renouvelez-le ou achetez ce cours pour y accéder");
+            throw new ApiException(HttpStatus.PAYMENT_REQUIRED, enrollment.isViaSchool()
+                    ? "La licence de ton école n'est plus active : rapproche-toi de ton école"
+                    : "Votre abonnement est terminé : renouvelez-le ou achetez ce cours pour y accéder");
         }
         return enrollment;
     }
@@ -170,6 +202,11 @@ public class EnrollmentService {
      * été acheté depuis) ; la progression et les certificats déjà obtenus restent acquis.
      */
     private boolean hasAccess(Enrollment enrollment) {
+        if (enrollment.isViaSchool()) {
+            return schoolAccess.decide(enrollment.getUserId(), enrollment.getCourseId())
+                    .map(decision -> decision == SchoolLicenseAccess.Decision.INCLUDED)
+                    .orElse(false);
+        }
         if (!enrollment.isViaSubscription()) {
             return true;
         }

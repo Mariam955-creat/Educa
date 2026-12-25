@@ -42,6 +42,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
 
             Claims claims = jwtService.parse(header.substring(PREFIX.length()));
+            if (claims != null && Boolean.TRUE.equals(claims.get(JwtService.PASSWORD_CHANGE_CLAIM, Boolean.class))
+                    && !allowedBeforePasswordChange(request)) {
+                // Mot de passe provisoire : le jeton ne sert qu'à le changer (et à lire ou régler son profil)
+                response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                response.setContentType("application/json;charset=UTF-8");
+                response.getWriter().write("{\"status\":403,\"error\":\"Forbidden\",\"message\":"
+                        + "\"Change d'abord ton mot de passe provisoire\",\"path\":\"" + request.getRequestURI()
+                        .replaceAll("[^A-Za-z0-9/_.-]", "") + "\",\"fieldErrors\":[]}");
+                return;
+            }
             if (claims != null) {
                 Long userId = Long.valueOf(claims.getSubject());
                 String email = claims.get("email", String.class);
@@ -59,5 +69,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    /** Points d'accès utilisables avec un mot de passe provisoire. */
+    private static boolean allowedBeforePasswordChange(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return path.equals("/api/v1/auth/me") || path.equals("/api/v1/auth/me/password")
+                || path.equals("/api/v1/auth/logout") || path.equals("/api/v1/auth/refresh");
     }
 }

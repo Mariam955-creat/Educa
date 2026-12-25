@@ -65,6 +65,7 @@ public class RatingService {
     @Transactional
     public CourseRatingDto rate(Long courseId, Long userId, int stars, String comment) {
         courseService.requireCourse(courseId);
+        userService.forbidManagedAccount(userId, "Les comptes élèves ne publient pas d'avis");
         if (!enrollmentService.isEnrolled(userId, courseId)) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Seuls les apprenants inscrits peuvent noter ce cours");
         }

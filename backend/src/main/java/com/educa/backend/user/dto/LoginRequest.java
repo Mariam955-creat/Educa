@@ -1,9 +1,10 @@
 package com.educa.backend.user.dto;
 
-import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.NotBlank;
 
 public record LoginRequest(
-        @Email @NotBlank String email,
+        /** Email, ou identifiant d'un compte élève (« CODE-MATRICULE »). */
+        @NotBlank @Size(max = 255) String email,
         @NotBlank String password) {
 }

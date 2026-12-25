@@ -45,9 +45,12 @@ public class SchoolService {
     private final LicensePlanService planService;
     private final UserService userService;
     private final PaymentService paymentService;
+    private final SchoolStudentRepository studentRepository;
 
     public SchoolService(SchoolRepository schoolRepository, SchoolLicenseRepository licenseRepository,
-            LicensePlanService planService, UserService userService, PaymentService paymentService) {
+            LicensePlanService planService, UserService userService, PaymentService paymentService,
+            SchoolStudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
         this.schoolRepository = schoolRepository;
         this.licenseRepository = licenseRepository;
         this.planService = planService;
@@ -283,7 +286,17 @@ public class SchoolService {
                 .orElse(now);
     }
 
-    private School requireManaged(Long userId) {
+    /** Places de la licence en cours (0 sans licence en cours). */
+    int currentSeats(School school) {
+        Instant now = Instant.now();
+        return licenseRepository.findBySchoolIdOrderByStartsAtDesc(school.getId()).stream()
+                .filter(license -> license.isCurrent(now))
+                .max(Comparator.comparing(SchoolLicense::getEndsAt))
+                .map(SchoolLicense::getSeats)
+                .orElse(0);
+    }
+
+    School requireManaged(Long userId) {
         return schoolRepository.findByManagerUserId(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Vous ne gérez aucune école"));
     }
@@ -297,7 +310,8 @@ public class SchoolService {
     }
 
     private MySchoolDto toMine(School school) {
-        return new MySchoolDto(toDetail(school), !licenseRepository.existsBySchoolId(school.getId()));
+        return new MySchoolDto(toDetail(school), !licenseRepository.existsBySchoolId(school.getId()),
+                studentRepository.countBySchoolIdAndActiveTrue(school.getId()));
     }
 
     private School require(Long id) {

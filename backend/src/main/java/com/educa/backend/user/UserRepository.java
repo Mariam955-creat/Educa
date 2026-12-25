@@ -30,6 +30,16 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     boolean existsByEmailIgnoreCase(String email);
 
+    Optional<User> findByUsernameIgnoreCase(String username);
+
+    boolean existsByUsernameIgnoreCase(String username);
+
+    /** Connexion : par email, ou par identifiant pour un compte élève. */
+    default Optional<User> findByLogin(String login) {
+        String value = login.trim();
+        return value.contains("@") ? findByEmailIgnoreCase(value) : findByUsernameIgnoreCase(value);
+    }
+
     @Query("""
             select u from User u
             where u.deletedAt is null

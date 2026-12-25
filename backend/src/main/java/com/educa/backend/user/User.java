@@ -80,6 +80,14 @@ public class User {
     @Column(name = "deleted_at")
     private Instant deletedAt;
 
+    /** Identifiant de connexion d'un compte élève créé par une école ; {@code null} pour les autres comptes. */
+    @Column(unique = true, length = 40)
+    private String username;
+
+    /** Mot de passe provisoire (créé ou réinitialisé par l'école) : à changer à la prochaine connexion. */
+    @Column(name = "must_change_password", nullable = false)
+    private boolean mustChangePassword;
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "user_roles",
             joinColumns = @JoinColumn(name = "user_id"),

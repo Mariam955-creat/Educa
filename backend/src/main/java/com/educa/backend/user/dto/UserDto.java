@@ -16,5 +16,9 @@ public record UserDto(
         /** URL de la photo de profil, {@code null} si aucune. */
         String photoUrl,
         boolean profilePublic,
-        boolean emailNotifications) {
+        boolean emailNotifications,
+        /** Identifiant d'un compte élève ({@code null} sinon) ; son email est alors technique. */
+        String username,
+        /** Mot de passe provisoire à changer avant de continuer. */
+        boolean mustChangePassword) {
 }

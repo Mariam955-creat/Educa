@@ -24,7 +24,7 @@ public class AppUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        com.educa.backend.user.User user = userRepository.findByEmailIgnoreCase(email)
+        com.educa.backend.user.User user = userRepository.findByLogin(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Identifiants invalides"));
 
         var authorities = user.getRoles().stream()

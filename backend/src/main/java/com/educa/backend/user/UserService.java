@@ -7,6 +7,7 @@ import java.util.Set;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -31,10 +32,12 @@ public class UserService {
     private final RefreshTokenRepository refreshTokenRepository;
     private final List<UserDeletionGuard> deletionGuards;
     private final InstructorRequestService instructorRequestService;
+    private final PasswordEncoder passwordEncoder;
 
     public UserService(UserRepository userRepository, RoleRepository roleRepository, UserMapper userMapper,
                        RefreshTokenRepository refreshTokenRepository, List<UserDeletionGuard> deletionGuards,
-                       InstructorRequestService instructorRequestService) {
+                       InstructorRequestService instructorRequestService, PasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
         this.instructorRequestService = instructorRequestService;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
@@ -54,6 +57,72 @@ public class UserService {
     @Transactional(readOnly = true)
     public UserDto getById(Long id) {
         return userMapper.toDto(loadById(id));
+    }
+
+    // ---------- comptes gérés par une école (module school) ----------
+
+    /** Domaine réservé (RFC 2606) des emails techniques des comptes élèves : jamais utilisé pour un envoi. */
+    public static final String MANAGED_EMAIL_DOMAIN = "eleves.omnia.invalid";
+
+    /**
+     * Crée le compte d'un élève : connexion par identifiant, mot de passe provisoire à changer, sans email réel
+     * (ni notification par email), profil privé.
+     */
+    @Transactional
+    public Long createManagedAccount(String fullName, String username, String rawPassword, String preferredLanguage) {
+        if (userRepository.existsByUsernameIgnoreCase(username)) {
+            throw new ConflictException("L'identifiant " + username + " est déjà utilisé");
+        }
+        User user = new User();
+        user.setUsername(username);
+        user.setEmail(username.toLowerCase(java.util.Locale.ROOT) + "@" + MANAGED_EMAIL_DOMAIN);
+        user.setPasswordHash(passwordEncoder.encode(rawPassword));
+        user.setMustChangePassword(true);
+        user.setFullName(fullName.trim());
+        user.setPreferredLanguage(preferredLanguage != null ? preferredLanguage : "fr");
+        user.setEmailNotifications(false);
+        user.setProfilePublic(false);
+        user.addRole(roleRepository.findByName(RoleName.LEARNER)
+                .orElseThrow(() -> new IllegalStateException("Rôle LEARNER absent — vérifier les migrations")));
+        return userRepository.save(user).getId();
+    }
+
+    /** Nouveau mot de passe provisoire ; les sessions ouvertes du compte sont fermées. */
+    @Transactional
+    public void resetManagedPassword(Long userId, String rawPassword) {
+        User user = loadById(userId);
+        user.setPasswordHash(passwordEncoder.encode(rawPassword));
+        user.setMustChangePassword(true);
+        refreshTokenRepository.findByUser_IdAndRevokedFalse(userId).forEach(token -> token.setRevoked(true));
+    }
+
+    /** Active ou désactive un compte géré par une école (désactivé : sessions fermées). */
+    @Transactional
+    public void setManagedEnabled(Long userId, boolean enabled) {
+        User user = loadById(userId);
+        user.setEnabled(enabled);
+        if (!enabled) {
+            refreshTokenRepository.findByUser_IdAndRevokedFalse(userId).forEach(token -> token.setRevoked(true));
+        }
+    }
+
+    @Transactional
+    public void renameManaged(Long userId, String fullName) {
+        loadById(userId).setFullName(fullName.trim());
+    }
+
+    /** Comptes d'élèves par id, en une requête (listes de l'espace école). */
+    @Transactional(readOnly = true)
+    public java.util.Map<Long, com.educa.backend.user.dto.ManagedAccountDto> managedAccounts(java.util.Collection<Long> ids) {
+        return userRepository.findAllById(ids).stream().collect(java.util.stream.Collectors.toMap(User::getId,
+                user -> new com.educa.backend.user.dto.ManagedAccountDto(user.getId(), user.getFullName(),
+                        user.getUsername(), user.isMustChangePassword(), user.isEnabled())));
+    }
+
+    /** Compte n'ayant pas encore remplacé son mot de passe provisoire. */
+    @Transactional(readOnly = true)
+    public boolean mustChangePassword(Long userId) {
+        return loadById(userId).isMustChangePassword();
     }
 
     /** Id du compte actif portant cet email (pour d'autres modules, ex. désigner un gestionnaire d'école). */

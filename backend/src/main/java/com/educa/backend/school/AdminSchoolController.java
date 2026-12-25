@@ -1,0 +1,75 @@
+package com.educa.backend.school;
+
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.educa.backend.common.web.PageResponse;
+import com.educa.backend.school.dto.CreateLicenseRequest;
+import com.educa.backend.school.dto.SchoolDetailDto;
+import com.educa.backend.school.dto.SchoolRequest;
+import com.educa.backend.school.dto.SchoolSummaryDto;
+import com.educa.backend.school.dto.UpdateLicenseRequest;
+import com.educa.backend.school.dto.UpdateSchoolRequest;
+
+import jakarta.validation.Valid;
+
+/** Écoles et licences (administration). */
+@RestController
+@RequestMapping("/api/v1/admin")
+@PreAuthorize("hasRole('ADMIN')")
+public class AdminSchoolController {
+
+    private final SchoolService service;
+
+    public AdminSchoolController(SchoolService service) {
+        this.service = service;
+    }
+
+    @GetMapping("/schools")
+    public PageResponse<SchoolSummaryDto> search(
+            @RequestParam(required = false) String q,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        int safeSize = Math.min(Math.max(size, 1), 100);
+        return PageResponse.of(service.search(q,
+                PageRequest.of(Math.max(page, 0), safeSize, Sort.by(Sort.Direction.ASC, "name"))));
+    }
+
+    @PostMapping("/schools")
+    @ResponseStatus(HttpStatus.CREATED)
+    public SchoolDetailDto create(@Valid @RequestBody SchoolRequest request) {
+        return service.create(request);
+    }
+
+    @GetMapping("/schools/{id}")
+    public SchoolDetailDto detail(@PathVariable Long id) {
+        return service.detail(id);
+    }
+
+    @PatchMapping("/schools/{id}")
+    public SchoolDetailDto update(@PathVariable Long id, @Valid @RequestBody UpdateSchoolRequest request) {
+        return service.update(id, request);
+    }
+
+    @PostMapping("/schools/{id}/licenses")
+    @ResponseStatus(HttpStatus.CREATED)
+    public SchoolDetailDto addLicense(@PathVariable Long id, @Valid @RequestBody CreateLicenseRequest request) {
+        return service.addLicense(id, request);
+    }
+
+    @PatchMapping("/licenses/{id}")
+    public SchoolDetailDto updateLicense(@PathVariable Long id, @Valid @RequestBody UpdateLicenseRequest request) {
+        return service.updateLicense(id, request);
+    }
+}

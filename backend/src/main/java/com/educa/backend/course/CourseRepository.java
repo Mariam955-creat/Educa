@@ -18,6 +18,13 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 
     long countByReviewStatusAndDeletedAtIsNull(CourseReviewStatus status);
 
+    /** Cours validés ouverts aux écoles dont l'administration n'a pas encore confirmé les niveaux. */
+    Page<Course> findBySchoolEligibleTrueAndSchoolAccessConfirmedFalseAndReviewStatusAndDeletedAtIsNull(
+            CourseReviewStatus status, Pageable pageable);
+
+    long countBySchoolEligibleTrueAndSchoolAccessConfirmedFalseAndReviewStatusAndDeletedAtIsNull(
+            CourseReviewStatus status);
+
     boolean existsBySlug(String slug);
 
     List<Course> findByInstructorIdOrderByCreatedAtDesc(Long instructorId);

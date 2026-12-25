@@ -3,19 +3,24 @@ package com.educa.backend.course;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
@@ -152,6 +157,20 @@ public class Course {
     public boolean isDeleted() {
         return deletedAt != null;
     }
+
+    /** Le formateur ouvre le cours aux licences école (avec les niveaux scolaires proposés ci-dessous). */
+    @Column(name = "school_eligible", nullable = false)
+    private boolean schoolEligible;
+
+    /** L'administration a confirmé l'ouverture aux écoles et les niveaux ; remis à faux si le formateur les change. */
+    @Column(name = "school_access_confirmed", nullable = false)
+    private boolean schoolAccessConfirmed;
+
+    /** Niveaux scolaires (module {@code course}, table {@code grade_levels}) auxquels le cours est destiné. */
+    @ElementCollection
+    @CollectionTable(name = "course_grade_levels", joinColumns = @JoinColumn(name = "course_id"))
+    @Column(name = "grade_level_id")
+    private Set<Long> gradeLevelIds = new HashSet<>();
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

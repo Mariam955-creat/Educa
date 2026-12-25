@@ -34,15 +34,18 @@ public class CourseReviewService {
     private final NotificationService notificationService;
     private final EmailService emailService;
     private final String publicBaseUrl;
+    private final CourseSchoolAccessService schoolAccessService;
 
     public CourseReviewService(CourseRepository courseRepository, CourseService courseService, UserService userService,
-            NotificationService notificationService, EmailService emailService, EducaProperties properties) {
+            NotificationService notificationService, EmailService emailService, EducaProperties properties,
+            CourseSchoolAccessService schoolAccessService) {
         this.courseRepository = courseRepository;
         this.courseService = courseService;
         this.userService = userService;
         this.notificationService = notificationService;
         this.emailService = emailService;
         this.publicBaseUrl = properties.publicBaseUrl();
+        this.schoolAccessService = schoolAccessService;
     }
 
     /**
@@ -82,10 +85,14 @@ public class CourseReviewService {
         return courseRepository.countByReviewStatusAndDeletedAtIsNull(CourseReviewStatus.PENDING);
     }
 
-    /** Valide le cours : il est publié ; le formateur est notifié et reçoit un email. */
+    /**
+     * Valide le cours : il est publié ; le formateur est notifié et reçoit un email. S'il est ouvert aux écoles, ses
+     * niveaux scolaires sont confirmés en même temps ({@code gradeLevelIds} non nul : niveaux corrigés par l'admin).
+     */
     @Transactional
-    public CourseSummaryDto approve(Long courseId) {
+    public CourseSummaryDto approve(Long courseId, java.util.List<Long> gradeLevelIds) {
         Course course = loadPending(courseId);
+        schoolAccessService.confirmOnApproval(course, gradeLevelIds);
         course.setReviewStatus(CourseReviewStatus.APPROVED);
         course.setReviewReason(null);
         course.setReviewedAt(Instant.now());

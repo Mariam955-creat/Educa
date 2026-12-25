@@ -69,8 +69,8 @@ public class SecurityConfig {
                         // Photos de profil : adresse aléatoire, lue par des balises <img> (sans jeton).
                         .requestMatchers(HttpMethod.GET, "/api/v1/avatars/*")
                         .permitAll()
-                        // Langues actives (pour peupler les sélecteurs de langue de cours/inscription).
-                        .requestMatchers(HttpMethod.GET, "/api/v1/languages")
+                        // Listes publiques : langues actives, niveaux scolaires, formules des licences école.
+                        .requestMatchers(HttpMethod.GET, "/api/v1/languages", "/api/v1/grade-levels", "/api/v1/license-plans")
                         .permitAll()
                         // Offre d'abonnement (prix, durée) visible des visiteurs ; l'état n'est renvoyé qu'aux connectés.
                         .requestMatchers(HttpMethod.GET, "/api/v1/subscription")

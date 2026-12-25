@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.educa.backend.common.web.PageResponse;
+import com.educa.backend.course.dto.ConfirmSchoolAccessRequest;
 import com.educa.backend.course.dto.CourseSummaryDto;
 import com.educa.backend.course.dto.RejectCourseRequest;
 
@@ -25,9 +26,11 @@ import jakarta.validation.Valid;
 public class CourseReviewController {
 
     private final CourseReviewService service;
+    private final CourseSchoolAccessService schoolAccessService;
 
-    public CourseReviewController(CourseReviewService service) {
+    public CourseReviewController(CourseReviewService service, CourseSchoolAccessService schoolAccessService) {
         this.service = service;
+        this.schoolAccessService = schoolAccessService;
     }
 
     /** Le formateur soumet son cours (ou le resoumet après un refus). */
@@ -48,17 +51,18 @@ public class CourseReviewController {
                 PageRequest.of(Math.max(page, 0), safeSize, Sort.by(Sort.Direction.ASC, "submittedAt"))));
     }
 
-    /** Nombre de cours en attente (pastille du menu admin). */
+    /** Nombre de cours en attente de validation, et d'ouvertures aux écoles à confirmer (pastille du menu admin). */
     @GetMapping("/admin/course-reviews/count")
     @PreAuthorize("hasRole('ADMIN')")
     public Map<String, Long> count() {
-        return Map.of("pending", service.countPending());
+        return Map.of("pending", service.countPending(), "schoolAccess", schoolAccessService.countPending());
     }
 
     @PostMapping("/admin/course-reviews/{id}/approve")
     @PreAuthorize("hasRole('ADMIN')")
-    public CourseSummaryDto approve(@PathVariable Long id) {
-        return service.approve(id);
+    public CourseSummaryDto approve(@PathVariable Long id,
+            @Valid @RequestBody(required = false) ConfirmSchoolAccessRequest request) {
+        return service.approve(id, request != null ? request.gradeLevelIds() : null);
     }
 
     @PostMapping("/admin/course-reviews/{id}/reject")

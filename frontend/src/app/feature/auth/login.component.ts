@@ -20,7 +20,8 @@ export class LoginComponent {
   private readonly i18n = inject(TranslateService);
 
   readonly form = this.fb.nonNullable.group({
-    email: ['', [Validators.required, Validators.email]],
+    // Email, ou identifiant d'un compte élève (« CODE-MATRICULE »)
+    email: ['', [Validators.required, Validators.maxLength(255)]],
     password: ['', [Validators.required]],
   });
 
@@ -37,7 +38,10 @@ export class LoginComponent {
 
     const { email, password } = this.form.getRawValue();
     this.auth.login(email, password).subscribe({
-      next: () => this.router.navigateByUrl(returnUrl(this.route) ?? this.auth.homePathForRole()),
+      next: (res) =>
+        this.router.navigateByUrl(
+          res?.user?.mustChangePassword ? '/account/security' : (returnUrl(this.route) ?? this.auth.homePathForRole()),
+        ),
       error: (err: { status?: number }) => {
         this.error.set(
           this.i18n.instant(

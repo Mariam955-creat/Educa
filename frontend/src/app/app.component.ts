@@ -1,6 +1,7 @@
 import { UpperCasePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, effect, inject } from '@angular/core';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthService } from './core/auth/auth.service';
@@ -25,6 +26,15 @@ export class AppComponent {
 
   constructor() {
     this.lang.init();
+    // Mot de passe provisoire (compte élève créé par une école) : à changer avant toute autre page
+    const router = inject(Router);
+    const enforce = () => {
+      if (this.auth.user()?.mustChangePassword && !router.url.startsWith('/account/security')) {
+        void router.navigateByUrl('/account/security');
+      }
+    };
+    router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(enforce);
+    effect(enforce);
   }
 
   changeLang(value: string): void {

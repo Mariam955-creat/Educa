@@ -40,7 +40,10 @@
       "noAccount": "No account yet?",
       "create": "Create an account",
       "errorCredentials": "Wrong email or password.",
-      "errorServer": "Cannot reach the server."
+      "errorServer": "Cannot reach the server.",
+      "identifier": "Email or school login",
+      "identifierPlaceholder": "you@example.com or LDK-0001",
+      "identifierRequired": "Enter your email or your school login."
     },
     "register": {
       "title": "Create an account",
@@ -684,7 +687,10 @@
       "fixIntro": "The form contains your request: edit the motivation and replace only the documents concerned. The others are kept.",
       "resubmit": "Resend my request",
       "overviewLink": "Become an instructor: track or send my request"
-    }
+    },
+    "username": "School login",
+    "usernameHint": "Login provided by your school, used to sign in.",
+    "mustChangePassword": "Your password is temporary: choose a new one to continue."
   },
   "instructor": {
     "title": "Instructor space",
@@ -1219,7 +1225,47 @@
       "payment": {
         "success": "Payment received: the licence will appear in a few moments.",
         "cancelled": "Payment cancelled: nothing was charged."
-      }
+      },
+      "manageStudents": "Manage students"
+    },
+    "students": {
+      "title": "Students",
+      "seats": "{{used}} / {{total}} seats used",
+      "noLicense": "No current licence: you cannot add students.",
+      "credentialsTitle": "Logins to hand out",
+      "credentialsWarning": "Temporary passwords are shown only once: download the slips before leaving the page.",
+      "name": "Name",
+      "username": "Login",
+      "password": "Temporary password",
+      "level": "Level",
+      "matricule": "Student number",
+      "matriculeHint": "Optional: without one, a number is assigned (0001, 0002…).",
+      "downloadPdf": "Download the slips (PDF)",
+      "closeCredentials": "Close",
+      "addTitle": "Add a student",
+      "add": "Add",
+      "importTitle": "Import a CSV file",
+      "importHelp": "One line per student, with a header line. Level: code (6E, TLE…) or name. Student number optional. If any line is invalid, no student is created.",
+      "import": "Import",
+      "template": "Download a template",
+      "importFailed": "Import refused, no student created:",
+      "line": "Line {{line}}",
+      "listTitle": "Students ({{count}})",
+      "search": "Search (name, login)…",
+      "allLevels": "All levels",
+      "activeOnly": "Active",
+      "archivedOnly": "Archived",
+      "all": "All",
+      "empty": "No students.",
+      "active": "Active",
+      "archived": "Archived",
+      "pending": "Not signed in yet",
+      "resetPassword": "New password",
+      "archive": "Archive",
+      "reactivate": "Reactivate",
+      "confirmArchive": "Archive {{name}}? Their access will be closed and their seat freed.",
+      "confirmReactivate": "Reactivate {{name}}? They will take up a seat again.",
+      "confirmReset": "Create a new temporary password for {{name}}? The old one will stop working."
     }
   },
   "gradeLevels": {

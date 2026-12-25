@@ -1,3 +1,5 @@
+import { GradeLevel } from '../courses/course.models';
+
 /** Formule des licences école (Essai, Classe, Établissement, Campus) ; libellé traduit par son code. */
 export interface LicensePlan {
   id: number;
@@ -54,6 +56,32 @@ export interface SchoolDetail extends SchoolSummary {
 export interface MySchool {
   school: SchoolDetail;
   trialAvailable: boolean;
+  /** Élèves actifs : chacun occupe une place de la licence en cours. */
+  usedSeats: number;
+}
+
+/** Élève vu par le gestionnaire ; `passwordPending` : mot de passe provisoire pas encore changé. */
+export interface Student {
+  id: number;
+  fullName: string;
+  username: string;
+  matricule: string;
+  gradeLevel: GradeLevel | null;
+  active: boolean;
+  passwordPending: boolean;
+  createdAt: string;
+}
+
+/** Élève créé ou réinitialisé, avec son mot de passe provisoire (montré une seule fois). */
+export interface StudentCredential {
+  student: Student;
+  password: string;
+}
+
+export interface StudentImportResult {
+  created: StudentCredential[];
+  /** Ligne 0 : le fichier entier. Avec des erreurs, aucun élève n'est créé. */
+  errors: { line: number; message: string }[];
 }
 
 export interface SchoolFormValue {

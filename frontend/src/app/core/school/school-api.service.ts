@@ -8,6 +8,9 @@ import {
   CreateLicenseValue,
   LicensePlan,
   MySchool,
+  Student,
+  StudentCredential,
+  StudentImportResult,
   SchoolDetail,
   SchoolFormValue,
   SchoolSummary,
@@ -57,6 +60,43 @@ export class SchoolApiService {
 
   checkoutLicense(planCode: string): Observable<{ checkoutUrl: string }> {
     return this.http.post<{ checkoutUrl: string }>(`${this.base}/me/school/checkout`, { planCode });
+  }
+
+  // --- élèves (gestionnaire) ---
+
+  students(filter: { q?: string; gradeLevelId?: number | null; active?: boolean | null }, page = 0, size = 50): Observable<Page<Student>> {
+    let params = new HttpParams().set('page', page).set('size', size);
+    if (filter.q) params = params.set('q', filter.q);
+    if (filter.gradeLevelId != null) params = params.set('gradeLevelId', filter.gradeLevelId);
+    if (filter.active != null) params = params.set('active', filter.active);
+    return this.http.get<Page<Student>>(`${this.base}/me/school/students`, { params });
+  }
+
+  createStudent(body: { fullName: string; gradeLevelId: number; matricule?: string }): Observable<StudentCredential> {
+    return this.http.post<StudentCredential>(`${this.base}/me/school/students`, body);
+  }
+
+  importStudents(file: File): Observable<StudentImportResult> {
+    const form = new FormData();
+    form.append('file', file);
+    return this.http.post<StudentImportResult>(`${this.base}/me/school/students/import`, form);
+  }
+
+  updateStudent(id: number, body: { fullName?: string; gradeLevelId?: number; active?: boolean }): Observable<Student> {
+    return this.http.patch<Student>(`${this.base}/me/school/students/${id}`, body);
+  }
+
+  resetStudentPassword(id: number): Observable<StudentCredential> {
+    return this.http.post<StudentCredential>(`${this.base}/me/school/students/${id}/reset-password`, {});
+  }
+
+  /** Fiches PDF des identifiants : les mots de passe provisoires reçus sont renvoyés pour l'impression. */
+  credentialsPdf(credentials: StudentCredential[], lang: string): Observable<Blob> {
+    const body = { students: credentials.map((c) => ({ id: c.student.id, password: c.password })) };
+    return this.http.post(`${this.base}/me/school/students/credentials-pdf`, body, {
+      params: new HttpParams().set('lang', lang),
+      responseType: 'blob',
+    });
   }
 
   // --- écoles et licences (admin) ---

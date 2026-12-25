@@ -40,7 +40,10 @@
       "noAccount": "Noch kein Konto?",
       "create": "Konto erstellen",
       "errorCredentials": "E-Mail oder Passwort falsch.",
-      "errorServer": "Keine Verbindung zum Server möglich."
+      "errorServer": "Keine Verbindung zum Server möglich.",
+      "identifier": "E-Mail oder Schulkennung",
+      "identifierPlaceholder": "sie@beispiel.de oder LDK-0001",
+      "identifierRequired": "Geben Sie Ihre E-Mail oder Ihre Schulkennung ein."
     },
     "register": {
       "title": "Konto erstellen",
@@ -684,7 +687,10 @@
       "fixIntro": "Das Formular enthält Ihren Antrag: Ändern Sie die Motivation und ersetzen Sie nur die betroffenen Unterlagen. Die anderen bleiben erhalten.",
       "resubmit": "Antrag erneut senden",
       "overviewLink": "Lehrkraft werden: Antrag verfolgen oder senden"
-    }
+    },
+    "username": "Schulkennung",
+    "usernameHint": "Von Ihrer Schule vergebene Kennung für die Anmeldung.",
+    "mustChangePassword": "Ihr Passwort ist vorläufig: Wählen Sie ein neues, um fortzufahren."
   },
   "instructor": {
     "title": "Kursleiterbereich",
@@ -1219,7 +1225,47 @@
       "payment": {
         "success": "Zahlung erhalten: Die Lizenz erscheint in wenigen Augenblicken.",
         "cancelled": "Zahlung abgebrochen: Es wurde nichts abgebucht."
-      }
+      },
+      "manageStudents": "Schüler verwalten"
+    },
+    "students": {
+      "title": "Schüler",
+      "seats": "{{used}} / {{total}} Plätze belegt",
+      "noLicense": "Keine aktuelle Lizenz: Sie können keine Schüler hinzufügen.",
+      "credentialsTitle": "Zugangsdaten zum Verteilen",
+      "credentialsWarning": "Die vorläufigen Passwörter werden nur einmal angezeigt: Laden Sie die Karten herunter, bevor Sie die Seite verlassen.",
+      "name": "Name",
+      "username": "Kennung",
+      "password": "Vorläufiges Passwort",
+      "level": "Stufe",
+      "matricule": "Schülernummer",
+      "matriculeHint": "Optional: Ohne Nummer wird eine vergeben (0001, 0002…).",
+      "downloadPdf": "Karten herunterladen (PDF)",
+      "closeCredentials": "Schließen",
+      "addTitle": "Schüler hinzufügen",
+      "add": "Hinzufügen",
+      "importTitle": "CSV-Datei importieren",
+      "importHelp": "Eine Zeile pro Schüler, mit Kopfzeile. Stufe: Code (6E, TLE…) oder Name. Schülernummer optional. Ist eine Zeile ungültig, wird kein Schüler angelegt.",
+      "import": "Importieren",
+      "template": "Vorlage herunterladen",
+      "importFailed": "Import abgelehnt, kein Schüler angelegt:",
+      "line": "Zeile {{line}}",
+      "listTitle": "Schüler ({{count}})",
+      "search": "Suchen (Name, Kennung)…",
+      "allLevels": "Alle Stufen",
+      "activeOnly": "Aktiv",
+      "archivedOnly": "Archiviert",
+      "all": "Alle",
+      "empty": "Keine Schüler.",
+      "active": "Aktiv",
+      "archived": "Archiviert",
+      "pending": "Noch nicht angemeldet",
+      "resetPassword": "Neues Passwort",
+      "archive": "Archivieren",
+      "reactivate": "Reaktivieren",
+      "confirmArchive": "{{name}} archivieren? Der Zugang wird geschlossen und der Platz frei.",
+      "confirmReactivate": "{{name}} reaktivieren? Der Schüler belegt wieder einen Platz.",
+      "confirmReset": "Neues vorläufiges Passwort für {{name}} erstellen? Das alte funktioniert dann nicht mehr."
     }
   },
   "gradeLevels": {

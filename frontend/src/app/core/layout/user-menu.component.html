@@ -19,7 +19,7 @@
         <app-avatar [name]="user.fullName" [photoUrl]="user.photoUrl" [size]="44" />
         <div class="identity-text">
           <strong>{{ user.fullName }}</strong>
-          <span class="email">{{ user.email }}</span>
+          <span class="email">{{ user.username ?? user.email }}</span>
           <span class="role">{{ roleKey() | translate }}</span>
         </div>
       </div>

@@ -6,11 +6,22 @@
   }
 
   @if (auth.user(); as user) {
-    <h2>{{ 'auth.login.email' | translate }}</h2>
-    <div class="card">
-      <strong>{{ user.email }}</strong>
-      <small class="muted">{{ 'account.emailHint' | translate }}</small>
-    </div>
+    @if (user.mustChangePassword) {
+      <p class="flash error" role="alert">{{ 'account.mustChangePassword' | translate }}</p>
+    }
+    @if (user.username) {
+      <h2>{{ 'account.username' | translate }}</h2>
+      <div class="card">
+        <strong>{{ user.username }}</strong>
+        <small class="muted">{{ 'account.usernameHint' | translate }}</small>
+      </div>
+    } @else {
+      <h2>{{ 'auth.login.email' | translate }}</h2>
+      <div class="card">
+        <strong>{{ user.email }}</strong>
+        <small class="muted">{{ 'account.emailHint' | translate }}</small>
+      </div>
+    }
 
     <h2>{{ 'profile.changePassword' | translate }}</h2>
     <form class="card" [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>

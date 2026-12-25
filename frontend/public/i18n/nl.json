@@ -40,7 +40,10 @@
       "noAccount": "Nog geen account?",
       "create": "Account aanmaken",
       "errorCredentials": "Onjuist e-mailadres of wachtwoord.",
-      "errorServer": "Kan de server niet bereiken."
+      "errorServer": "Kan de server niet bereiken.",
+      "identifier": "E-mail of schoollogin",
+      "identifierPlaceholder": "u@voorbeeld.nl of LDK-0001",
+      "identifierRequired": "Vul uw e-mail of uw schoollogin in."
     },
     "register": {
       "title": "Account aanmaken",
@@ -684,7 +687,10 @@
       "fixIntro": "Het formulier bevat je aanvraag: pas de motivatie aan en vervang alleen de betrokken documenten. De andere blijven behouden.",
       "resubmit": "Aanvraag opnieuw versturen",
       "overviewLink": "Docent worden: aanvraag volgen of versturen"
-    }
+    },
+    "username": "Schoollogin",
+    "usernameHint": "Login van uw school, om aan te melden.",
+    "mustChangePassword": "Uw wachtwoord is tijdelijk: kies een nieuw om verder te gaan."
   },
   "instructor": {
     "title": "Docentenruimte",
@@ -1219,7 +1225,47 @@
       "payment": {
         "success": "Betaling ontvangen: de licentie verschijnt binnen enkele ogenblikken.",
         "cancelled": "Betaling geannuleerd: er is niets afgeschreven."
-      }
+      },
+      "manageStudents": "Leerlingen beheren"
+    },
+    "students": {
+      "title": "Leerlingen",
+      "seats": "{{used}} / {{total}} plaatsen gebruikt",
+      "noLicense": "Geen huidige licentie: u kunt geen leerlingen toevoegen.",
+      "credentialsTitle": "Logins om uit te delen",
+      "credentialsWarning": "De tijdelijke wachtwoorden worden maar één keer getoond: download de kaartjes voor u de pagina verlaat.",
+      "name": "Naam",
+      "username": "Login",
+      "password": "Tijdelijk wachtwoord",
+      "level": "Niveau",
+      "matricule": "Leerlingnummer",
+      "matriculeHint": "Optioneel: zonder nummer wordt er een toegekend (0001, 0002…).",
+      "downloadPdf": "Kaartjes downloaden (pdf)",
+      "closeCredentials": "Sluiten",
+      "addTitle": "Leerling toevoegen",
+      "add": "Toevoegen",
+      "importTitle": "Csv-bestand importeren",
+      "importHelp": "Eén regel per leerling, met een kopregel. Niveau: code (6E, TLE…) of naam. Leerlingnummer optioneel. Is een regel ongeldig, dan wordt geen enkele leerling aangemaakt.",
+      "import": "Importeren",
+      "template": "Sjabloon downloaden",
+      "importFailed": "Import geweigerd, geen leerling aangemaakt:",
+      "line": "Regel {{line}}",
+      "listTitle": "Leerlingen ({{count}})",
+      "search": "Zoeken (naam, login)…",
+      "allLevels": "Alle niveaus",
+      "activeOnly": "Actief",
+      "archivedOnly": "Gearchiveerd",
+      "all": "Alle",
+      "empty": "Geen leerlingen.",
+      "active": "Actief",
+      "archived": "Gearchiveerd",
+      "pending": "Nog niet aangemeld",
+      "resetPassword": "Nieuw wachtwoord",
+      "archive": "Archiveren",
+      "reactivate": "Heractiveren",
+      "confirmArchive": "{{name}} archiveren? De toegang wordt gesloten en de plaats vrijgemaakt.",
+      "confirmReactivate": "{{name}} heractiveren? De leerling neemt weer een plaats in.",
+      "confirmReset": "Nieuw tijdelijk wachtwoord maken voor {{name}}? Het oude werkt dan niet meer."
     }
   },
   "gradeLevels": {

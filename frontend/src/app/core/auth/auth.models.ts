@@ -16,6 +16,10 @@ export interface User {
   profilePublic?: boolean;
   /** Recevoir aussi les notifications par email. */
   emailNotifications?: boolean;
+  /** Identifiant d'un compte élève créé par une école (son email est alors technique). */
+  username?: string | null;
+  /** Mot de passe provisoire à changer avant de continuer. */
+  mustChangePassword?: boolean;
 }
 
 /** Page de profil public d'un membre. */

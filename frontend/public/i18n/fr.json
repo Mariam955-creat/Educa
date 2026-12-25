@@ -40,7 +40,10 @@
       "noAccount": "Pas encore de compte ?",
       "create": "Créer un compte",
       "errorCredentials": "Email ou mot de passe incorrect.",
-      "errorServer": "Impossible de se connecter au serveur."
+      "errorServer": "Impossible de se connecter au serveur.",
+      "identifier": "Email ou identifiant école",
+      "identifierPlaceholder": "vous@exemple.com ou LDK-0001",
+      "identifierRequired": "Indiquez votre email ou votre identifiant école."
     },
     "register": {
       "title": "Créer un compte",
@@ -684,7 +687,10 @@
       "fixIntro": "Le formulaire reprend votre demande : modifiez la motivation et remplacez seulement les pièces concernées. Les autres sont conservées.",
       "resubmit": "Renvoyer ma demande",
       "overviewLink": "Devenir formateur : suivre ou envoyer ma demande"
-    }
+    },
+    "username": "Identifiant école",
+    "usernameHint": "Identifiant fourni par votre école, pour vous connecter.",
+    "mustChangePassword": "Votre mot de passe est provisoire : choisissez-en un nouveau pour continuer."
   },
   "instructor": {
     "title": "Espace formateur",
@@ -1219,7 +1225,47 @@
       "payment": {
         "success": "Paiement reçu : la licence apparaît dans quelques instants.",
         "cancelled": "Paiement annulé : aucune somme n’a été prélevée."
-      }
+      },
+      "manageStudents": "Gérer les élèves"
+    },
+    "students": {
+      "title": "Élèves",
+      "seats": "{{used}} / {{total}} places utilisées",
+      "noLicense": "Aucune licence en cours : vous ne pouvez pas ajouter d'élève.",
+      "credentialsTitle": "Identifiants à distribuer",
+      "credentialsWarning": "Les mots de passe provisoires ne sont montrés qu’une fois : téléchargez les fiches avant de quitter la page.",
+      "name": "Nom",
+      "username": "Identifiant",
+      "password": "Mot de passe provisoire",
+      "level": "Niveau",
+      "matricule": "Matricule",
+      "matriculeHint": "Facultatif : sans matricule, un numéro est attribué (0001, 0002…).",
+      "downloadPdf": "Télécharger les fiches (PDF)",
+      "closeCredentials": "Fermer",
+      "addTitle": "Ajouter un élève",
+      "add": "Ajouter",
+      "importTitle": "Importer un fichier CSV",
+      "importHelp": "Une ligne par élève, avec une ligne d’en-tête. Niveau : code (6E, TLE…) ou nom (6e, Terminale…). Matricule facultatif. Si une ligne est invalide, aucun élève n’est créé.",
+      "import": "Importer",
+      "template": "Télécharger un modèle",
+      "importFailed": "Import refusé, aucun élève créé :",
+      "line": "Ligne {{line}}",
+      "listTitle": "Liste des élèves ({{count}})",
+      "search": "Rechercher (nom, identifiant)…",
+      "allLevels": "Tous les niveaux",
+      "activeOnly": "Actifs",
+      "archivedOnly": "Archivés",
+      "all": "Tous",
+      "empty": "Aucun élève.",
+      "active": "Actif",
+      "archived": "Archivé",
+      "pending": "Pas encore connecté",
+      "resetPassword": "Nouveau mot de passe",
+      "archive": "Archiver",
+      "reactivate": "Réactiver",
+      "confirmArchive": "Archiver {{name}} ? Son accès sera fermé et sa place libérée.",
+      "confirmReactivate": "Réactiver {{name}} ? Il occupera de nouveau une place.",
+      "confirmReset": "Créer un nouveau mot de passe provisoire pour {{name}} ? L’ancien ne fonctionnera plus."
     }
   },
   "gradeLevels": {

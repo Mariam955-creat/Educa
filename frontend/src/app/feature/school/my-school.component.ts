@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { LanguageService } from '../../core/i18n/language.service';
@@ -17,7 +17,7 @@ import { SchoolPlansComponent } from './school-plans.component';
  */
 @Component({
   selector: 'app-my-school',
-  imports: [ReactiveFormsModule, TranslatePipe, LocalDatePipe, MoneyPipe, SchoolPlansComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe, MoneyPipe, SchoolPlansComponent],
   template: `
     <section class="page">
       @if (notice(); as n) {
@@ -46,6 +46,14 @@ import { SchoolPlansComponent } from './school-plans.component';
             <strong>{{ 'school.my.noLicense' | translate }}</strong>
             <span class="muted">{{ 'school.my.noLicenseHint' | translate }}</span>
           }
+        </div>
+
+        <div class="card students">
+          <div>
+            <strong>{{ 'school.students.title' | translate }}</strong>
+            <span class="muted">{{ 'school.students.seats' | translate: { used: d.usedSeats, total: d.school.currentLicense?.seats ?? 0 } }}</span>
+          </div>
+          <a class="btn primary" routerLink="/my-school/students">{{ 'school.my.manageStudents' | translate }}</a>
         </div>
 
         @if (d.school.status === 'ACTIVE') {
@@ -122,6 +130,8 @@ import { SchoolPlansComponent } from './school-plans.component';
     .current .label { color: var(--muted, #6b7280); font-size: 0.8rem; text-transform: uppercase; }
     .current strong { font-size: 1.15rem; }
     .small { margin-top: 0.6rem; font-size: 0.85rem; }
+    .students { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .students div { display: flex; flex-direction: column; gap: 0.2rem; }
   `,
 })
 export class MySchoolComponent implements OnInit {

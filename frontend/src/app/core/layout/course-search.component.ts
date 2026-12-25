@@ -204,7 +204,7 @@ export class CourseSearchComponent {
     }
     const q = this.term().trim();
     this.close();
-    void this.router.navigate(['/catalog'], { queryParams: q ? { q } : {} });
+    void this.router.navigate(['/'], { queryParams: q ? { q } : {} });
   }
 
   openCourse(course: CourseSummary): void {

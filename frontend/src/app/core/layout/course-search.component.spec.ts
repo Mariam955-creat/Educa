@@ -60,7 +60,7 @@ describe('CourseSearchComponent', () => {
   it('ouvre le catalogue filtré avec Entrée, ou la suggestion choisie au clavier', fakeAsync(() => {
     type('python');
     fixture.componentInstance.submit();
-    expect(navigate).toHaveBeenCalledWith(['/catalog'], { queryParams: { q: 'python' } });
+    expect(navigate).toHaveBeenCalledWith(['/'], { queryParams: { q: 'python' } });
 
     type('python');
     press('ArrowDown');

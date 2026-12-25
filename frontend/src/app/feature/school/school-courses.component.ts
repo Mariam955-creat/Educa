@@ -58,7 +58,7 @@ import { CourseCardComponent } from '../../shared/course-card/course-card.compon
             }
           </div>
         }
-        <p class="muted small">{{ 'school.access.personalHint' | translate }} <a routerLink="/catalog">{{ 'nav.discover' | translate }}</a></p>
+        <p class="muted small">{{ 'school.access.personalHint' | translate }} <a routerLink="/">{{ 'nav.discover' | translate }}</a></p>
       } @else if (!error()) {
         <p class="muted">{{ 'common.loading' | translate }}</p>
       }

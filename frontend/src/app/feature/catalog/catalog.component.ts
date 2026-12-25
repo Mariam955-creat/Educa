@@ -26,7 +26,7 @@ const PAGE_SIZE = 12;
 
 /**
  * Catalogue public : recherche, filtres, tri et pagination. Les critères vivent dans l'URL
- * (`/catalog?category=DESIGN&sort=PRICE_ASC`) : la page se partage, se met en favori et suit le bouton Retour.
+ * (`/?category=DESIGN&sort=PRICE_ASC`, page d'accueil) : la page se partage, se met en favori et suit le bouton Retour.
  */
 @Component({
   selector: 'app-catalog',

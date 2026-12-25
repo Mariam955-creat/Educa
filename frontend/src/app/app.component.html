@@ -1,12 +1,11 @@
 <header class="topbar">
-  <a class="brand" [routerLink]="auth.isAuthenticated() ? '/catalog' : '/'">Omnia</a>
+  <a class="brand" routerLink="/">Omnia</a>
   <nav class="nav nav-main">
     @if (auth.isSchoolStudent()) {
       <a routerLink="/school-courses" routerLinkActive="active">{{ 'school.access.nav' | translate }}</a>
     } @else {
       <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscribe' | translate }}</a>
     }
-    <a routerLink="/catalog" routerLinkActive="active">{{ 'nav.discover' | translate }}</a>
     <a routerLink="/for-schools" routerLinkActive="active">{{ 'nav.schools' | translate }}</a>
   </nav>
 
@@ -56,7 +55,7 @@
 <footer class="footer">
   <div class="footer-inner">
     <section class="footer-brand">
-      <a class="brand" routerLink="/catalog" [attr.title]="'nav.catalog' | translate">Omnia</a>
+      <a class="brand" routerLink="/" [attr.title]="'nav.catalog' | translate">Omnia</a>
       <p class="tagline">{{ 'footer.tagline' | translate }}</p>
       <div class="footer-langs" role="group" [attr.aria-label]="'footer.languages' | translate">
         @for (code of lang.supported; track code) {
@@ -76,7 +75,6 @@
     <nav class="footer-col" [attr.aria-label]="'footer.learn' | translate">
       <h3>{{ 'footer.learn' | translate }}</h3>
       <a routerLink="/subscription">{{ 'nav.subscribe' | translate }}</a>
-      <a routerLink="/catalog">{{ 'nav.discover' | translate }}</a>
       @if (auth.isAuthenticated()) {
         <a routerLink="/account/courses">{{ 'nav.dashboard' | translate }}</a>
         <a routerLink="/account/certificates">{{ 'nav.certificates' | translate }}</a>

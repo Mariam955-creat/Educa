@@ -1,13 +1,12 @@
 import { Routes } from '@angular/router';
 
-import { authGuard, guestGuard, roleGuard } from './core/auth/auth.guard';
+import { authGuard, roleGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
-    path: '',
+    path: '', // accueil = catalogue, public : un visiteur peut découvrir les cours
     pathMatch: 'full',
-    canActivate: [guestGuard],
-    loadComponent: () => import('./feature/home/home.component').then((m) => m.HomeComponent),
+    loadComponent: () => import('./feature/catalog/catalog.component').then((m) => m.CatalogComponent),
   },
   {
     path: 'login',
@@ -22,8 +21,9 @@ export const routes: Routes = [
   { path: 'certificates', pathMatch: 'full', redirectTo: 'account/certificates' },
   { path: 'invoices', pathMatch: 'full', redirectTo: 'account/invoices' },
   {
-    path: 'catalog', // public : un visiteur peut découvrir les cours
-    loadComponent: () => import('./feature/catalog/catalog.component').then((m) => m.CatalogComponent),
+    path: 'catalog', // ancienne adresse du catalogue (liens et favoris) : renvoie à l'accueil, filtres compris
+    pathMatch: 'full',
+    redirectTo: '',
   },
   {
     path: 'cart', // public : la connexion n'est demandée qu'au moment de payer

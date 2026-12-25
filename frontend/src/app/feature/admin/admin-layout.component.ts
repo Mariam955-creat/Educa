@@ -17,7 +17,7 @@ import { ModerationCountService } from './moderation-count.service';
 export class AdminLayoutComponent implements OnInit {
   private readonly moderation = inject(ModerationCountService);
 
-  /** Menu ; « Demandes formateur » porte le nombre de demandes en attente. */
+  /** Menu ; « Demandes formateur » et « Cours à valider » portent le nombre d'éléments en attente. */
   readonly links = computed<DrawerLink[]>(() => [
     { path: 'overview', icon: '📊', labelKey: 'admin.nav.overview' },
     { path: 'users', icon: '👥', labelKey: 'admin.nav.users' },
@@ -27,8 +27,15 @@ export class AdminLayoutComponent implements OnInit {
       labelKey: 'admin.nav.instructorRequests',
       badge: this.moderation.instructorRequests(),
     },
-    { path: 'course-reviews', icon: '📝', labelKey: 'admin.nav.courseReviews', badge: this.moderation.courseReviews() },
+    {
+      path: 'course-reviews',
+      icon: '📝',
+      labelKey: 'admin.nav.courseReviews',
+      badge: this.moderation.courseReviews() + this.moderation.schoolAccess(),
+    },
     { path: 'courses', icon: '📚', labelKey: 'admin.nav.courses' },
+    { path: 'schools', icon: '🏫', labelKey: 'admin.nav.schools' },
+    { path: 'school-settings', icon: '🎒', labelKey: 'admin.nav.schoolSettings' },
     { path: 'payments', icon: '💶', labelKey: 'admin.nav.payments' },
     { path: 'certificates', icon: '🎓', labelKey: 'admin.nav.certificates' },
     { path: 'reviews', icon: '⭐', labelKey: 'admin.nav.reviews' },

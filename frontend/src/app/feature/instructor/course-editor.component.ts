@@ -11,6 +11,7 @@ import { QuizApiService } from '../../core/quiz/quiz-api.service';
 import { CourseQuizzes, QuizRef } from '../../core/quiz/quiz.models';
 import { CourseFormSubmit, CourseInfoFormComponent } from './course-info-form.component';
 import { CourseReviewBannerComponent } from './course-review-banner.component';
+import { CourseSchoolAccessComponent } from './course-school-access.component';
 
 interface ChapterTranslationDraft {
   chapterId: number;
@@ -26,7 +27,15 @@ interface TranslationDraft {
 
 @Component({
   selector: 'app-course-editor',
-  imports: [FormsModule, ReactiveFormsModule, RouterLink, TranslatePipe, CourseInfoFormComponent, CourseReviewBannerComponent],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    RouterLink,
+    TranslatePipe,
+    CourseInfoFormComponent,
+    CourseReviewBannerComponent,
+    CourseSchoolAccessComponent,
+  ],
   templateUrl: './course-editor.component.html',
   styleUrl: './course-editor.component.scss',
 })

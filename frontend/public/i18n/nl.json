@@ -25,7 +25,8 @@
     "loading": "Laden…",
     "delete": "Verwijderen",
     "edit": "Bewerken",
-    "back": "Terug"
+    "back": "Terug",
+    "save": "Opslaan"
   },
   "auth": {
     "login": {
@@ -264,7 +265,15 @@
     "coverReplace": "Afbeelding vervangen",
     "coverRemove": "Afbeelding verwijderen",
     "coverSaved": "Omslagafbeelding opgeslagen.",
-    "coverError": "De afbeelding kon niet worden opgeslagen."
+    "coverError": "De afbeelding kon niet worden opgeslagen.",
+    "school": {
+      "title": "Scholen",
+      "eligible": "Open voor scholen",
+      "eligibleHint": "Leerlingen van scholen met een licentie kunnen deze cursus volgen zonder te betalen. U ontvangt een deel van de licentie-inkomsten, naar rato van de inschrijvingen.",
+      "levels": "Voorgestelde schoolniveaus",
+      "confirmed": "Bevestigd door de beheerder",
+      "pending": "Wacht op bevestiging door de beheerder"
+    }
   },
   "instructorDashboard": {
     "title": "Docentenruimte",
@@ -412,7 +421,9 @@
       "reviews": "Beoordelingen",
       "languages": "Talen",
       "instructorRequests": "Docentaanvragen",
-      "courseReviews": "Te keuren cursussen"
+      "courseReviews": "Te keuren cursussen",
+      "schools": "Scholen",
+      "schoolSettings": "Formules en niveaus"
     },
     "overview": {
       "subscribers": "Actieve abonnees",
@@ -495,7 +506,76 @@
       "reasonPlaceholder": "Bijv.: voeg een eindexamen en een nauwkeurigere beschrijving toe",
       "approve": "Goedkeuren en publiceren",
       "approved": "\"{{name}}\" is goedgekeurd en gepubliceerd; de docent is op de hoogte gebracht.",
-      "rejected": "\"{{name}}\" is geweigerd; de reden is naar de docent gestuurd."
+      "rejected": "\"{{name}}\" is geweigerd; de reden is naar de docent gestuurd.",
+      "schoolLevels": "Schoolniveaus (aanvinken om te bevestigen of te corrigeren)",
+      "schoolTitle": "Te bevestigen schooltoegang",
+      "schoolHint": "Goedgekeurde cursussen waarvan de docent de schooltoegang heeft gewijzigd.",
+      "confirmLevels": "Niveaus bevestigen",
+      "levelsConfirmed": "Niveaus van “{{name}}” bevestigd."
+    },
+    "schools": {
+      "subtitle": "{{count}} school/scholen",
+      "add": "School toevoegen",
+      "name": "Naam",
+      "code": "Code",
+      "codePlaceholder": "Bijv. LDK",
+      "codeHint": "2 tot 10 letters of cijfers, definitief: voorvoegsel van de gebruikersnamen van leerlingen.",
+      "city": "Stad",
+      "country": "Land",
+      "contactEmail": "Contact-e-mail",
+      "phone": "Telefoon",
+      "create": "School aanmaken",
+      "searchPlaceholder": "School zoeken (naam, code, stad)…",
+      "empty": "Geen scholen.",
+      "license": "Huidige licentie",
+      "seats": "{{count}} plaatsen",
+      "until": "tot {{date}}",
+      "noLicense": "Geen huidige licentie",
+      "status": {
+        "ACTIVE": "Actief",
+        "SUSPENDED": "Geschorst"
+      },
+      "currentLicense": "Huidige licentie: {{seats}} plaatsen tot {{date}}",
+      "suspend": "Schorsen",
+      "reactivate": "Heractiveren",
+      "info": "Contactgegevens",
+      "licenses": "Licenties",
+      "noLicenses": "Nog geen licenties.",
+      "plan": "Formule",
+      "seatsHeader": "Plaatsen",
+      "period": "Periode",
+      "price": "Prijs",
+      "source": {
+        "MANUAL": "Ingevoerd door een admin",
+        "PAYMENT": "Online betaling"
+      },
+      "edit": "Wijzigen",
+      "licenseState": {
+        "current": "Lopend",
+        "upcoming": "Gepland",
+        "expired": "Afgelopen",
+        "suspended": "Geschorst"
+      },
+      "addLicense": "Licentie toevoegen",
+      "custom": "Op maat",
+      "durationDays": "Duur (dagen)",
+      "startsAt": "Begin",
+      "startsAtHint": "Leeg: aan het einde van de lopende licentie, anders vandaag.",
+      "note": "Notitie",
+      "notePlaceholder": "Bijv. overschrijving ontvangen, gratis proefperiode, partnerschap",
+      "saved": "Wijzigingen opgeslagen.",
+      "licenseAdded": "Licentie toegevoegd."
+    },
+    "schoolSettings": {
+      "subtitle": "Formules voor scholen en schoolniveaus van de cursussen.",
+      "plans": "Formules",
+      "offered": "Aangeboden",
+      "levels": "Schoolniveaus",
+      "levelsHint": "Docenten koppelen hun cursussen aan deze niveaus; leerlingen zien de cursussen van hun niveau.",
+      "levelName": "Naam",
+      "codePlaceholder": "Code (bijv. BTS1)",
+      "namePlaceholder": "Naam (bijv. BTS 1e jaar)",
+      "addLevel": "Toevoegen"
     }
   },
   "footer": {
@@ -1062,5 +1142,25 @@
     "progress": "{{percent}}% gevolgd",
     "noCourses": "Schrijf je in voor een cursus om vragen over de inhoud te stellen.",
     "coursesError": "Je cursussen konden niet worden geladen. Laad de pagina opnieuw."
+  },
+  "school": {
+    "plans": {
+      "TRIAL": "Proef",
+      "CLASS": "Klas",
+      "SCHOOL": "School",
+      "CAMPUS": "Campus"
+    }
+  },
+  "gradeLevels": {
+    "6E": "6e (groep 8)",
+    "5E": "5e (klas 1)",
+    "4E": "4e (klas 2)",
+    "3E": "3e (klas 3)",
+    "2NDE": "Seconde (klas 4)",
+    "1RE": "Première (klas 5)",
+    "TLE": "Terminale (klas 6)",
+    "L1": "Bachelor jaar 1",
+    "L2": "Bachelor jaar 2",
+    "L3": "Bachelor jaar 3"
   }
 }

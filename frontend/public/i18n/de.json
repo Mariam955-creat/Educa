@@ -25,7 +25,8 @@
     "loading": "Wird geladen…",
     "delete": "Löschen",
     "edit": "Bearbeiten",
-    "back": "Zurück"
+    "back": "Zurück",
+    "save": "Speichern"
   },
   "auth": {
     "login": {
@@ -264,7 +265,15 @@
     "coverReplace": "Bild ersetzen",
     "coverRemove": "Bild entfernen",
     "coverSaved": "Titelbild gespeichert.",
-    "coverError": "Das Bild konnte nicht gespeichert werden."
+    "coverError": "Das Bild konnte nicht gespeichert werden.",
+    "school": {
+      "title": "Schulen",
+      "eligible": "Für Schulen freigeben",
+      "eligibleHint": "Schüler von Schulen mit Lizenz können diesen Kurs kostenlos belegen. Sie erhalten einen Anteil der Lizenzeinnahmen, anteilig zu den Einschreibungen.",
+      "levels": "Vorgeschlagene Schulstufen",
+      "confirmed": "Von der Verwaltung bestätigt",
+      "pending": "Wartet auf Bestätigung durch die Verwaltung"
+    }
   },
   "instructorDashboard": {
     "title": "Kursleiterbereich",
@@ -412,7 +421,9 @@
       "reviews": "Bewertungen",
       "languages": "Sprachen",
       "instructorRequests": "Anträge Lehrkraft",
-      "courseReviews": "Zu prüfende Kurse"
+      "courseReviews": "Zu prüfende Kurse",
+      "schools": "Schulen",
+      "schoolSettings": "Tarife und Stufen"
     },
     "overview": {
       "subscribers": "Aktive Abonnenten",
@@ -495,7 +506,76 @@
       "reasonPlaceholder": "Z. B.: Fügen Sie eine Abschlussprüfung und eine genauere Beschreibung hinzu",
       "approve": "Freigeben und veröffentlichen",
       "approved": "„{{name}}\" ist freigegeben und veröffentlicht; die Lehrkraft wurde benachrichtigt.",
-      "rejected": "„{{name}}\" wurde abgelehnt; der Grund wurde der Lehrkraft mitgeteilt."
+      "rejected": "„{{name}}\" wurde abgelehnt; der Grund wurde der Lehrkraft mitgeteilt.",
+      "schoolLevels": "Schulstufen (zum Bestätigen oder Korrigieren ankreuzen)",
+      "schoolTitle": "Zu bestätigende Schulfreigaben",
+      "schoolHint": "Bereits freigegebene Kurse, deren Schulzugang die Lehrkraft geändert hat.",
+      "confirmLevels": "Stufen bestätigen",
+      "levelsConfirmed": "Stufen von „{{name}}“ bestätigt."
+    },
+    "schools": {
+      "subtitle": "{{count}} Schule(n)",
+      "add": "Schule hinzufügen",
+      "name": "Name",
+      "code": "Kürzel",
+      "codePlaceholder": "z. B. LDK",
+      "codeHint": "2 bis 10 Buchstaben oder Ziffern, endgültig: Präfix der Benutzernamen der Schüler.",
+      "city": "Stadt",
+      "country": "Land",
+      "contactEmail": "Kontakt-E-Mail",
+      "phone": "Telefon",
+      "create": "Schule anlegen",
+      "searchPlaceholder": "Schule suchen (Name, Kürzel, Stadt)…",
+      "empty": "Keine Schulen.",
+      "license": "Aktuelle Lizenz",
+      "seats": "{{count}} Plätze",
+      "until": "bis {{date}}",
+      "noLicense": "Keine aktuelle Lizenz",
+      "status": {
+        "ACTIVE": "Aktiv",
+        "SUSPENDED": "Gesperrt"
+      },
+      "currentLicense": "Aktuelle Lizenz: {{seats}} Plätze bis {{date}}",
+      "suspend": "Sperren",
+      "reactivate": "Reaktivieren",
+      "info": "Kontaktdaten",
+      "licenses": "Lizenzen",
+      "noLicenses": "Noch keine Lizenzen.",
+      "plan": "Tarif",
+      "seatsHeader": "Plätze",
+      "period": "Zeitraum",
+      "price": "Preis",
+      "source": {
+        "MANUAL": "Von einem Admin erfasst",
+        "PAYMENT": "Online-Zahlung"
+      },
+      "edit": "Bearbeiten",
+      "licenseState": {
+        "current": "Laufend",
+        "upcoming": "Geplant",
+        "expired": "Beendet",
+        "suspended": "Gesperrt"
+      },
+      "addLicense": "Lizenz hinzufügen",
+      "custom": "Individuell",
+      "durationDays": "Dauer (Tage)",
+      "startsAt": "Beginn",
+      "startsAtHint": "Leer: am Ende der laufenden Lizenz, sonst heute.",
+      "note": "Notiz",
+      "notePlaceholder": "z. B. Überweisung erhalten, kostenlose Testphase, Partnerschaft",
+      "saved": "Änderungen gespeichert.",
+      "licenseAdded": "Lizenz hinzugefügt."
+    },
+    "schoolSettings": {
+      "subtitle": "Tarife für Schulen und Schulstufen der Kurse.",
+      "plans": "Tarife",
+      "offered": "Angeboten",
+      "levels": "Schulstufen",
+      "levelsHint": "Lehrende ordnen ihre Kurse diesen Stufen zu; Schüler sehen die Kurse ihrer Stufe.",
+      "levelName": "Name",
+      "codePlaceholder": "Kürzel (z. B. BTS1)",
+      "namePlaceholder": "Name (z. B. BTS 1. Jahr)",
+      "addLevel": "Hinzufügen"
     }
   },
   "footer": {
@@ -1062,5 +1142,25 @@
     "progress": "{{percent}} % abgeschlossen",
     "noCourses": "Schreiben Sie sich in einen Kurs ein, um Fragen zum Inhalt zu stellen.",
     "coursesError": "Ihre Kurse konnten nicht geladen werden. Laden Sie die Seite neu."
+  },
+  "school": {
+    "plans": {
+      "TRIAL": "Testphase",
+      "CLASS": "Klasse",
+      "SCHOOL": "Schule",
+      "CAMPUS": "Campus"
+    }
+  },
+  "gradeLevels": {
+    "6E": "6e (6. Klasse)",
+    "5E": "5e (7. Klasse)",
+    "4E": "4e (8. Klasse)",
+    "3E": "3e (9. Klasse)",
+    "2NDE": "Seconde (10. Klasse)",
+    "1RE": "Première (11. Klasse)",
+    "TLE": "Terminale (12. Klasse)",
+    "L1": "Bachelor 1. Jahr",
+    "L2": "Bachelor 2. Jahr",
+    "L3": "Bachelor 3. Jahr"
   }
 }

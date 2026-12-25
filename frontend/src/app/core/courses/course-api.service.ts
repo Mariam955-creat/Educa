@@ -13,11 +13,13 @@ import {
   CourseDetail,
   CourseFormValue,
   CourseRating,
+  CourseSchoolAccess,
   CourseReview,
   MyReview,
   TrashedCourse,
   CourseSummary,
   CourseTranslationEdit,
+  GradeLevel,
   Page,
   UpdateCourseTranslationRequest,
 } from './course.models';
@@ -213,5 +215,21 @@ export class CourseApiService {
   reviews(courseId: number, page = 0, size = 5): Observable<Page<CourseReview>> {
     const params = new HttpParams().set('page', page).set('size', size);
     return this.http.get<Page<CourseReview>>(`${this.base}/courses/${courseId}/reviews`, { params });
+  }
+
+  /** Niveaux scolaires actifs (liste publique). */
+  gradeLevels(): Observable<GradeLevel[]> {
+    return this.http.get<GradeLevel[]>(`${this.base}/grade-levels`);
+  }
+
+  schoolAccess(courseId: number): Observable<CourseSchoolAccess> {
+    return this.http.get<CourseSchoolAccess>(`${this.base}/courses/${courseId}/school-access`);
+  }
+
+  updateSchoolAccess(courseId: number, schoolEligible: boolean, gradeLevelIds: number[]): Observable<CourseSchoolAccess> {
+    return this.http.put<CourseSchoolAccess>(`${this.base}/courses/${courseId}/school-access`, {
+      schoolEligible,
+      gradeLevelIds,
+    });
   }
 }

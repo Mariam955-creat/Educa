@@ -60,6 +60,9 @@
       </div>
     </div>
 
+    <h2>{{ 'courseEditor.school.title' | translate }}</h2>
+    <app-course-school-access [courseId]="c.id" />
+
     <h2>{{ 'courseEditor.chapters' | translate }}</h2>
     @if (c.chapters.length === 0) {
       <p class="muted">{{ 'courseEditor.noChapters' | translate }}</p>

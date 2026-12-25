@@ -49,12 +49,13 @@ export class AdminApiService {
     return this.http.get<Page<CourseSummary>>(`${this.base}/admin/course-reviews`, { params });
   }
 
-  courseReviewCount(): Observable<{ pending: number }> {
-    return this.http.get<{ pending: number }>(`${this.base}/admin/course-reviews/count`);
+  courseReviewCount(): Observable<{ pending: number; schoolAccess: number }> {
+    return this.http.get<{ pending: number; schoolAccess: number }>(`${this.base}/admin/course-reviews/count`);
   }
 
-  approveCourse(id: number): Observable<CourseSummary> {
-    return this.http.post<CourseSummary>(`${this.base}/admin/course-reviews/${id}/approve`, {});
+  /** Valide un cours ; {@code gradeLevelIds} : niveaux scolaires confirmés (ou corrigés) s'il est ouvert aux écoles. */
+  approveCourse(id: number, gradeLevelIds?: number[]): Observable<CourseSummary> {
+    return this.http.post<CourseSummary>(`${this.base}/admin/course-reviews/${id}/approve`, gradeLevelIds ? { gradeLevelIds } : {});
   }
 
   rejectCourse(id: number, reason: string): Observable<CourseSummary> {

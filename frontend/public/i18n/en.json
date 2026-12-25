@@ -25,7 +25,8 @@
     "loading": "Loading…",
     "delete": "Delete",
     "edit": "Edit",
-    "back": "Back"
+    "back": "Back",
+    "save": "Save"
   },
   "auth": {
     "login": {
@@ -264,7 +265,15 @@
     "coverReplace": "Replace image",
     "coverRemove": "Remove image",
     "coverSaved": "Cover image saved.",
-    "coverError": "Could not save the image."
+    "coverError": "Could not save the image.",
+    "school": {
+      "title": "Schools",
+      "eligible": "Open to schools",
+      "eligibleHint": "Students of schools holding a licence will be able to take this course without paying for it. You receive a share of licence revenue, in proportion to enrolments.",
+      "levels": "Suggested school levels",
+      "confirmed": "Confirmed by the administration",
+      "pending": "Awaiting confirmation by the administration"
+    }
   },
   "instructorDashboard": {
     "title": "Instructor area",
@@ -412,7 +421,9 @@
       "reviews": "Reviews",
       "languages": "Languages",
       "instructorRequests": "Instructor requests",
-      "courseReviews": "Courses to review"
+      "courseReviews": "Courses to review",
+      "schools": "Schools",
+      "schoolSettings": "Plans and levels"
     },
     "overview": {
       "subscribers": "Active subscribers",
@@ -495,7 +506,76 @@
       "reasonPlaceholder": "E.g. add a final exam and a more precise description",
       "approve": "Approve and publish",
       "approved": "\"{{name}}\" is approved and published; the instructor has been notified.",
-      "rejected": "\"{{name}}\" is declined; the reason was sent to the instructor."
+      "rejected": "\"{{name}}\" is declined; the reason was sent to the instructor.",
+      "schoolLevels": "School levels (tick to confirm or correct)",
+      "schoolTitle": "School access to confirm",
+      "schoolHint": "Approved courses whose instructor changed their school access.",
+      "confirmLevels": "Confirm levels",
+      "levelsConfirmed": "Levels of “{{name}}” confirmed."
+    },
+    "schools": {
+      "subtitle": "{{count}} school(s)",
+      "add": "Add a school",
+      "name": "Name",
+      "code": "Code",
+      "codePlaceholder": "E.g. LDK",
+      "codeHint": "2 to 10 letters or digits, permanent: it prefixes the students’ usernames.",
+      "city": "City",
+      "country": "Country",
+      "contactEmail": "Contact email",
+      "phone": "Phone",
+      "create": "Create school",
+      "searchPlaceholder": "Search a school (name, code, city)…",
+      "empty": "No schools.",
+      "license": "Current licence",
+      "seats": "{{count}} seats",
+      "until": "until {{date}}",
+      "noLicense": "No current licence",
+      "status": {
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended"
+      },
+      "currentLicense": "Current licence: {{seats}} seats until {{date}}",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "info": "Contact details",
+      "licenses": "Licences",
+      "noLicenses": "No licences yet.",
+      "plan": "Plan",
+      "seatsHeader": "Seats",
+      "period": "Period",
+      "price": "Price",
+      "source": {
+        "MANUAL": "Entered by an admin",
+        "PAYMENT": "Online payment"
+      },
+      "edit": "Edit",
+      "licenseState": {
+        "current": "Current",
+        "upcoming": "Upcoming",
+        "expired": "Ended",
+        "suspended": "Suspended"
+      },
+      "addLicense": "Add a licence",
+      "custom": "Custom",
+      "durationDays": "Duration (days)",
+      "startsAt": "Start",
+      "startsAtHint": "Empty: when the current licence ends, otherwise today.",
+      "note": "Note",
+      "notePlaceholder": "E.g. bank transfer received, free trial, partnership",
+      "saved": "Changes saved.",
+      "licenseAdded": "Licence added."
+    },
+    "schoolSettings": {
+      "subtitle": "Plans offered to schools and school levels of courses.",
+      "plans": "Plans",
+      "offered": "Offered",
+      "levels": "School levels",
+      "levelsHint": "Instructors link their courses to these levels; students see the courses of their level.",
+      "levelName": "Name",
+      "codePlaceholder": "Code (e.g. BTS1)",
+      "namePlaceholder": "Name (e.g. BTS year 1)",
+      "addLevel": "Add"
     }
   },
   "footer": {
@@ -1062,5 +1142,25 @@
     "progress": "{{percent}}% completed",
     "noCourses": "Enrol in a course to ask questions about its content.",
     "coursesError": "Your courses could not be loaded. Reload the page to try again."
+  },
+  "school": {
+    "plans": {
+      "TRIAL": "Trial",
+      "CLASS": "Class",
+      "SCHOOL": "School",
+      "CAMPUS": "Campus"
+    }
+  },
+  "gradeLevels": {
+    "6E": "6e (Grade 6)",
+    "5E": "5e (Grade 7)",
+    "4E": "4e (Grade 8)",
+    "3E": "3e (Grade 9)",
+    "2NDE": "Seconde (Grade 10)",
+    "1RE": "Première (Grade 11)",
+    "TLE": "Terminale (Grade 12)",
+    "L1": "Bachelor year 1",
+    "L2": "Bachelor year 2",
+    "L3": "Bachelor year 3"
   }
 }

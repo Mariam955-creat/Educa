@@ -25,7 +25,8 @@
     "loading": "Chargement…",
     "delete": "Supprimer",
     "edit": "Éditer",
-    "back": "Retour"
+    "back": "Retour",
+    "save": "Enregistrer"
   },
   "auth": {
     "login": {
@@ -264,7 +265,15 @@
     "coverReplace": "Remplacer l'image",
     "coverRemove": "Retirer l'image",
     "coverSaved": "Image de couverture enregistrée.",
-    "coverError": "Impossible d'enregistrer l'image."
+    "coverError": "Impossible d'enregistrer l'image.",
+    "school": {
+      "title": "Écoles",
+      "eligible": "Éligible aux écoles",
+      "eligibleHint": "Les élèves des écoles titulaires d'une licence pourront suivre ce cours sans le payer. Vous recevez une part du prix des licences, au prorata des inscriptions.",
+      "levels": "Niveaux scolaires proposés",
+      "confirmed": "Confirmé par l’administration",
+      "pending": "En attente de confirmation par l’administration"
+    }
   },
   "instructorDashboard": {
     "title": "Espace formateur",
@@ -412,7 +421,9 @@
       "reviews": "Avis",
       "languages": "Langues",
       "instructorRequests": "Demandes formateur",
-      "courseReviews": "Cours à valider"
+      "courseReviews": "Cours à valider",
+      "schools": "Écoles",
+      "schoolSettings": "Formules et niveaux"
     },
     "overview": {
       "subscribers": "Abonnés actifs",
@@ -495,7 +506,76 @@
       "reasonPlaceholder": "Ex. : ajoutez un examen final et une description plus précise",
       "approve": "Valider et publier",
       "approved": "« {{name}} » est validé et publié ; le formateur en est informé.",
-      "rejected": "« {{name}} » est refusé ; le motif a été envoyé au formateur."
+      "rejected": "« {{name}} » est refusé ; le motif a été envoyé au formateur.",
+      "schoolLevels": "Niveaux scolaires (cochez pour confirmer ou corriger)",
+      "schoolTitle": "Ouvertures aux écoles à confirmer",
+      "schoolHint": "Cours déjà validés dont le formateur a modifié l'ouverture aux écoles.",
+      "confirmLevels": "Confirmer les niveaux",
+      "levelsConfirmed": "Niveaux de « {{name}} » confirmés."
+    },
+    "schools": {
+      "subtitle": "{{count}} école(s)",
+      "add": "Ajouter une école",
+      "name": "Nom",
+      "code": "Code",
+      "codePlaceholder": "Ex. LDK",
+      "codeHint": "2 à 10 lettres ou chiffres, définitif : il préfixe les identifiants des élèves.",
+      "city": "Ville",
+      "country": "Pays",
+      "contactEmail": "Email de contact",
+      "phone": "Téléphone",
+      "create": "Créer l'école",
+      "searchPlaceholder": "Rechercher une école (nom, code, ville)…",
+      "empty": "Aucune école.",
+      "license": "Licence en cours",
+      "seats": "{{count}} places",
+      "until": "jusqu'au {{date}}",
+      "noLicense": "Aucune licence en cours",
+      "status": {
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspendue"
+      },
+      "currentLicense": "Licence en cours : {{seats}} places jusqu'au {{date}}",
+      "suspend": "Suspendre",
+      "reactivate": "Réactiver",
+      "info": "Coordonnées",
+      "licenses": "Licences",
+      "noLicenses": "Aucune licence pour le moment.",
+      "plan": "Formule",
+      "seatsHeader": "Places",
+      "period": "Période",
+      "price": "Prix",
+      "source": {
+        "MANUAL": "Saisie par un admin",
+        "PAYMENT": "Paiement en ligne"
+      },
+      "edit": "Modifier",
+      "licenseState": {
+        "current": "En cours",
+        "upcoming": "À venir",
+        "expired": "Terminée",
+        "suspended": "Suspendue"
+      },
+      "addLicense": "Ajouter une licence",
+      "custom": "Sur mesure",
+      "durationDays": "Durée (jours)",
+      "startsAt": "Début",
+      "startsAtHint": "Vide : à la fin de la licence en cours, sinon aujourd’hui.",
+      "note": "Note",
+      "notePlaceholder": "Ex. virement reçu, essai offert, partenariat",
+      "saved": "Modifications enregistrées.",
+      "licenseAdded": "Licence ajoutée."
+    },
+    "schoolSettings": {
+      "subtitle": "Formules proposées aux écoles et niveaux scolaires des cours.",
+      "plans": "Formules",
+      "offered": "Proposée",
+      "levels": "Niveaux scolaires",
+      "levelsHint": "Les formateurs rattachent leurs cours à ces niveaux ; les élèves voient les cours de leur niveau.",
+      "levelName": "Nom",
+      "codePlaceholder": "Code (ex. BTS1)",
+      "namePlaceholder": "Nom (ex. BTS 1re année)",
+      "addLevel": "Ajouter"
     }
   },
   "footer": {
@@ -1062,5 +1142,25 @@
     "progress": "{{percent}} % suivi",
     "noCourses": "Inscrivez-vous à un cours pour poser des questions sur son contenu.",
     "coursesError": "Impossible de charger vos cours. Rechargez la page pour réessayer."
+  },
+  "school": {
+    "plans": {
+      "TRIAL": "Essai",
+      "CLASS": "Classe",
+      "SCHOOL": "Établissement",
+      "CAMPUS": "Campus"
+    }
+  },
+  "gradeLevels": {
+    "6E": "6e",
+    "5E": "5e",
+    "4E": "4e",
+    "3E": "3e",
+    "2NDE": "Seconde",
+    "1RE": "Première",
+    "TLE": "Terminale",
+    "L1": "Licence 1",
+    "L2": "Licence 2",
+    "L3": "Licence 3"
   }
 }

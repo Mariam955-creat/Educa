@@ -213,6 +213,20 @@ export const routes: Routes = [
         loadComponent: () => import('./feature/admin/admin-courses.component').then((m) => m.AdminCoursesComponent),
       },
       {
+        path: 'schools',
+        loadComponent: () => import('./feature/admin/admin-schools.component').then((m) => m.AdminSchoolsComponent),
+      },
+      {
+        path: 'schools/:id',
+        loadComponent: () =>
+          import('./feature/admin/admin-school-detail.component').then((m) => m.AdminSchoolDetailComponent),
+      },
+      {
+        path: 'school-settings',
+        loadComponent: () =>
+          import('./feature/admin/admin-school-settings.component').then((m) => m.AdminSchoolSettingsComponent),
+      },
+      {
         path: 'payments',
         loadComponent: () => import('./feature/admin/admin-registries.component').then((m) => m.AdminPaymentsComponent),
       },

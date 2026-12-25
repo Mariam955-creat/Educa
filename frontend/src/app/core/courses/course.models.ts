@@ -261,3 +261,23 @@ export interface UpdateCourseTranslationRequest {
   courseDescription?: string;
   chapters: ChapterTranslationInput[];
 }
+
+/** Niveau scolaire (6e, Terminale, Licence 1…) ; libellé traduit par son code, sinon {@code name}. */
+export interface GradeLevel {
+  id: number;
+  code: string;
+  name: string;
+  position: number;
+  active: boolean;
+}
+
+/** Ouverture d'un cours aux licences école : proposée par le formateur, confirmée par l'administration. */
+export interface CourseSchoolAccess {
+  courseId: number;
+  slug: string;
+  title: string;
+  instructorName: string;
+  schoolEligible: boolean;
+  confirmed: boolean;
+  gradeLevels: GradeLevel[];
+}

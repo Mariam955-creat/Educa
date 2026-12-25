@@ -1,0 +1,72 @@
+erDiagram
+    users ||--o| schools : "gère (manager_user_id)"
+    schools ||--o{ school_licenses : "possède"
+    license_plans |o--o{ school_licenses : "formule"
+    payments |o--o| school_licenses : "paie (payment_id)"
+    schools ||--o{ school_students : "inscrit"
+    users ||--o| school_students : "compte élève"
+    grade_levels ||--o{ school_students : "niveau"
+    courses }o--o{ grade_levels : "course_grade_levels"
+    users ||--o{ enrollments : "suit"
+    courses ||--o{ enrollments : "via_school"
+
+    schools {
+        bigint id PK
+        varchar name
+        varchar code UK "préfixe des identifiants"
+        varchar status "ACTIVE | SUSPENDED"
+        bigint manager_user_id FK
+    }
+    school_licenses {
+        bigint id PK
+        bigint school_id FK
+        bigint plan_id FK
+        int seats
+        timestamptz starts_at
+        timestamptz ends_at
+        numeric price
+        varchar status "ACTIVE | SUSPENDED"
+        varchar source "MANUAL | PAYMENT | TRIAL"
+        bigint payment_id FK
+    }
+    license_plans {
+        bigint id PK
+        varchar code UK "TRIAL CLASS SCHOOL CAMPUS"
+        int seats
+        int duration_days
+        numeric price
+        boolean trial
+    }
+    school_students {
+        bigint id PK
+        bigint school_id FK
+        bigint user_id FK
+        varchar matricule
+        bigint grade_level_id FK
+        boolean active
+    }
+    grade_levels {
+        bigint id PK
+        varchar code UK
+        varchar name
+        int position
+    }
+    courses {
+        bigint id PK
+        boolean school_eligible
+        boolean school_access_confirmed
+    }
+    users {
+        bigint id PK
+        varchar username UK "CODE-MATRICULE (élèves)"
+        boolean must_change_password
+    }
+    enrollments {
+        bigint id PK
+        boolean via_school
+    }
+    payments {
+        bigint id PK
+        varchar kind "SCHOOL_LICENSE"
+        varchar billed_to
+    }

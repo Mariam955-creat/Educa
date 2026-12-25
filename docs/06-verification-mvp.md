@@ -17,6 +17,9 @@ Dernière exécution : **2026-09-10**.
 > **Dernier état (2026-09-29)**, après les extensions post-MVP (admin, traductions, paiements, langues) :
 > backend **69 / 69**, frontend **22 / 22**, build OK, E2E API **49 / 49 PASS**. Le tableau ci-dessus
 > reste le résultat de la vérification MVP du 2026-09-10.
+>
+> **Module « Écoles » (2026-12-25)** : backend **173 / 173**, frontend **37 / 37**, build OK, E2E API
+> **66 / 66 PASS** (dont 10 contrôles `SCH-01`→`SCH-10` sur le jeu de démo de l'école `LUMIERE`, voir §2).
 
 Le scénario E2E rejoue le parcours complet contre l'API réelle (`:8081`), de façon non destructive
 (formateur = compte de démo, apprenants créés à la volée, slug de cours unique).
@@ -78,6 +81,16 @@ Le scénario E2E rejoue le parcours complet contre l'API réelle (`:8081`), de f
 | RES-01 | `GET /instructor/courses/{id}/results` | 1 apprenant `certified=true`, `finalGrade=100` |
 | AI-01 | `POST /ai/chat` apprenant **non inscrit** | 403 |
 | AI-02 | `POST /ai/chat` apprenant inscrit (sans clé Anthropic réelle) | 200, `{degraded:true, reply:…}` — **jamais 500** |
+| SCH-01 | `GET /license-plans` (public) | 4 formules (essai + 3 payantes) |
+| SCH-02 | `GET /me/school` (gestionnaire `ecole@educa.dev`) | école `LUMIERE`, licence en cours |
+| SCH-03 | `POST /me/school/students` | 201, identifiant `LUMIERE-…` + mot de passe provisoire |
+| SCH-04 | connexion par identifiant puis `GET /me/school-courses` | 403 tant que le mot de passe provisoire n'est pas changé |
+| SCH-05 | après `POST /auth/me/password` | 200, cours de la 3e (Python inclus, Git non) |
+| SCH-06 | `POST /courses/{python}/enroll` (élève) | 201, inscription gratuite |
+| SCH-07 | inscription et achat d'un cours hors licence | 403 / 403 |
+| SCH-08 | `GET /me/school/dashboard` | élèves ≥ 1, inscriptions ≥ 1 |
+| SCH-09 | `GET /instructor/sales` (formateur de Python) | ligne `SCHOOL_LICENSE` |
+| SCH-10 | élève archivé puis `GET /courses/{id}/progress` | 402, contenu verrouillé |
 
 ---
 

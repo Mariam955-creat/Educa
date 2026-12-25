@@ -75,4 +75,12 @@ centime inférieur, la somme ne dépasse jamais l'enveloppe. Les licences gratui
 rapportent rien. Le tableau de bord ne compte que les élèves actifs ; « déjà connectés » = mot de passe provisoire
 remplacé.
 
+**État (2026-12-25)** : les six étapes sont faites. Démo : école `LUMIERE` (gestionnaire `ecole@educa.dev`, élèves
+`LUMIERE-001` à `LUMIERE-005`, mot de passe `password123`) ; diagrammes `assets/cas-utilisation-ecoles.*` et
+`assets/mcd-ecoles.*` ; scénario de soutenance `05-demo-soutenance.md` §7 ; contrôles e2e `SCH-01`→`SCH-10`.
+
+![Cas d'utilisation du module Écoles](assets/cas-utilisation-ecoles.png)
+
+![Tables du module Écoles](assets/mcd-ecoles.png)
+
 Hors périmètre de cette version : comptes enseignants de l'école, mode hors ligne, changement de formule au prorata, répartition selon la progression.

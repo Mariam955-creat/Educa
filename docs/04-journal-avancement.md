@@ -1699,3 +1699,13 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Frontend : bloc « Suivi de mes élèves » sur `/my-school` (`school-dashboard`, indicateurs et barres par niveau et par cours), colonne « Suivi » dépliable dans `/my-school/students` (cours de l'élève, progression, certificat), « Mes ventes » : étiquette « licence école », total « Dont licences école », note explicative ; textes FR/EN/DE/NL.
 
 **Vérifié** : `./mvnw test` → 173/173 (`SchoolDashboardShareTest` 2 : licence de 100 € → 50 € pour 3 inscriptions = 33,32 € et 16,66 € pour deux formateurs, tableau de bord et suivi d'un élève ; licence gratuite sans part) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37. **Non vérifié** : les écrans au navigateur.
+
+## [2026-12-25] Module « Écoles », étape 6 : clôture
+
+**Fait**
+- Jeu de démo `config/DemoSchoolSeeder` (appelé par `DevDataInitializer`) : 7 cours ouverts aux écoles et confirmés, avec leurs niveaux (Python, Développement web, Cybersécurité, Excel, Espagnol, Budget, Anglais ; un cours déjà réglé n'est pas modifié) ; « Collège Lumière de Dakar » (`LUMIERE`) avec gestionnaire `ecole@educa.dev`, licence « Classe » payée 149 € (part des formateurs visible) ; élèves `LUMIERE-001` à `LUMIERE-005` (mot de passe `password123`, `LUMIERE-004` garde un mot de passe provisoire à changer) inscrits à des cours avec une progression partielle. L'école n'est créée qu'une fois.
+- `scripts/e2e-mvp.mjs` : 10 contrôles `SCH-01`→`SCH-10` (formules, gestionnaire, création d'élève, connexion par identifiant, mot de passe provisoire bloquant, cours du niveau, inscription gratuite, refus hors licence, tableau de bord, part des formateurs, verrouillage après archivage) ; adresse de l'API surchargeable par `E2E_BASE`.
+- Scénario de soutenance : nouvelle §7 « Licences école » (les sections suivantes deviennent 8 et 9), comptes de démo ; README (comptes, paragraphe école) ; rapport de vérification `06` (66/66, tableau `SCH-…`).
+- Diagrammes : `docs/assets/cas-utilisation-ecoles.{puml,svg,png}` (PlantUML) et `docs/assets/mcd-ecoles.{mmd,svg,png}` (Mermaid, tables `V29`→`V32`), repris dans `08-module-ecoles.md`.
+
+**Vérifié** : backend temporaire sur :8082 (profil dev, base `educa`) → démo créée, `E2E_BASE=http://localhost:8082/api/v1 node scripts/e2e-mvp.mjs` → **66/66 PASS** ; connexion `LUMIERE-001` (4 cours de 3e) et `LUMIERE-004` (changement de mot de passe demandé) OK. Le passage du script laisse dans la base de dev un élève archivé (`LUMIERE-0006`) qui n'occupe pas de place. **Non vérifié** : les écrans au navigateur.

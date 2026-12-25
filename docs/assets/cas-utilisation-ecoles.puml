@@ -1,0 +1,69 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  ArrowColor #374151
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BorderColor #1F2937
+  FontStyle bold
+}
+title Diagramme de cas d'utilisation — Module « Écoles » (licences)
+
+actor "Visiteur" as V
+actor "Gestionnaire\nd'école" as G
+actor "Élève" as E
+actor "Formateur" as F
+actor "Administrateur" as AD
+actor "Stripe" as S
+
+rectangle "Plateforme Omnia — licences école" {
+  usecase "Consulter les formules\n(page « Écoles »)" as V1
+  usecase "Inscrire son école" as G1
+  usecase "Démarrer l'essai gratuit" as G2
+  usecase "Payer une formule" as G3
+  usecase "Créer des élèves\n(un par un ou import CSV)" as G4
+  usecase "Imprimer les fiches\nd'identifiants (PDF)" as G5
+  usecase "Réinitialiser un mot de passe,\narchiver un élève" as G6
+  usecase "Suivre ses élèves\n(tableau de bord, par niveau,\npar élève)" as G7
+
+  usecase "Se connecter avec\nson identifiant école" as E1
+  usecase "Changer le mot de passe\nprovisoire" as E2
+  usecase "Consulter les cours\nde son niveau" as E3
+  usecase "S'inscrire gratuitement\nà un cours inclus" as E4
+
+  usecase "Proposer un cours\naux écoles (niveaux)" as F1
+  usecase "Consulter sa part\ndes licences" as F2
+
+  usecase "Confirmer les cours\nouverts aux écoles" as D1
+  usecase "Gérer écoles, licences,\nformules et niveaux" as D2
+}
+
+V -- V1
+V -- G1
+G -- G2
+G -- G3
+G3 -- S
+G -- G4
+G4 ..> G5 : <<extend>>
+G -- G6
+G -- G7
+E -- E1
+E1 ..> E2 : <<include>>
+E -- E3
+E -- E4
+F -- F1
+F -- F2
+AD -- D1
+AD -- D2
+@enduml

@@ -12,7 +12,7 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 |---|---|---|
 | 0.1 | PostgreSQL local démarré (port 5432), bases `educa` et `educa_test` présentes | `psql -l` |
 | 0.2 | `.env` présent à la racine avec `POSTGRES_PASSWORD` renseigné | `cat .env` |
-| 0.3 | Backend lancé : `cd backend && ./mvnw spring-boot:run` | log « Started BackendApplication », Flyway `V1`→`V28`, API sur `:8081` |
+| 0.3 | Backend lancé : `cd backend && ./mvnw spring-boot:run` | log « Started BackendApplication », Flyway `V1`→`V32`, API sur `:8081` |
 | 0.4 | Frontend lancé : `cd frontend && npm start` | `http://localhost:4200` s'ouvre |
 | 0.5 | (Optionnel) Base propre : rejouer le seed en repartant d'une base vide (`flyway:clean` dev puis redémarrage backend) | comptes + 16 cours de démo avec photos recréés |
 | 0.6 | Onglets navigateur prêts : 1 fenêtre normale (formateur) + 1 fenêtre privée (apprenant) pour éviter les collisions de session | — |
@@ -30,6 +30,8 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 | Administrateur | `admin@educa.dev` | espace admin |
 | Formateur | `formateur@educa.dev` | crée/publie les cours, consulte les résultats |
 | Apprenant | compte **neuf** créé via « Inscription » (les comptes seedés sur une base existante peuvent déjà être inscrits) | déroule le parcours en direct (achat → inscription → certificat) |
+| Gestionnaire d'école | `ecole@educa.dev` | « Aïssatou Ndiaye », Collège Lumière de Dakar : tableau de bord, élèves, licence |
+| Élève d'école | identifiant `LUMIERE-001` | « Fatou Sow », 3e : cours de son niveau, déjà inscrite à Python et Cybersécurité (`LUMIERE-004` doit encore changer son mot de passe provisoire) |
 | Apprenant certifié | `diplome@educa.dev` | « Sara Diplômée » a déjà terminé « Git et GitHub : travailler en équipe sur du code » — certificat prêt sans rien dérouler |
 
 **Cours seedés** : Seize cours publiés et payants sont seedés, chacun avec une photo de couverture, 3 chapitres, 6 leçons, un contrôle par chapitre, un examen final et des avis : Python : apprendre à programmer par la pratique (39,99 €, en promotion à 9,99 €) ; Développement web : HTML, CSS et JavaScript (39,99 €, en promotion à 9,99 €) ; Intelligence artificielle : comprendre et utiliser l'IA générative (34,99 €, en promotion à 8,99 €) ; Design UI/UX : concevoir une interface de A à Z (39,99 €, en promotion à 9,99 €) ; SQL et analyse de données : de la requête au tableau de bord (34,99 €, en promotion à 8,99 €) ; Marketing digital : trouver ses premiers clients (34,99 €, en promotion à 8,99 €) ; Photographie : maîtriser son appareil et la lumière (24,99 €) ; Gestion de projet agile : Scrum et Kanban (39,99 €, en promotion à 9,99 €) ; Anglais professionnel : réunions, e-mails et présentations (29,99 €) ; Excel : tableaux, formules et graphiques pour le travail (29,99 €, en promotion à 7,99 €) ; Cybersécurité : protéger ses comptes et ses données (19,99 €) ; Git et GitHub : travailler en équipe sur du code (24,99 €) ; Réseaux informatiques : comprendre et dépanner (34,99 €, en promotion à 8,99 €) ; Espagnol débutant : se débrouiller en voyage (24,99 €) ; Budget personnel : reprendre le contrôle de son argent (19,99 €) ; Prise de parole en public : convaincre avec assurance (29,99 €, en promotion à 7,99 €). Textes : `backend/src/main/resources/demo/courses.json` ; photos Unsplash : `demo/covers/` (crédits dans `CREDITS.md`).
@@ -119,19 +121,39 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 
 ---
 
-## 7. Sécurité & qualité (1 min — parler, montrer si demandé)
+## 7. Licences école — le contexte africain (2 min)
+
+Idée : beaucoup d'élèves n'ont pas les moyens d'acheter des cours ; **l'école achète une licence** et inscrit ses
+élèves, qui se connectent avec leur identifiant école et accèdent aux cours de leur niveau.
+
+| # | Action | Ce qu'on montre |
+|---|---|---|
+| 7.1 | En visiteur, lien « Écoles » de l'en-tête (`/for-schools`) | Formules : essai gratuit 20 places / 30 jours, Classe 50 places 149 €, Établissement 200 places 449 €, Campus 1 000 places 1 490 € (paiement Stripe) |
+| 7.2 | Se connecter avec `ecole@educa.dev` → « Mon école » | Licence en cours, places utilisées, **tableau de bord** : élèves, inscriptions, progression moyenne, par niveau et par cours |
+| 7.3 | « Gérer les élèves » | Liste avec identifiants `LUMIERE-…`, colonne « Suivi » dépliable (cours, progression) ; ajouter un élève → mot de passe provisoire affiché une fois ; fiches PDF d'identifiants ; import CSV |
+| 7.4 | Fenêtre privée : se connecter avec `LUMIERE-001` / `password123` | Arrivée sur « Mes cours d'école » : cours de la 3e, « Inclus dans ta licence », pas de prix ni de panier |
+| 7.5 | Ouvrir un cours hors licence (ex. Git) | « Non inclus dans la licence de ton école » — l'achat est refusé aussi côté API (`403`) |
+| 7.6 | (Option) `LUMIERE-004` / `password123` | Changement du mot de passe provisoire imposé (interface **et** API) |
+| 7.7 | Se connecter avec `formateur@educa.dev` → « Mes ventes » | Lignes « licence école » : 50 % du prix de la licence partagés au prorata des inscriptions |
+
+À dire : l'admin confirme les cours ouverts aux écoles ; si la licence expire ou que l'école est suspendue, les
+cours se verrouillent mais la progression et les certificats restent acquis.
+
+---
+
+## 8. Sécurité & qualité (1 min — parler, montrer si demandé)
 
 - **Auth** : JWT access + refresh **opaque haché SHA-256**, rotation à chaque `/refresh`, révocation au `/logout`. BCrypt pour les mots de passe.
 - **RBAC** : `@PreAuthorize("hasAnyRole('INSTRUCTOR','ADMIN')")` sur les mutations **+** contrôle objet « propriétaire ou ADMIN » dans le service. Revue endpoint par endpoint (Phase 5) sans faille.
 - **Uploads** : taille bornée (`413`), liste blanche MIME (`415`), téléchargement en `attachment` par défaut + `X-Content-Type-Options: nosniff`.
 - **Erreurs** : `GlobalExceptionHandler` homogène (`400/401/403/404/409/413/415/500`).
 - **Intégrité** : un cours qui a des inscrits ne peut pas être supprimé (`409`) — la suppression effacerait en cascade leurs certificats et factures ; le formateur le dépublie.
-- **Tests** : backend **153** (`./mvnw test`), frontend **37** (`npm run test:ci`), parcours bout-en-bout **56/56** (`node scripts/e2e-mvp.mjs`). `/security-review` → **0 finding**.
-- **Migrations** : Flyway append-only (`V1` → `V28`).
+- **Tests** : backend **173** (`./mvnw test`), frontend **37** (`npm run test:ci`), parcours bout-en-bout **66/66** (`node scripts/e2e-mvp.mjs`). `/security-review` → **0 finding**.
+- **Migrations** : Flyway append-only (`V1` → `V32`).
 
 ---
 
-## 8. Conclusion (30 s)
+## 9. Conclusion (30 s)
 
 - Périmètre MVP (« Must have ») **complet et démontré de bout en bout**.
 - **Déploiement Docker** (3 conteneurs : `db`/`backend`/`frontend`, reverse-proxy nginx) écrit et **vérifié** (`docker compose build` + `up`, 2026-09-14) — voir `docs/07-deploiement.md`.

@@ -7,7 +7,8 @@ Diagrammes du projet **educa**, sous forme de sources Mermaid (`.mmd`) et d'imag
 |---|---|---|---|
 | Architecture générale | `architecture.mmd` | `architecture.svg`, `architecture.png` | `../02-conception.md` §1 |
 | Modèle de données (MCD, périmètre MVP implémenté) | `mcd.mmd` | `mcd.svg`, `mcd.png` | `../02-conception.md` §2–§3 |
-| Cas d'utilisation (global, visiteur, apprenant, formateur, administrateur) | `cas-utilisation-*.puml` (PlantUML) | `cas-utilisation-*.svg`, `cas-utilisation-*.png` | `../01-analyse.md` §3 |
+| Cas d'utilisation (global, visiteur, apprenant, formateur, administrateur, **écoles**) | `cas-utilisation-*.puml` (PlantUML) | `cas-utilisation-*.svg`, `cas-utilisation-*.png` | `../01-analyse.md` §3, `../08-module-ecoles.md` |
+| Tables du module « Écoles » (`V29`→`V32`) | `mcd-ecoles.mmd` | `mcd-ecoles.svg`, `mcd-ecoles.png` | `../08-module-ecoles.md` |
 
 > Le `mcd.mmd` reflète les **19 tables** migrées jusqu'à `V11` (Flyway `V1`→`V11`, régénéré le 2026-09-30) —
 > `languages`, `course_translations`, `chapter_translations` et `payments` (achat par cours, factures)
@@ -32,6 +33,8 @@ $MMDC -i architecture.mmd -o architecture.svg -b transparent
 $MMDC -i architecture.mmd -o architecture.png -b white -s 3
 $MMDC -i mcd.mmd          -o mcd.svg          -b transparent
 $MMDC -i mcd.mmd          -o mcd.png          -b white -s 3
+$MMDC -i mcd-ecoles.mmd   -o mcd-ecoles.svg   -b transparent
+$MMDC -i mcd-ecoles.mmd   -o mcd-ecoles.png   -b white -s 3
 ```
 
 Les sources `.mmd` se visualisent aussi directement sur GitHub, dans VS Code

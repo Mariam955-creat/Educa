@@ -936,7 +936,8 @@
         "text": "Dès que le seuil de réussite est atteint, votre certificat est délivré."
       }
     },
-    "coursesTitle": "Quelques cours du catalogue"
+    "coursesTitle": "Quelques cours du catalogue",
+    "search": "Rechercher"
   },
   "subscription": {
     "eyebrow": "Abonnement Omnia",

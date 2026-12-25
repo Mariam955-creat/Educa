@@ -4,6 +4,11 @@
       <span class="eyebrow">{{ 'home.eyebrow' | translate }}</span>
       <h1>{{ 'home.title' | translate }}</h1>
       <p class="lead">{{ 'home.lead' | translate }}</p>
+      <form class="search" role="search" (submit)="search($event, query.value)">
+        <input #query type="search" [placeholder]="'catalog.searchPlaceholder' | translate"
+          [attr.aria-label]="'catalog.searchPlaceholder' | translate" />
+        <button type="submit">{{ 'home.search' | translate }}</button>
+      </form>
       <div class="actions">
         <a class="btn primary" routerLink="/register">{{ 'home.ctaRegister' | translate }}</a>
         <a class="btn ghost" routerLink="/login">{{ 'home.ctaLogin' | translate }}</a>

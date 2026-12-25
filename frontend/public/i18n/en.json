@@ -936,7 +936,8 @@
         "text": "As soon as the pass mark is reached, your certificate is issued."
       }
     },
-    "coursesTitle": "A few courses from the catalogue"
+    "coursesTitle": "A few courses from the catalogue",
+    "search": "Search"
   },
   "subscription": {
     "eyebrow": "Omnia subscription",

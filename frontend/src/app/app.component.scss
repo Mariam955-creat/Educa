@@ -22,8 +22,8 @@ main {
 }
 
 /*
- * Disposition de l'en-tête : marque « Omnia », puis tous les liens côte à côte (« S'abonner »,
- * « Découvrir les cours », « Écoles », « Enseigner », « S'inscrire », « Se connecter ») ; panier, langue et compte à droite.
+ * Disposition de l'en-tête : marque « Omnia » à gauche ; à droite tous les liens côte à côte (« S'abonner »,
+ * « Découvrir les cours », « Écoles », « Enseigner », « S'inscrire », « Se connecter »), puis panier, langue et compte.
  * Marque de l'en-tête (le pied de page a sa propre couleur, voir .footer .brand).
  */
 .brand {
@@ -32,12 +32,12 @@ main {
   letter-spacing: -0.01em;
   color: var(--accent, #2563eb);
   text-decoration: none;
+  margin-right: auto; /* la marque seule à gauche, tout le reste à droite */
 }
 
-/* Les liens principaux et ceux du compte se suivent ; panier, langue et compte sont poussés à droite */
+/* Les liens principaux et ceux du compte se suivent, à droite avec le panier, la langue et le compte */
 .nav-main + .nav {
   margin-left: -0.25rem; /* même écart qu'entre deux liens d'une barre */
-  margin-right: auto;
 }
 
 .nav {

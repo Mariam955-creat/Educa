@@ -11,7 +11,7 @@
 // (PDF + vérification publique), résultats formateur, RBAC, assistant IA du cours (403 + repli
 // dégradé) et assistant général (401, repli, historique séparé, effacement).
 
-const BASE = 'http://localhost:8081/api/v1';
+const BASE = process.env.E2E_BASE ?? 'http://localhost:8081/api/v1';
 const PW = 'password123';
 const SUFFIX = Date.now();
 const LEARNER_EMAIL = `e2e-learn-${SUFFIX}@educa.test`;
@@ -312,6 +312,43 @@ async function req(method, path, { token, body, raw } = {}) {
   const loggedOut = r.status === 200 || r.status === 204;
   r = await req('POST', '/auth/refresh', { body: { refreshToken: learnerRefresh } });
   check('AUTH-10 logout révoque le refresh token', loggedOut && r.status === 401, `logout ok=${loggedOut} refresh=HTTP ${r.status}`);
+
+  // ---------- LICENCES ÉCOLE (jeu de démo : école LUMIERE, gestionnaire ecole@educa.dev) ----------
+  r = await req('GET', '/license-plans');
+  check('SCH-01 formules publiques (essai + 3 payantes)', r.status === 200 && r.json?.length === 4, `HTTP ${r.status} n=${r.json?.length}`);
+  r = await req('POST', '/auth/login', { body: { email: 'ecole@educa.dev', password: PW } });
+  const mgrTok = r.json?.accessToken;
+  r = await req('GET', '/me/school', { token: mgrTok });
+  check('SCH-02 gestionnaire : école LUMIERE avec licence en cours', r.status === 200 && r.json?.school?.code === 'LUMIERE' && r.json?.school?.currentLicense != null, `HTTP ${r.status}`);
+  const lvl3 = (await req('GET', '/grade-levels')).json?.find((l) => l.code === '3E')?.id;
+  r = await req('POST', '/me/school/students', { token: mgrTok, body: { fullName: `Élève E2E ${SUFFIX}`, gradeLevelId: lvl3 } });
+  const cred = r.json;
+  check('SCH-03 création d\'un élève → identifiant LUMIERE-… + mot de passe provisoire', r.status === 201 && /^LUMIERE-/.test(cred?.student?.username ?? '') && !!cred?.password, `HTTP ${r.status} ${cred?.student?.username}`);
+  r = await req('POST', '/auth/login', { body: { email: cred?.student?.username, password: cred?.password } });
+  let stuTok = r.json?.accessToken;
+  r = await req('GET', '/me/school-courses', { token: stuTok });
+  check('SCH-04 connexion par identifiant ; mot de passe provisoire → API bloquée (403)', !!stuTok && r.status === 403, `HTTP ${r.status}`);
+  r = await req('POST', '/auth/me/password', { token: stuTok, body: { currentPassword: cred?.password, newPassword: 'eleve1234' } });
+  stuTok = r.json?.accessToken;
+  r = await req('GET', '/me/school-courses', { token: stuTok });
+  const schoolCourses = r.json?.courses ?? [];
+  const python = schoolCourses.find((c) => c.slug === 'python-apprendre-a-programmer-par-la-pratique');
+  check('SCH-05 après changement : cours du niveau 3e (Python inclus, Git non)', r.status === 200 && r.json?.licenseActive && !!python && !schoolCourses.some((c) => c.slug === 'git-et-github-travailler-en-equipe'), `HTTP ${r.status} n=${schoolCourses.length}`);
+  r = await req('POST', `/courses/${python?.id}/enroll`, { token: stuTok });
+  check('SCH-06 inscription gratuite à un cours inclus (201)', r.status === 201, `HTTP ${r.status}`);
+  const git = (await req('GET', '/courses/git-et-github-travailler-en-equipe')).json;
+  r = await req('POST', `/courses/${git?.id}/enroll`, { token: stuTok });
+  const enrollOut = r.status;
+  r = await req('POST', `/courses/${git?.id}/checkout`, { token: stuTok, body: { provider: 'STRIPE' } });
+  check('SCH-07 cours hors licence : inscription et achat refusés (403)', enrollOut === 403 && r.status === 403, `inscription=${enrollOut} achat=${r.status}`);
+  r = await req('GET', '/me/school/dashboard', { token: mgrTok });
+  check('SCH-08 tableau de bord de l\'école (élèves, inscriptions)', r.status === 200 && r.json?.students >= 1 && r.json?.enrollments >= 1, `HTTP ${r.status} élèves=${r.json?.students} inscriptions=${r.json?.enrollments}`);
+  r = await req('GET', '/instructor/sales', { token: instrTok });
+  check('SCH-09 part des licences école dans « Mes ventes » du formateur', r.status === 200 && r.json?.some((x) => x.kind === 'SCHOOL_LICENSE'), `HTTP ${r.status}`);
+  r = await req('PATCH', `/me/school/students/${cred?.student?.id}`, { token: mgrTok, body: { active: false } });
+  const archived = r.status === 200;
+  r = await req('GET', `/courses/${python?.id}/progress`, { token: stuTok });
+  check('SCH-10 élève archivé → contenu verrouillé (402)', archived && r.status === 402, `archivage=${archived} progression=HTTP ${r.status}`);
 
   // ---------- NETTOYAGE ----------
   // le cours de test part à la corbeille (dépublié, hors catalogue) ; sa suppression définitive est refusée

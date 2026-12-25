@@ -58,7 +58,8 @@ import com.educa.backend.user.UserRepository;
  *   <li>les cours de {@link DemoCatalog} : publiés et payants, avec photo de couverture, 3 chapitres, un contrôle
  *       par chapitre, un examen final et des avis. Un cours n'est créé que si son slug n'existe pas ;</li>
  *   <li>le parcours complet du compte « diplômé » sur le cours Git (achat enregistré → inscription → 100 % →
- *       contrôles → examen final réussi → certificat émis), joué via les services réels.</li>
+ *       contrôles → examen final réussi → certificat émis), joué via les services réels ;</li>
+ *   <li>la démo des licences école ({@link DemoSchoolSeeder}).</li>
  * </ul>
  */
 @Component
@@ -80,13 +81,15 @@ public class DevDataInitializer implements ApplicationRunner {
     private final PaymentService paymentService;
     private final RatingService ratingService;
     private final StorageService storageService;
+    private final DemoSchoolSeeder schoolSeeder;
 
     public DevDataInitializer(UserRepository userRepository, RoleRepository roleRepository,
                               PasswordEncoder passwordEncoder, CourseRepository courseRepository,
                               QuizRepository quizRepository, EnrollmentService enrollmentService,
                               QuizAttemptService quizAttemptService, CertificateService certificateService,
                               PaymentService paymentService, RatingService ratingService,
-                              StorageService storageService) {
+                              StorageService storageService, DemoSchoolSeeder schoolSeeder) {
+        this.schoolSeeder = schoolSeeder;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
@@ -147,6 +150,8 @@ public class DevDataInitializer implements ApplicationRunner {
                 J'enseigne l'espagnol à des adultes débutants depuis neuf ans. Mes élèves parlent dès le premier \
                 cours, avec des situations simples : un café, une gare, une rencontre.""", "ES");
         seedReviews(catalog);
+        // Licences école : cours ouverts aux écoles, une école, son gestionnaire et ses élèves
+        schoolSeeder.seed(seedUser(DemoSchoolSeeder.MANAGER_EMAIL, "Aïssatou Ndiaye", RoleName.LEARNER));
     }
 
     /**

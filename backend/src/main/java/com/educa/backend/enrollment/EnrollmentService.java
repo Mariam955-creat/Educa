@@ -170,6 +170,31 @@ public class EnrollmentService {
         return new long[] { enrollmentRepository.count(), enrollmentRepository.countByEnrolledAtAfter(recentSince) };
     }
 
+    /** Inscriptions (non annulées) de ces utilisateurs, avec leur progression — en quelques requêtes. */
+    @Transactional(readOnly = true)
+    public List<com.educa.backend.enrollment.dto.UserEnrollmentDto> enrollmentsOf(java.util.Collection<Long> userIds) {
+        if (userIds.isEmpty()) {
+            return List.of();
+        }
+        List<Enrollment> enrollments = enrollmentRepository.findByUserIdIn(userIds).stream()
+                .filter(e -> e.getStatus() != EnrollmentStatus.CANCELLED)
+                .toList();
+        if (enrollments.isEmpty()) {
+            return List.of();
+        }
+        java.util.Map<Long, Long> done = new java.util.HashMap<>();
+        for (Object[] row : progressRepository.countByEnrollmentIds(enrollments.stream().map(Enrollment::getId).toList())) {
+            done.put((Long) row[0], (Long) row[1]);
+        }
+        java.util.Map<Long, Long> totals = new java.util.HashMap<>();
+        return enrollments.stream()
+                .map(e -> new com.educa.backend.enrollment.dto.UserEnrollmentDto(e.getUserId(), e.getCourseId(),
+                        percent(done.getOrDefault(e.getId(), 0L),
+                                totals.computeIfAbsent(e.getCourseId(), courseService::contentCount)),
+                        e.getStatus() == EnrollmentStatus.COMPLETED, e.isViaSchool(), e.getEnrolledAt()))
+                .toList();
+    }
+
     @Transactional
     public void markCompleted(Long userId, Long courseId) {
         enrollmentRepository.findByUserIdAndCourseId(userId, courseId).ifPresent(e -> {

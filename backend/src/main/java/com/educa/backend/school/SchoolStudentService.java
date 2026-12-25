@@ -18,15 +18,22 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.educa.backend.certificate.CertificateService;
+import com.educa.backend.certificate.dto.CertifiedCourseDto;
 import com.educa.backend.common.error.ApiException;
 import com.educa.backend.common.error.ConflictException;
 import com.educa.backend.common.error.ResourceNotFoundException;
 import com.educa.backend.common.pdf.PdfDocuments;
 import com.educa.backend.config.EducaProperties;
+import com.educa.backend.course.CourseService;
 import com.educa.backend.course.GradeLevelService;
+import com.educa.backend.enrollment.EnrollmentService;
+import com.educa.backend.enrollment.dto.UserEnrollmentDto;
 import com.educa.backend.course.dto.GradeLevelDto;
 import com.educa.backend.school.dto.CreateStudentRequest;
 import com.educa.backend.school.dto.CredentialsPdfRequest;
+import com.educa.backend.school.dto.SchoolDashboardDto;
+import com.educa.backend.school.dto.StudentCourseDto;
 import com.educa.backend.school.dto.StudentCredentialDto;
 import com.educa.backend.school.dto.StudentDto;
 import com.educa.backend.school.dto.StudentImportResultDto;
@@ -56,10 +63,17 @@ public class SchoolStudentService {
     private final GradeLevelService gradeLevelService;
     private final PdfDocuments pdfDocuments;
     private final EducaProperties educaProperties;
+    private final EnrollmentService enrollmentService;
+    private final CertificateService certificateService;
+    private final CourseService courseService;
 
     public SchoolStudentService(SchoolService schoolService, SchoolStudentRepository repository,
             UserService userService, GradeLevelService gradeLevelService, PdfDocuments pdfDocuments,
-            EducaProperties educaProperties) {
+            EducaProperties educaProperties, EnrollmentService enrollmentService,
+            CertificateService certificateService, CourseService courseService) {
+        this.enrollmentService = enrollmentService;
+        this.certificateService = certificateService;
+        this.courseService = courseService;
         this.schoolService = schoolService;
         this.repository = repository;
         this.userService = userService;
@@ -271,7 +285,7 @@ public class SchoolStudentService {
         student.setGradeLevelId(level.id());
         repository.save(student);
         return new StudentCredentialDto(new StudentDto(student.getId(), fullName.trim(), username, finalMatricule,
-                level, true, true, student.getCreatedAt()), password);
+                level, true, true, student.getCreatedAt(), 0, 0, 0), password);
     }
 
     /** Numéro attribué automatiquement (« 0001 », « 0002 »…), en sautant ceux déjà pris. */
@@ -320,15 +334,82 @@ public class SchoolStudentService {
         }
         Map<Long, ManagedAccountDto> accounts = userService
                 .managedAccounts(students.stream().map(SchoolStudent::getUserId).toList());
+        List<Long> userIds = students.stream().map(SchoolStudent::getUserId).toList();
+        Map<Long, List<UserEnrollmentDto>> enrollments = enrollmentService.enrollmentsOf(userIds).stream()
+                .collect(Collectors.groupingBy(UserEnrollmentDto::userId));
+        Map<Long, Long> certificates = certificateService.certifiedCourses(userIds).stream()
+                .collect(Collectors.groupingBy(CertifiedCourseDto::userId, Collectors.counting()));
         Map<Long, GradeLevelDto> levels = gradeLevelService
                 .byIds(students.stream().map(SchoolStudent::getGradeLevelId).collect(Collectors.toSet())).stream()
                 .collect(Collectors.toMap(GradeLevelDto::id, Function.identity()));
         return students.stream().map(s -> {
             ManagedAccountDto account = accounts.get(s.getUserId());
+            List<UserEnrollmentDto> mine = enrollments.getOrDefault(s.getUserId(), List.of());
             return new StudentDto(s.getId(), account != null ? account.fullName() : "—",
                     account != null ? account.username() : null, s.getMatricule(), levels.get(s.getGradeLevelId()),
-                    s.isActive(), account != null && account.mustChangePassword(), s.getCreatedAt());
+                    s.isActive(), account != null && account.mustChangePassword(), s.getCreatedAt(), mine.size(),
+                    average(mine), certificates.getOrDefault(s.getUserId(), 0L).intValue());
         }).toList();
+    }
+
+    /** Cours suivis par un élève de l'école, avec sa progression. */
+    @Transactional(readOnly = true)
+    public List<StudentCourseDto> courses(Long managerId, Long studentId) {
+        SchoolStudent student = require(schoolService.requireManaged(managerId), studentId);
+        Set<Long> certified = certificateService.certifiedCourses(List.of(student.getUserId())).stream()
+                .map(CertifiedCourseDto::courseId).collect(Collectors.toSet());
+        return enrollmentService.enrollmentsOf(List.of(student.getUserId())).stream()
+                .sorted(Comparator.comparing(UserEnrollmentDto::enrolledAt).reversed())
+                .map(e -> {
+                    var course = courseService.summary(e.courseId());
+                    return new StudentCourseDto(e.courseId(), course.slug(), course.title(), e.progressPercent(),
+                            e.completed(), certified.contains(e.courseId()), e.enrolledAt());
+                }).toList();
+    }
+
+    /** Tableau de bord : totaux, par niveau et par cours (élèves actifs). */
+    @Transactional(readOnly = true)
+    public SchoolDashboardDto dashboard(Long managerId) {
+        School school = schoolService.requireManaged(managerId);
+        List<SchoolStudent> students = repository.findBySchoolIdOrderByCreatedAtDesc(school.getId()).stream()
+                .filter(SchoolStudent::isActive).toList();
+        List<Long> userIds = students.stream().map(SchoolStudent::getUserId).toList();
+        Map<Long, Long> levelOf = students.stream()
+                .collect(Collectors.toMap(SchoolStudent::getUserId, SchoolStudent::getGradeLevelId));
+        List<UserEnrollmentDto> enrollments = enrollmentService.enrollmentsOf(userIds);
+        List<CertifiedCourseDto> certificates = certificateService.certifiedCourses(userIds);
+        Map<Long, ManagedAccountDto> accounts = userIds.isEmpty() ? Map.of() : userService.managedAccounts(userIds);
+
+        Map<Long, GradeLevelDto> levels = gradeLevelService.byIds(Set.copyOf(levelOf.values())).stream()
+                .collect(Collectors.toMap(GradeLevelDto::id, Function.identity()));
+        List<SchoolDashboardDto.LevelStats> byLevel = levels.values().stream()
+                .sorted(Comparator.comparingInt(GradeLevelDto::position))
+                .map(level -> {
+                    List<UserEnrollmentDto> e = enrollments.stream()
+                            .filter(x -> level.id().equals(levelOf.get(x.userId()))).toList();
+                    return new SchoolDashboardDto.LevelStats(level,
+                            levelOf.values().stream().filter(level.id()::equals).count(), e.size(), average(e),
+                            certificates.stream().filter(c -> level.id().equals(levelOf.get(c.userId()))).count());
+                }).toList();
+        List<SchoolDashboardDto.CourseStats> byCourse = enrollments.stream()
+                .collect(Collectors.groupingBy(UserEnrollmentDto::courseId)).entrySet().stream()
+                .map(entry -> {
+                    var course = courseService.summary(entry.getKey());
+                    return new SchoolDashboardDto.CourseStats(entry.getKey(), course.slug(), course.title(),
+                            entry.getValue().size(), average(entry.getValue()),
+                            certificates.stream().filter(c -> c.courseId().equals(entry.getKey())).count());
+                })
+                .sorted(Comparator.comparingLong(SchoolDashboardDto.CourseStats::enrollments).reversed())
+                .toList();
+        long signedIn = accounts.values().stream().filter(a -> !a.mustChangePassword()).count();
+        return new SchoolDashboardDto(students.size(), signedIn, enrollments.size(),
+                enrollments.stream().filter(UserEnrollmentDto::completed).count(), certificates.size(),
+                average(enrollments), byLevel, byCourse);
+    }
+
+    private static int average(List<UserEnrollmentDto> enrollments) {
+        return enrollments.isEmpty() ? 0 : (int) Math.round(enrollments.stream()
+                .mapToInt(UserEnrollmentDto::progressPercent).average().orElse(0));
     }
 
     private String newPassword() {

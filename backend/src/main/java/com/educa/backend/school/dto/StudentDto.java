@@ -9,7 +9,11 @@ import com.educa.backend.course.dto.GradeLevelDto;
  *
  * @param username        identifiant de connexion (« CODE-MATRICULE »)
  * @param passwordPending le mot de passe provisoire n'a pas encore été changé (pas encore de première connexion)
+ * @param courses         cours suivis
+ * @param averageProgress progression moyenne sur ces cours, en %
+ * @param certificates    certificats obtenus
  */
 public record StudentDto(Long id, String fullName, String username, String matricule, GradeLevelDto gradeLevel,
-        boolean active, boolean passwordPending, Instant createdAt) {
+        boolean active, boolean passwordPending, Instant createdAt, int courses, int averageProgress,
+        int certificates) {
 }

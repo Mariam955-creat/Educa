@@ -84,12 +84,20 @@ public class CertificateService {
                 .toList();
     }
 
-    /** Registre de tous les certificats délivrés (administration). */
+    /** Certificats obtenus par ces utilisateurs (suivi d'une école). */
+    @Transactional(readOnly = true)
+    public List<com.educa.backend.certificate.dto.CertifiedCourseDto> certifiedCourses(java.util.Collection<Long> userIds) {
+        return userIds.isEmpty() ? List.of() : certificateRepository.findByUserIdIn(userIds).stream()
+                .map(c -> new com.educa.backend.certificate.dto.CertifiedCourseDto(c.getUserId(), c.getCourseId()))
+                .toList();
+    }
+
     @Transactional(readOnly = true)
     public long count() {
         return certificateRepository.count();
     }
 
+    /** Registre de tous les certificats délivrés (administration). */
     @Transactional(readOnly = true)
     public Page<CertificateDto> registry(Pageable pageable) {
         return certificateRepository.findAllByOrderByIssuedAtDesc(pageable).map(this::toDto);

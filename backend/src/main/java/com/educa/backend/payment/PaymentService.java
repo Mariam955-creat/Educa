@@ -59,6 +59,7 @@ public class PaymentService {
     private final EducaProperties educaProperties;
     private final SubscriptionUsageProvider subscriptionUsage;
     private final ApplicationEventPublisher events;
+    private final SchoolLicenseShareProvider schoolShares;
     /** Prix d'un pass d'abonnement et durée d'accès accordée (educa.subscription.*). */
     private final BigDecimal subscriptionPrice;
     private final int subscriptionDays;
@@ -67,7 +68,7 @@ public class PaymentService {
                           PdfDocuments pdfDocuments,
                           @Qualifier("stripeGateway") PaymentGateway stripeGateway,
                           EducaProperties educaProperties, SubscriptionUsageProvider subscriptionUsage,
-                          ApplicationEventPublisher events,
+                          ApplicationEventPublisher events, @org.springframework.context.annotation.Lazy SchoolLicenseShareProvider schoolShares,
                           @Value("${educa.subscription.monthly-price:39.99}") BigDecimal subscriptionPrice,
                           @Value("${educa.subscription.days:30}") int subscriptionDays) {
         this.paymentRepository = paymentRepository;
@@ -78,6 +79,7 @@ public class PaymentService {
         this.educaProperties = educaProperties;
         this.subscriptionUsage = subscriptionUsage;
         this.events = events;
+        this.schoolShares = schoolShares;
         this.subscriptionPrice = subscriptionPrice;
         this.subscriptionDays = subscriptionDays;
     }
@@ -290,7 +292,8 @@ public class PaymentService {
      * Ventes des cours d'un formateur, de la plus récente à la plus ancienne : achats à l'unité, plus sa part des
      * pass d'abonnement. Un pass est partagé à parts égales entre les cours que l'abonné suit grâce à
      * l'abonnement et où il s'est inscrit avant la fin de ce pass (un cours suivi sur deux mois compte pour
-     * les deux pass). Parts arrondies au centime inférieur : la somme ne dépasse jamais le prix du pass.
+     * les deux pass). Parts arrondies au centime inférieur : la somme ne dépasse jamais le prix du pass. S'y
+     * ajoute la part des licences école (voir {@link SchoolLicenseShareProvider}).
      */
     @Transactional(readOnly = true)
     public List<InstructorSaleDto> instructorSales(Long instructorId) {
@@ -308,6 +311,11 @@ public class PaymentService {
                     PaymentKind.COURSE));
         }
         sales.addAll(subscriptionShares(Set.copyOf(courseIds), titles));
+        for (SchoolLicenseShareProvider.LicenseShare share : schoolShares.sharesFor(Set.copyOf(courseIds))) {
+            sales.add(new InstructorSaleDto(share.licenseId(), share.courseId(),
+                    titles.computeIfAbsent(share.courseId(), id -> courseService.requireCourse(id).getTitle()),
+                    share.schoolName(), share.amount(), share.currency(), share.date(), PaymentKind.SCHOOL_LICENSE));
+        }
         sales.sort(Comparator.comparing(InstructorSaleDto::createdAt).reversed());
         return sales;
     }

@@ -84,6 +84,11 @@ public class SchoolStudentController {
         return service.update(CurrentUser.id(), id, request);
     }
 
+    @GetMapping("/{id}/courses")
+    public java.util.List<com.educa.backend.school.dto.StudentCourseDto> courses(@PathVariable Long id) {
+        return service.courses(CurrentUser.id(), id);
+    }
+
     @PostMapping("/{id}/reset-password")
     public StudentCredentialDto resetPassword(@PathVariable Long id) {
         return service.resetPassword(CurrentUser.id(), id);

@@ -22,6 +22,8 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     List<Enrollment> findByUserIdInAndViaSubscriptionTrue(Collection<Long> userIds);
 
+    List<Enrollment> findByUserIdIn(Collection<Long> userIds);
+
     long countByEnrolledAtAfter(java.time.Instant since);
 
     /** Lignes {@code [courseId, nombre d'inscrits]} pour les cours donnés. */

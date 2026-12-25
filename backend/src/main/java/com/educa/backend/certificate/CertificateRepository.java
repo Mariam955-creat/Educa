@@ -18,5 +18,7 @@ public interface CertificateRepository extends JpaRepository<Certificate, Long> 
 
     List<Certificate> findByUserIdOrderByIssuedAtDesc(Long userId);
 
+    List<Certificate> findByUserIdIn(java.util.Collection<Long> userIds);
+
     Page<Certificate> findAllByOrderByIssuedAtDesc(Pageable pageable);
 }

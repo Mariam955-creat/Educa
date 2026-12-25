@@ -25,9 +25,18 @@ import jakarta.validation.Valid;
 public class MySchoolController {
 
     private final SchoolService service;
+    private final SchoolStudentService studentService;
 
-    public MySchoolController(SchoolService service) {
+    public MySchoolController(SchoolService service, SchoolStudentService studentService) {
         this.service = service;
+        this.studentService = studentService;
+    }
+
+    /** Tableau de bord : élèves, inscriptions, progression et certificats, par niveau et par cours. */
+    @GetMapping("/dashboard")
+    @PreAuthorize("hasRole('SCHOOL_ADMIN')")
+    public com.educa.backend.school.dto.SchoolDashboardDto dashboard() {
+        return studentService.dashboard(CurrentUser.id());
     }
 
     /** Inscrit une école ; l'utilisateur connecté en devient le gestionnaire. */

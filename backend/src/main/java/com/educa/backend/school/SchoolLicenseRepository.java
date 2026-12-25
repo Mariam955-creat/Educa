@@ -13,5 +13,7 @@ public interface SchoolLicenseRepository extends JpaRepository<SchoolLicense, Lo
 
     boolean existsByPaymentId(Long paymentId);
 
+    List<SchoolLicense> findByPriceGreaterThan(java.math.BigDecimal price);
+
     boolean existsBySchoolId(Long schoolId);
 }

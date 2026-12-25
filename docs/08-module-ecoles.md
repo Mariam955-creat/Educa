@@ -67,6 +67,6 @@ licence. Une licence payée commence à la fin de la licence en cours.
 Précisions de l'étape 3 : identifiant `CODE-MATRICULE` ; sans matricule, l'école reçoit un numéro (0001, 0002…).
 Un compte élève n'a pas d'email réel (email technique `…@eleves.omnia.invalid`) : en cas d'oubli, c'est l'école qui
 crée un nouveau mot de passe provisoire. L'import CSV est tout ou rien. Le changement de mot de passe à la première
-connexion est imposé par l'interface (pas encore par l'API).
+connexion est imposé par l'interface et, depuis l'étape 4, par l'API.
 
 Hors périmètre de cette version : comptes enseignants de l'école, mode hors ligne, changement de formule au prorata, répartition selon la progression.

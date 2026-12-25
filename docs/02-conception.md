@@ -566,6 +566,24 @@ fiche PDF est générée à partir des mots de passe renvoyés par le navigateur
 élèves de l'école uniquement). Un élève actif occupe une place de la licence en cours ; archivé, son compte est
 désactivé et sa place libérée.
 
+### Licences école — accès aux cours (`V32__school_enrollments.sql`, étape 4)
+
+```
+enrollments           + via_school BOOLEAN (inscription obtenue grâce à la licence de l'école)
+```
+
+`enrollment` déclare l'interface `SchoolLicenseAccess` (décision `INCLUDED` / `LICENSE_INACTIVE` / `NOT_INCLUDED`),
+implémentée par `school` (`SchoolLicenseAccessProvider`) — `enrollment` ne dépend pas de `school`. Un cours est
+inclus s'il est publié, ouvert aux écoles, confirmé et rattaché au niveau de l'élève (`Course.isOpenToSchoolLevel`) ;
+la licence est active si l'élève n'est pas archivé, l'école active et une licence en cours. Un élève s'inscrit
+gratuitement aux cours inclus (`403` sinon, `402` licence inactive) ; une inscription `via_school` ne donne accès au
+contenu que tant que la décision reste `INCLUDED` (même patron que l'abonnement : progression et certificats acquis).
+
+Compte élève (`UserService.isManagedAccount` : `username` renseigné) : achat d'un cours, panier et abonnement
+refusés (`403`), pas d'avis, profil toujours privé, pas de candidature formateur, pas de clôture, pas d'inscription
+d'école. Mot de passe provisoire : le jeton porte le claim `pwc` et `JwtAuthenticationFilter` refuse (`403`) tout
+appel sauf `/auth/me`, `/auth/me/password`, `/auth/logout` et `/auth/refresh`.
+
 ### Tables — chatbot (Should have : persistance)
 
 ```
@@ -725,6 +743,7 @@ Pagination : `?page=0&size=20`, réponse `{ content, page, size, totalElements, 
 | POST | `/me/school` | authentifié | inscrit une école (`SchoolRequest`) ; le compte en devient gestionnaire (`SCHOOL_ADMIN`, visible après `/auth/refresh`) ; `409` s'il gère déjà une école ou si le code est pris |
 | GET · PATCH | `/me/school` | SCHOOL_ADMIN | `{school, trialAvailable}` ; coordonnées modifiables (le statut reste à l'admin) |
 | POST | `/me/school/trial` | SCHOOL_ADMIN | licence d'essai (formule `trial`) ; `409` si l'école a déjà eu une licence ou est suspendue |
+| GET | `/me/school-courses` | authentifié (élève d'école) | `{schoolName, gradeLevel, licenseActive, licenseEndsAt, courses}` — cours de son niveau inclus dans la licence ; `404` pour un autre compte |
 | GET | `/me/school/students` | SCHOOL_ADMIN | `?q=&gradeLevelId=&active=&page=&size=` (nom ou identifiant) |
 | POST | `/me/school/students` | SCHOOL_ADMIN | `{fullName, gradeLevelId, matricule?}` → `201 {student, password}` ; `409` sans licence en cours, sans place libre ou matricule pris |
 | POST | `/me/school/students/import` | SCHOOL_ADMIN | multipart `file` (CSV ≤ 1 Mo, ≤ 2 000 lignes, en-tête « nom;niveau;matricule ») → `{created, errors}`, tout ou rien |

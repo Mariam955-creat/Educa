@@ -1674,3 +1674,18 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Recherche des élèves faite en mémoire (le nom est dans le module `user`) : suffisant jusqu'à la formule Campus (1 000 places).
 
 **Vérifié** : `./mvnw test` → 168/168 (`SchoolStudentTest` 4 : création et connexion par identifiant + changement de mot de passe, places et archivage, import CSV tout ou rien, réinitialisation + PDF + cloisonnement entre écoles + RBAC) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37 (le test de connexion simulait une réponse sans `user` : redirection rendue tolérante) ; `V31` jouée sur la base de dev, parcours rejoué sur un backend temporaire et fiche PDF relue. **Non vérifié** : les écrans au navigateur.
+
+## [2026-12-25] Module « Écoles », étape 4 : accès par licence
+
+**Fait**
+- `V32__school_enrollments.sql` : `enrollments.via_school`.
+- Module `enrollment` : interface `SchoolLicenseAccess` ; `enroll` traite les élèves d'école à part (inscription gratuite, `403` hors licence, `402` licence inactive) ; `hasAccess` verrouille le contenu d'une inscription `via_school` dès que la licence ne le permet plus.
+- Module `course` : `Course.isOpenToSchoolLevel`, `CourseService.schoolCatalog` / `isOpenToSchoolLevel`.
+- Module `school` : `SchoolLicenseAccessProvider` (décision + cours de l'élève), `GET /me/school-courses`.
+- Restrictions des comptes élèves : achats, panier, abonnement, avis, profil public, candidature formateur, clôture du compte, inscription d'une école → `403`.
+- Mot de passe provisoire imposé par l'API : claim `pwc` dans le jeton, filtre JWT qui ne laisse passer que `/auth/me`, `/auth/me/password`, `/auth/logout`, `/auth/refresh`.
+- Frontend : page « Mes cours d'école » (`/school-courses`, accueil des élèves : cours suivis puis autres cours du niveau, état de la licence), cartes de cours sans prix ni panier (`schoolView`), page d'un cours adaptée (inscription « incluse dans la licence », ou message hors licence / licence inactive), panier, abonnement et « Enseigner » masqués, tiroir « Mon compte » réduit (ni achats, avis, profil public, abonnement, moyens de paiement, confidentialité, clôture) ; textes FR/EN/DE/NL.
+
+**Décision** : l'élève voit le catalogue public mais ne s'inscrit qu'aux cours de sa licence ; un cours retiré de son niveau se verrouille comme à l'expiration (règle simple, la progression reste acquise).
+
+**Vérifié** : `./mvnw test` → 171/171 (`SchoolAccessTest` 3 : cours du niveau et restrictions, verrouillage par licence ou école suspendue puis réouverture, jeton à mot de passe provisoire) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37 (faux `AuthService` du test du panier complété) ; `V32` jouée sur la base de dev et parcours élève rejoué sur un backend temporaire. **Non vérifié** : les écrans au navigateur ; aucun cours de démo n'est encore ouvert aux écoles (étape 6).

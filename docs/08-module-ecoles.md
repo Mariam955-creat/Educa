@@ -1,0 +1,63 @@
+# 08 — Module « Écoles » : licences pour les établissements
+
+> Plan validé le 2026-12-25. Suivi de réalisation : `03-plan-implementation.md` (section « Extension — licences école ») et `04-journal-avancement.md`.
+
+## 1. Objectif
+
+Dans le contexte africain, beaucoup d'apprenants n'ont ni carte bancaire ni moyens de payer un cours. Une **école** souscrit une **licence** annuelle ; elle crée les comptes de ses élèves, qui se connectent avec un **identifiant fourni par l'école** (sans email) et suivent gratuitement les **cours de leur niveau scolaire** tant que la licence est active.
+
+## 2. Concepts
+
+| Concept | Description |
+|---|---|
+| **École** | Nom, ville, pays, contact, **code court unique** (ex. `LDK`) utilisé dans les identifiants des élèves |
+| **Formule** | Offre type (Essai, Classe, Établissement, Campus) : nombre de places, durée, prix. Modifiable par l'admin, sans code |
+| **Licence** | École + places + date de début et de fin + prix payé + statut (active, suspendue) + origine (paiement, saisie admin) |
+| **Niveau scolaire** | Liste commune gérée par l'admin (6e → Terminale, L1 → L3). Distinct du niveau de difficulté d'un cours (débutant, intermédiaire, avancé) |
+| **Élève d'école** | Compte apprenant rattaché à une école, avec un matricule et un niveau |
+| **Gestionnaire d'école** | Rôle `SCHOOL_ADMIN` : gère les élèves de son école |
+
+## 3. Formules
+
+Inspirées des offres par place dégressives (Udemy Business, Coursera for Campus) et des essais gratuits (Google Workspace for Education), adaptées au contexte africain.
+
+| Formule | Places | Prix / an | Par élève |
+|---|---|---|---|
+| Essai | 20 | gratuit, 30 jours | — |
+| Classe | jusqu'à 50 | 149 € (≈ 97 700 FCFA) | ≈ 3,00 € |
+| Établissement | jusqu'à 200 | 449 € (≈ 294 500 FCFA) | ≈ 2,25 € |
+| Campus | jusqu'à 1 000 | 1 490 € (≈ 977 400 FCFA) | ≈ 1,50 € |
+| Sur mesure | au-delà | sur devis, licence saisie par l'admin | — |
+
+Formules annuelles (12 mois à partir du paiement), tous niveaux inclus. Paiement **en ligne par Stripe** ; une licence renouvelée avant l'échéance démarre à la fin de la licence en cours. L'admin peut aussi saisir une licence (essai offert, partenariat, virement). Passage à une formule supérieure en cours d'année : version ultérieure.
+
+## 4. Cours ouverts aux écoles
+
+1. Le formateur coche **« Éligible aux écoles »** et propose les niveaux adaptés (éditeur de cours).
+2. L'admin **confirme ou corrige** ces niveaux en validant le cours (page « Cours à valider »). Une modification ultérieure par le formateur repasse en attente de confirmation.
+3. Seuls les cours publiés, éligibles et confirmés sont proposés aux élèves, selon leur niveau.
+
+## 5. Part des formateurs
+
+50 % du prix de chaque licence forment une enveloppe répartie entre les cours **au prorata des inscriptions** faites grâce à cette licence (affichée dans « Mes ventes », ligne « Licences école »). Répartition selon la progression réelle : piste ultérieure.
+
+## 6. Règles
+
+- Le **compte école** n'accède qu'aux cours de la licence : panier, achat et abonnement y sont refusés. Pour acheter, l'élève crée un compte personnel séparé.
+- Pas de création d'élève au-delà des places de la licence (`409`) ; matricule unique dans une école.
+- Un gestionnaire ne voit que son école.
+- À l'expiration, les cours se verrouillent ; progression et certificats restent acquis.
+- Élèves (souvent mineurs) : pas de profil public ni d'avis publics.
+
+## 7. Étapes
+
+| # | Étape | Contenu |
+|---|---|---|
+| 1 | Modèle et admin | Écoles, formules, licences (saisie admin), niveaux scolaires, « Éligible aux écoles » et niveaux dans l'éditeur, confirmation par l'admin |
+| 2 | Paiement | Page « Inscrire mon école », gestionnaire, paiement Stripe d'une formule, activation, facture, essai gratuit |
+| 3 | Comptes élèves | Création, import CSV, identifiants, mot de passe provisoire, PDF des identifiants, connexion par identifiant |
+| 4 | Accès par licence | Cours du niveau, inscription gratuite, verrouillage à l'expiration, achats bloqués sur le compte école |
+| 5 | Espace école et formateurs | Tableau de bord, suivi par niveau et par élève, part des formateurs |
+| 6 | Clôture | Démo, traductions, e2e, documentation, diagrammes |
+
+Hors périmètre de cette version : comptes enseignants de l'école, mode hors ligne, changement de formule au prorata, répartition selon la progression.

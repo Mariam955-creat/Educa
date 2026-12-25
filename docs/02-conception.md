@@ -114,7 +114,8 @@ com.educa.backend
 ├── ai/                   # module : interface AiAssistant, LlmAiAssistant, DisabledAiAssistant, AiController
 ├── admin/                # module sans entité : tableau de bord (AdminStatsController) assemblant les compteurs exposés par les services des autres modules
 ├── rating/               # module : notes 1–5 + avis écrits des inscrits (CourseRating), RatingController (public en lecture), AdminReviewController (modération)
-└── payment/              # module : achat individuel de cours — Payment (+ facture), interface PaymentGateway
+├── payment/              # module : achat individuel de cours — Payment (+ facture), interface PaymentGateway
+└── school/               # module : licences école — LicensePlan (formules), School, SchoolLicense ; AdminSchoolController, LicensePlanController (voir docs/08-module-ecoles.md)
                           #   (StripePaymentGateway, DisabledPaymentGateway)
                           #   CourseCheckoutController, PaymentController (factures), PaymentWebhookController,
                           #   AdminPaymentController — voir §11
@@ -512,6 +513,25 @@ Le module `course` lit ces chiffres via deux interfaces qu'il déclare, `CourseA
 inversion de dépendance que `CourseDeletionGuard`, sans cycle entre modules ; chargement groupé
 (deux requêtes par page de catalogue, pas de N+1).
 
+### Licences école (migrées, `V29__schools.sql`, 2026-12-25 — étape 1 du module, voir `08-module-ecoles.md`)
+
+```
+grade_levels          (module course)  id PK, code UK, name, position, active
+course_grade_levels   (module course)  course_id FK -> courses ON DELETE CASCADE, grade_level_id FK -> grade_levels ; PK (course_id, grade_level_id)
+courses               + school_eligible BOOLEAN, school_access_confirmed BOOLEAN
+license_plans         (module school)  id PK, code UK (TRIAL/CLASS/SCHOOL/CAMPUS), seats, duration_days, price, trial, active, position
+schools               (module school)  id PK, name, code UK (2–10 car.), city, country, contact_email, phone, status ACTIVE|SUSPENDED, created_at
+school_licenses       (module school)  id PK, school_id FK -> schools ON DELETE CASCADE, plan_id FK -> license_plans ON DELETE SET NULL,
+                                       seats, starts_at, ends_at (> starts_at), price, status ACTIVE|SUSPENDED, source MANUAL|PAYMENT, note, created_at
+```
+
+Les niveaux scolaires sont dans le module `course` (les cours y sont rattachés) ; `school` dépend de `course`,
+jamais l'inverse. Une licence **donne accès** si elle est `ACTIVE` et que maintenant ∈ [`starts_at`, `ends_at`[ ;
+les valeurs de la formule sont recopiées dans la licence (modifier une formule ne change pas les licences
+existantes). Un cours est proposé aux écoles s'il est publié, `school_eligible` **et** `school_access_confirmed` :
+le formateur propose (une modification de sa part remet la confirmation à faux), l'admin confirme en validant le
+cours ou depuis la file « Ouvertures aux écoles à confirmer ».
+
 ### Tables — chatbot (Should have : persistance)
 
 ```
@@ -646,6 +666,23 @@ Pagination : `?page=0&size=20`, réponse `{ content, page, size, totalElements, 
 | GET | `/admin/courses` | ADMIN | tous les cours, publiés ou non ; `?q=&published=&page=&size=` |
 | GET | `/admin/reviews` | ADMIN | registre paginé de toutes les notes (avec ou sans texte), cours et auteur compris |
 | DELETE | `/admin/reviews/{id}` | ADMIN | modération : supprime l'avis entier (note + texte), la moyenne du cours est recalculée ; `404` si inconnu |
+
+### Licences école (étape 1 : administration)
+| Méthode | Endpoint | Rôle | Notes |
+|---|---|---|---|
+| GET | `/grade-levels` | public | niveaux scolaires actifs, dans l'ordre d'affichage |
+| GET · POST · PATCH | `/admin/grade-levels` · `/admin/grade-levels/{id}` | ADMIN | `{code, name}` (code en majuscules, `409` si doublon) ; `{name?, position?, active?}` |
+| GET | `/license-plans` | public | formules proposées |
+| GET · PATCH | `/admin/license-plans` · `/admin/license-plans/{code}` | ADMIN | `{seats?, durationDays?, price?, active?}` |
+| GET | `/admin/schools` | ADMIN | `?q=` (nom, code, ville), paginée, licence en cours incluse |
+| POST | `/admin/schools` | ADMIN | `{name, code, city?, country?, contactEmail?, phone?}` — `409` si code déjà pris |
+| GET · PATCH | `/admin/schools/{id}` | ADMIN | fiche + toutes les licences ; modification (code figé), `status` ACTIVE/SUSPENDED |
+| POST | `/admin/schools/{id}/licenses` | ADMIN | `{planCode?, seats?, durationDays?, startsAt?, price?, note?}` — formule ou sur mesure (`400` sans formule ni places/durée) ; sans début : à la fin de la licence en cours |
+| PATCH | `/admin/licenses/{id}` | ADMIN | `{status?, endsAt?, seats?}` — `400` si fin ≤ début |
+| GET · PUT | `/courses/{id}/school-access` | INSTRUCTOR (propriétaire) / ADMIN | `{schoolEligible, gradeLevelIds}` ; au moins un niveau actif si éligible (`400`) |
+| GET | `/admin/school-access-reviews` | ADMIN | cours validés dont l'ouverture aux écoles attend une confirmation |
+| POST | `/admin/courses/{id}/school-access/confirm` | ADMIN | `{gradeLevelIds?}` (corrige les niveaux) — `409` si le cours n'est pas ouvert aux écoles |
+| POST | `/admin/course-reviews/{id}/approve` | ADMIN | corps facultatif `{gradeLevelIds}` : confirme (ou corrige) les niveaux d'un cours ouvert aux écoles |
 
 ---
 

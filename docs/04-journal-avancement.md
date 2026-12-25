@@ -1622,3 +1622,21 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Cinq diagrammes dans `docs/assets/` : vue d'ensemble, visiteur, apprenant, formateur, administrateur (sources `.puml`, rendus `.svg` et `.png` à 200 dpi pour le mémoire). Ils reprennent la liste des fonctionnalités par acteur, complétée de ce que l'application fait réellement : paiement Stripe (acteur secondaire, «extend» de l'inscription pour un cours payant), certificat si la note atteint le seuil, validation du cours par l'administrateur avant publication, suggestion de questions par l'IA, demande du rôle de formateur.
 - « Corriger les travaux » est représenté comme une **correction automatique** des quiz : il n'y a pas de correction manuelle dans l'application.
 - Outil : **PlantUML** 1.2024.7 (jar Maven Central, moteur `smetana`, sans Graphviz) plutôt que Mermaid, qui n'a ni acteurs UML ni flèche d'héritage. Renvoi ajouté dans `01-analyse.md` §3 ; procédure dans `assets/README.md`.
+
+## [2026-12-25] Module « Écoles », étape 1 : modèle et administration
+
+**Contexte** : licences pour les établissements (contexte africain, élèves sans carte bancaire). Plan validé avec l'utilisatrice et enregistré dans `docs/08-module-ecoles.md` : formules Essai / Classe 149 € / Établissement 449 € / Campus 1 490 € par an, paiement en ligne Stripe, cours « Éligibles aux écoles » proposés par le formateur et confirmés par l'admin, 50 % des licences reversés aux formateurs au prorata des inscriptions, compte école limité aux cours de la licence, enseignants plus tard.
+
+**Fait**
+- `V29__schools.sql` : `grade_levels` (10 niveaux, 6e → L3), `course_grade_levels`, `courses.school_eligible` / `school_access_confirmed`, `license_plans` (4 formules), `schools`, `school_licenses`.
+- Module `course` : `GradeLevel` (+ `GET /grade-levels`, gestion admin), `CourseSchoolAccessService` (`GET/PUT /courses/{id}/school-access`, file `GET /admin/school-access-reviews`, `POST /admin/courses/{id}/school-access/confirm`) ; la validation d'un cours (`approve`) confirme ses niveaux, éventuellement corrigés ; le compteur de la pastille ajoute `schoolAccess`.
+- Nouveau module `school` : `LicensePlan`, `School`, `SchoolLicense`, `AdminSchoolController`, `LicensePlanController`.
+- Frontend : pages admin « Écoles », fiche d'une école (coordonnées, suspension, licences : ajout par formule ou sur mesure, suspension, prolongation, places), « Formules et niveaux » ; bloc « Écoles » dans l'éditeur de cours ; niveaux à confirmer dans « Cours à valider » ; pipe `gradeLevel` ; textes FR/EN/DE/NL.
+
+**Décisions**
+- Niveaux scolaires dans le module `course` pour que `school` dépende de `course` et pas l'inverse.
+- Une licence recopie les valeurs de sa formule : modifier une formule ne change pas les licences existantes.
+- Une licence sans date de début prend la suite de la licence active qui finit le plus tard (renouvellement sans interruption).
+- Un formateur qui modifie l'ouverture aux écoles d'un cours déjà confirmé repasse en attente ; réenregistrer sans changement garde la confirmation.
+
+**Vérifié** : `./mvnw test` → 160/160 (`SchoolAdminTest` 4, `CourseSchoolAccessTest` 3) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37 ; migration `V29` jouée sur la base de dev et routes publiques et admin interrogées sur un backend temporaire. **Non vérifié** : les nouveaux écrans au navigateur.

@@ -69,6 +69,13 @@ h1 {
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
+/* Même police partout (libellés, listes, pastille, compteur, tri) : celle de la page, en 0,9rem */
+.filters,
+.results-bar {
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
 .filters label,
 .sort {
   display: flex;
@@ -80,10 +87,7 @@ h1 {
 .filters label > span:first-child,
 .sort > span {
   color: var(--muted, #6b7280);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 /* Listes : flèche dessinée, survol et focus bleus */
@@ -96,7 +100,6 @@ h1 {
   background: var(--surface, #ffffff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
   color: var(--text, #1f2937);
   font: inherit;
-  font-size: 0.9rem;
   appearance: none;
   cursor: pointer;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -131,7 +134,6 @@ h1 {
   border: 1px solid var(--border, #dbe3ef);
   border-radius: 999px;
   color: var(--text, #1f2937);
-  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s;
@@ -182,17 +184,17 @@ h1 {
 .count {
   margin: 0;
   color: var(--text, #1f2937);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .link {
   margin-left: 0.75rem;
-  font-weight: 500;
   padding: 0;
   border: 0;
   background: none;
   color: var(--accent, #2563eb);
   font: inherit;
+  font-weight: 500;
   text-decoration: underline;
   cursor: pointer;
 }

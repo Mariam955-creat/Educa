@@ -22,8 +22,8 @@ main {
 }
 
 /*
- * Disposition de l'en-tête : marque « Omnia », « S'abonner » et « Découvrir les cours » à gauche,
- * recherche au centre, autres liens et compte (ou langue) à droite.
+ * Disposition de l'en-tête : marque « Omnia », recherche, puis « S'abonner », « Découvrir les cours » et
+ * « Écoles » à gauche ; autres liens et compte (ou langue) à droite.
  * Marque de l'en-tête (le pied de page a sa propre couleur, voir .footer .brand).
  */
 .brand {
@@ -34,7 +34,7 @@ main {
   text-decoration: none;
 }
 
-app-course-search {
+.nav-main {
   margin-right: auto;
 }
 

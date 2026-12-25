@@ -1659,3 +1659,18 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Problème corrigé en cours de route** : le premier jet de `SchoolManagerTest` n'était pas transactionnel ; son paiement confirmé a laissé une facture `INV-2026-000001` dans `educa_test`, en conflit avec le numéro écrit en dur dans `CoursePaymentFlowTest`. Le test est désormais transactionnel et l'ancien test utilise `INV-1999-000001`.
 
 **Vérifié** : `./mvnw test` → 164/164 (`SchoolManagerTest` 4 : inscription et rôle, essai unique, paiement simulé + webhook reçu deux fois → une licence et une facture, gestionnaire désigné par l'admin et école suspendue) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37 ; `V30` jouée sur la base de dev, parcours inscription → rôle → essai → paiement (URL Stripe de test obtenue) rejoué sur un backend temporaire. **Non vérifié** : les écrans au navigateur et le paiement Stripe complet (webhook réel).
+
+## [2026-12-25] Module « Écoles », étape 3 : comptes élèves
+
+**Fait**
+- `V31__school_students.sql` : `users.username`, `users.must_change_password`, table `school_students`.
+- Module `user` : connexion par email **ou** identifiant (`UserRepository.findByLogin`, `LoginRequest` sans contrainte d'email), comptes gérés (`createManagedAccount`, `resetManagedPassword`, `setManagedEnabled`, `renameManaged`, `managedAccounts`) ; `UserDto` expose `username` et `mustChangePassword` ; le changement de mot de passe remet l'indicateur à faux.
+- Module `school` : `SchoolStudent`, `SchoolStudentService` (création, import CSV tout ou rien, places, matricules, mots de passe provisoires, réinitialisation, archivage, PDF des fiches), `StudentCsvParser` (en-tête FR/EN/DE/NL, séparateur détecté, guillemets, BOM d'Excel), `SchoolStudentController` ; `MySchoolDto.usedSeats`.
+- Frontend : page « Élèves » (`/my-school/students` : ajout, import avec modèle à télécharger et erreurs par ligne, identifiants montrés une fois et fiches PDF, filtres, changement de niveau, nouveau mot de passe, archivage), bloc « Élèves » dans « Mon école », champ « Email ou identifiant école » à la connexion, renvoi vers « Sécurité » tant que le mot de passe est provisoire, identifiant affiché à la place de l'email ; textes FR/EN/DE/NL.
+
+**Décisions**
+- Pas d'email réel pour les élèves : email technique sur le domaine réservé `.invalid` plutôt qu'une colonne `email` facultative, qui aurait touché tous les modules (jeton, notifications, recherche admin).
+- Mot de passe provisoire jamais stocké en clair ; le PDF est fait à partir des mots de passe renvoyés par le navigateur, mais nom, identifiant et niveau sont relus en base pour les seuls élèves de l'école.
+- Recherche des élèves faite en mémoire (le nom est dans le module `user`) : suffisant jusqu'à la formule Campus (1 000 places).
+
+**Vérifié** : `./mvnw test` → 168/168 (`SchoolStudentTest` 4 : création et connexion par identifiant + changement de mot de passe, places et archivage, import CSV tout ou rien, réinitialisation + PDF + cloisonnement entre écoles + RBAC) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37 (le test de connexion simulait une réponse sans `user` : redirection rendue tolérante) ; `V31` jouée sur la base de dev, parcours rejoué sur un backend temporaire et fiche PDF relue. **Non vérifié** : les écrans au navigateur.

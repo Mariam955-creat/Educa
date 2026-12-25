@@ -547,6 +547,25 @@ l'écoute et crée la licence à la suite de la licence en cours — `payment` n
 est au nom de l'école (`billed_to`) et figure dans « Mes achats » du gestionnaire. L'essai gratuit n'est possible
 que pour une école qui n'a encore eu aucune licence.
 
+### Licences école — comptes élèves (`V31__school_students.sql`, étape 3)
+
+```
+users                 + username VARCHAR(40) UK (identifiant « CODE-MATRICULE » d'un compte élève, null sinon)
+                      + must_change_password BOOLEAN (mot de passe provisoire)
+school_students       (module school)  id PK, school_id FK -> schools ON DELETE CASCADE, user_id FK -> users UK ON DELETE CASCADE,
+                                       matricule (UK par école), grade_level_id FK -> grade_levels, active, created_at
+```
+
+Un compte élève est un compte `LEARNER` créé par `UserService.createManagedAccount` : connexion par identifiant
+(`/auth/login` accepte un email **ou** un identifiant ; `AppUserDetailsService` aussi), email technique
+`<identifiant>@eleves.omnia.invalid` (domaine réservé, jamais utilisé pour un envoi ; notifications par email
+coupées), profil privé, mot de passe provisoire de 10 caractères sans caractères ambigus, à changer à la première
+connexion (le frontend renvoie vers « Sécurité » tant que `mustChangePassword` est vrai ; `/auth/me/password` remet
+l'indicateur à faux). Le mot de passe provisoire n'est jamais stocké en clair : il est renvoyé une seule fois, et la
+fiche PDF est générée à partir des mots de passe renvoyés par le navigateur (nom, identifiant et niveau relus en base,
+élèves de l'école uniquement). Un élève actif occupe une place de la licence en cours ; archivé, son compte est
+désactivé et sa place libérée.
+
 ### Tables — chatbot (Should have : persistance)
 
 ```
@@ -706,6 +725,12 @@ Pagination : `?page=0&size=20`, réponse `{ content, page, size, totalElements, 
 | POST | `/me/school` | authentifié | inscrit une école (`SchoolRequest`) ; le compte en devient gestionnaire (`SCHOOL_ADMIN`, visible après `/auth/refresh`) ; `409` s'il gère déjà une école ou si le code est pris |
 | GET · PATCH | `/me/school` | SCHOOL_ADMIN | `{school, trialAvailable}` ; coordonnées modifiables (le statut reste à l'admin) |
 | POST | `/me/school/trial` | SCHOOL_ADMIN | licence d'essai (formule `trial`) ; `409` si l'école a déjà eu une licence ou est suspendue |
+| GET | `/me/school/students` | SCHOOL_ADMIN | `?q=&gradeLevelId=&active=&page=&size=` (nom ou identifiant) |
+| POST | `/me/school/students` | SCHOOL_ADMIN | `{fullName, gradeLevelId, matricule?}` → `201 {student, password}` ; `409` sans licence en cours, sans place libre ou matricule pris |
+| POST | `/me/school/students/import` | SCHOOL_ADMIN | multipart `file` (CSV ≤ 1 Mo, ≤ 2 000 lignes, en-tête « nom;niveau;matricule ») → `{created, errors}`, tout ou rien |
+| PATCH | `/me/school/students/{id}` | SCHOOL_ADMIN | `{fullName?, gradeLevelId?, active?}` — réactivation `409` sans place libre ; `404` élève d'une autre école |
+| POST | `/me/school/students/{id}/reset-password` | SCHOOL_ADMIN | nouveau mot de passe provisoire (sessions de l'élève fermées) |
+| POST | `/me/school/students/credentials-pdf` | SCHOOL_ADMIN | `{students:[{id, password}]}` → PDF des fiches à distribuer |
 | POST | `/me/school/checkout` | SCHOOL_ADMIN | `{planCode}` → `{checkoutUrl}` Stripe ; `400` pour l'essai ou une formule inactive, `409` école suspendue, `503` sans Stripe |
 
 ---

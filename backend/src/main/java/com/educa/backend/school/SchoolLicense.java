@@ -64,6 +64,10 @@ public class SchoolLicense {
     @Column(length = 500)
     private String note;
 
+    /** Paiement à l'origine de la licence (module payment) : une licence au plus par paiement. */
+    @Column(name = "payment_id", unique = true)
+    private Long paymentId;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;

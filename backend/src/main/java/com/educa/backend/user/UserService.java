@@ -56,6 +56,25 @@ public class UserService {
         return userMapper.toDto(loadById(id));
     }
 
+    /** Id du compte actif portant cet email (pour d'autres modules, ex. désigner un gestionnaire d'école). */
+    @Transactional(readOnly = true)
+    public java.util.Optional<Long> findActiveIdByEmail(String email) {
+        return userRepository.findByEmailIgnoreCase(email.trim())
+                .filter(user -> user.isEnabled() && user.getDeletedAt() == null)
+                .map(User::getId);
+    }
+
+    /** Ajoute un rôle à un compte (sans effet s'il l'a déjà) ; il apparaît dans le jeton au prochain rafraîchissement. */
+    @Transactional
+    public void grantRole(Long userId, RoleName roleName) {
+        User user = loadById(userId);
+        if (user.getRoles().stream().noneMatch(role -> role.getName() == roleName)) {
+            user.addRole(roleRepository.findByName(roleName)
+                    .orElseThrow(() -> new IllegalStateException("Rôle " + roleName + " absent — vérifier les migrations")));
+            userRepository.save(user);
+        }
+    }
+
     /** Nom d'affichage d'un utilisateur (pour les DTO d'autres modules). */
     @Transactional(readOnly = true)
     public String displayNameById(Long id) {

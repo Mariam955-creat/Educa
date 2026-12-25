@@ -10,6 +10,8 @@ public interface SchoolRepository extends JpaRepository<School, Long> {
 
     boolean existsByCodeIgnoreCase(String code);
 
+    java.util.Optional<School> findByManagerUserId(Long managerUserId);
+
     /** Recherche par nom, code ou ville (insensible à la casse) ; {@code q} vide : toutes les écoles. */
     @Query("""
             SELECT s FROM School s

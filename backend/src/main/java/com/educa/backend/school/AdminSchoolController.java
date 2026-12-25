@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.educa.backend.common.web.PageResponse;
 import com.educa.backend.school.dto.CreateLicenseRequest;
 import com.educa.backend.school.dto.SchoolDetailDto;
+import com.educa.backend.school.dto.SchoolManagerRequest;
 import com.educa.backend.school.dto.SchoolRequest;
 import com.educa.backend.school.dto.SchoolSummaryDto;
 import com.educa.backend.school.dto.UpdateLicenseRequest;
@@ -60,6 +62,12 @@ public class AdminSchoolController {
     @PatchMapping("/schools/{id}")
     public SchoolDetailDto update(@PathVariable Long id, @Valid @RequestBody UpdateSchoolRequest request) {
         return service.update(id, request);
+    }
+
+    /** Désigne le gestionnaire de l'école (compte existant, qui reçoit le rôle SCHOOL_ADMIN). */
+    @PutMapping("/schools/{id}/manager")
+    public SchoolDetailDto setManager(@PathVariable Long id, @Valid @RequestBody SchoolManagerRequest request) {
+        return service.setManager(id, request.email());
     }
 
     @PostMapping("/schools/{id}/licenses")

@@ -63,6 +63,23 @@ public class Payment {
     @Column(nullable = false, length = 10)
     private PaymentStatus status = PaymentStatus.PENDING;
 
+    /** Licence école : école (module {@code school}, couplage par id), formule, places et durée achetées. */
+    @Column(name = "school_id")
+    private Long schoolId;
+
+    @Column(name = "license_plan_code", length = 20)
+    private String licensePlanCode;
+
+    @Column(name = "license_seats")
+    private Integer licenseSeats;
+
+    @Column(name = "license_days")
+    private Integer licenseDays;
+
+    /** Nom facturé à la place de celui de l'acheteur (licence école : nom de l'école). */
+    @Column(name = "billed_to")
+    private String billedTo;
+
     @Column(name = "invoice_number", unique = true, length = 40)
     private String invoiceNumber;
 

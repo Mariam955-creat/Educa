@@ -10,6 +10,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -19,27 +20,39 @@ import org.springframework.transaction.annotation.Transactional;
 import com.educa.backend.common.error.ApiException;
 import com.educa.backend.common.error.ConflictException;
 import com.educa.backend.common.error.ResourceNotFoundException;
+import com.educa.backend.payment.PaymentService;
+import com.educa.backend.payment.SchoolLicensePaidEvent;
+import com.educa.backend.payment.dto.CheckoutResponse;
+import com.educa.backend.payment.dto.SchoolLicenseCheckout;
 import com.educa.backend.school.dto.CreateLicenseRequest;
 import com.educa.backend.school.dto.LicenseDto;
+import com.educa.backend.school.dto.MySchoolDto;
 import com.educa.backend.school.dto.SchoolDetailDto;
 import com.educa.backend.school.dto.SchoolRequest;
 import com.educa.backend.school.dto.SchoolSummaryDto;
 import com.educa.backend.school.dto.UpdateLicenseRequest;
 import com.educa.backend.school.dto.UpdateSchoolRequest;
+import com.educa.backend.user.RoleName;
+import com.educa.backend.user.UserService;
+import com.educa.backend.user.dto.UserDto;
 
-/** Écoles et licences, gérées par l'administration. */
+/** Écoles et licences : administration, et espace du gestionnaire de l'école (inscription, essai, paiement). */
 @Service
 public class SchoolService {
 
     private final SchoolRepository schoolRepository;
     private final SchoolLicenseRepository licenseRepository;
     private final LicensePlanService planService;
+    private final UserService userService;
+    private final PaymentService paymentService;
 
     public SchoolService(SchoolRepository schoolRepository, SchoolLicenseRepository licenseRepository,
-            LicensePlanService planService) {
+            LicensePlanService planService, UserService userService, PaymentService paymentService) {
         this.schoolRepository = schoolRepository;
         this.licenseRepository = licenseRepository;
         this.planService = planService;
+        this.userService = userService;
+        this.paymentService = paymentService;
     }
 
     // ---------- écoles ----------
@@ -64,6 +77,10 @@ public class SchoolService {
 
     @Transactional
     public SchoolDetailDto create(SchoolRequest request) {
+        return toDetail(newSchool(request));
+    }
+
+    private School newSchool(SchoolRequest request) {
         String code = request.code().trim().toUpperCase(Locale.ROOT);
         if (schoolRepository.existsByCodeIgnoreCase(code)) {
             throw new ConflictException("Ce code d'école est déjà utilisé");
@@ -75,7 +92,98 @@ public class SchoolService {
         school.setCountry(blankToNull(request.country()));
         school.setContactEmail(blankToNull(request.contactEmail()));
         school.setPhone(blankToNull(request.phone()));
-        return toDetail(schoolRepository.save(school));
+        return schoolRepository.save(school);
+    }
+
+    /** Désigne le gestionnaire d'une école ; le précédent, s'il y en avait un, n'y a plus accès. */
+    @Transactional
+    public SchoolDetailDto setManager(Long schoolId, String email) {
+        School school = require(schoolId);
+        Long userId = userService.findActiveIdByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("Aucun compte actif avec cet email"));
+        schoolRepository.findByManagerUserId(userId)
+                .filter(other -> !other.getId().equals(schoolId))
+                .ifPresent(other -> {
+                    throw new ConflictException("Ce compte gère déjà l'école « " + other.getName() + " »");
+                });
+        school.setManagerUserId(userId);
+        userService.grantRole(userId, RoleName.SCHOOL_ADMIN);
+        return toDetail(school);
+    }
+
+    // ---------- espace du gestionnaire ----------
+
+    /**
+     * Inscription d'une école par un utilisateur connecté, qui en devient le gestionnaire (rôle SCHOOL_ADMIN).
+     * L'école n'a pas encore de licence : essai gratuit ou paiement d'une formule ensuite.
+     */
+    @Transactional
+    public MySchoolDto register(Long userId, SchoolRequest request) {
+        if (schoolRepository.findByManagerUserId(userId).isPresent()) {
+            throw new ConflictException("Vous gérez déjà une école");
+        }
+        School school = newSchool(request);
+        school.setManagerUserId(userId);
+        userService.grantRole(userId, RoleName.SCHOOL_ADMIN);
+        return toMine(school);
+    }
+
+    @Transactional(readOnly = true)
+    public MySchoolDto mine(Long userId) {
+        return toMine(requireManaged(userId));
+    }
+
+    /** Coordonnées modifiables par le gestionnaire ; le statut reste réservé à l'administration. */
+    @Transactional
+    public MySchoolDto updateMine(Long userId, UpdateSchoolRequest request) {
+        School school = requireManaged(userId);
+        update(school.getId(), new UpdateSchoolRequest(request.name(), request.city(), request.country(),
+                request.contactEmail(), request.phone(), null));
+        return toMine(school);
+    }
+
+    /** Essai gratuit (formule d'essai), possible tant que l'école n'a eu aucune licence. */
+    @Transactional
+    public MySchoolDto startTrial(Long userId) {
+        School school = requireActiveManaged(userId);
+        if (licenseRepository.existsBySchoolId(school.getId())) {
+            throw new ConflictException("L'essai gratuit n'est possible que pour une école sans licence");
+        }
+        LicensePlan plan = planService.listActiveEntities().stream().filter(LicensePlan::isTrial).findFirst()
+                .orElseThrow(() -> new ConflictException("Aucun essai gratuit n'est proposé pour le moment"));
+        Instant start = Instant.now().truncatedTo(ChronoUnit.SECONDS);
+        createLicense(school, plan, plan.getSeats(), plan.getDurationDays(), BigDecimal.ZERO, start,
+                LicenseSource.TRIAL, null);
+        return toMine(school);
+    }
+
+    /** Paiement en ligne d'une formule ; la licence est créée à la confirmation du paiement. */
+    @Transactional
+    public CheckoutResponse checkout(Long userId, String planCode) {
+        School school = requireActiveManaged(userId);
+        LicensePlan plan = planService.require(planCode.trim());
+        if (!plan.isActive() || plan.isTrial() || plan.getPrice().signum() <= 0) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Cette formule ne peut pas être achetée en ligne");
+        }
+        return paymentService.startSchoolLicenseCheckout(userId, new SchoolLicenseCheckout(school.getId(),
+                school.getName(), plan.getCode(), plan.getSeats(), plan.getDurationDays(), plan.getPrice()));
+    }
+
+    /**
+     * Paiement d'une licence confirmé (même transaction que la confirmation) : crée la licence, à la suite de la
+     * licence en cours. Une confirmation reçue deux fois ne crée qu'une licence.
+     */
+    @EventListener
+    @Transactional
+    public void onLicensePaid(SchoolLicensePaidEvent event) {
+        if (licenseRepository.existsByPaymentId(event.paymentId())) {
+            return;
+        }
+        School school = require(event.schoolId());
+        LicensePlan plan = planService.find(event.planCode()).orElse(null);
+        Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
+        createLicense(school, plan, event.seats(), event.days(), event.amount(), nextStart(school.getId(), now),
+                LicenseSource.PAYMENT, event.paymentId());
     }
 
     @Transactional
@@ -127,6 +235,13 @@ public class SchoolService {
         Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
         Instant start = request.startsAt() != null ? request.startsAt() : nextStart(schoolId, now);
 
+        SchoolLicense license = createLicense(school, plan, seats, days, price, start, LicenseSource.MANUAL, null);
+        license.setNote(blankToNull(request.note()));
+        return toDetail(school);
+    }
+
+    private SchoolLicense createLicense(School school, LicensePlan plan, int seats, int days, BigDecimal price,
+            Instant start, LicenseSource source, Long paymentId) {
         SchoolLicense license = new SchoolLicense();
         license.setSchool(school);
         license.setPlan(plan);
@@ -134,10 +249,9 @@ public class SchoolService {
         license.setStartsAt(start);
         license.setEndsAt(start.plus(Duration.ofDays(days)));
         license.setPrice(price);
-        license.setSource(LicenseSource.MANUAL);
-        license.setNote(blankToNull(request.note()));
-        licenseRepository.save(license);
-        return toDetail(school);
+        license.setSource(source);
+        license.setPaymentId(paymentId);
+        return licenseRepository.save(license);
     }
 
     @Transactional
@@ -169,6 +283,23 @@ public class SchoolService {
                 .orElse(now);
     }
 
+    private School requireManaged(Long userId) {
+        return schoolRepository.findByManagerUserId(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Vous ne gérez aucune école"));
+    }
+
+    private School requireActiveManaged(Long userId) {
+        School school = requireManaged(userId);
+        if (school.getStatus() != SchoolStatus.ACTIVE) {
+            throw new ConflictException("Votre école est suspendue : contactez l'administration");
+        }
+        return school;
+    }
+
+    private MySchoolDto toMine(School school) {
+        return new MySchoolDto(toDetail(school), !licenseRepository.existsBySchoolId(school.getId()));
+    }
+
     private School require(Long id) {
         return schoolRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("École introuvable"));
     }
@@ -176,8 +307,10 @@ public class SchoolService {
     private SchoolDetailDto toDetail(School school) {
         Instant now = Instant.now();
         List<SchoolLicense> licenses = licenseRepository.findBySchoolIdOrderByStartsAtDesc(school.getId());
+        UserDto manager = school.getManagerUserId() == null ? null : userService.getById(school.getManagerUserId());
         return new SchoolDetailDto(school.getId(), school.getName(), school.getCode(), school.getCity(),
                 school.getCountry(), school.getContactEmail(), school.getPhone(), school.getStatus(),
+                manager == null ? null : manager.fullName(), manager == null ? null : manager.email(),
                 currentOf(licenses, now), licenses.stream().map(license -> toDto(license, now)).toList(),
                 school.getCreatedAt());
     }

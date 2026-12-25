@@ -7,5 +7,7 @@ package com.educa.backend.user;
 public enum RoleName {
     LEARNER,
     INSTRUCTOR,
-    ADMIN
+    ADMIN,
+    /** Gestionnaire d'une école (module school) : licence et élèves de son école. */
+    SCHOOL_ADMIN
 }

@@ -10,4 +10,8 @@ public interface SchoolLicenseRepository extends JpaRepository<SchoolLicense, Lo
     List<SchoolLicense> findBySchoolIdOrderByStartsAtDesc(Long schoolId);
 
     List<SchoolLicense> findBySchoolIdIn(Collection<Long> schoolIds);
+
+    boolean existsByPaymentId(Long paymentId);
+
+    boolean existsBySchoolId(Long schoolId);
 }

@@ -19,6 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
@@ -40,6 +41,7 @@ import com.educa.backend.payment.dto.CheckoutRequest;
 import com.educa.backend.payment.dto.CheckoutResponse;
 import com.educa.backend.payment.dto.InstructorSaleDto;
 import com.educa.backend.payment.dto.InvoiceDto;
+import com.educa.backend.payment.dto.SchoolLicenseCheckout;
 import com.educa.backend.payment.dto.SubscriptionDto;
 import com.educa.backend.user.UserService;
 import com.educa.backend.user.dto.UserDto;
@@ -56,6 +58,7 @@ public class PaymentService {
     private final PaymentGateway stripeGateway;
     private final EducaProperties educaProperties;
     private final SubscriptionUsageProvider subscriptionUsage;
+    private final ApplicationEventPublisher events;
     /** Prix d'un pass d'abonnement et durée d'accès accordée (educa.subscription.*). */
     private final BigDecimal subscriptionPrice;
     private final int subscriptionDays;
@@ -64,6 +67,7 @@ public class PaymentService {
                           PdfDocuments pdfDocuments,
                           @Qualifier("stripeGateway") PaymentGateway stripeGateway,
                           EducaProperties educaProperties, SubscriptionUsageProvider subscriptionUsage,
+                          ApplicationEventPublisher events,
                           @Value("${educa.subscription.monthly-price:39.99}") BigDecimal subscriptionPrice,
                           @Value("${educa.subscription.days:30}") int subscriptionDays) {
         this.paymentRepository = paymentRepository;
@@ -73,6 +77,7 @@ public class PaymentService {
         this.stripeGateway = stripeGateway;
         this.educaProperties = educaProperties;
         this.subscriptionUsage = subscriptionUsage;
+        this.events = events;
         this.subscriptionPrice = subscriptionPrice;
         this.subscriptionDays = subscriptionDays;
     }
@@ -151,6 +156,35 @@ public class PaymentService {
         payment.setStatus(PaymentStatus.PENDING);
         paymentRepository.save(payment);
 
+        return new CheckoutResponse(result.checkoutUrl());
+    }
+
+    /**
+     * Démarre le paiement d'une licence école par son gestionnaire ; la licence est créée par le module
+     * {@code school} à la confirmation du paiement (voir {@link SchoolLicensePaidEvent}).
+     */
+    @Transactional
+    public CheckoutResponse startSchoolLicenseCheckout(Long userId, SchoolLicenseCheckout request) {
+        UserDto user = userService.getById(userId);
+        PaymentGateway.CheckoutResult result = stripeGateway.startCheckout(userId, user.email(),
+                List.of(new PaymentGateway.CheckoutItem(null, "Omnia — licence école " + request.schoolName()
+                        + " (" + request.seats() + " places, " + request.days() + " jours)", request.price())),
+                "/my-school");
+
+        Payment payment = new Payment();
+        payment.setUserId(userId);
+        payment.setKind(PaymentKind.SCHOOL_LICENSE);
+        payment.setSchoolId(request.schoolId());
+        payment.setLicensePlanCode(request.planCode());
+        payment.setLicenseSeats(request.seats());
+        payment.setLicenseDays(request.days());
+        payment.setBilledTo(request.schoolName());
+        payment.setProvider(PaymentProvider.STRIPE);
+        payment.setProviderReference(result.providerReference());
+        payment.setAmount(result.amounts().get(0));
+        payment.setCurrency(result.currency());
+        payment.setStatus(PaymentStatus.PENDING);
+        paymentRepository.save(payment);
         return new CheckoutResponse(result.checkoutUrl());
     }
 
@@ -331,7 +365,8 @@ public class PaymentService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Aucune facture pour un paiement non abouti");
         }
         String resolvedLang = pdfDocuments.resolveLang(lang, userService.getById(payment.getUserId()).preferredLanguage());
-        String buyerName = userService.displayNameById(payment.getUserId());
+        String buyerName = payment.getBilledTo() != null ? payment.getBilledTo()
+                : userService.displayNameById(payment.getUserId());
         try {
             return new ByteArrayResource(renderInvoicePdf(payment, buyerName, resolvedLang));
         } catch (RuntimeException e) {
@@ -383,6 +418,11 @@ public class PaymentService {
         payment.setStatus(PaymentStatus.SUCCEEDED);
         payment.setInvoiceNumber(nextInvoiceNumber());
         paymentRepository.save(payment);
+        if (payment.getKind() == PaymentKind.SCHOOL_LICENSE) {
+            events.publishEvent(new SchoolLicensePaidEvent(payment.getId(), payment.getSchoolId(),
+                    payment.getLicensePlanCode(), payment.getLicenseSeats(), payment.getLicenseDays(),
+                    payment.getAmount()));
+        }
     }
 
     private Instant currentAccessUntil(Long userId) {
@@ -392,10 +432,13 @@ public class PaymentService {
                 .orElse(null);
     }
 
-    /** Libellé d'un paiement : titre du cours acheté, ou « Abonnement » pour un pass. */
+    /** Libellé d'un paiement : titre du cours acheté, « Abonnement » pour un pass, nom de l'école pour une licence. */
     private String itemTitle(Payment payment) {
-        return payment.getKind() == PaymentKind.SUBSCRIPTION ? "Abonnement"
-                : courseService.summary(payment.getCourseId()).title();
+        return switch (payment.getKind()) {
+            case SUBSCRIPTION -> "Abonnement";
+            case SCHOOL_LICENSE -> payment.getBilledTo();
+            case COURSE -> courseService.summary(payment.getCourseId()).title();
+        };
     }
 
     /** Numérotation séquentielle par année, même patron que le n° de série des certificats. */
@@ -406,11 +449,15 @@ public class PaymentService {
     }
 
     private byte[] renderInvoicePdf(Payment payment, String buyerName, String lang) {
-        String description = payment.getKind() == PaymentKind.SUBSCRIPTION
-                ? pdfDocuments.text("invoice.subscription", lang, String.valueOf(subscriptionDays),
-                        pdfDocuments.dateTime(payment.getAccessUntil(), lang))
-                : pdfDocuments.text("invoice.courseAccess", lang,
-                        PdfDocuments.escape(courseService.summary(payment.getCourseId()).title()));
+        String description = switch (payment.getKind()) {
+            case SUBSCRIPTION -> pdfDocuments.text("invoice.subscription", lang, String.valueOf(subscriptionDays),
+                    pdfDocuments.dateTime(payment.getAccessUntil(), lang));
+            case SCHOOL_LICENSE -> pdfDocuments.text("invoice.schoolLicense", lang,
+                    PdfDocuments.escape(payment.getBilledTo()), String.valueOf(payment.getLicenseSeats()),
+                    String.valueOf(payment.getLicenseDays()));
+            case COURSE -> pdfDocuments.text("invoice.courseAccess", lang,
+                    PdfDocuments.escape(courseService.summary(payment.getCourseId()).title()));
+        };
         String html = """
                 <html lang="%s"><head><meta charset="utf-8"/><style>
                   @page { size: A4; margin: 0; }

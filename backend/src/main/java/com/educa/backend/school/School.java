@@ -50,6 +50,10 @@ public class School {
     @Column(nullable = false, length = 10)
     private SchoolStatus status = SchoolStatus.ACTIVE;
 
+    /** Gestionnaire (compte {@code SCHOOL_ADMIN}, module user — couplage par id) ; une école au plus par compte. */
+    @Column(name = "manager_user_id", unique = true)
+    private Long managerUserId;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;

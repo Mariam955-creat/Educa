@@ -30,6 +30,16 @@ public class LicensePlanService {
     }
 
     @Transactional(readOnly = true)
+    public List<LicensePlan> listActiveEntities() {
+        return repository.findAllByActiveTrueOrderByPositionAsc();
+    }
+
+    @Transactional(readOnly = true)
+    public java.util.Optional<LicensePlan> find(String code) {
+        return code == null ? java.util.Optional.empty() : repository.findByCodeIgnoreCase(code);
+    }
+
+    @Transactional(readOnly = true)
     public LicensePlan require(String code) {
         return repository.findByCodeIgnoreCase(code)
                 .orElseThrow(() -> new ResourceNotFoundException("Formule inconnue : " + code));

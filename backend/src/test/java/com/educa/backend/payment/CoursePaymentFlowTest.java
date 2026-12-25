@@ -118,12 +118,12 @@ class CoursePaymentFlowTest {
         payment.setAmount(BigDecimal.valueOf(29.99));
         payment.setCurrency("EUR");
         payment.setStatus(PaymentStatus.SUCCEEDED);
-        payment.setInvoiceNumber("INV-2026-000001");
+        payment.setInvoiceNumber("INV-1999-000001");
         paymentRepository.save(payment);
 
         mvc.perform(get("/api/v1/payments/me").header("Authorization", "Bearer " + eleve))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].invoiceNumber").value("INV-2026-000001"))
+                .andExpect(jsonPath("$[0].invoiceNumber").value("INV-1999-000001"))
                 .andExpect(jsonPath("$[0].courseTitle").value("Cours payant"))
                 .andExpect(jsonPath("$[0].courseId").value(courseId));
 
@@ -131,7 +131,7 @@ class CoursePaymentFlowTest {
                         .header("Authorization", "Bearer " + eleve))
                 .andExpect(status().isOk());
 
-        assertThat(invoicePdf(eleve, payment.getId(), "")).contains("FACTURE", "INV-2026-000001", "29,99");
+        assertThat(invoicePdf(eleve, payment.getId(), "")).contains("FACTURE", "INV-1999-000001", "29,99");
         assertThat(invoicePdf(eleve, payment.getId(), "?lang=de")).contains("RECHNUNG", "Bezahlt", "29,99");
         assertThat(invoicePdf(eleve, payment.getId(), "?lang=en")).contains("INVOICE", "Paid", "€29.99");
         assertThat(invoicePdf(eleve, payment.getId(), "?lang=nl")).contains("FACTUUR", "Betaald", "29,99");

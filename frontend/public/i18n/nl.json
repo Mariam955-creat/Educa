@@ -937,7 +937,11 @@
       }
     },
     "coursesTitle": "Enkele cursussen uit de catalogus",
-    "search": "Zoeken"
+    "search": "Zoeken",
+    "schoolsTitle": "Bent u een school?",
+    "schoolsText": "Bied uw leerlingen de cursussen aan met een licentie: ze melden zich aan met hun schoolgebruikersnaam en volgen gratis de cursussen van hun niveau.",
+    "schoolsCta": "Ontdek de schoollicenties",
+    "finalTitle": "Klaar om te leren of les te geven?"
   },
   "subscription": {
     "eyebrow": "Omnia-abonnement",

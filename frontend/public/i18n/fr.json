@@ -937,7 +937,11 @@
       }
     },
     "coursesTitle": "Quelques cours du catalogue",
-    "search": "Rechercher"
+    "search": "Rechercher",
+    "schoolsTitle": "Vous êtes une école ?",
+    "schoolsText": "Offrez les cours à vos élèves avec une licence : ils se connectent avec leur identifiant école et suivent les cours de leur niveau, sans rien payer.",
+    "schoolsCta": "Découvrir les licences école",
+    "finalTitle": "Prêt à apprendre ou à enseigner ?"
   },
   "subscription": {
     "eyebrow": "Abonnement Omnia",

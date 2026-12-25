@@ -937,7 +937,11 @@
       }
     },
     "coursesTitle": "Einige Kurse aus dem Katalog",
-    "search": "Suchen"
+    "search": "Suchen",
+    "schoolsTitle": "Sie sind eine Schule?",
+    "schoolsText": "Bieten Sie Ihren Schülern die Kurse mit einer Lizenz an: Sie melden sich mit ihrer Schulkennung an und belegen kostenlos die Kurse ihrer Stufe.",
+    "schoolsCta": "Schullizenzen entdecken",
+    "finalTitle": "Bereit zu lernen oder zu unterrichten?"
   },
   "subscription": {
     "eyebrow": "Omnia-Abonnement",

@@ -937,7 +937,11 @@
       }
     },
     "coursesTitle": "A few courses from the catalogue",
-    "search": "Search"
+    "search": "Search",
+    "schoolsTitle": "Are you a school?",
+    "schoolsText": "Give your students the courses with a licence: they sign in with their school username and take the courses for their level, free of charge.",
+    "schoolsCta": "Discover school licences",
+    "finalTitle": "Ready to learn or to teach?"
   },
   "subscription": {
     "eyebrow": "Omnia subscription",

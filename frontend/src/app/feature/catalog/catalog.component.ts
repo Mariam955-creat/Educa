@@ -1,7 +1,7 @@
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { debounceTime } from 'rxjs';
 
@@ -19,6 +19,8 @@ import {
 import { LanguageService } from '../../core/i18n/language.service';
 import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { CourseLanguage, LanguageApiService } from '../../core/language/language-api.service';
+import { AuthService } from '../../core/auth/auth.service';
+import { CatalogExtrasComponent } from './catalog-extras.component';
 import { CourseCardComponent } from '../../shared/course-card/course-card.component';
 import { PagerComponent } from '../../shared/pager/pager.component';
 
@@ -30,11 +32,12 @@ const PAGE_SIZE = 12;
  */
 @Component({
   selector: 'app-catalog',
-  imports: [ReactiveFormsModule, TranslatePipe, MoneyPipe, CourseCardComponent, PagerComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, MoneyPipe, CourseCardComponent, PagerComponent, CatalogExtrasComponent],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.scss',
 })
 export class CatalogComponent implements OnInit {
+  readonly auth = inject(AuthService);
   private readonly api = inject(CourseApiService);
   private readonly languageApi = inject(LanguageApiService);
   private readonly route = inject(ActivatedRoute);

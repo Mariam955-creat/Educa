@@ -9,6 +9,17 @@
       [placeholder]="'catalog.searchPlaceholder' | translate"
       [attr.aria-label]="'catalog.searchPlaceholder' | translate"
     />
+    @if (!auth.isAuthenticated()) {
+      <div class="head-actions">
+        <a class="btn primary" routerLink="/register">{{ 'home.ctaRegister' | translate }}</a>
+        <a class="btn ghost" routerLink="/login">{{ 'home.ctaLogin' | translate }}</a>
+      </div>
+      <ul class="trust">
+        <li>{{ 'home.trustLanguages' | translate }}</li>
+        <li>{{ 'home.trustCertificate' | translate }}</li>
+        <li>{{ 'home.trustPayment' | translate }}</li>
+      </ul>
+    }
   </div>
 </header>
 
@@ -120,3 +131,7 @@
     <app-pager [page]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
   }
 </section>
+
+@if (!auth.isAuthenticated()) {
+  <app-catalog-extras />
+}

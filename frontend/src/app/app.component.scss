@@ -168,6 +168,8 @@ app-course-search {
   margin-top: 3rem;
   background: #1f2937;
   color: #d1d5db;
+  /* Même police que la plateforme, une seule taille (sauf la marque) */
+  font-family: inherit;
   font-size: 0.9rem;
 }
 
@@ -203,9 +205,7 @@ app-course-search {
   background: transparent;
   color: #d1d5db;
   font: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-weight: 600;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s;
 }
@@ -230,10 +230,8 @@ app-course-search {
 .footer-col h3 {
   margin: 0 0 0.35rem;
   color: #fff;
-  font-size: 0.78rem;
+  font-size: inherit;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .footer-col h3.sub {
@@ -287,7 +285,6 @@ app-course-search {
   padding: 1.1rem 1.25rem;
   border-top: 1px solid #374151;
   color: #9ca3af;
-  font-size: 0.8rem;
 }
 
 @media (max-width: 760px) {

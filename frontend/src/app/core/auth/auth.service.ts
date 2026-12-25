@@ -117,6 +117,7 @@ export class AuthService {
   homePathForRole(): string {
     if (this.hasRole('ADMIN')) return '/admin';
     if (this.hasRole('INSTRUCTOR')) return '/instructor';
+    if (this.hasRole('SCHOOL_ADMIN')) return '/my-school';
     return '/account';
   }
 

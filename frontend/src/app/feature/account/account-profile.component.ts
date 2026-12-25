@@ -13,6 +13,7 @@ const ROLE_KEYS: Record<RoleName, string> = {
   LEARNER: 'userMenu.roleLearner',
   INSTRUCTOR: 'userMenu.roleInstructor',
   ADMIN: 'userMenu.roleAdmin',
+  SCHOOL_ADMIN: 'userMenu.roleSchoolAdmin',
 };
 
 const PHONE_PATTERN = /^[+0-9 ().-]{6,30}$/;

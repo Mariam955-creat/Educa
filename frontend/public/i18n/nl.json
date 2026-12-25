@@ -19,7 +19,8 @@
     "register": "Registreren",
     "subscribe": "Abonneren",
     "discover": "Cursussen ontdekken",
-    "teach": "Lesgeven op Omnia"
+    "teach": "Lesgeven op Omnia",
+    "schools": "Scholen"
   },
   "common": {
     "loading": "Laden…",
@@ -120,7 +121,8 @@
     "title": "Mijn aankopen",
     "empty": "Nog geen aankopen.",
     "line": "{{invoiceNumber}} · {{date}}",
-    "download": "Factuur downloaden"
+    "download": "Factuur downloaden",
+    "schoolLicense": "Schoollicentie — {{school}}"
   },
   "verify": {
     "title": "Certificaat verifiëren",
@@ -564,7 +566,13 @@
       "note": "Notitie",
       "notePlaceholder": "Bijv. overschrijving ontvangen, gratis proefperiode, partnerschap",
       "saved": "Wijzigingen opgeslagen.",
-      "licenseAdded": "Licentie toegevoegd."
+      "licenseAdded": "Licentie toegevoegd.",
+      "manager": "Beheerder",
+      "noManager": "Geen beheerder aangewezen.",
+      "managerEmail": "E-mail van een bestaand account",
+      "assignManager": "Aanwijzen",
+      "managerSaved": "Beheerder aangewezen.",
+      "managerHint": "Het account krijgt de rol schoolbeheerder; de vorige beheerder verliest de toegang tot de school."
     },
     "schoolSettings": {
       "subtitle": "Formules voor scholen en schoolniveaus van de cursussen.",
@@ -597,7 +605,8 @@
     "languages": "Talen",
     "roleLearner": "Cursist",
     "roleInstructor": "Docent",
-    "roleAdmin": "Beheerder"
+    "roleAdmin": "Beheerder",
+    "roleSchoolAdmin": "Schoolbeheerder"
   },
   "account": {
     "title": "Mijn account",
@@ -1149,6 +1158,68 @@
       "CLASS": "Klas",
       "SCHOOL": "School",
       "CAMPUS": "Campus"
+    },
+    "offer": {
+      "title": "Omnia voor scholen",
+      "lead": "Een licentie voor uw school: uw leerlingen volgen de cursussen van hun niveau, zonder bankkaart, met de login van de school.",
+      "benefits": {
+        "students": {
+          "title": "Accounts voor uw leerlingen",
+          "text": "U maakt de accounts aan; elke leerling logt in met de login van de school."
+        },
+        "levels": {
+          "title": "Cursussen van hun niveau",
+          "text": "Van het eerste middelbaar tot het derde jaar hoger onderwijs: elke leerling ziet de cursussen van zijn klas."
+        },
+        "tracking": {
+          "title": "Eenvoudige opvolging",
+          "text": "Voortgang en certificaten van uw leerlingen, per niveau."
+        },
+        "noCard": {
+          "title": "Geen betaling voor leerlingen",
+          "text": "De school betaalt een jaarlicentie, de toegang is inbegrepen voor al haar leerlingen."
+        }
+      },
+      "plansTitle": "Formules",
+      "seats": "tot {{seats}} leerlingen",
+      "free": "Gratis",
+      "days": "gedurende {{days}} dagen",
+      "year": "jaar",
+      "perStudent": "{{price}} per leerling",
+      "choose": "Kiezen",
+      "startTrial": "Proefperiode starten",
+      "redirecting": "Doorsturen…",
+      "custom": "Meer dan 1.000 leerlingen, overschrijving of partnerschap: neem contact op voor een licentie op maat."
+    },
+    "register": {
+      "title": "Mijn school inschrijven",
+      "needAccount": "Maak eerst uw persoonlijke account aan (of log in): u wordt de beheerder van de school.",
+      "alreadyManager": "U beheert al een school.",
+      "intro": "U wordt de beheerder van de school. Daarna kiest u de gratis proefperiode of een formule.",
+      "codeHint": "2 tot 10 letters of cijfers, definitief: het voorvoegsel van de leerlingenlogins.",
+      "submit": "School inschrijven",
+      "error": "De inschrijving van de school is mislukt."
+    },
+    "my": {
+      "nav": "Mijn school",
+      "currentLicense": "Huidige licentie",
+      "customPlan": "Op maat",
+      "until": "tot {{date}}",
+      "noLicense": "Geen huidige licentie",
+      "noLicenseHint": "Start de gratis proefperiode of kies een formule om de cursussen open te stellen voor uw leerlingen.",
+      "chooseTitle": "Kies een formule",
+      "renewTitle": "Licentie verlengen of kopen",
+      "renewHint": "Een nieuwe licentie begint wanneer de huidige afloopt.",
+      "buy": "Online betalen",
+      "active": "Actief",
+      "inactive": "Inactief",
+      "invoicesHint": "De facturen van betaalde licenties staan bij ‘Mijn aankopen’.",
+      "suspended": "Uw school is geschorst: neem contact op met de Omnia-administratie.",
+      "error": "Er is iets misgegaan.",
+      "payment": {
+        "success": "Betaling ontvangen: de licentie verschijnt binnen enkele ogenblikken.",
+        "cancelled": "Betaling geannuleerd: er is niets afgeschreven."
+      }
     }
   },
   "gradeLevels": {

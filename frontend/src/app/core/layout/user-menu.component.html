@@ -31,6 +31,11 @@
         <a role="menuitem" routerLink="/account/courses">
           <span class="icon" aria-hidden="true">📚</span>{{ 'userMenu.myCourses' | translate }}
         </a>
+        @if (auth.hasRole('SCHOOL_ADMIN')) {
+          <a role="menuitem" routerLink="/my-school">
+            <span class="icon" aria-hidden="true">🏫</span>{{ 'school.my.nav' | translate }}
+          </a>
+        }
         <a role="menuitem" routerLink="/assistant">
           <span class="icon" aria-hidden="true">💬</span>{{ 'assistant.nav' | translate }}
         </a>

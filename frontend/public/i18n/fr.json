@@ -19,7 +19,8 @@
     "register": "S'inscrire",
     "subscribe": "S'abonner",
     "discover": "Découvrir les cours",
-    "teach": "Enseigner sur Omnia"
+    "teach": "Enseigner sur Omnia",
+    "schools": "Écoles"
   },
   "common": {
     "loading": "Chargement…",
@@ -120,7 +121,8 @@
     "title": "Mes achats",
     "empty": "Aucun achat pour l'instant.",
     "line": "{{invoiceNumber}} · {{date}}",
-    "download": "Télécharger la facture"
+    "download": "Télécharger la facture",
+    "schoolLicense": "Licence école — {{school}}"
   },
   "verify": {
     "title": "Vérification d'un certificat",
@@ -564,7 +566,13 @@
       "note": "Note",
       "notePlaceholder": "Ex. virement reçu, essai offert, partenariat",
       "saved": "Modifications enregistrées.",
-      "licenseAdded": "Licence ajoutée."
+      "licenseAdded": "Licence ajoutée.",
+      "manager": "Gestionnaire",
+      "noManager": "Aucun gestionnaire désigné.",
+      "managerEmail": "Email d'un compte existant",
+      "assignManager": "Désigner",
+      "managerSaved": "Gestionnaire désigné.",
+      "managerHint": "Le compte reçoit le rôle de gestionnaire d'école ; l'ancien gestionnaire perd l'accès à l'école."
     },
     "schoolSettings": {
       "subtitle": "Formules proposées aux écoles et niveaux scolaires des cours.",
@@ -597,7 +605,8 @@
     "languages": "Langues",
     "roleLearner": "Apprenant",
     "roleInstructor": "Formateur",
-    "roleAdmin": "Administrateur"
+    "roleAdmin": "Administrateur",
+    "roleSchoolAdmin": "Gestionnaire d'école"
   },
   "account": {
     "title": "Mon compte",
@@ -1149,6 +1158,68 @@
       "CLASS": "Classe",
       "SCHOOL": "Établissement",
       "CAMPUS": "Campus"
+    },
+    "offer": {
+      "title": "Omnia pour les écoles",
+      "lead": "Une licence pour votre établissement : vos élèves suivent les cours de leur niveau, sans carte bancaire, avec l'identifiant fourni par l'école.",
+      "benefits": {
+        "students": {
+          "title": "Des comptes pour vos élèves",
+          "text": "Vous créez les comptes ; chaque élève se connecte avec l'identifiant de l'école."
+        },
+        "levels": {
+          "title": "Les cours de leur niveau",
+          "text": "De la 6e à la Licence 3 : chaque élève voit les cours adaptés à sa classe."
+        },
+        "tracking": {
+          "title": "Un suivi simple",
+          "text": "Progression et certificats de vos élèves, par niveau."
+        },
+        "noCard": {
+          "title": "Aucun paiement pour les élèves",
+          "text": "L'école paie une licence annuelle, l'accès est inclus pour tous ses élèves."
+        }
+      },
+      "plansTitle": "Formules",
+      "seats": "jusqu'à {{seats}} élèves",
+      "free": "Gratuit",
+      "days": "pendant {{days}} jours",
+      "year": "an",
+      "perStudent": "soit {{price}} par élève",
+      "choose": "Choisir",
+      "startTrial": "Commencer l'essai",
+      "redirecting": "Redirection…",
+      "custom": "Plus de 1 000 élèves, virement ou partenariat : contactez-nous pour une licence sur mesure."
+    },
+    "register": {
+      "title": "Inscrire mon école",
+      "needAccount": "Créez d'abord votre compte personnel (ou connectez-vous) : vous deviendrez le gestionnaire de l'école.",
+      "alreadyManager": "Vous gérez déjà une école.",
+      "intro": "Vous deviendrez le gestionnaire de l'école. Vous choisirez ensuite l'essai gratuit ou une formule.",
+      "codeHint": "2 à 10 lettres ou chiffres, définitif : il préfixe les identifiants des élèves.",
+      "submit": "Inscrire l'école",
+      "error": "L'inscription de l'école a échoué."
+    },
+    "my": {
+      "nav": "Mon école",
+      "currentLicense": "Licence en cours",
+      "customPlan": "Sur mesure",
+      "until": "jusqu'au {{date}}",
+      "noLicense": "Aucune licence en cours",
+      "noLicenseHint": "Commencez l'essai gratuit ou choisissez une formule pour ouvrir les cours à vos élèves.",
+      "chooseTitle": "Choisir une formule",
+      "renewTitle": "Renouveler ou acheter une licence",
+      "renewHint": "Une nouvelle licence commence à la fin de la licence en cours.",
+      "buy": "Payer en ligne",
+      "active": "Active",
+      "inactive": "Inactive",
+      "invoicesHint": "Les factures des licences payées sont dans « Mes achats ».",
+      "suspended": "Votre école est suspendue : contactez l'administration d'Omnia.",
+      "error": "Une erreur est survenue.",
+      "payment": {
+        "success": "Paiement reçu : la licence apparaît dans quelques instants.",
+        "cancelled": "Paiement annulé : aucune somme n’a été prélevée."
+      }
     }
   },
   "gradeLevels": {

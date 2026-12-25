@@ -12,7 +12,7 @@ export interface LicensePlan {
 
 export type SchoolStatus = 'ACTIVE' | 'SUSPENDED';
 export type LicenseStatus = 'ACTIVE' | 'SUSPENDED';
-export type LicenseSource = 'MANUAL' | 'PAYMENT';
+export type LicenseSource = 'MANUAL' | 'PAYMENT' | 'TRIAL';
 
 export interface SchoolLicense {
   id: number;
@@ -44,7 +44,16 @@ export interface SchoolSummary {
 export interface SchoolDetail extends SchoolSummary {
   contactEmail: string | null;
   phone: string | null;
+  /** Gestionnaire de l'école ({@code null} si aucun). */
+  managerName: string | null;
+  managerEmail: string | null;
   licenses: SchoolLicense[];
+}
+
+/** École du gestionnaire connecté ; l'essai gratuit n'est possible que pour une école sans licence. */
+export interface MySchool {
+  school: SchoolDetail;
+  trialAvailable: boolean;
 }
 
 export interface SchoolFormValue {

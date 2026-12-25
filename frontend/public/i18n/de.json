@@ -19,7 +19,8 @@
     "register": "Registrieren",
     "subscribe": "Abonnieren",
     "discover": "Kurse entdecken",
-    "teach": "Auf Omnia unterrichten"
+    "teach": "Auf Omnia unterrichten",
+    "schools": "Schulen"
   },
   "common": {
     "loading": "Wird geladen…",
@@ -120,7 +121,8 @@
     "title": "Meine Käufe",
     "empty": "Noch keine Käufe.",
     "line": "{{invoiceNumber}} · {{date}}",
-    "download": "Rechnung herunterladen"
+    "download": "Rechnung herunterladen",
+    "schoolLicense": "Schullizenz — {{school}}"
   },
   "verify": {
     "title": "Zertifikatsprüfung",
@@ -564,7 +566,13 @@
       "note": "Notiz",
       "notePlaceholder": "z. B. Überweisung erhalten, kostenlose Testphase, Partnerschaft",
       "saved": "Änderungen gespeichert.",
-      "licenseAdded": "Lizenz hinzugefügt."
+      "licenseAdded": "Lizenz hinzugefügt.",
+      "manager": "Verwaltung",
+      "noManager": "Keine Verwaltung zugewiesen.",
+      "managerEmail": "E-Mail eines bestehenden Kontos",
+      "assignManager": "Zuweisen",
+      "managerSaved": "Verwaltung zugewiesen.",
+      "managerHint": "Das Konto erhält die Rolle Schulverwaltung; die bisherige Verwaltung verliert den Zugang zur Schule."
     },
     "schoolSettings": {
       "subtitle": "Tarife für Schulen und Schulstufen der Kurse.",
@@ -597,7 +605,8 @@
     "languages": "Sprachen",
     "roleLearner": "Lernende(r)",
     "roleInstructor": "Kursleiter(in)",
-    "roleAdmin": "Administrator(in)"
+    "roleAdmin": "Administrator(in)",
+    "roleSchoolAdmin": "Schulverwaltung"
   },
   "account": {
     "title": "Mein Konto",
@@ -1149,6 +1158,68 @@
       "CLASS": "Klasse",
       "SCHOOL": "Schule",
       "CAMPUS": "Campus"
+    },
+    "offer": {
+      "title": "Omnia für Schulen",
+      "lead": "Eine Lizenz für Ihre Schule: Ihre Schülerinnen und Schüler belegen die Kurse ihrer Stufe, ohne Bankkarte, mit der Kennung der Schule.",
+      "benefits": {
+        "students": {
+          "title": "Konten für Ihre Schüler",
+          "text": "Sie legen die Konten an; jeder Schüler meldet sich mit der Kennung der Schule an."
+        },
+        "levels": {
+          "title": "Kurse ihrer Stufe",
+          "text": "Von der 6. Klasse bis zum 3. Studienjahr: Jeder sieht die Kurse seiner Klasse."
+        },
+        "tracking": {
+          "title": "Einfache Übersicht",
+          "text": "Fortschritt und Zertifikate Ihrer Schüler, nach Stufe."
+        },
+        "noCard": {
+          "title": "Keine Zahlung für Schüler",
+          "text": "Die Schule zahlt eine Jahreslizenz, der Zugang ist für alle Schüler inbegriffen."
+        }
+      },
+      "plansTitle": "Tarife",
+      "seats": "bis zu {{seats}} Schüler",
+      "free": "Kostenlos",
+      "days": "{{days}} Tage lang",
+      "year": "Jahr",
+      "perStudent": "{{price}} pro Schüler",
+      "choose": "Auswählen",
+      "startTrial": "Test starten",
+      "redirecting": "Weiterleitung…",
+      "custom": "Mehr als 1.000 Schüler, Überweisung oder Partnerschaft: Kontaktieren Sie uns für eine individuelle Lizenz."
+    },
+    "register": {
+      "title": "Meine Schule anmelden",
+      "needAccount": "Legen Sie zuerst Ihr persönliches Konto an (oder melden Sie sich an): Sie werden die Schulverwaltung.",
+      "alreadyManager": "Sie verwalten bereits eine Schule.",
+      "intro": "Sie werden die Schulverwaltung. Danach wählen Sie den kostenlosen Test oder einen Tarif.",
+      "codeHint": "2 bis 10 Buchstaben oder Ziffern, endgültig: Präfix der Schülerkennungen.",
+      "submit": "Schule anmelden",
+      "error": "Die Anmeldung der Schule ist fehlgeschlagen."
+    },
+    "my": {
+      "nav": "Meine Schule",
+      "currentLicense": "Aktuelle Lizenz",
+      "customPlan": "Individuell",
+      "until": "bis {{date}}",
+      "noLicense": "Keine aktuelle Lizenz",
+      "noLicenseHint": "Starten Sie den kostenlosen Test oder wählen Sie einen Tarif, um die Kurse für Ihre Schüler freizugeben.",
+      "chooseTitle": "Tarif wählen",
+      "renewTitle": "Lizenz verlängern oder kaufen",
+      "renewHint": "Eine neue Lizenz beginnt am Ende der aktuellen Lizenz.",
+      "buy": "Online bezahlen",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "invoicesHint": "Die Rechnungen bezahlter Lizenzen finden Sie unter „Meine Käufe“.",
+      "suspended": "Ihre Schule ist gesperrt: Wenden Sie sich an die Omnia-Verwaltung.",
+      "error": "Es ist ein Fehler aufgetreten.",
+      "payment": {
+        "success": "Zahlung erhalten: Die Lizenz erscheint in wenigen Augenblicken.",
+        "cancelled": "Zahlung abgebrochen: Es wurde nichts abgebucht."
+      }
     }
   },
   "gradeLevels": {

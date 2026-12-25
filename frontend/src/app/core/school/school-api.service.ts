@@ -7,6 +7,7 @@ import { CourseSchoolAccess, GradeLevel, Page } from '../courses/course.models';
 import {
   CreateLicenseValue,
   LicensePlan,
+  MySchool,
   SchoolDetail,
   SchoolFormValue,
   SchoolSummary,
@@ -35,7 +36,35 @@ export class SchoolApiService {
     return this.http.patch<LicensePlan>(`${this.base}/admin/license-plans/${code}`, body);
   }
 
+  // --- espace du gestionnaire ---
+
+  /** Inscrit une école : l'utilisateur connecté en devient le gestionnaire (rafraîchir la session ensuite). */
+  registerSchool(body: SchoolFormValue): Observable<MySchool> {
+    return this.http.post<MySchool>(`${this.base}/me/school`, body);
+  }
+
+  mySchool(): Observable<MySchool> {
+    return this.http.get<MySchool>(`${this.base}/me/school`);
+  }
+
+  updateMySchool(body: Partial<SchoolFormValue>): Observable<MySchool> {
+    return this.http.patch<MySchool>(`${this.base}/me/school`, body);
+  }
+
+  startTrial(): Observable<MySchool> {
+    return this.http.post<MySchool>(`${this.base}/me/school/trial`, {});
+  }
+
+  checkoutLicense(planCode: string): Observable<{ checkoutUrl: string }> {
+    return this.http.post<{ checkoutUrl: string }>(`${this.base}/me/school/checkout`, { planCode });
+  }
+
   // --- écoles et licences (admin) ---
+
+  setManager(schoolId: number, email: string): Observable<SchoolDetail> {
+    return this.http.put<SchoolDetail>(`${this.base}/admin/schools/${schoolId}/manager`, { email });
+  }
+
 
   schools(q = '', page = 0, size = 20): Observable<Page<SchoolSummary>> {
     let params = new HttpParams().set('page', page).set('size', size);

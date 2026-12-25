@@ -8,7 +8,7 @@ import { LanguageService } from '../i18n/language.service';
 export type PaymentProvider = 'STRIPE';
 export type PaymentStatus = 'PENDING' | 'SUCCEEDED' | 'FAILED';
 /** Achat d'un cours, ou pass d'abonnement (accès à tous les cours). */
-export type PaymentKind = 'COURSE' | 'SUBSCRIPTION';
+export type PaymentKind = 'COURSE' | 'SUBSCRIPTION' | 'SCHOOL_LICENSE';
 
 export interface CheckoutResponse {
   checkoutUrl: string;

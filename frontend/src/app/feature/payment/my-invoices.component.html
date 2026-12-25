@@ -11,7 +11,13 @@
         <article class="invoice-card">
           <span class="badge" aria-hidden="true">🧾</span>
           <div class="invoice-main">
-            <h3>{{ i.kind === 'SUBSCRIPTION' ? ('invoices.subscription' | translate) : i.courseTitle }}</h3>
+            <h3>
+              @switch (i.kind) {
+                @case ('SUBSCRIPTION') { {{ 'invoices.subscription' | translate }} }
+                @case ('SCHOOL_LICENSE') { {{ 'invoices.schoolLicense' | translate: { school: i.courseTitle } }} }
+                @default { {{ i.courseTitle }} }
+              }
+            </h3>
             @if (i.kind === 'SUBSCRIPTION' && i.accessUntil) {
               <p class="meta">{{ 'invoices.accessUntil' | translate: { date: (i.accessUntil | localDate: 'long' : lang.current()) } }}</p>
             }

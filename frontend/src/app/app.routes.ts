@@ -127,6 +127,15 @@ export const routes: Routes = [
       import('./feature/subscription/subscription.component').then((m) => m.SubscriptionComponent),
   },
   {
+    path: 'for-schools', // public : offre et inscription d'une école
+    loadComponent: () => import('./feature/school/for-schools.component').then((m) => m.ForSchoolsComponent),
+  },
+  {
+    path: 'my-school',
+    canActivate: [roleGuard('SCHOOL_ADMIN')],
+    loadComponent: () => import('./feature/school/my-school.component').then((m) => m.MySchoolComponent),
+  },
+  {
     path: 'verify/:code',
     loadComponent: () => import('./feature/certificate/verify.component').then((m) => m.VerifyComponent),
   },

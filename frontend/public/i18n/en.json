@@ -19,7 +19,8 @@
     "register": "Sign up",
     "subscribe": "Subscribe",
     "discover": "Explore courses",
-    "teach": "Teach on Omnia"
+    "teach": "Teach on Omnia",
+    "schools": "Schools"
   },
   "common": {
     "loading": "Loading…",
@@ -120,7 +121,8 @@
     "title": "My purchases",
     "empty": "No purchase yet.",
     "line": "{{invoiceNumber}} · {{date}}",
-    "download": "Download invoice"
+    "download": "Download invoice",
+    "schoolLicense": "School licence — {{school}}"
   },
   "verify": {
     "title": "Certificate verification",
@@ -564,7 +566,13 @@
       "note": "Note",
       "notePlaceholder": "E.g. bank transfer received, free trial, partnership",
       "saved": "Changes saved.",
-      "licenseAdded": "Licence added."
+      "licenseAdded": "Licence added.",
+      "manager": "Manager",
+      "noManager": "No manager assigned.",
+      "managerEmail": "Email of an existing account",
+      "assignManager": "Assign",
+      "managerSaved": "Manager assigned.",
+      "managerHint": "The account gets the school manager role; the previous manager loses access to the school."
     },
     "schoolSettings": {
       "subtitle": "Plans offered to schools and school levels of courses.",
@@ -597,7 +605,8 @@
     "languages": "Languages",
     "roleLearner": "Learner",
     "roleInstructor": "Instructor",
-    "roleAdmin": "Administrator"
+    "roleAdmin": "Administrator",
+    "roleSchoolAdmin": "School manager"
   },
   "account": {
     "title": "My account",
@@ -1149,6 +1158,68 @@
       "CLASS": "Class",
       "SCHOOL": "School",
       "CAMPUS": "Campus"
+    },
+    "offer": {
+      "title": "Omnia for schools",
+      "lead": "A licence for your school: your students take the courses for their level, without a bank card, using the login provided by the school.",
+      "benefits": {
+        "students": {
+          "title": "Accounts for your students",
+          "text": "You create the accounts; each student signs in with the school login."
+        },
+        "levels": {
+          "title": "Courses for their level",
+          "text": "From year 7 to the third year of university: each student sees the courses for their class."
+        },
+        "tracking": {
+          "title": "Simple tracking",
+          "text": "Your students' progress and certificates, by level."
+        },
+        "noCard": {
+          "title": "No payment for students",
+          "text": "The school pays a yearly licence; access is included for all its students."
+        }
+      },
+      "plansTitle": "Plans",
+      "seats": "up to {{seats}} students",
+      "free": "Free",
+      "days": "for {{days}} days",
+      "year": "year",
+      "perStudent": "{{price}} per student",
+      "choose": "Choose",
+      "startTrial": "Start the trial",
+      "redirecting": "Redirecting…",
+      "custom": "More than 1,000 students, bank transfer or partnership: contact us for a custom licence."
+    },
+    "register": {
+      "title": "Register my school",
+      "needAccount": "First create your personal account (or sign in): you will become the school manager.",
+      "alreadyManager": "You already manage a school.",
+      "intro": "You will become the school manager. You will then choose the free trial or a plan.",
+      "codeHint": "2 to 10 letters or digits, permanent: it prefixes the student logins.",
+      "submit": "Register the school",
+      "error": "The school registration failed."
+    },
+    "my": {
+      "nav": "My school",
+      "currentLicense": "Current licence",
+      "customPlan": "Custom",
+      "until": "until {{date}}",
+      "noLicense": "No current licence",
+      "noLicenseHint": "Start the free trial or choose a plan to open the courses to your students.",
+      "chooseTitle": "Choose a plan",
+      "renewTitle": "Renew or buy a licence",
+      "renewHint": "A new licence starts when the current one ends.",
+      "buy": "Pay online",
+      "active": "Active",
+      "inactive": "Inactive",
+      "invoicesHint": "Invoices for paid licences are in \"My purchases\".",
+      "suspended": "Your school is suspended: contact the Omnia administration.",
+      "error": "Something went wrong.",
+      "payment": {
+        "success": "Payment received: the licence will appear in a few moments.",
+        "cancelled": "Payment cancelled: nothing was charged."
+      }
     }
   },
   "gradeLevels": {

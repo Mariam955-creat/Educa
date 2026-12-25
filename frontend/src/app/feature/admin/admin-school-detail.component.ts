@@ -59,6 +59,23 @@ import { CreateLicenseValue, LicensePlan, SchoolDetail, SchoolLicense } from '..
           </div>
         </form>
 
+        <h2>{{ 'admin.schools.manager' | translate }}</h2>
+        <div class="card manager">
+          <p>
+            @if (s.managerName) {
+              <strong>{{ s.managerName }}</strong> · {{ s.managerEmail }}
+            } @else {
+              <span class="muted">{{ 'admin.schools.noManager' | translate }}</span>
+            }
+          </p>
+          <form class="inline" (ngSubmit)="assignManager(s)">
+            <input type="email" name="managerEmail" [value]="managerEmail()" (input)="managerEmail.set($any($event.target).value)"
+              [placeholder]="'admin.schools.managerEmail' | translate" [attr.aria-label]="'admin.schools.managerEmail' | translate" />
+            <button type="submit" [disabled]="!managerEmail().includes('@') || busy()">{{ 'admin.schools.assignManager' | translate }}</button>
+          </form>
+          <p class="muted hint">{{ 'admin.schools.managerHint' | translate }}</p>
+        </div>
+
         <h2>{{ 'admin.schools.licenses' | translate }}</h2>
         @if (s.licenses.length === 0) {
           <p class="muted">{{ 'admin.schools.noLicenses' | translate }}</p>
@@ -168,6 +185,10 @@ import { CreateLicenseValue, LicensePlan, SchoolDetail, SchoolLicense } from '..
     button.danger { border-color: #fecaca; color: var(--danger, #b91c1c); }
     .row-actions { display: flex; gap: 0.4rem; justify-content: flex-end; white-space: nowrap; }
     .place { display: block; color: var(--muted); font-size: 0.78rem; }
+    .manager p { margin: 0 0 0.6rem; }
+    .inline { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .inline input { flex: 1 1 16rem; padding: 0.45rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .hint { margin: 0.5rem 0 0; font-size: 0.8rem; }
     input.small { width: 8.5rem; padding: 0.3rem 0.45rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; }
   `,
 })
@@ -185,6 +206,7 @@ export class AdminSchoolDetailComponent implements OnInit {
   readonly editing = signal<number | null>(null);
   readonly editSeats = signal('');
   readonly editEnds = signal('');
+  readonly managerEmail = signal('');
   readonly message = signal<{ text: string; error: boolean } | null>(null);
   private readonly licenseValue = signal<CreateLicenseValue>({});
 
@@ -249,6 +271,10 @@ export class AdminSchoolDetailComponent implements OnInit {
 
   saveInfo(s: SchoolDetail): void {
     this.run(this.api.updateSchool(s.id, this.infoForm.getRawValue()), 'admin.schools.saved');
+  }
+
+  assignManager(s: SchoolDetail): void {
+    this.run(this.api.setManager(s.id, this.managerEmail().trim()), 'admin.schools.managerSaved', () => this.managerEmail.set(''));
   }
 
   toggleStatus(s: SchoolDetail): void {

@@ -26,6 +26,7 @@ export class UserMenuComponent {
   readonly roleKey = computed(() => {
     if (this.auth.hasRole('ADMIN')) return 'userMenu.roleAdmin';
     if (this.auth.hasRole('INSTRUCTOR')) return 'userMenu.roleInstructor';
+    if (this.auth.hasRole('SCHOOL_ADMIN')) return 'userMenu.roleSchoolAdmin';
     return 'userMenu.roleLearner';
   });
 

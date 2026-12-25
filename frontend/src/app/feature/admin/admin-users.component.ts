@@ -155,7 +155,9 @@ export class AdminUsersComponent implements OnInit {
   }
 
   changeRole(user: AdminUser, role: string): void {
-    this.api.updateRoles(user.id, [role as RoleName]).subscribe({
+    // Le rôle de gestionnaire d'école ne se choisit pas ici : il est conservé
+    const roles: RoleName[] = [role as RoleName, ...(user.roles.includes('SCHOOL_ADMIN') ? (['SCHOOL_ADMIN'] as RoleName[]) : [])];
+    this.api.updateRoles(user.id, roles).subscribe({
       next: (updated) => this.replace(updated),
       error: (err: HttpErrorResponse) => this.fail(err),
     });

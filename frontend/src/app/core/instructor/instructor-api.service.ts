@@ -6,7 +6,8 @@ import { API_BASE_URL } from '../api';
 
 /**
  * Vente d'un cours du formateur connecté : achat à l'unité (`COURSE`) ou part d'un pass d'abonnement
- * (`SUBSCRIPTION`, partagé entre les cours suivis par l'abonné).
+ * (`SUBSCRIPTION`, partagé entre les cours suivis par l'abonné) ou part d'une licence école (`SCHOOL_LICENSE`,
+ * la moitié du prix partagée entre les inscriptions faites grâce à la licence ; `buyerName` = l'école).
  */
 export interface InstructorSale {
   id: number;
@@ -16,7 +17,7 @@ export interface InstructorSale {
   amount: number;
   currency: string;
   createdAt: string;
-  kind: 'COURSE' | 'SUBSCRIPTION';
+  kind: 'COURSE' | 'SUBSCRIPTION' | 'SCHOOL_LICENSE';
 }
 
 /** Avis reçu sur un cours du formateur connecté. */

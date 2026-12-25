@@ -10,7 +10,7 @@ import { GradeLevel } from '../../core/courses/course.models';
 import { LanguageService } from '../../core/i18n/language.service';
 import { GradeLevelPipe } from '../../core/school/grade-level.pipe';
 import { SchoolApiService } from '../../core/school/school-api.service';
-import { MySchool, Student, StudentCredential } from '../../core/school/school.models';
+import { MySchool, Student, StudentCourse, StudentCredential } from '../../core/school/school.models';
 import { PagerComponent } from '../../shared/pager/pager.component';
 
 const PAGE_SIZE = 50;
@@ -149,6 +149,7 @@ Moussa Ba;Terminale;2025001</pre>
               <th>{{ 'school.students.username' | translate }}</th>
               <th>{{ 'school.students.level' | translate }}</th>
               <th>{{ 'admin.users.headerStatus' | translate }}</th>
+              <th>{{ 'school.students.tracking' | translate }}</th>
               <th></th>
             </tr></thead>
             <tbody>
@@ -170,6 +171,11 @@ Moussa Ba;Terminale;2025001</pre>
                       <span class="badge pending">{{ 'school.students.pending' | translate }}</span>
                     }
                   </td>
+                  <td [attr.data-label]="'school.students.tracking' | translate">
+                    <button type="button" class="link" (click)="toggleCourses(s)" [attr.aria-expanded]="openId() === s.id">
+                      {{ 'school.students.trackingLine' | translate: { courses: s.courses, progress: s.averageProgress, certificates: s.certificates } }}
+                    </button>
+                  </td>
                   <td class="row-actions">
                     @if (s.active) {
                       <button type="button" [disabled]="busy()" (click)="reset(s)">{{ 'school.students.resetPassword' | translate }}</button>
@@ -179,6 +185,27 @@ Moussa Ba;Terminale;2025001</pre>
                     </button>
                   </td>
                 </tr>
+                @if (openId() === s.id) {
+                  <tr class="detail">
+                    <td colspan="6">
+                      @if (studentCourses() === null) {
+                        <span class="muted">{{ 'common.loading' | translate }}</span>
+                      } @else if (studentCourses()!.length === 0) {
+                        <span class="muted">{{ 'school.students.noCourses' | translate }}</span>
+                      } @else {
+                        <ul class="courses">
+                          @for (c of studentCourses(); track c.courseId) {
+                            <li>
+                              <span>{{ c.title }}</span>
+                              <span class="bar"><span class="fill" [style.width.%]="c.progressPercent"></span></span>
+                              <span class="muted">{{ c.progressPercent }} %@if (c.certified) { · 🎓 }</span>
+                            </li>
+                          }
+                        </ul>
+                      }
+                    </td>
+                  </tr>
+                }
               }
             </tbody>
           </table>
@@ -198,6 +225,11 @@ Moussa Ba;Terminale;2025001</pre>
     .columns h2, .credentials h2 { margin-top: 0; }
     .grid select, .filters select, .filters input, td select { padding: 0.5rem 0.6rem; border: 1px solid var(--border, #dbe3ef); border-radius: 8px; }
     .credentials { margin-top: 1rem; border: 2px solid var(--accent, #2563eb); }
+    .link { padding: 0; border: 0; background: none; color: var(--accent, #2563eb); font-size: 0.85rem; cursor: pointer; text-align: start; }
+    .courses { display: flex; flex-direction: column; gap: 0.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
+    .courses li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(60px, 1fr) auto; gap: 0.75rem; align-items: center; }
+    .bar { height: 6px; overflow: hidden; border-radius: 999px; background: var(--border, #dbe3ef); }
+    .fill { display: block; height: 100%; background: var(--accent, #2563eb); }
     .warn { color: #92400e; font-weight: 600; }
     code { font-size: 0.95rem; }
     .sample { margin: 0.5rem 0; padding: 0.6rem 0.8rem; border-radius: 8px; background: var(--bg, #eff6ff); font-size: 0.85rem; }
@@ -232,6 +264,9 @@ export class SchoolStudentsComponent implements OnInit {
   readonly credentials = signal<StudentCredential[]>([]);
   readonly importFile = signal<File | null>(null);
   readonly importErrors = signal<{ line: number; message: string }[]>([]);
+  /** Élève dont on affiche les cours (une ligne dépliée à la fois). */
+  readonly openId = signal<number | null>(null);
+  readonly studentCourses = signal<StudentCourse[] | null>(null);
 
   readonly freeSeats = computed(() => {
     const s = this.school();
@@ -311,6 +346,16 @@ export class SchoolStudentsComponent implements OnInit {
       this.importFile.set(null);
       input.value = '';
     });
+  }
+
+  toggleCourses(s: Student): void {
+    if (this.openId() === s.id) {
+      this.openId.set(null);
+      return;
+    }
+    this.openId.set(s.id);
+    this.studentCourses.set(null);
+    this.api.studentCourses(s.id).subscribe({ next: (c) => this.studentCourses.set(c), error: () => this.studentCourses.set([]) });
   }
 
   changeLevel(s: Student, gradeLevelId: number): void {

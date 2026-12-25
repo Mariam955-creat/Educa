@@ -741,7 +741,10 @@
       "date": "Datum",
       "course": "Kurs",
       "buyer": "Käufer(in)",
-      "amount": "Betrag"
+      "amount": "Betrag",
+      "viaSchool": "Schullizenz",
+      "schoolShare": "Davon Schullizenzen",
+      "schoolNote": "Schullizenzen: Die Hälfte des Preises jeder Lizenz wird auf die damit erfolgten Einschreibungen verteilt; jeder Kurs erhält seinen Anteil nach der Zahl seiner Einschreibungen."
     },
     "reviews": {
       "allCourses": "Alle Kurse"
@@ -1266,7 +1269,10 @@
       "reactivate": "Reaktivieren",
       "confirmArchive": "{{name}} archivieren? Der Zugang wird geschlossen und der Platz frei.",
       "confirmReactivate": "{{name}} reaktivieren? Der Schüler belegt wieder einen Platz.",
-      "confirmReset": "Neues vorläufiges Passwort für {{name}} erstellen? Das alte funktioniert dann nicht mehr."
+      "confirmReset": "Neues vorläufiges Passwort für {{name}} erstellen? Das alte funktioniert dann nicht mehr.",
+      "tracking": "Fortschritt",
+      "trackingLine": "{{courses}} Kurse · {{progress}} % · {{certificates}} 🎓",
+      "noCourses": "Noch in keinem Kurs eingeschrieben."
     },
     "access": {
       "nav": "Meine Schulkurse",
@@ -1282,6 +1288,20 @@
       "notIncluded": "Dieser Kurs ist nicht in der Lizenz deiner Schule enthalten. Um ihn zu kaufen, lege ein persönliches Konto an.",
       "licenseInactive": "Die Lizenz deiner Schule ist nicht mehr aktiv: Wende dich an deine Schule. Fortschritt und Zertifikate bleiben erhalten.",
       "personalHint": "Dein Schulkonto gibt Zugang zu den Kursen deiner Stufe. Für andere Kurse lege ein persönliches Konto an."
+    },
+    "dashboard": {
+      "title": "Fortschritt meiner Schüler",
+      "students": "Aktive Schüler",
+      "signedIn": "{{count}} bereits angemeldet",
+      "enrollments": "Einschreibungen",
+      "completed": "{{count}} Kurse abgeschlossen",
+      "progress": "Durchschnittlicher Fortschritt",
+      "certificates": "Zertifikate",
+      "empty": "Noch kein Schüler ist in einen Kurs eingeschrieben.",
+      "byLevel": "Nach Stufe",
+      "byCourse": "Nach Kurs",
+      "levelLine": "{{students}} Schüler · {{enrollments}} Einschreibungen · {{certificates}} Zertifikate",
+      "courseLine": "{{enrollments}} eingeschrieben · {{certificates}} Zertifikate"
     }
   },
   "gradeLevels": {

@@ -741,7 +741,10 @@
       "date": "Date",
       "course": "Course",
       "buyer": "Buyer",
-      "amount": "Amount"
+      "amount": "Amount",
+      "viaSchool": "school licence",
+      "schoolShare": "Of which school licences",
+      "schoolNote": "School licences: half of each licence price is shared among the enrollments made with it; each course gets its share according to its number of enrollments."
     },
     "reviews": {
       "allCourses": "All courses"
@@ -1266,7 +1269,10 @@
       "reactivate": "Reactivate",
       "confirmArchive": "Archive {{name}}? Their access will be closed and their seat freed.",
       "confirmReactivate": "Reactivate {{name}}? They will take up a seat again.",
-      "confirmReset": "Create a new temporary password for {{name}}? The old one will stop working."
+      "confirmReset": "Create a new temporary password for {{name}}? The old one will stop working.",
+      "tracking": "Progress",
+      "trackingLine": "{{courses}} courses · {{progress}} % · {{certificates}} 🎓",
+      "noCourses": "Not enrolled in any course yet."
     },
     "access": {
       "nav": "My school courses",
@@ -1282,6 +1288,20 @@
       "notIncluded": "This course is not included in your school's licence. To buy it, create a personal account.",
       "licenseInactive": "Your school's licence is no longer active: contact your school. Your progress and certificates are kept.",
       "personalHint": "Your school account gives access to the courses for your level. For other courses, create a personal account."
+    },
+    "dashboard": {
+      "title": "Student tracking",
+      "students": "Active students",
+      "signedIn": "{{count}} already signed in",
+      "enrollments": "Enrollments",
+      "completed": "{{count}} courses completed",
+      "progress": "Average progress",
+      "certificates": "Certificates",
+      "empty": "No student is enrolled in a course yet.",
+      "byLevel": "By level",
+      "byCourse": "By course",
+      "levelLine": "{{students}} students · {{enrollments}} enrollments · {{certificates}} certificates",
+      "courseLine": "{{enrollments}} enrolled · {{certificates}} certificates"
     }
   },
   "gradeLevels": {

@@ -35,6 +35,12 @@ interface CourseRevenue {
             <span class="label">{{ 'instructor.overview.sales' | translate }}</span>
             <strong>{{ sales().length }}</strong>
           </div>
+          @if (schoolTotal() > 0) {
+            <div>
+              <span class="label">{{ 'instructor.sales.schoolShare' | translate }}</span>
+              <strong>{{ schoolTotal() | money: currency() : lang.current() }}</strong>
+            </div>
+          }
           @if (subscriptionTotal() > 0) {
             <div>
               <span class="label">{{ 'instructor.sales.subscriptionShare' | translate }}</span>
@@ -73,6 +79,8 @@ interface CourseRevenue {
                   {{ s.buyerName }}
                   @if (s.kind === 'SUBSCRIPTION') {
                     <span class="tag">{{ 'instructor.sales.viaSubscription' | translate }}</span>
+                  } @else if (s.kind === 'SCHOOL_LICENSE') {
+                    <span class="tag">{{ 'instructor.sales.viaSchool' | translate }}</span>
                   }
                 </td>
                 <td class="num">{{ s.amount | money: s.currency : lang.current() }}</td>
@@ -82,6 +90,9 @@ interface CourseRevenue {
         </table>
         @if (subscriptionTotal() > 0) {
           <p class="note">{{ 'instructor.sales.subscriptionNote' | translate }}</p>
+        }
+        @if (schoolTotal() > 0) {
+          <p class="note">{{ 'instructor.sales.schoolNote' | translate }}</p>
         }
       }
     </section>
@@ -124,6 +135,10 @@ export class InstructorSalesComponent implements OnInit {
   /** Part des abonnements comprise dans le total. */
   readonly subscriptionTotal = computed(() =>
     this.sales().filter((s) => s.kind === 'SUBSCRIPTION').reduce((sum, s) => sum + s.amount, 0),
+  );
+  /** Part des licences école comprise dans le total. */
+  readonly schoolTotal = computed(() =>
+    this.sales().filter((s) => s.kind === 'SCHOOL_LICENSE').reduce((sum, s) => sum + s.amount, 0),
   );
   /** Revenus par cours, du plus rentable au moins rentable. */
   readonly byCourse = computed<CourseRevenue[]>(() => {

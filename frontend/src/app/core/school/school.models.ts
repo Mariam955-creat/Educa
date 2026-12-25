@@ -70,6 +70,32 @@ export interface Student {
   active: boolean;
   passwordPending: boolean;
   createdAt: string;
+  courses: number;
+  averageProgress: number;
+  certificates: number;
+}
+
+/** Cours suivi par un élève (suivi du gestionnaire). */
+export interface StudentCourse {
+  courseId: number;
+  slug: string;
+  title: string;
+  progressPercent: number;
+  completed: boolean;
+  certified: boolean;
+  enrolledAt: string;
+}
+
+/** Tableau de bord de l'école (élèves actifs). */
+export interface SchoolDashboard {
+  students: number;
+  signedIn: number;
+  enrollments: number;
+  completed: number;
+  certificates: number;
+  averageProgress: number;
+  levels: { level: GradeLevel; students: number; enrollments: number; averageProgress: number; certificates: number }[];
+  courses: { courseId: number; slug: string; title: string; enrollments: number; averageProgress: number; certificates: number }[];
 }
 
 /** Élève créé ou réinitialisé, avec son mot de passe provisoire (montré une seule fois). */

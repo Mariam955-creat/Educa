@@ -9,6 +9,8 @@ import {
   LicensePlan,
   MySchool,
   SchoolCourses,
+  SchoolDashboard,
+  StudentCourse,
   Student,
   StudentCredential,
   StudentImportResult,
@@ -71,6 +73,14 @@ export class SchoolApiService {
   }
 
   // --- élèves (gestionnaire) ---
+
+  dashboard(): Observable<SchoolDashboard> {
+    return this.http.get<SchoolDashboard>(`${this.base}/me/school/dashboard`);
+  }
+
+  studentCourses(id: number): Observable<StudentCourse[]> {
+    return this.http.get<StudentCourse[]>(`${this.base}/me/school/students/${id}/courses`);
+  }
 
   students(filter: { q?: string; gradeLevelId?: number | null; active?: boolean | null }, page = 0, size = 50): Observable<Page<Student>> {
     let params = new HttpParams().set('page', page).set('size', size);

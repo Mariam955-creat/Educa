@@ -9,6 +9,7 @@ import { LocalDatePipe } from '../../core/i18n/local-date.pipe';
 import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { SchoolApiService } from '../../core/school/school-api.service';
 import { LicensePlan, MySchool } from '../../core/school/school.models';
+import { SchoolDashboardComponent } from './school-dashboard.component';
 import { SchoolPlansComponent } from './school-plans.component';
 
 /**
@@ -17,7 +18,7 @@ import { SchoolPlansComponent } from './school-plans.component';
  */
 @Component({
   selector: 'app-my-school',
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe, MoneyPipe, SchoolPlansComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe, MoneyPipe, SchoolPlansComponent, SchoolDashboardComponent],
   template: `
     <section class="page">
       @if (notice(); as n) {
@@ -55,6 +56,10 @@ import { SchoolPlansComponent } from './school-plans.component';
           </div>
           <a class="btn primary" routerLink="/my-school/students">{{ 'school.my.manageStudents' | translate }}</a>
         </div>
+
+        @if (d.usedSeats > 0) {
+          <app-school-dashboard />
+        }
 
         @if (d.school.status === 'ACTIVE') {
           <h2>{{ (d.school.currentLicense ? 'school.my.renewTitle' : 'school.my.chooseTitle') | translate }}</h2>

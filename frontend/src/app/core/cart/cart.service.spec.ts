@@ -17,7 +17,7 @@ describe('CartService', () => {
     invoices = [];
     TestBed.configureTestingModule({
       providers: [
-        { provide: AuthService, useValue: { user, hasAnyRole: () => false } },
+        { provide: AuthService, useValue: { user, hasAnyRole: () => false, isSchoolStudent: () => false } },
         { provide: PaymentApiService, useValue: { myInvoices: () => of(invoices) } },
       ],
     });

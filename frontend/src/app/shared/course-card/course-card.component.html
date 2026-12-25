@@ -58,7 +58,9 @@
       <span class="learners">
         👥 {{ (c.learnerCount === 1 ? 'catalog.learnerOne' : 'catalog.learners') | translate: { count: c.learnerCount } }}
       </span>
-      @if (discount() && c.promoPrice != null) {
+      @if (schoolView()) {
+        <span class="price free">✓ {{ 'school.access.included' | translate }}</span>
+      } @else if (discount() && c.promoPrice != null) {
         <span class="price-block">
           <s class="old-price">{{ c.price | money: 'EUR' : lang.current() }}</s>
           <span class="price promo">{{ c.promoPrice | money: 'EUR' : lang.current() }}</span>
@@ -71,5 +73,7 @@
     </div>
   </div>
 </a>
-<app-cart-button class="cart" [course]="c" />
+@if (!schoolView()) {
+  <app-cart-button class="cart" [course]="c" />
+}
 </article>

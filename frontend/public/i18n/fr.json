@@ -609,7 +609,8 @@
     "roleLearner": "Apprenant",
     "roleInstructor": "Formateur",
     "roleAdmin": "Administrateur",
-    "roleSchoolAdmin": "Gestionnaire d'école"
+    "roleSchoolAdmin": "Gestionnaire d'école",
+    "roleSchoolStudent": "Élève"
   },
   "account": {
     "title": "Mon compte",
@@ -1266,6 +1267,21 @@
       "confirmArchive": "Archiver {{name}} ? Son accès sera fermé et sa place libérée.",
       "confirmReactivate": "Réactiver {{name}} ? Il occupera de nouveau une place.",
       "confirmReset": "Créer un nouveau mot de passe provisoire pour {{name}} ? L’ancien ne fonctionnera plus."
+    },
+    "access": {
+      "nav": "Mes cours d'école",
+      "level": "Niveau : {{level}}",
+      "until": "licence jusqu'au {{date}}",
+      "started": "Mes cours",
+      "others": "Autres cours de mon niveau",
+      "available": "Cours de mon niveau",
+      "empty": "Aucun cours n'est encore proposé à ton niveau.",
+      "allStarted": "Tu suis déjà tous les cours de ton niveau.",
+      "included": "Inclus",
+      "includedLong": "Inclus dans la licence de ton école",
+      "notIncluded": "Ce cours n'est pas inclus dans la licence de ton école. Pour l'acheter, crée un compte personnel.",
+      "licenseInactive": "La licence de ton école n'est plus active : rapproche-toi de ton école. Ta progression et tes certificats sont conservés.",
+      "personalHint": "Ton compte école donne accès aux cours de ton niveau. Pour d'autres cours, crée un compte personnel."
     }
   },
   "gradeLevels": {

@@ -50,7 +50,7 @@
             <p class="promo-until">⏰ {{ 'course.promoUntil' | translate: { date: (c.promoEndsAt | localDate: 'long' : lang.current()) } }}</p>
           }
         </div>
-      } @else {
+      } @else if (!auth.isSchoolStudent()) {
         <p class="price" [class.free]="c.price === 0">
           {{ c.price === 0 ? ('course.free' | translate) : (c.price | money: 'EUR' : lang.current()) }}
         </p>
@@ -63,7 +63,22 @@
       }
 
       @if (canEnroll()) {
-        @if (c.price === 0 || purchased() || subscription()?.active) {
+        @if (auth.isSchoolStudent()) {
+          @switch (schoolAccess()) {
+            @case ('included') {
+              <button type="button" (click)="enroll()" [disabled]="enrolling()">
+                {{ (enrolling() ? 'course.enrolling' : 'course.enroll') | translate }}
+              </button>
+              <p class="sub-included">✓ {{ 'school.access.includedLong' | translate }}</p>
+            }
+            @case ('inactive') {
+              <p class="enroll-error">{{ 'school.access.licenseInactive' | translate }}</p>
+            }
+            @case ('excluded') {
+              <p class="muted">{{ 'school.access.notIncluded' | translate }}</p>
+            }
+          }
+        } @else if (c.price === 0 || purchased() || subscription()?.active) {
           <button type="button" (click)="enroll()" [disabled]="enrolling()">
             {{ (enrolling() ? 'course.enrolling' : 'course.enroll') | translate }}
           </button>

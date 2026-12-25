@@ -609,7 +609,8 @@
     "roleLearner": "Learner",
     "roleInstructor": "Instructor",
     "roleAdmin": "Administrator",
-    "roleSchoolAdmin": "School manager"
+    "roleSchoolAdmin": "School manager",
+    "roleSchoolStudent": "Student"
   },
   "account": {
     "title": "My account",
@@ -1266,6 +1267,21 @@
       "confirmArchive": "Archive {{name}}? Their access will be closed and their seat freed.",
       "confirmReactivate": "Reactivate {{name}}? They will take up a seat again.",
       "confirmReset": "Create a new temporary password for {{name}}? The old one will stop working."
+    },
+    "access": {
+      "nav": "My school courses",
+      "level": "Level: {{level}}",
+      "until": "licence until {{date}}",
+      "started": "My courses",
+      "others": "Other courses for my level",
+      "available": "Courses for my level",
+      "empty": "No course is offered for your level yet.",
+      "allStarted": "You already take all the courses for your level.",
+      "included": "Included",
+      "includedLong": "Included in your school's licence",
+      "notIncluded": "This course is not included in your school's licence. To buy it, create a personal account.",
+      "licenseInactive": "Your school's licence is no longer active: contact your school. Your progress and certificates are kept.",
+      "personalHint": "Your school account gives access to the courses for your level. For other courses, create a personal account."
     }
   },
   "gradeLevels": {

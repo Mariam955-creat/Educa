@@ -9,7 +9,7 @@ import { DrawerLayoutComponent, DrawerLink } from '../../shared/drawer-layout/dr
   selector: 'app-account-layout',
   imports: [RouterOutlet, DrawerLayoutComponent],
   template: `
-    <app-drawer-layout titleKey="account.title" [links]="links" [footerLinks]="footerLinks()">
+    <app-drawer-layout titleKey="account.title" [links]="visibleLinks()" [footerLinks]="footerLinks()">
       <router-outlet />
     </app-drawer-layout>
   `,
@@ -35,6 +35,15 @@ export class AccountLayoutComponent {
     { path: 'notifications', icon: '🔔', labelKey: 'account.nav.notifications' },
     { path: 'close', icon: '🚪', labelKey: 'account.nav.close' },
   ];
+
+  /** Compte élève (licence école) : ni achats, ni avis, ni profil public, ni clôture (le compte est géré par l'école). */
+  readonly visibleLinks = computed<DrawerLink[]>(() => {
+    if (!this.auth.isSchoolStudent()) return this.links;
+    const hidden = new Set(['invoices', 'reviews', this.publicProfilePath, 'subscription', 'payment-methods', 'privacy', 'close']);
+    return this.links
+      .filter((l) => !hidden.has(l.path))
+      .map((l) => (l.path === 'profile' ? { ...l, headingKey: 'account.nav.settings' } : l));
+  });
 
   readonly footerLinks = computed<DrawerLink[]>(() => [
     ...(this.auth.hasAnyRole(['INSTRUCTOR', 'ADMIN'])

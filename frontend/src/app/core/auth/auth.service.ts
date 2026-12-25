@@ -18,6 +18,8 @@ export class AuthService {
   private readonly _user = signal<User | null>(readJson<User>(USER_KEY));
   readonly user = this._user.asReadonly();
   readonly isAuthenticated = computed(() => this._user() !== null && this.accessToken !== null);
+  /** Compte élève créé par une école : cours de la licence uniquement, pas d'achat. */
+  readonly isSchoolStudent = computed(() => !!this._user()?.username);
 
   get accessToken(): string | null {
     return localStorage.getItem(ACCESS_KEY);
@@ -118,6 +120,7 @@ export class AuthService {
     if (this.hasRole('ADMIN')) return '/admin';
     if (this.hasRole('INSTRUCTOR')) return '/instructor';
     if (this.hasRole('SCHOOL_ADMIN')) return '/my-school';
+    if (this.isSchoolStudent()) return '/school-courses';
     return '/account';
   }
 

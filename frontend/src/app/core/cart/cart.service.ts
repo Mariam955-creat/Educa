@@ -26,7 +26,8 @@ export class CartService {
   private readonly owned = signal<ReadonlySet<number>>(new Set());
 
   /** Formateurs et administrateurs ouvrent les cours sans payer : pas de panier pour eux. */
-  readonly enabled = computed(() => !this.auth.hasAnyRole(['INSTRUCTOR', 'ADMIN']));
+  // Formateurs, admins et comptes élèves (licence école) n'achètent pas
+  readonly enabled = computed(() => !this.auth.hasAnyRole(['INSTRUCTOR', 'ADMIN']) && !this.auth.isSchoolStudent());
 
   constructor() {
     effect(() => {

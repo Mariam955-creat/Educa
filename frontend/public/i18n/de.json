@@ -609,7 +609,8 @@
     "roleLearner": "Lernende(r)",
     "roleInstructor": "Kursleiter(in)",
     "roleAdmin": "Administrator(in)",
-    "roleSchoolAdmin": "Schulverwaltung"
+    "roleSchoolAdmin": "Schulverwaltung",
+    "roleSchoolStudent": "Schüler"
   },
   "account": {
     "title": "Mein Konto",
@@ -1266,6 +1267,21 @@
       "confirmArchive": "{{name}} archivieren? Der Zugang wird geschlossen und der Platz frei.",
       "confirmReactivate": "{{name}} reaktivieren? Der Schüler belegt wieder einen Platz.",
       "confirmReset": "Neues vorläufiges Passwort für {{name}} erstellen? Das alte funktioniert dann nicht mehr."
+    },
+    "access": {
+      "nav": "Meine Schulkurse",
+      "level": "Stufe: {{level}}",
+      "until": "Lizenz bis {{date}}",
+      "started": "Meine Kurse",
+      "others": "Weitere Kurse meiner Stufe",
+      "available": "Kurse meiner Stufe",
+      "empty": "Für deine Stufe wird noch kein Kurs angeboten.",
+      "allStarted": "Du belegst bereits alle Kurse deiner Stufe.",
+      "included": "Inbegriffen",
+      "includedLong": "In der Lizenz deiner Schule inbegriffen",
+      "notIncluded": "Dieser Kurs ist nicht in der Lizenz deiner Schule enthalten. Um ihn zu kaufen, lege ein persönliches Konto an.",
+      "licenseInactive": "Die Lizenz deiner Schule ist nicht mehr aktiv: Wende dich an deine Schule. Fortschritt und Zertifikate bleiben erhalten.",
+      "personalHint": "Dein Schulkonto gibt Zugang zu den Kursen deiner Stufe. Für andere Kurse lege ein persönliches Konto an."
     }
   },
   "gradeLevels": {

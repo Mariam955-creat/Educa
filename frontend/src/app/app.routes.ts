@@ -136,6 +136,11 @@ export const routes: Routes = [
     loadComponent: () => import('./feature/school/my-school.component').then((m) => m.MySchoolComponent),
   },
   {
+    path: 'school-courses',
+    canActivate: [authGuard],
+    loadComponent: () => import('./feature/school/school-courses.component').then((m) => m.SchoolCoursesComponent),
+  },
+  {
     path: 'my-school/students',
     canActivate: [roleGuard('SCHOOL_ADMIN')],
     loadComponent: () => import('./feature/school/school-students.component').then((m) => m.SchoolStudentsComponent),

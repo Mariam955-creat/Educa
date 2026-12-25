@@ -8,6 +8,7 @@ import {
   CreateLicenseValue,
   LicensePlan,
   MySchool,
+  SchoolCourses,
   Student,
   StudentCredential,
   StudentImportResult,
@@ -60,6 +61,13 @@ export class SchoolApiService {
 
   checkoutLicense(planCode: string): Observable<{ checkoutUrl: string }> {
     return this.http.post<{ checkoutUrl: string }>(`${this.base}/me/school/checkout`, { planCode });
+  }
+
+  // --- élève ---
+
+  /** Cours de l'élève connecté (niveau, licence de son école). */
+  myCourses(displayLanguage: string): Observable<SchoolCourses> {
+    return this.http.get<SchoolCourses>(`${this.base}/me/school-courses`, { params: new HttpParams().set('displayLanguage', displayLanguage) });
   }
 
   // --- élèves (gestionnaire) ---

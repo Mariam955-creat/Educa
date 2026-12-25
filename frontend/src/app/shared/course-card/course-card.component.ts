@@ -35,6 +35,8 @@ const CATEGORY_ICONS: Record<string, string> = {
 })
 export class CourseCardComponent {
   readonly course = input.required<CourseSummary>();
+  /** Liste « Mes cours d'école » : pas de prix ni de panier, le cours est inclus dans la licence. */
+  readonly schoolView = input(false);
 
   readonly api = inject(CourseApiService);
   readonly lang = inject(LanguageService);

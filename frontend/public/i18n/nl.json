@@ -609,7 +609,8 @@
     "roleLearner": "Cursist",
     "roleInstructor": "Docent",
     "roleAdmin": "Beheerder",
-    "roleSchoolAdmin": "Schoolbeheerder"
+    "roleSchoolAdmin": "Schoolbeheerder",
+    "roleSchoolStudent": "Leerling"
   },
   "account": {
     "title": "Mijn account",
@@ -1266,6 +1267,21 @@
       "confirmArchive": "{{name}} archiveren? De toegang wordt gesloten en de plaats vrijgemaakt.",
       "confirmReactivate": "{{name}} heractiveren? De leerling neemt weer een plaats in.",
       "confirmReset": "Nieuw tijdelijk wachtwoord maken voor {{name}}? Het oude werkt dan niet meer."
+    },
+    "access": {
+      "nav": "Mijn schoolcursussen",
+      "level": "Niveau: {{level}}",
+      "until": "licentie tot {{date}}",
+      "started": "Mijn cursussen",
+      "others": "Andere cursussen van mijn niveau",
+      "available": "Cursussen van mijn niveau",
+      "empty": "Er wordt nog geen cursus aangeboden voor jouw niveau.",
+      "allStarted": "Je volgt al alle cursussen van jouw niveau.",
+      "included": "Inbegrepen",
+      "includedLong": "Inbegrepen in de licentie van je school",
+      "notIncluded": "Deze cursus zit niet in de licentie van je school. Om hem te kopen, maak je een persoonlijk account aan.",
+      "licenseInactive": "De licentie van je school is niet meer actief: neem contact op met je school. Je voortgang en certificaten blijven bewaard.",
+      "personalHint": "Je schoolaccount geeft toegang tot de cursussen van jouw niveau. Voor andere cursussen maak je een persoonlijk account aan."
     }
   },
   "gradeLevels": {

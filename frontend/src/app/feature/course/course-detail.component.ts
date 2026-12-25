@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { AuthService } from '../../core/auth/auth.service';
+import { SchoolApiService } from '../../core/school/school-api.service';
 import { CertificateApiService } from '../../core/certificates/certificate-api.service';
 import { CourseApiService } from '../../core/courses/course-api.service';
 import { ContentItem, CourseDetail, CourseRating, discountPercent } from '../../core/courses/course.models';
@@ -40,7 +41,8 @@ export class CourseDetailComponent implements OnInit {
   private readonly quizApi = inject(QuizApiService);
   private readonly certificateApi = inject(CertificateApiService);
   private readonly translate = inject(TranslateService);
-  private readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
+  private readonly schoolApi = inject(SchoolApiService);
   readonly lang = inject(LanguageService);
 
   readonly course = signal<CourseDetail | null>(null);
@@ -56,6 +58,8 @@ export class CourseDetailComponent implements OnInit {
   readonly paymentNotice = signal<'success' | 'cancelled' | null>(null);
   /** Cours déjà payé mais pas encore inscrit (confirmation reçue après le retour de Stripe) → « S'inscrire ». */
   readonly purchased = signal(false);
+  /** Compte élève : cours inclus dans la licence, licence inactive, ou hors licence. */
+  readonly schoolAccess = signal<'included' | 'inactive' | 'excluded' | null>(null);
   /** Offre d'abonnement (prix affiché sous les boutons d'achat) ; `active` = inscription possible sans achat. */
   readonly subscription = signal<Subscription | null>(null);
 
@@ -187,6 +191,7 @@ export class CourseDetailComponent implements OnInit {
     this.paymentNotice.set(null);
     this.purchased.set(false);
     this.subscription.set(null);
+    this.schoolAccess.set(null);
   }
 
   private refreshGrade(): void {
@@ -208,13 +213,19 @@ export class CourseDetailComponent implements OnInit {
           this.enroll(ENROLL_RETRIES_AFTER_PAYMENT);
           return;
         }
-        if (!course.contentsVisible && course.price > 0) {
+        if (!course.contentsVisible && this.auth.isSchoolStudent()) {
+          this.schoolApi.myCourses(this.lang.current()).subscribe({
+            next: (r) =>
+              this.schoolAccess.set(!r.courses.some((x) => x.id === course.id) ? 'excluded' : r.licenseActive ? 'included' : 'inactive'),
+            error: () => this.schoolAccess.set('excluded'),
+          });
+        } else if (!course.contentsVisible && course.price > 0) {
           this.paymentApi.subscription().subscribe({
             next: (s) => this.subscription.set(s),
             error: () => this.subscription.set(null),
           });
         }
-        if (!course.contentsVisible && course.price > 0 && this.auth.isAuthenticated()) {
+        if (!course.contentsVisible && course.price > 0 && this.auth.isAuthenticated() && !this.auth.isSchoolStudent()) {
           this.paymentApi.myInvoices().subscribe({
             next: (invoices) => this.purchased.set(invoices.some((i) => i.courseId === course.id)),
             error: () => this.purchased.set(false),

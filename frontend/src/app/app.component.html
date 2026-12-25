@@ -1,7 +1,11 @@
 <header class="topbar">
   <a class="brand" [routerLink]="auth.isAuthenticated() ? '/catalog' : '/'">Omnia</a>
   <nav class="nav nav-main">
-    <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscribe' | translate }}</a>
+    @if (auth.isSchoolStudent()) {
+      <a routerLink="/school-courses" routerLinkActive="active">{{ 'school.access.nav' | translate }}</a>
+    } @else {
+      <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscribe' | translate }}</a>
+    }
     <a routerLink="/catalog" routerLinkActive="active">{{ 'nav.discover' | translate }}</a>
     <a routerLink="/for-schools" routerLinkActive="active">{{ 'nav.schools' | translate }}</a>
   </nav>
@@ -11,7 +15,7 @@
     <nav class="nav">
       @if (auth.hasAnyRole(['INSTRUCTOR', 'ADMIN'])) {
         <a routerLink="/instructor" routerLinkActive="active">{{ 'nav.instructor' | translate }}</a>
-      } @else {
+      } @else if (!auth.isSchoolStudent()) {
         <a routerLink="/account/profile" fragment="instructor-request">{{ 'nav.teach' | translate }}</a>
       }
       @if (auth.hasRole('SCHOOL_ADMIN')) {

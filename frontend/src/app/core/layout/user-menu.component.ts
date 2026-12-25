@@ -27,6 +27,7 @@ export class UserMenuComponent {
     if (this.auth.hasRole('ADMIN')) return 'userMenu.roleAdmin';
     if (this.auth.hasRole('INSTRUCTOR')) return 'userMenu.roleInstructor';
     if (this.auth.hasRole('SCHOOL_ADMIN')) return 'userMenu.roleSchoolAdmin';
+    if (this.auth.isSchoolStudent()) return 'userMenu.roleSchoolStudent';
     return 'userMenu.roleLearner';
   });
 

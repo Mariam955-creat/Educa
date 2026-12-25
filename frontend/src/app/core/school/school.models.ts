@@ -1,4 +1,4 @@
-import { GradeLevel } from '../courses/course.models';
+import { CourseSummary, GradeLevel } from '../courses/course.models';
 
 /** Formule des licences école (Essai, Classe, Établissement, Campus) ; libellé traduit par son code. */
 export interface LicensePlan {
@@ -76,6 +76,15 @@ export interface Student {
 export interface StudentCredential {
   student: Student;
   password: string;
+}
+
+/** Cours d'un élève d'école : ceux de son niveau, inclus dans la licence. */
+export interface SchoolCourses {
+  schoolName: string;
+  gradeLevel: GradeLevel | null;
+  licenseActive: boolean;
+  licenseEndsAt: string | null;
+  courses: CourseSummary[];
 }
 
 export interface StudentImportResult {

@@ -317,7 +317,7 @@ Plan détaillé et décisions : `08-module-ecoles.md`.
 | # | Étape | Fait |
 |---|---|---|
 | S.1 | **Modèle et administration** : `V29__schools.sql` ; niveaux scolaires (`GET /grade-levels`, gestion admin) ; formules (Essai, Classe, Établissement, Campus ; modifiables) ; écoles et licences saisies par l'admin (renouvellement sans interruption, suspension, prolongation) ; « Éligible aux écoles » et niveaux dans l'éditeur de cours ; confirmation par l'admin en validant le cours, ou dans la file « Ouvertures aux écoles à confirmer » ; pages admin « Écoles », fiche d'une école, « Formules et niveaux » | [x] |
-| S.2 | Paiement : page « Inscrire mon école », gestionnaire (`SCHOOL_ADMIN`), paiement Stripe d'une formule, activation, facture, essai gratuit | [ ] |
+| S.2 | **Paiement** : `V30` ; page publique « Écoles » (`/for-schools` : atouts, formules, inscription d'une école par un compte connecté, qui devient gestionnaire `SCHOOL_ADMIN`) ; espace « Mon école » (`/my-school` : licence en cours, essai gratuit unique, paiement Stripe d'une formule, historique, coordonnées) ; licence créée à la confirmation du paiement (évènement), facture au nom de l'école dans « Mes achats » ; désignation du gestionnaire par l'admin | [x] |
 | S.3 | Comptes élèves : création, import CSV, identifiants, mot de passe provisoire, PDF des identifiants, connexion par identifiant | [ ] |
 | S.4 | Accès par licence : cours du niveau, inscription gratuite, verrouillage à l'expiration, achats bloqués sur le compte école | [ ] |
 | S.5 | Espace école et part des formateurs (50 % au prorata des inscriptions) | [ ] |

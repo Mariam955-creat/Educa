@@ -1640,3 +1640,22 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Un formateur qui modifie l'ouverture aux écoles d'un cours déjà confirmé repasse en attente ; réenregistrer sans changement garde la confirmation.
 
 **Vérifié** : `./mvnw test` → 160/160 (`SchoolAdminTest` 4, `CourseSchoolAccessTest` 3) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37 ; migration `V29` jouée sur la base de dev et routes publiques et admin interrogées sur un backend temporaire. **Non vérifié** : les nouveaux écrans au navigateur.
+
+## [2026-12-25] Module « Écoles », étape 2 : gestionnaire et paiement des licences
+
+**Fait**
+- `V30__school_managers_and_license_payments.sql` : rôle `SCHOOL_ADMIN`, `schools.manager_user_id`, `school_licenses.payment_id` + origine `TRIAL`, paiements de type `SCHOOL_LICENSE` (école, formule, places et durée recopiées, `billed_to`).
+- Module `payment` : `startSchoolLicenseCheckout` (Stripe Checkout, retour sur `/my-school`) ; à la confirmation, publication d'un `SchoolLicensePaidEvent` ; facture au nom de l'école (`invoice.schoolLicense`, FR/EN/DE/NL).
+- Module `school` : `MySchoolController` (`POST/GET/PATCH /me/school`, `POST /me/school/trial`, `POST /me/school/checkout`), écoute de l'évènement (licence créée à la suite de la licence en cours, une seule par paiement), `PUT /admin/schools/{id}/manager`.
+- Module `user` : `grantRole`, `findActiveIdByEmail`.
+- Frontend : page publique « Écoles » (`/for-schools` : atouts, formules, inscription de l'école), espace « Mon école » (`/my-school`), composant `school-plans`, lien « Écoles » dans l'en-tête, « Mon école » dans l'en-tête et le menu du compte, bloc « Gestionnaire » sur la fiche admin d'une école, factures de licence dans « Mes achats » ; textes FR/EN/DE/NL.
+
+**Décisions**
+- `payment` ne dépend pas de `school` : la licence est créée par un évènement Spring publié dans la transaction de confirmation (une erreur fait échouer le webhook, que Stripe renvoie).
+- Le gestionnaire est un compte personnel existant, qui garde ses autres rôles ; le nouveau rôle n'apparaît qu'après rafraîchissement du jeton (fait automatiquement par la page d'inscription).
+- Essai gratuit réservé aux écoles qui n'ont encore eu aucune licence.
+- Changer le rôle d'un utilisateur dans l'admin conserve son rôle de gestionnaire d'école.
+
+**Problème corrigé en cours de route** : le premier jet de `SchoolManagerTest` n'était pas transactionnel ; son paiement confirmé a laissé une facture `INV-2026-000001` dans `educa_test`, en conflit avec le numéro écrit en dur dans `CoursePaymentFlowTest`. Le test est désormais transactionnel et l'ancien test utilise `INV-1999-000001`.
+
+**Vérifié** : `./mvnw test` → 164/164 (`SchoolManagerTest` 4 : inscription et rôle, essai unique, paiement simulé + webhook reçu deux fois → une licence et une facture, gestionnaire désigné par l'admin et école suspendue) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37 ; `V30` jouée sur la base de dev, parcours inscription → rôle → essai → paiement (URL Stripe de test obtenue) rejoué sur un backend temporaire. **Non vérifié** : les écrans au navigateur et le paiement Stripe complet (webhook réel).

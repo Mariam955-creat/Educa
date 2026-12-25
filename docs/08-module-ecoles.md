@@ -60,4 +60,8 @@ Formules annuelles (12 mois à partir du paiement), tous niveaux inclus. Paiemen
 | 5 | Espace école et formateurs | Tableau de bord, suivi par niveau et par élève, part des formateurs |
 | 6 | Clôture | Démo, traductions, e2e, documentation, diagrammes |
 
+Précisions de l'étape 2 : le gestionnaire est un compte personnel existant (celui qui inscrit l'école, ou celui
+que l'admin désigne) ; il garde ses autres rôles. L'essai gratuit est réservé aux écoles qui n'ont encore eu aucune
+licence. Une licence payée commence à la fin de la licence en cours.
+
 Hors périmètre de cette version : comptes enseignants de l'école, mode hors ligne, changement de formule au prorata, répartition selon la progression.

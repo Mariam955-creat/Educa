@@ -532,6 +532,21 @@ existantes). Un cours est proposé aux écoles s'il est publié, `school_eligibl
 le formateur propose (une modification de sa part remet la confirmation à faux), l'admin confirme en validant le
 cours ou depuis la file « Ouvertures aux écoles à confirmer ».
 
+### Licences école — gestionnaire et paiement (`V30__school_managers_and_license_payments.sql`, étape 2)
+
+```
+roles                 + SCHOOL_ADMIN (gestionnaire d'école)
+schools               + manager_user_id FK -> users ON DELETE SET NULL, UK (une école au plus par compte)
+school_licenses       + payment_id FK -> payments ON DELETE SET NULL, UK (une licence au plus par paiement) ; source + TRIAL
+payments              + kind SCHOOL_LICENSE ; school_id, license_plan_code, license_seats, license_days (recopiés), billed_to
+```
+
+Le paiement d'une licence suit le circuit Stripe existant (Checkout, webhook signé, facture `INV-`). À la
+confirmation, `PaymentService` publie un `SchoolLicensePaidEvent` (dans la même transaction) ; `SchoolService`
+l'écoute et crée la licence à la suite de la licence en cours — `payment` ne dépend pas de `school`. La facture
+est au nom de l'école (`billed_to`) et figure dans « Mes achats » du gestionnaire. L'essai gratuit n'est possible
+que pour une école qui n'a encore eu aucune licence.
+
 ### Tables — chatbot (Should have : persistance)
 
 ```
@@ -683,6 +698,15 @@ Pagination : `?page=0&size=20`, réponse `{ content, page, size, totalElements, 
 | GET | `/admin/school-access-reviews` | ADMIN | cours validés dont l'ouverture aux écoles attend une confirmation |
 | POST | `/admin/courses/{id}/school-access/confirm` | ADMIN | `{gradeLevelIds?}` (corrige les niveaux) — `409` si le cours n'est pas ouvert aux écoles |
 | POST | `/admin/course-reviews/{id}/approve` | ADMIN | corps facultatif `{gradeLevelIds}` : confirme (ou corrige) les niveaux d'un cours ouvert aux écoles |
+| PUT | `/admin/schools/{id}/manager` | ADMIN | `{email}` d'un compte actif (`404` sinon), qui reçoit le rôle `SCHOOL_ADMIN` ; `409` s'il gère déjà une autre école |
+
+### Licences école (étape 2 : gestionnaire et paiement)
+| Méthode | Endpoint | Rôle | Notes |
+|---|---|---|---|
+| POST | `/me/school` | authentifié | inscrit une école (`SchoolRequest`) ; le compte en devient gestionnaire (`SCHOOL_ADMIN`, visible après `/auth/refresh`) ; `409` s'il gère déjà une école ou si le code est pris |
+| GET · PATCH | `/me/school` | SCHOOL_ADMIN | `{school, trialAvailable}` ; coordonnées modifiables (le statut reste à l'admin) |
+| POST | `/me/school/trial` | SCHOOL_ADMIN | licence d'essai (formule `trial`) ; `409` si l'école a déjà eu une licence ou est suspendue |
+| POST | `/me/school/checkout` | SCHOOL_ADMIN | `{planCode}` → `{checkoutUrl}` Stripe ; `400` pour l'essai ou une formule inactive, `409` école suspendue, `503` sans Stripe |
 
 ---
 

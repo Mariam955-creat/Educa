@@ -584,6 +584,20 @@ refusés (`403`), pas d'avis, profil toujours privé, pas de candidature formate
 d'école. Mot de passe provisoire : le jeton porte le claim `pwc` et `JwtAuthenticationFilter` refuse (`403`) tout
 appel sauf `/auth/me`, `/auth/me/password`, `/auth/logout` et `/auth/refresh`.
 
+### Licences école — suivi et part des formateurs (étape 5, sans migration)
+
+`enrollment` expose `enrollmentsOf(userIds)` et `certificate` `certifiedCourses(userIds)` : lectures groupées
+(quelques requêtes, pas une par élève) utilisées par `SchoolStudentService.dashboard` / `courses` et par la liste des
+élèves (colonnes cours suivis, progression moyenne, certificats).
+
+Part des formateurs : `payment` déclare `SchoolLicenseShareProvider` (même patron que `SubscriptionUsageProvider`),
+implémentée par `school` (`SchoolLicenseShareService`). Pour chaque licence payée (prix > 0), une enveloppe de
+`educa.schools.instructor-share` (0,5 par défaut) × prix est partagée à parts égales entre les inscriptions
+`via_school` des élèves de l'école faites pendant la période de la licence, arrondie au centime inférieur ; chaque
+cours reçoit autant de parts que d'inscriptions. Les parts apparaissent dans `GET /instructor/sales` avec
+`kind = SCHOOL_LICENSE` et le nom de l'école comme acheteur. Une licence gratuite (essai, licence offerte) ne
+rapporte rien. L'injection est `@Lazy` côté `PaymentService` (`school` dépend de `payment`).
+
 ### Tables — chatbot (Should have : persistance)
 
 ```
@@ -743,6 +757,8 @@ Pagination : `?page=0&size=20`, réponse `{ content, page, size, totalElements, 
 | POST | `/me/school` | authentifié | inscrit une école (`SchoolRequest`) ; le compte en devient gestionnaire (`SCHOOL_ADMIN`, visible après `/auth/refresh`) ; `409` s'il gère déjà une école ou si le code est pris |
 | GET · PATCH | `/me/school` | SCHOOL_ADMIN | `{school, trialAvailable}` ; coordonnées modifiables (le statut reste à l'admin) |
 | POST | `/me/school/trial` | SCHOOL_ADMIN | licence d'essai (formule `trial`) ; `409` si l'école a déjà eu une licence ou est suspendue |
+| GET | `/me/school/dashboard` | SCHOOL_ADMIN | Tableau de bord : élèves actifs, déjà connectés, inscriptions, terminés, progression moyenne, certificats, ventilés par niveau et par cours |
+| GET | `/me/school/students/{id}/courses` | SCHOOL_ADMIN | Cours suivis par un élève de l'école : progression, terminé, certificat |
 | GET | `/me/school-courses` | authentifié (élève d'école) | `{schoolName, gradeLevel, licenseActive, licenseEndsAt, courses}` — cours de son niveau inclus dans la licence ; `404` pour un autre compte |
 | GET | `/me/school/students` | SCHOOL_ADMIN | `?q=&gradeLevelId=&active=&page=&size=` (nom ou identifiant) |
 | POST | `/me/school/students` | SCHOOL_ADMIN | `{fullName, gradeLevelId, matricule?}` → `201 {student, password}` ; `409` sans licence en cours, sans place libre ou matricule pris |

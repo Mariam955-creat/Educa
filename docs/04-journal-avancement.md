@@ -1689,3 +1689,13 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Décision** : l'élève voit le catalogue public mais ne s'inscrit qu'aux cours de sa licence ; un cours retiré de son niveau se verrouille comme à l'expiration (règle simple, la progression reste acquise).
 
 **Vérifié** : `./mvnw test` → 171/171 (`SchoolAccessTest` 3 : cours du niveau et restrictions, verrouillage par licence ou école suspendue puis réouverture, jeton à mot de passe provisoire) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37 (faux `AuthService` du test du panier complété) ; `V32` jouée sur la base de dev et parcours élève rejoué sur un backend temporaire. **Non vérifié** : les écrans au navigateur ; aucun cours de démo n'est encore ouvert aux écoles (étape 6).
+
+## [2026-12-25] Module « Écoles », étape 5 : espace école et part des formateurs
+
+**Fait** (sans migration)
+- Modules `enrollment` et `certificate` : lectures groupées `enrollmentsOf(userIds)` (inscriptions + progression, en quelques requêtes) et `certifiedCourses(userIds)`.
+- Module `school` : `GET /me/school/dashboard` (élèves actifs, déjà connectés, inscriptions, cours terminés, progression moyenne, certificats ; par niveau et par cours), `GET /me/school/students/{id}/courses` ; la liste des élèves donne pour chacun cours suivis, progression moyenne et certificats.
+- Part des formateurs : `SchoolLicenseShareProvider` (déclarée par `payment`, implémentée par `school`) — 50 % de chaque licence payée (`educa.schools.instructor-share`) partagés à parts égales entre les inscriptions faites grâce à elle pendant sa période ; lignes `SCHOOL_LICENSE` dans « Mes ventes », au nom de l'école.
+- Frontend : bloc « Suivi de mes élèves » sur `/my-school` (`school-dashboard`, indicateurs et barres par niveau et par cours), colonne « Suivi » dépliable dans `/my-school/students` (cours de l'élève, progression, certificat), « Mes ventes » : étiquette « licence école », total « Dont licences école », note explicative ; textes FR/EN/DE/NL.
+
+**Vérifié** : `./mvnw test` → 173/173 (`SchoolDashboardShareTest` 2 : licence de 100 € → 50 € pour 3 inscriptions = 33,32 € et 16,66 € pour deux formateurs, tableau de bord et suivi d'un élève ; licence gratuite sans part) ; `npm run build` sans avertissement ; `npm run test:ci` → 37/37. **Non vérifié** : les écrans au navigateur.

@@ -69,4 +69,10 @@ Un compte élève n'a pas d'email réel (email technique `…@eleves.omnia.inval
 crée un nouveau mot de passe provisoire. L'import CSV est tout ou rien. Le changement de mot de passe à la première
 connexion est imposé par l'interface et, depuis l'étape 4, par l'API.
 
+Précisions de l'étape 5 : l'enveloppe d'une licence est partagée à parts égales entre les inscriptions faites grâce
+à elle **pendant sa période** (une inscription faite sous la licence précédente compte pour celle-là) ; arrondi au
+centime inférieur, la somme ne dépasse jamais l'enveloppe. Les licences gratuites (essai, licence offerte) ne
+rapportent rien. Le tableau de bord ne compte que les élèves actifs ; « déjà connectés » = mot de passe provisoire
+remplacé.
+
 Hors périmètre de cette version : comptes enseignants de l'école, mode hors ligne, changement de formule au prorata, répartition selon la progression.

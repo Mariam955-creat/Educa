@@ -325,6 +325,17 @@ Plan détaillé et décisions : `08-module-ecoles.md`.
 
 ---
 
+## Extension — témoignages (plan du 2026-12-25)
+
+Plan détaillé : [`09-module-temoignages.md`](09-module-temoignages.md).
+
+| # | Étape | Fait |
+|---|---|---|
+| T.1 | Backend : cœur (`V33`, éligibilité, dépôt, modération, mise en avant, affichage public, notifications) | [ ] |
+| T.2 | Backend : vidéo et invitations (évènements `certificate`/`course`/`school`) | [ ] |
+| T.3 | Frontend : « Mon témoignage », invitation, page admin | [ ] |
+| T.4 | Affichage (accueil, `/testimonials`, « Écoles », inscription formateur), démo, e2e, documentation | [ ] |
+
 ## Suivi global
 
 | Phase | État | Début | Fin |

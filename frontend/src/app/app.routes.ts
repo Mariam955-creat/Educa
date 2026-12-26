@@ -119,6 +119,10 @@ export const routes: Routes = [
         path: 'reviews',
         loadComponent: () => import('./feature/account/my-reviews.component').then((m) => m.MyReviewsComponent),
       },
+      {
+        path: 'testimonial',
+        loadComponent: () => import('./feature/account/my-testimonial.component').then((m) => m.MyTestimonialComponent),
+      },
     ],
   },
   {
@@ -226,6 +230,11 @@ export const routes: Routes = [
         path: 'instructor-requests',
         loadComponent: () =>
           import('./feature/admin/admin-instructor-requests.component').then((m) => m.AdminInstructorRequestsComponent),
+      },
+      {
+        path: 'testimonials',
+        loadComponent: () =>
+          import('./feature/admin/admin-testimonials.component').then((m) => m.AdminTestimonialsComponent),
       },
       {
         path: 'courses',

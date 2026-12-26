@@ -1,0 +1,297 @@
+package com.educa.backend.testimonial;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+
+import com.educa.backend.certificate.CertificateService;
+import com.educa.backend.common.error.ApiException;
+import com.educa.backend.common.error.ResourceNotFoundException;
+import com.educa.backend.config.EducaProperties;
+import com.educa.backend.course.CourseService;
+import com.educa.backend.enrollment.EnrollmentService;
+import com.educa.backend.notification.EmailService;
+import com.educa.backend.notification.NotificationService;
+import com.educa.backend.notification.NotificationType;
+import com.educa.backend.school.SchoolService;
+import com.educa.backend.testimonial.dto.AdminTestimonialDto;
+import com.educa.backend.testimonial.dto.MyTestimonialDto;
+import com.educa.backend.testimonial.dto.TestimonialAuthorDto;
+import com.educa.backend.testimonial.dto.TestimonialDto;
+import com.educa.backend.testimonial.dto.TestimonialRequest;
+import com.educa.backend.testimonial.dto.TestimonialSummaryDto;
+import com.educa.backend.testimonial.dto.UpdateTestimonialRequest;
+import com.educa.backend.user.UserService;
+import com.educa.backend.user.dto.PublicAuthorDto;
+import com.educa.backend.user.dto.UserDto;
+
+/**
+ * Témoignages : éligibilité (vérifiée ici, jamais par l'interface), dépôt, modération et affichage public.
+ * Un témoignage modifié repasse en attente : rien n'est public sans avoir été relu. Les témoignages des comptes
+ * désactivés ou supprimés ne sont plus affichés.
+ */
+@Service
+public class TestimonialService {
+
+    private final TestimonialRepository repository;
+    private final UserService userService;
+    private final EnrollmentService enrollmentService;
+    private final CertificateService certificateService;
+    private final CourseService courseService;
+    private final SchoolService schoolService;
+    private final NotificationService notificationService;
+    private final EmailService emailService;
+    private final String publicBaseUrl;
+
+    public TestimonialService(TestimonialRepository repository, UserService userService,
+            EnrollmentService enrollmentService, CertificateService certificateService, CourseService courseService,
+            SchoolService schoolService, NotificationService notificationService, EmailService emailService,
+            EducaProperties properties) {
+        this.repository = repository;
+        this.userService = userService;
+        this.enrollmentService = enrollmentService;
+        this.certificateService = certificateService;
+        this.courseService = courseService;
+        this.schoolService = schoolService;
+        this.notificationService = notificationService;
+        this.emailService = emailService;
+        this.publicBaseUrl = properties.publicBaseUrl();
+    }
+
+    // ---------- éligibilité ----------
+
+    /**
+     * Profils sous lesquels ce compte peut témoigner : apprenant (un cours terminé ou un certificat), formateur
+     * (un cours publié), école (gestionnaire d'une école ayant eu une licence). Jamais pour un compte élève.
+     */
+    @Transactional(readOnly = true)
+    public List<TestimonialAudience> allowedAudiences(Long userId) {
+        if (userService.isManagedAccount(userId)) {
+            return List.of();
+        }
+        List<TestimonialAudience> allowed = new ArrayList<>();
+        boolean finishedCourse = enrollmentService.enrollmentsOf(List.of(userId)).stream()
+                .anyMatch(e -> e.completed() || e.progressPercent() >= 100);
+        if (finishedCourse || !certificateService.certifiedCourses(List.of(userId)).isEmpty()) {
+            allowed.add(TestimonialAudience.LEARNER);
+        }
+        if (courseService.hasPublishedCourse(userId)) {
+            allowed.add(TestimonialAudience.INSTRUCTOR);
+        }
+        if (schoolService.licensedSchoolName(userId).isPresent()) {
+            allowed.add(TestimonialAudience.SCHOOL);
+        }
+        return allowed;
+    }
+
+    // ---------- mon témoignage ----------
+
+    @Transactional(readOnly = true)
+    public MyTestimonialDto mine(Long userId) {
+        return new MyTestimonialDto(allowedAudiences(userId),
+                repository.findByUserId(userId).map(TestimonialService::toMine).orElse(null));
+    }
+
+    /** Dépose ou modifie mon témoignage : il (re)passe en attente et les admins sont prévenus. */
+    @Transactional
+    public MyTestimonialDto save(Long userId, TestimonialRequest request) {
+        userService.forbidManagedAccount(userId, "Un compte élève ne peut pas publier de témoignage");
+        if (!allowedAudiences(userId).contains(request.audience())) {
+            throw new ApiException(HttpStatus.FORBIDDEN,
+                    "Vous ne pouvez pas encore témoigner sous ce profil : il faut avoir réellement utilisé Omnia");
+        }
+        Testimonial testimonial = repository.findByUserId(userId).orElseGet(Testimonial::new);
+        testimonial.setUserId(userId);
+        testimonial.setAudience(request.audience());
+        testimonial.setBody(request.body().trim());
+        testimonial.setStars(request.stars().shortValue());
+        testimonial.setLanguage(request.language());
+        testimonial.setConsentAt(Instant.now());
+        testimonial.setStatus(TestimonialStatus.PENDING);
+        testimonial.setRejectionReason(null);
+        repository.save(testimonial);
+        String author = userService.displayNameById(userId);
+        for (Long adminId : userService.activeAdminIds()) {
+            notificationService.notify(adminId, NotificationType.TESTIMONIAL_SUBMITTED, author,
+                    request.audience().name(), "/admin/testimonials");
+        }
+        return mine(userId);
+    }
+
+    /** Retire mon témoignage (suppression définitive). */
+    @Transactional
+    public void delete(Long userId) {
+        repository.delete(repository.findByUserId(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Vous n'avez pas de témoignage")));
+    }
+
+    // ---------- affichage public ----------
+
+    /**
+     * Témoignages publiés. Avec {@code featured} : seulement ceux mis en avant, dans l'ordre choisi par l'admin.
+     * Sinon : ceux rédigés dans la langue de l'interface d'abord, puis les mis en avant, puis les plus récents.
+     */
+    @Transactional(readOnly = true)
+    public Page<TestimonialDto> published(TestimonialAudience audience, boolean featured, String lang,
+            Pageable pageable) {
+        List<Testimonial> approved = repository.findByStatus(TestimonialStatus.APPROVED).stream()
+                .filter(t -> audience == null || t.getAudience() == audience)
+                .filter(t -> !featured || t.isFeatured())
+                .toList();
+        Map<Long, PublicAuthorDto> authors = userService.activeAuthors(
+                approved.stream().map(Testimonial::getUserId).toList());
+        Comparator<Testimonial> order = featured
+                ? Comparator.comparingInt(Testimonial::getPosition)
+                : Comparator.<Testimonial, Boolean>comparing(t -> !t.getLanguage().equals(lang))
+                        .thenComparing(t -> !t.isFeatured())
+                        .thenComparingInt(Testimonial::getPosition);
+        List<TestimonialDto> visible = approved.stream()
+                .filter(t -> authors.containsKey(t.getUserId()))
+                .sorted(order.thenComparing(Testimonial::getReviewedAt,
+                        Comparator.nullsLast(Comparator.reverseOrder())))
+                .map(t -> new TestimonialDto(t.getId(), t.getAudience(), t.getBody(), t.getStars(), t.getLanguage(),
+                        t.getVideoKey() != null, author(t, authors.get(t.getUserId())), t.getReviewedAt()))
+                .toList();
+        int from = (int) Math.min(pageable.getOffset(), visible.size());
+        int to = Math.min(from + pageable.getPageSize(), visible.size());
+        return new PageImpl<>(visible.subList(from, to), pageable, visible.size());
+    }
+
+    @Transactional(readOnly = true)
+    public TestimonialSummaryDto summary() {
+        List<TestimonialDto> all = published(null, false, "fr", PageRequest.of(0, Integer.MAX_VALUE)).getContent();
+        return new TestimonialSummaryDto(
+                all.isEmpty() ? null : Math.round(all.stream().mapToInt(TestimonialDto::stars).average().orElse(0)
+                        * 10) / 10.0,
+                all.size());
+    }
+
+    // ---------- modération ----------
+
+    @Transactional(readOnly = true)
+    public Page<AdminTestimonialDto> adminList(TestimonialStatus status, TestimonialAudience audience,
+            Pageable pageable) {
+        Page<Testimonial> page = repository.search(status, audience, pageable);
+        Map<Long, PublicAuthorDto> authors = userService.activeAuthors(
+                page.getContent().stream().map(Testimonial::getUserId).toList());
+        return page.map(t -> toAdmin(t, authors.get(t.getUserId())));
+    }
+
+    @Transactional(readOnly = true)
+    public long countPending() {
+        return repository.countByStatus(TestimonialStatus.PENDING);
+    }
+
+    /** Publie le témoignage ; son auteur est prévenu (notification et email). */
+    @Transactional
+    public AdminTestimonialDto approve(Long id, Long adminId) {
+        Testimonial t = require(id);
+        t.setStatus(TestimonialStatus.APPROVED);
+        t.setRejectionReason(null);
+        t.setReviewedAt(Instant.now());
+        t.setReviewedBy(adminId);
+        notificationService.notify(t.getUserId(), NotificationType.TESTIMONIAL_APPROVED, null, null, "/testimonials");
+        UserDto author = userService.getById(t.getUserId());
+        if (author.emailNotifications()) {
+            afterCommit(() -> emailService.send(author.email(), author.preferredLanguage(), "testimonialApproved",
+                    author.fullName(), publicBaseUrl + "/testimonials"));
+        }
+        return toAdmin(t, userService.activeAuthors(List.of(t.getUserId())).get(t.getUserId()));
+    }
+
+    /** Refuse un témoignage en attente, ou retire un témoignage publié : le motif est envoyé à son auteur. */
+    @Transactional
+    public AdminTestimonialDto reject(Long id, Long adminId, String reason) {
+        Testimonial t = require(id);
+        String motive = reason.trim();
+        t.setStatus(TestimonialStatus.REJECTED);
+        t.setRejectionReason(motive);
+        t.setFeatured(false);
+        t.setReviewedAt(Instant.now());
+        t.setReviewedBy(adminId);
+        notificationService.notify(t.getUserId(), NotificationType.TESTIMONIAL_REJECTED, null, motive,
+                "/account/testimonial");
+        UserDto author = userService.getById(t.getUserId());
+        if (author.emailNotifications()) {
+            afterCommit(() -> emailService.send(author.email(), author.preferredLanguage(), "testimonialRejected",
+                    author.fullName(), motive, publicBaseUrl + "/account/testimonial"));
+        }
+        return toAdmin(t, userService.activeAuthors(List.of(t.getUserId())).get(t.getUserId()));
+    }
+
+    /** Mise en avant et ordre ; seul un témoignage publié peut être mis en avant. */
+    @Transactional
+    public AdminTestimonialDto update(Long id, UpdateTestimonialRequest request) {
+        Testimonial t = require(id);
+        if (Boolean.TRUE.equals(request.featured()) && t.getStatus() != TestimonialStatus.APPROVED) {
+            throw new ApiException(HttpStatus.CONFLICT, "Seul un témoignage publié peut être mis en avant");
+        }
+        if (request.featured() != null) {
+            t.setFeatured(request.featured());
+        }
+        if (request.position() != null) {
+            t.setPosition(request.position());
+        }
+        return toAdmin(t, userService.activeAuthors(List.of(t.getUserId())).get(t.getUserId()));
+    }
+
+    @Transactional
+    public void adminDelete(Long id) {
+        repository.delete(require(id));
+    }
+
+    // ---------- outils ----------
+
+    private Testimonial require(Long id) {
+        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Témoignage introuvable"));
+    }
+
+    private TestimonialAuthorDto author(Testimonial t, PublicAuthorDto user) {
+        if (user == null) {
+            return new TestimonialAuthorDto("—", null, null, null, null);
+        }
+        Optional<String> school = t.getAudience() == TestimonialAudience.SCHOOL
+                ? schoolService.licensedSchoolName(t.getUserId())
+                : Optional.empty();
+        return new TestimonialAuthorDto(user.fullName(), user.headline(), user.country(), user.photoUrl(),
+                school.orElse(null));
+    }
+
+    private AdminTestimonialDto toAdmin(Testimonial t, PublicAuthorDto user) {
+        return new AdminTestimonialDto(t.getId(), t.getUserId(), t.getAudience(), t.getBody(), t.getStars(),
+                t.getLanguage(), t.getVideoKey() != null, author(t, user), t.getStatus(), t.getRejectionReason(),
+                t.isFeatured(), t.getPosition(), t.getCreatedAt(), t.getUpdatedAt());
+    }
+
+    private static MyTestimonialDto.Mine toMine(Testimonial t) {
+        return new MyTestimonialDto.Mine(t.getId(), t.getAudience(), t.getBody(), t.getStars(), t.getLanguage(),
+                t.getVideoKey() != null, t.getStatus(), t.getRejectionReason(), t.getUpdatedAt());
+    }
+
+    /** L'email ne part qu'une fois la décision enregistrée (jamais pour une transaction annulée). */
+    private static void afterCommit(Runnable action) {
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    action.run();
+                }
+            });
+        } else {
+            action.run();
+        }
+    }
+}

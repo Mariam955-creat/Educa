@@ -52,9 +52,12 @@ public class CertificateService {
     private final PdfDocuments pdfDocuments;
     private final EducaProperties educaProperties;
 
+    private final org.springframework.context.ApplicationEventPublisher events;
+
     public CertificateService(CertificateRepository certificateRepository, UserService userService,
                               CourseService courseService, PdfDocuments pdfDocuments,
-                              EducaProperties educaProperties) {
+                              EducaProperties educaProperties, org.springframework.context.ApplicationEventPublisher events) {
+        this.events = events;
         this.certificateRepository = certificateRepository;
         this.userService = userService;
         this.courseService = courseService;
@@ -155,6 +158,7 @@ public class CertificateService {
                 .findFirstBySerialNumberStartingWithOrderBySerialNumberDesc(prefix)
                 .map(Certificate::getSerialNumber)));
         certificateRepository.save(certificate);
+        events.publishEvent(new CertificateIssuedEvent(userId, courseId));
         return certificate.getId();
     }
 

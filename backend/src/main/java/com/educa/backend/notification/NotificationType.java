@@ -11,5 +11,11 @@ public enum NotificationType {
     /** Pour le formateur : son cours est validé et publié (objet = titre). */
     COURSE_APPROVED,
     /** Pour le formateur : son cours est refusé (objet = titre, détail = motif). */
-    COURSE_REJECTED
+    COURSE_REJECTED,
+    /** Pour les administrateurs : un témoignage attend une décision (objet = auteur). */
+    TESTIMONIAL_SUBMITTED,
+    /** Pour l'auteur : son témoignage est publié. */
+    TESTIMONIAL_APPROVED,
+    /** Pour l'auteur : son témoignage est refusé ou retiré (détail = motif). */
+    TESTIMONIAL_REJECTED
 }

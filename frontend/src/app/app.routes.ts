@@ -131,6 +131,11 @@ export const routes: Routes = [
       import('./feature/subscription/subscription.component').then((m) => m.SubscriptionComponent),
   },
   {
+    path: 'testimonials', // public : tous les témoignages publiés
+    loadComponent: () =>
+      import('./feature/testimonial/testimonials-page.component').then((m) => m.TestimonialsPageComponent),
+  },
+  {
     path: 'for-schools', // public : offre et inscription d'une école
     loadComponent: () => import('./feature/school/for-schools.component').then((m) => m.ForSchoolsComponent),
   },

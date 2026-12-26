@@ -34,6 +34,7 @@ import { LanguageService } from '../i18n/language.service';
             <a routerLink="/subscription">{{ 'nav.subscribe' | translate }}</a>
           }
           <a routerLink="/assistant">{{ 'footer.assistant' | translate }}</a>
+          <a routerLink="/testimonials">{{ 'footer.testimonials' | translate }}</a>
           @if (auth.isAuthenticated()) {
             <a routerLink="/account/courses">{{ 'nav.dashboard' | translate }}</a>
             <a routerLink="/account/certificates">{{ 'nav.certificates' | translate }}</a>

@@ -141,6 +141,25 @@ cours se verrouillent mais la progression et les certificats restent acquis.
 
 ---
 
+## 7 bis. Témoignages (1,5 min)
+
+Idée : des avis **sur Omnia elle-même**, écrits par de vrais utilisateurs (le serveur vérifie qu'ils ont utilisé la
+plateforme) et relus par l'admin avant publication.
+
+| # | Action | Ce qu'on montre |
+|---|---|---|
+| 7b.1 | En visiteur, bas de l'accueil | « Ils nous font confiance » : 3 témoignages mis en avant (apprenante, formateur, école), note moyenne 4,8/5, lien « Voir tous les témoignages » |
+| 7b.2 | Page `/testimonials` | Filtre Tous / Apprenants / Formateurs / Écoles ; le témoignage en anglais passe après les français (langue de l'interface d'abord) ; changer la langue en EN → il passe devant |
+| 7b.3 | Se connecter avec `apprenant@educa.dev` → « Mon compte » → « Mon témoignage » | Pas encore éligible : la page explique pourquoi (aucun cours terminé) |
+| 7b.4 | Se connecter avec `lucas@educa.dev` → « Mon témoignage » | Témoignage publié ; le modifier → « En attente de relecture », il disparaît du public |
+| 7b.5 | Se connecter avec `admin@educa.dev` → « Témoignages » (pastille) | File « À relire » (dont celui de Mehdi) ; publier, ou refuser avec un motif (l'auteur reçoit notification + email) ; mettre en avant et choisir l'ordre |
+| 7b.6 | (Option) « Enseigner sur Omnia » et « Écoles » | Témoignages de formateurs dans le panneau d'inscription, d'écoles sur la page Écoles |
+
+À dire : un compte élève d'école ne peut pas témoigner ; un nouvel utilisateur est invité une seule fois, à son
+premier certificat, premier cours publié ou première licence.
+
+---
+
 ## 8. Sécurité & qualité (1 min — parler, montrer si demandé)
 
 - **Auth** : JWT access + refresh **opaque haché SHA-256**, rotation à chaque `/refresh`, révocation au `/logout`. BCrypt pour les mots de passe.

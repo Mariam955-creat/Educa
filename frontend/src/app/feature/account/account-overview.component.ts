@@ -1,5 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TestimonialInviteComponent } from './testimonial-invite.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, catchError, forkJoin, of } from 'rxjs';
 
@@ -17,7 +18,7 @@ import { Invoice, PaymentApiService, Subscription } from '../../core/payment/pay
 /** Tableau de bord de l'espace compte : indicateurs (apprenant, et formateur le cas échéant) + cours à reprendre. */
 @Component({
   selector: 'app-account-overview',
-  imports: [RouterLink, TranslatePipe, MoneyPipe, LocalDatePipe],
+  imports: [RouterLink, TranslatePipe, MoneyPipe, LocalDatePipe, TestimonialInviteComponent],
   templateUrl: './account-overview.component.html',
   styleUrl: './account-overview.component.scss',
 })

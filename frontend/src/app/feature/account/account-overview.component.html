@@ -1,6 +1,7 @@
 <section class="page">
   <h1>{{ 'dashboard.greeting' | translate: { name: auth.user()?.fullName } }}</h1>
   <p class="muted">{{ 'account.overview.subtitle' | translate }}</p>
+  <app-testimonial-invite />
 
   @if (loading()) {
     <p class="muted">{{ 'common.loading' | translate }}</p>

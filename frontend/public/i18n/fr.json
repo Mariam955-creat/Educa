@@ -622,7 +622,8 @@
     "project": "Projet de fin d'études",
     "assistant": "Assistant pédagogique",
     "forSchools": "Licences école",
-    "top": "Haut de page"
+    "top": "Haut de page",
+    "testimonials": "Témoignages"
   },
   "userMenu": {
     "open": "Ouvrir le menu du compte",
@@ -1399,6 +1400,30 @@
       "text": "Votre avis aide d'autres personnes à se lancer. Quelques lignes suffisent.",
       "cta": "Écrire mon témoignage",
       "dismiss": "Masquer"
+    },
+    "card": {
+      "more": "Lire la suite",
+      "less": "Réduire",
+      "video": "Voir la vidéo"
+    },
+    "list": {
+      "title": "Ils nous font confiance",
+      "schools": "Ce que disent les écoles",
+      "instructors": "Ils enseignent sur Omnia",
+      "summary": "{{average}}/5 sur {{count}} témoignage(s)",
+      "all": "Voir tous les témoignages"
+    },
+    "page": {
+      "title": "Témoignages",
+      "intro": "Apprenants, formateurs et écoles racontent leur expérience sur Omnia. Chaque témoignage est relu avant publication.",
+      "empty": "Aucun témoignage pour le moment.",
+      "ctaText": "Vous aussi, racontez votre expérience.",
+      "filter": {
+        "ALL": "Tous",
+        "LEARNER": "Apprenants",
+        "INSTRUCTOR": "Formateurs",
+        "SCHOOL": "Écoles"
+      }
     }
   }
 }

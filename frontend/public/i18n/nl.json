@@ -622,7 +622,8 @@
     "project": "Afstudeerproject",
     "assistant": "Leerassistent",
     "forSchools": "Schoollicenties",
-    "top": "Naar boven"
+    "top": "Naar boven",
+    "testimonials": "Getuigenissen"
   },
   "userMenu": {
     "open": "Accountmenu openen",
@@ -1399,6 +1400,30 @@
       "text": "Uw mening helpt anderen om te beginnen. Een paar regels volstaan.",
       "cta": "Mijn getuigenis schrijven",
       "dismiss": "Verbergen"
+    },
+    "card": {
+      "more": "Lees meer",
+      "less": "Minder tonen",
+      "video": "Video bekijken"
+    },
+    "list": {
+      "title": "Zij vertrouwen ons",
+      "schools": "Wat scholen zeggen",
+      "instructors": "Zij geven les op Omnia",
+      "summary": "{{average}}/5 uit {{count}} getuigenis(sen)",
+      "all": "Alle getuigenissen bekijken"
+    },
+    "page": {
+      "title": "Getuigenissen",
+      "intro": "Cursisten, docenten en scholen vertellen over hun ervaring met Omnia. Elke getuigenis wordt nagelezen vóór publicatie.",
+      "empty": "Nog geen getuigenissen.",
+      "ctaText": "Vertel ook uw ervaring.",
+      "filter": {
+        "ALL": "Alle",
+        "LEARNER": "Cursisten",
+        "INSTRUCTOR": "Docenten",
+        "SCHOOL": "Scholen"
+      }
     }
   }
 }

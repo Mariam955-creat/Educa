@@ -622,7 +622,8 @@
     "project": "Abschlussprojekt",
     "assistant": "Lernassistent",
     "forSchools": "Schullizenzen",
-    "top": "Nach oben"
+    "top": "Nach oben",
+    "testimonials": "Erfahrungsberichte"
   },
   "userMenu": {
     "open": "Kontomenü öffnen",
@@ -1399,6 +1400,30 @@
       "text": "Ihre Meinung hilft anderen beim Einstieg. Ein paar Zeilen genügen.",
       "cta": "Erfahrungsbericht schreiben",
       "dismiss": "Ausblenden"
+    },
+    "card": {
+      "more": "Weiterlesen",
+      "less": "Weniger anzeigen",
+      "video": "Video ansehen"
+    },
+    "list": {
+      "title": "Sie vertrauen uns",
+      "schools": "Was Schulen sagen",
+      "instructors": "Sie unterrichten auf Omnia",
+      "summary": "{{average}}/5 aus {{count}} Erfahrungsbericht(en)",
+      "all": "Alle Erfahrungsberichte ansehen"
+    },
+    "page": {
+      "title": "Erfahrungsberichte",
+      "intro": "Lernende, Lehrende und Schulen berichten über ihre Erfahrung mit Omnia. Jeder Bericht wird vor der Veröffentlichung geprüft.",
+      "empty": "Noch keine Erfahrungsberichte.",
+      "ctaText": "Erzählen auch Sie von Ihrer Erfahrung.",
+      "filter": {
+        "ALL": "Alle",
+        "LEARNER": "Lernende",
+        "INSTRUCTOR": "Lehrende",
+        "SCHOOL": "Schulen"
+      }
     }
   }
 }

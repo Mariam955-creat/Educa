@@ -622,7 +622,8 @@
     "project": "Final-year project",
     "assistant": "Learning assistant",
     "forSchools": "School licences",
-    "top": "Back to top"
+    "top": "Back to top",
+    "testimonials": "Testimonials"
   },
   "userMenu": {
     "open": "Open account menu",
@@ -1399,6 +1400,30 @@
       "text": "Your opinion helps others get started. A few lines are enough.",
       "cta": "Write my testimonial",
       "dismiss": "Hide"
+    },
+    "card": {
+      "more": "Read more",
+      "less": "Show less",
+      "video": "Watch the video"
+    },
+    "list": {
+      "title": "They trust us",
+      "schools": "What schools say",
+      "instructors": "They teach on Omnia",
+      "summary": "{{average}}/5 from {{count}} testimonial(s)",
+      "all": "See all testimonials"
+    },
+    "page": {
+      "title": "Testimonials",
+      "intro": "Learners, instructors and schools share their experience of Omnia. Every testimonial is reviewed before publication.",
+      "empty": "No testimonials yet.",
+      "ctaText": "Share your experience too.",
+      "filter": {
+        "ALL": "All",
+        "LEARNER": "Learners",
+        "INSTRUCTOR": "Instructors",
+        "SCHOOL": "Schools"
+      }
     }
   }
 }

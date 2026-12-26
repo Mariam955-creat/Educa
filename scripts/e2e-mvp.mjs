@@ -350,6 +350,36 @@ async function req(method, path, { token, body, raw } = {}) {
   r = await req('GET', `/courses/${python?.id}/progress`, { token: stuTok });
   check('SCH-10 élève archivé → contenu verrouillé (402)', archived && r.status === 402, `archivage=${archived} progression=HTTP ${r.status}`);
 
+  // ---------- TÉMOIGNAGES (jeu de démo : 6 publiés dont 3 mis en avant, 1 en attente) ----------
+  r = await req('GET', '/testimonials?featured=true&lang=fr');
+  check('TEST-01 accueil : témoignages mis en avant (≥ 3)', r.status === 200 && r.json?.content?.length >= 3, `HTTP ${r.status} n=${r.json?.content?.length}`);
+  r = await req('GET', '/testimonials/summary');
+  check('TEST-02 note moyenne publique (≥ 6 témoignages)', r.status === 200 && r.json?.count >= 6 && r.json?.average > 0, `count=${r.json?.count} moyenne=${r.json?.average}`);
+  r = await req('POST', '/auth/login', { body: { email: LEARNER_EMAIL, password: PW } });
+  const tLearner = r.json?.accessToken;
+  r = await req('GET', '/me/testimonial', { token: tLearner });
+  const notifs = (await req('GET', '/me/notifications', { token: tLearner })).json?.items ?? [];
+  check('TEST-03 apprenant certifié : éligible et invité à témoigner', r.status === 200 && r.json?.allowedAudiences?.includes('LEARNER') && notifs.some((n) => n.type === 'TESTIMONIAL_INVITE'), `HTTP ${r.status} profils=${r.json?.allowedAudiences}`);
+  const tBody = { audience: 'LEARNER', body: 'Témoignage E2E : parcours clair, contrôles utiles, certificat obtenu.', stars: 5, language: 'fr', consent: true };
+  r = await req('PUT', '/me/testimonial', { token: tLearner, body: tBody });
+  const tId = r.json?.testimonial?.id;
+  const inPublic = async () => ((await req('GET', '/testimonials?size=50&lang=fr')).json?.content ?? []).some((x) => x.id === tId);
+  check('TEST-04 dépôt → en attente, absent de la liste publique', r.status === 200 && r.json?.testimonial?.status === 'PENDING' && !(await inPublic()), `HTTP ${r.status}`);
+  r = await req('POST', '/auth/login', { body: { email: 'admin@educa.dev', password: PW } });
+  const tAdmin = r.json?.accessToken;
+  r = await req('POST', `/admin/testimonials/${tId}/approve`, { token: tAdmin });
+  check('TEST-05 validation admin → publié et visible', r.status === 200 && r.json?.status === 'APPROVED' && (await inPublic()), `HTTP ${r.status}`);
+  r = await req('PUT', '/me/testimonial', { token: tLearner, body: { ...tBody, stars: 4 } });
+  check('TEST-06 modification → repasse en attente et disparaît', r.json?.testimonial?.status === 'PENDING' && !(await inPublic()), `statut=${r.json?.testimonial?.status}`);
+  const noReason = (await req('POST', `/admin/testimonials/${tId}/reject`, { token: tAdmin, body: { reason: '' } })).status;
+  r = await req('POST', `/admin/testimonials/${tId}/reject`, { token: tAdmin, body: { reason: 'Test E2E' } });
+  check('TEST-07 refus : motif obligatoire (400), puis refusé avec motif', noReason === 400 && r.json?.status === 'REJECTED' && r.json?.rejectionReason === 'Test E2E', `sans motif=${noReason} statut=${r.json?.status}`);
+  r = await req('POST', '/auth/login', { body: { email: 'LUMIERE-001', password: PW } });
+  const tStudent = r.json?.accessToken;
+  r = await req('PUT', '/me/testimonial', { token: tStudent, body: tBody });
+  const removed = (await req('DELETE', '/me/testimonial', { token: tLearner })).status;
+  check('TEST-08 élève d\'école refusé (403) ; retrait par l\'auteur (204)', !!tStudent && r.status === 403 && removed === 204, `élève=HTTP ${r.status} retrait=${removed}`);
+
   // ---------- NETTOYAGE ----------
   // le cours de test part à la corbeille (dépublié, hors catalogue) ; sa suppression définitive est refusée
   // car il a des inscrits (elle effacerait certificats et paiements)

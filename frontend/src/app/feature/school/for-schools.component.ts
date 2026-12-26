@@ -8,12 +8,13 @@ import { switchMap } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { SchoolApiService } from '../../core/school/school-api.service';
 import { LicensePlan } from '../../core/school/school.models';
+import { TestimonialListComponent } from '../../shared/testimonial/testimonial-list.component';
 import { SchoolPlansComponent } from './school-plans.component';
 
 /** Offre publique « Écoles » : atouts, formules, et inscription d'une école par un utilisateur connecté. */
 @Component({
   selector: 'app-for-schools',
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, SchoolPlansComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, SchoolPlansComponent, TestimonialListComponent],
   template: `
     <section class="hero">
       <div class="hero-inner">
@@ -72,10 +73,13 @@ import { SchoolPlansComponent } from './school-plans.component';
           </div>
         </form>
       }
+
+      <app-testimonial-list class="testimonials" audience="SCHOOL" titleKey="testimonial.list.schools" [max]="3" [showAllLink]="false" />
     </section>
   `,
   styleUrl: './school-pages.scss',
   styles: `
+    .testimonials { display: block; margin-top: 2.5rem; }
     .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1rem;
       margin: 0; padding: 0; list-style: none; }
     .benefits li { display: flex; flex-direction: column; gap: 0.35rem; }

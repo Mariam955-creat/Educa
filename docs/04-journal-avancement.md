@@ -1720,3 +1720,11 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Ajouts dans les autres modules, sans cycle : `UserService.activeAuthors`, `CourseService.hasPublishedCourse`, `SchoolService.licensedSchoolName` ; notifications `TESTIMONIAL_SUBMITTED/APPROVED/REJECTED` ; emails `testimonialApproved`/`testimonialRejected` FR/EN/DE/NL ; `pendingTestimonials` dans `GET /admin/stats` ; routes publiques dans `SecurityConfig`.
 
 **Vérifié** : `./mvnw test` → **176/176** (`TestimonialTest` 3 : éligibilité et validation du dépôt ; publication, mise en avant, modification qui repasse en attente, refus avec motif et notifications ; profil école, élève refusé, compte désactivé masqué). Un premier lancement avait échoué sur un fichier compilé corrompu (`CourseService.class`, écrit en même temps par l'IDE) : supprimé puis recompilé, sans lien avec le code.
+
+## [2026-12-26] Module « Témoignages », étape T.2 : vidéo et invitations
+
+**Fait**
+- Vidéo du témoignage : `POST`/`DELETE /me/testimonial/video`, `GET /testimonials/{id}/video`. MP4 ou WEBM, 50 Mo au plus, type réel détecté (pas celui annoncé par le navigateur). Ajouter ou remplacer la vidéo remet le témoignage en attente ; la retirer garde son statut ; elle est supprimée avec le témoignage. Lecture publique seulement si le témoignage est publié, sinon réservée à l'auteur et aux admins.
+- Invitation à témoigner, une seule fois par compte : trois nouveaux évènements, `CertificateIssuedEvent` (premier certificat), `CoursePublishedEvent` (cours qui passe à publié, par l'admin ou le formateur) et `SchoolLicenseActivatedEvent` (licence créée, ou gestionnaire désigné après coup). `TestimonialInvitationService` vérifie l'éligibilité, l'absence de témoignage et d'invitation, puis envoie la notification `TESTIMONIAL_INVITE` et l'email `testimonialInvite` (FR/EN/DE/NL). Une erreur d'invitation est journalisée sans bloquer le certificat, la publication ou la licence.
+
+**Vérifié** : `./mvnw test` → **179/179** (`TestimonialMediaTest` 3 : vidéo refusée si ce n'est pas une vidéo, en attente puis publique après validation, retrait ; formateur invité une seule fois ; gestionnaire et apprenant certifié invités, élève jamais).

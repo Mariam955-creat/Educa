@@ -332,7 +332,7 @@ Plan détaillé : [`09-module-temoignages.md`](09-module-temoignages.md).
 | # | Étape | Fait |
 |---|---|---|
 | T.1 | **Backend : cœur** : `V33` (`testimonials`, `testimonial_invitations`), module `testimonial` (éligibilité par profil, élève refusé, un témoignage par compte, modification → en attente, modération avec motif, mise en avant et ordre, liste publique et note moyenne, auteurs désactivés masqués), notifications + emails FR/EN/DE/NL, compteur `pendingTestimonials` du tableau de bord admin ; `TestimonialTest` 3 | [x] |
-| T.2 | Backend : vidéo et invitations (évènements `certificate`/`course`/`school`) | [ ] |
+| T.2 | **Backend : vidéo et invitations** : `POST`/`DELETE /me/testimonial/video` (MP4/WEBM ≤ 50 Mo, type réel détecté, ajout → en attente), `GET /testimonials/{id}/video` (public si publié, sinon auteur/admin) ; évènements `CertificateIssuedEvent`, `CoursePublishedEvent`, `SchoolLicenseActivatedEvent` → invitation unique (`TESTIMONIAL_INVITE` + email FR/EN/DE/NL), jamais pour un élève ; `TestimonialMediaTest` 3 | [x] |
 | T.3 | Frontend : « Mon témoignage », invitation, page admin | [ ] |
 | T.4 | Affichage (accueil, `/testimonials`, « Écoles », inscription formateur), démo, e2e, documentation | [ ] |
 

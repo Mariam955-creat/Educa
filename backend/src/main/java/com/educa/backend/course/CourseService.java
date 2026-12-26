@@ -129,6 +129,12 @@ public class CourseService {
                 .toList();
     }
 
+    /** Le formateur a-t-il au moins un cours publié (et pas à la corbeille) ? */
+    @Transactional(readOnly = true)
+    public boolean hasPublishedCourse(Long instructorId) {
+        return courseRepository.existsByInstructorIdAndPublishedTrueAndDeletedAtIsNull(instructorId);
+    }
+
     /**
      * Publie ou retire un cours. Un formateur ne peut publier qu'un cours validé par l'administration (sinon
      * {@code 409} : il doit le soumettre) ; un admin publie directement, ce qui vaut validation. Le retrait est libre.

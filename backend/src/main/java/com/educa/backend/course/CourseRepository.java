@@ -64,6 +64,8 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 
     long countByPublishedTrue();
 
+    boolean existsByInstructorIdAndPublishedTrueAndDeletedAtIsNull(Long instructorId);
+
     /** Tous les cours (administration) : recherche sur le titre, filtre facultatif sur la publication. */
     @Query("""
             select c from Course c

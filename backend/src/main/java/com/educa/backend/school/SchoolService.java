@@ -47,9 +47,12 @@ public class SchoolService {
     private final PaymentService paymentService;
     private final SchoolStudentRepository studentRepository;
 
+    private final org.springframework.context.ApplicationEventPublisher events;
+
     public SchoolService(SchoolRepository schoolRepository, SchoolLicenseRepository licenseRepository,
             LicensePlanService planService, UserService userService, PaymentService paymentService,
-            SchoolStudentRepository studentRepository) {
+            SchoolStudentRepository studentRepository, org.springframework.context.ApplicationEventPublisher events) {
+        this.events = events;
         this.studentRepository = studentRepository;
         this.schoolRepository = schoolRepository;
         this.licenseRepository = licenseRepository;
@@ -111,6 +114,9 @@ public class SchoolService {
                 });
         school.setManagerUserId(userId);
         userService.grantRole(userId, RoleName.SCHOOL_ADMIN);
+        if (licenseRepository.existsBySchoolId(schoolId)) {
+            events.publishEvent(new SchoolLicenseActivatedEvent(schoolId, userId));
+        }
         return toDetail(school);
     }
 
@@ -255,7 +261,11 @@ public class SchoolService {
         license.setPrice(price);
         license.setSource(source);
         license.setPaymentId(paymentId);
-        return licenseRepository.save(license);
+        SchoolLicense saved = licenseRepository.save(license);
+        if (school.getManagerUserId() != null) {
+            events.publishEvent(new SchoolLicenseActivatedEvent(school.getId(), school.getManagerUserId()));
+        }
+        return saved;
     }
 
     @Transactional

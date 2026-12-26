@@ -75,6 +75,9 @@ public class SecurityConfig {
                         // Offre d'abonnement (prix, durée) visible des visiteurs ; l'état n'est renvoyé qu'aux connectés.
                         .requestMatchers(HttpMethod.GET, "/api/v1/subscription")
                         .permitAll()
+                        // témoignages publiés (accueil, page « Témoignages »)
+                        .requestMatchers(HttpMethod.GET, "/api/v1/testimonials", "/api/v1/testimonials/**")
+                        .permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((req, res, e) ->

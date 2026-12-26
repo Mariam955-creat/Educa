@@ -7,6 +7,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { InstructorRequestApiService } from '../../core/instructor/instructor-request-api.service';
+import { TestimonialListComponent } from '../../shared/testimonial/testimonial-list.component';
 import { InstructorApplicationComponent } from '../../shared/instructor-application/instructor-application.component';
 import { countryOptions } from '../../core/i18n/countries';
 import { AppLang, LanguageService } from '../../core/i18n/language.service';
@@ -15,7 +16,7 @@ import { returnUrl } from './return-url';
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, PasswordFieldComponent, InstructorApplicationComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, PasswordFieldComponent, InstructorApplicationComponent, TestimonialListComponent],
   templateUrl: './register.component.html',
   styleUrl: './auth.scss',
 })
@@ -58,6 +59,8 @@ export class RegisterComponent {
           ? 'application.next'
           : 'auth.register.submit',
   );
+  /** Arrivé par « Enseigner sur Omnia » : témoignages de formateurs dans le panneau de gauche. */
+  readonly teach = signal(false);
   private readonly application = viewChild(InstructorApplicationComponent);
   private readonly instructorRequests = inject(InstructorRequestApiService);
 
@@ -68,6 +71,7 @@ export class RegisterComponent {
       .subscribe((params) => {
         this.step.set('account');
         this.form.controls.wantsToTeach.setValue(params.has('teach'));
+        this.teach.set(params.has('teach'));
       });
   }
 

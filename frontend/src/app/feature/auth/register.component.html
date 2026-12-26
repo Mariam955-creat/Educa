@@ -8,6 +8,9 @@
       <li>{{ 'home.features.certificate.title' | translate }}</li>
       <li>{{ 'home.features.ai.title' | translate }}</li>
     </ul>
+    @if (teach()) {
+      <app-testimonial-list audience="INSTRUCTOR" titleKey="testimonial.list.instructors" [max]="2" [showAllLink]="false" />
+    }
   </aside>
 
   <div class="auth-card wide">

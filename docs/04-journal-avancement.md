@@ -1709,3 +1709,14 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Diagrammes : `docs/assets/cas-utilisation-ecoles.{puml,svg,png}` (PlantUML) et `docs/assets/mcd-ecoles.{mmd,svg,png}` (Mermaid, tables `V29`→`V32`), repris dans `08-module-ecoles.md`.
 
 **Vérifié** : backend temporaire sur :8082 (profil dev, base `educa`) → démo créée, `E2E_BASE=http://localhost:8082/api/v1 node scripts/e2e-mvp.mjs` → **66/66 PASS** ; connexion `LUMIERE-001` (4 cours de 3e) et `LUMIERE-004` (changement de mot de passe demandé) OK. Le passage du script laisse dans la base de dev un élève archivé (`LUMIERE-0006`) qui n'occupe pas de place. **Non vérifié** : les écrans au navigateur.
+
+## [2026-12-26] Module « Témoignages », étape T.1 : backend (cœur)
+
+**Fait**
+- Plan détaillé validé : `docs/09-module-temoignages.md` (conditions pour témoigner, modération obligatoire, note obligatoire, quatre emplacements, vidéo et invitation dès cette version).
+- `V33__testimonials.sql` : tables `testimonials` (un par compte) et `testimonial_invitations` (pour l'étape T.2).
+- Nouveau module `testimonial` : `TestimonialService` (éligibilité : apprenant ayant terminé un cours ou obtenu un certificat, formateur ayant un cours publié, gestionnaire d'une école ayant eu une licence ; élève d'école refusé), dépôt et modification (consentement obligatoire, repasse en attente), retrait, liste publique (auteurs actifs uniquement, langue de l'interface d'abord, mis en avant dans l'ordre choisi), note moyenne, modération (valider, refuser ou retirer avec motif, mettre en avant, ordonner, supprimer).
+- `TestimonialController` (`/testimonials`, `/testimonials/summary` publics ; `/me/testimonial`) et `AdminTestimonialController` (`/admin/testimonials`).
+- Ajouts dans les autres modules, sans cycle : `UserService.activeAuthors`, `CourseService.hasPublishedCourse`, `SchoolService.licensedSchoolName` ; notifications `TESTIMONIAL_SUBMITTED/APPROVED/REJECTED` ; emails `testimonialApproved`/`testimonialRejected` FR/EN/DE/NL ; `pendingTestimonials` dans `GET /admin/stats` ; routes publiques dans `SecurityConfig`.
+
+**Vérifié** : `./mvnw test` → **176/176** (`TestimonialTest` 3 : éligibilité et validation du dépôt ; publication, mise en avant, modification qui repasse en attente, refus avec motif et notifications ; profil école, élève refusé, compte désactivé masqué). Un premier lancement avait échoué sur un fichier compilé corrompu (`CourseService.class`, écrit en même temps par l'IDE) : supprimé puis recompilé, sans lien avec le code.

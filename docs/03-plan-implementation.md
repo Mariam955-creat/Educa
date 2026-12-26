@@ -331,7 +331,7 @@ Plan détaillé : [`09-module-temoignages.md`](09-module-temoignages.md).
 
 | # | Étape | Fait |
 |---|---|---|
-| T.1 | Backend : cœur (`V33`, éligibilité, dépôt, modération, mise en avant, affichage public, notifications) | [ ] |
+| T.1 | **Backend : cœur** : `V33` (`testimonials`, `testimonial_invitations`), module `testimonial` (éligibilité par profil, élève refusé, un témoignage par compte, modification → en attente, modération avec motif, mise en avant et ordre, liste publique et note moyenne, auteurs désactivés masqués), notifications + emails FR/EN/DE/NL, compteur `pendingTestimonials` du tableau de bord admin ; `TestimonialTest` 3 | [x] |
 | T.2 | Backend : vidéo et invitations (évènements `certificate`/`course`/`school`) | [ ] |
 | T.3 | Frontend : « Mon témoignage », invitation, page admin | [ ] |
 | T.4 | Affichage (accueil, `/testimonials`, « Écoles », inscription formateur), démo, e2e, documentation | [ ] |

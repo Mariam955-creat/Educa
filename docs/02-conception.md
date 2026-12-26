@@ -584,6 +584,24 @@ refusés (`403`), pas d'avis, profil toujours privé, pas de candidature formate
 d'école. Mot de passe provisoire : le jeton porte le claim `pwc` et `JwtAuthenticationFilter` refuse (`403`) tout
 appel sauf `/auth/me`, `/auth/me/password`, `/auth/logout` et `/auth/refresh`.
 
+### Témoignages (`V33__testimonials.sql`, module `testimonial`, étape T.1)
+
+```
+testimonials            id, user_id (UNIQUE), audience (LEARNER|INSTRUCTOR|SCHOOL), body (30–600), stars (1–5),
+                        language, consent_at, video_key/video_type, status (PENDING|APPROVED|REJECTED),
+                        rejection_reason, featured, position, created_at, updated_at, reviewed_at, reviewed_by
+testimonial_invitations user_id (PK), audience, sent_at   (invitation unique, utilisée à l'étape T.2)
+```
+
+Éligibilité calculée par `TestimonialService.allowedAudiences` en appelant les services des autres modules :
+apprenant = une inscription terminée (100 %) ou un certificat (`enrollment`, `certificate`) ; formateur = un cours
+publié (`CourseService.hasPublishedCourse`) ; école = gestionnaire d'une école ayant eu une licence
+(`SchoolService.licensedSchoolName`). Compte élève : `403`. Un témoignage par compte ; toute modification repasse
+en `PENDING` (rien n'est public sans relecture). Affichage public : publiés uniquement, auteurs actifs seulement
+(`UserService.activeAuthors`), langue de l'interface d'abord ; `featured=true` → ordre choisi par l'admin.
+Notifications `TESTIMONIAL_SUBMITTED` (admins), `TESTIMONIAL_APPROVED`/`TESTIMONIAL_REJECTED` (auteur, + email).
+Le tableau de bord admin expose `pendingTestimonials`. Aucun module ne dépend de `testimonial`.
+
 ### Licences école — suivi et part des formateurs (étape 5, sans migration)
 
 `enrollment` expose `enrollmentsOf(userIds)` et `certificate` `certifiedCourses(userIds)` : lectures groupées
@@ -757,6 +775,12 @@ Pagination : `?page=0&size=20`, réponse `{ content, page, size, totalElements, 
 | POST | `/me/school` | authentifié | inscrit une école (`SchoolRequest`) ; le compte en devient gestionnaire (`SCHOOL_ADMIN`, visible après `/auth/refresh`) ; `409` s'il gère déjà une école ou si le code est pris |
 | GET · PATCH | `/me/school` | SCHOOL_ADMIN | `{school, trialAvailable}` ; coordonnées modifiables (le statut reste à l'admin) |
 | POST | `/me/school/trial` | SCHOOL_ADMIN | licence d'essai (formule `trial`) ; `409` si l'école a déjà eu une licence ou est suspendue |
+| GET | `/testimonials?audience=&featured=&lang=&page=&size=` | public | Témoignages publiés (auteurs actifs), langue de l'interface d'abord |
+| GET | `/testimonials/summary` | public | `{average, count}` |
+| GET / PUT / DELETE | `/me/testimonial` | authentifié | Mon témoignage + profils autorisés ; dépôt/modification (→ `PENDING`, `403` non éligible ou élève, `400` texte, note, langue ou consentement) ; retrait |
+| GET | `/admin/testimonials?status=&audience=` | ADMIN | File de modération |
+| POST | `/admin/testimonials/{id}/approve` · `/reject` | ADMIN | Publier ; refuser ou retirer (motif obligatoire) |
+| PATCH / DELETE | `/admin/testimonials/{id}` | ADMIN | Mise en avant et ordre (`409` si non publié) ; suppression définitive |
 | GET | `/me/school/dashboard` | SCHOOL_ADMIN | Tableau de bord : élèves actifs, déjà connectés, inscriptions, terminés, progression moyenne, certificats, ventilés par niveau et par cours |
 | GET | `/me/school/students/{id}/courses` | SCHOOL_ADMIN | Cours suivis par un élève de l'école : progression, terminé, certificat |
 | GET | `/me/school-courses` | authentifié (élève d'école) | `{schoolName, gradeLevel, licenseActive, licenseEndsAt, courses}` — cours de son niveau inclus dans la licence ; `404` pour un autre compte |

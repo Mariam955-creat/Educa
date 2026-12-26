@@ -208,6 +208,19 @@ public class UserService {
                 UserPhotoService.photoUrl(user), instructor, user.getCreatedAt(), visible);
     }
 
+    /** Auteurs publics des comptes actifs (ni désactivés ni supprimés) ; les autres sont absents du résultat. */
+    @Transactional(readOnly = true)
+    public java.util.Map<Long, com.educa.backend.user.dto.PublicAuthorDto> activeAuthors(java.util.Collection<Long> ids) {
+        if (ids.isEmpty()) {
+            return java.util.Map.of();
+        }
+        return userRepository.findAllById(ids).stream()
+                .filter(u -> u.isEnabled() && u.getDeletedAt() == null)
+                .collect(java.util.stream.Collectors.toMap(User::getId,
+                        u -> new com.educa.backend.user.dto.PublicAuthorDto(u.getFullName(), u.getHeadline(),
+                                u.getCountry(), UserPhotoService.photoUrl(u))));
+    }
+
     /** Profil public (formateur d'un cours) : nom, titre et biographie — jamais d'email ni de téléphone. */
     @Transactional(readOnly = true)
     public PublicProfileDto publicProfile(Long id) {

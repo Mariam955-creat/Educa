@@ -59,7 +59,8 @@ import com.educa.backend.user.UserRepository;
  *       par chapitre, un examen final et des avis. Un cours n'est créé que si son slug n'existe pas ;</li>
  *   <li>le parcours complet du compte « diplômé » sur le cours Git (achat enregistré → inscription → 100 % →
  *       contrôles → examen final réussi → certificat émis), joué via les services réels ;</li>
- *   <li>la démo des licences école ({@link DemoSchoolSeeder}).</li>
+ *   <li>la démo des licences école ({@link DemoSchoolSeeder}) ;</li>
+ *   <li>la démo des témoignages ({@link DemoTestimonialSeeder}).</li>
  * </ul>
  */
 @Component
@@ -82,14 +83,17 @@ public class DevDataInitializer implements ApplicationRunner {
     private final RatingService ratingService;
     private final StorageService storageService;
     private final DemoSchoolSeeder schoolSeeder;
+    private final DemoTestimonialSeeder testimonialSeeder;
 
     public DevDataInitializer(UserRepository userRepository, RoleRepository roleRepository,
                               PasswordEncoder passwordEncoder, CourseRepository courseRepository,
                               QuizRepository quizRepository, EnrollmentService enrollmentService,
                               QuizAttemptService quizAttemptService, CertificateService certificateService,
                               PaymentService paymentService, RatingService ratingService,
-                              StorageService storageService, DemoSchoolSeeder schoolSeeder) {
+                              StorageService storageService, DemoSchoolSeeder schoolSeeder,
+                              DemoTestimonialSeeder testimonialSeeder) {
         this.schoolSeeder = schoolSeeder;
+        this.testimonialSeeder = testimonialSeeder;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
@@ -106,7 +110,7 @@ public class DevDataInitializer implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        seedUser("admin@educa.dev", "Admin Démo", RoleName.ADMIN);
+        User admin = seedUser("admin@educa.dev", "Admin Démo", RoleName.ADMIN);
         User instructor = seedUser("formateur@educa.dev", "Karim Formateur", RoleName.INSTRUCTOR);
         seedUser("apprenant@educa.dev", "Amina Apprenante", RoleName.LEARNER);
         User graduate = seedUser("diplome@educa.dev", "Sara Diplômée", RoleName.LEARNER);
@@ -152,6 +156,8 @@ public class DevDataInitializer implements ApplicationRunner {
         seedReviews(catalog);
         // Licences école : cours ouverts aux écoles, une école, son gestionnaire et ses élèves
         schoolSeeder.seed(seedUser(DemoSchoolSeeder.MANAGER_EMAIL, "Aïssatou Ndiaye", RoleName.LEARNER));
+        // Témoignages : six publiés (dont trois mis en avant) et un en attente de relecture
+        testimonialSeeder.seed(admin.getId());
     }
 
     /**

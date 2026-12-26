@@ -25,6 +25,7 @@ export class AccountLayoutComponent {
     { path: 'certificates', icon: '🎓', labelKey: 'account.nav.certificates' },
     { path: 'invoices', icon: '🧾', labelKey: 'account.nav.invoices' },
     { path: 'reviews', icon: '⭐', labelKey: 'account.nav.reviews' },
+    { path: 'testimonial', icon: '💬', labelKey: 'account.nav.testimonial' },
     { path: this.publicProfilePath, icon: '🪪', labelKey: 'account.nav.publicProfile', headingKey: 'account.nav.settings' },
     { path: 'profile', icon: '👤', labelKey: 'account.nav.profile' },
     { path: 'photo', icon: '📷', labelKey: 'account.nav.photo' },
@@ -39,7 +40,7 @@ export class AccountLayoutComponent {
   /** Compte élève (licence école) : ni achats, ni avis, ni profil public, ni clôture (le compte est géré par l'école). */
   readonly visibleLinks = computed<DrawerLink[]>(() => {
     if (!this.auth.isSchoolStudent()) return this.links;
-    const hidden = new Set(['invoices', 'reviews', this.publicProfilePath, 'subscription', 'payment-methods', 'privacy', 'close']);
+    const hidden = new Set(['invoices', 'reviews', 'testimonial', this.publicProfilePath, 'subscription', 'payment-methods', 'privacy', 'close']);
     return this.links
       .filter((l) => !hidden.has(l.path))
       .map((l) => (l.path === 'profile' ? { ...l, headingKey: 'account.nav.settings' } : l));

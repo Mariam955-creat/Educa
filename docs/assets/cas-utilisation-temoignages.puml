@@ -1,0 +1,65 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam actorStyle default
+skinparam usecase {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  ArrowColor #374151
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F2937
+}
+skinparam rectangle {
+  BorderColor #1F2937
+  FontStyle bold
+}
+title Diagramme de cas d'utilisation — Module « Témoignages »
+
+actor "Visiteur" as V
+actor "Apprenant" as A
+actor "Formateur" as F
+actor "Gestionnaire\nd'école" as G
+actor "Administrateur" as AD
+
+rectangle "Plateforme Omnia — témoignages" {
+  usecase "Lire les témoignages publiés\n(accueil, page dédiée, Écoles,\ninscription formateur)" as UC1
+  usecase "Regarder la vidéo\nd'un témoignage" as UC2
+  usecase "Recevoir une invitation\nà témoigner (une fois)" as UC3
+  usecase "Déposer ou modifier\nson témoignage" as UC4
+  usecase "Ajouter une vidéo" as UC5
+  usecase "Retirer son témoignage" as UC6
+  usecase "Vérifier l'éligibilité\n(cours terminé, certificat,\ncours publié, licence)" as UC7
+  usecase "Relire : publier ou refuser\n(motif obligatoire)" as UC8
+  usecase "Mettre en avant\net ordonner" as UC9
+  usecase "Supprimer un témoignage" as UC10
+}
+
+V --> UC1
+V --> UC2
+A --> UC3
+F --> UC3
+G --> UC3
+A --> UC4
+F --> UC4
+G --> UC4
+A --> UC6
+F --> UC6
+G --> UC6
+UC4 ..> UC7 : <<include>>
+UC5 ..> UC4 : <<extend>>
+AD --> UC8
+AD --> UC9
+AD --> UC10
+
+note right of UC4
+  Un témoignage par compte ;
+  toute modification repasse
+  en attente de relecture.
+  Élève d'école : refusé.
+end note
+@enduml

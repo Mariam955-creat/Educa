@@ -1728,3 +1728,15 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Invitation à témoigner, une seule fois par compte : trois nouveaux évènements, `CertificateIssuedEvent` (premier certificat), `CoursePublishedEvent` (cours qui passe à publié, par l'admin ou le formateur) et `SchoolLicenseActivatedEvent` (licence créée, ou gestionnaire désigné après coup). `TestimonialInvitationService` vérifie l'éligibilité, l'absence de témoignage et d'invitation, puis envoie la notification `TESTIMONIAL_INVITE` et l'email `testimonialInvite` (FR/EN/DE/NL). Une erreur d'invitation est journalisée sans bloquer le certificat, la publication ou la licence.
 
 **Vérifié** : `./mvnw test` → **179/179** (`TestimonialMediaTest` 3 : vidéo refusée si ce n'est pas une vidéo, en attente puis publique après validation, retrait ; formateur invité une seule fois ; gestionnaire et apprenant certifié invités, élève jamais).
+
+## [2026-12-26] Module « Témoignages », étape T.3 : frontend (dépôt et modération)
+
+**Fait**
+- `core/testimonial` : modèles et `TestimonialApiService` (public, « mon témoignage », vidéo, modération).
+- Page « Mon témoignage » (`/account/testimonial`, entrée « 💬 » du tiroir, masquée pour un élève d'école) : explication des conditions si le compte n'est pas encore éligible ; sinon profil (choix s'il en a plusieurs), note en étoiles, texte (30 à 600 caractères, compteur), langue, consentement obligatoire ; statut (en attente, publié, refusé avec motif) ; vidéo facultative (lecture authentifiée, ajout, remplacement, retrait) ; retrait du témoignage.
+- Bandeau « Partagez votre expérience » sur le tableau de bord du compte : compte éligible sans témoignage, masquable (mémorisé dans le navigateur).
+- Page admin « Témoignages » (`/admin/testimonials`) : filtres par statut et par profil, cartes avec auteur, note, texte, vidéo chargée à la demande ; publier, refuser ou retirer avec motif, mettre en avant et ordonner, supprimer. Pastille du nombre à relire dans le menu, ligne « témoignage(s) à relire » dans le tableau de bord admin.
+- Textes des notifications `TESTIMONIAL_*` et de toutes les pages en FR/EN/DE/NL.
+- Backend : les deux listes du module renvoient désormais l'enveloppe `PageResponse` du projet (`page`, `totalPages`…) au lieu de la page Spring brute.
+
+**Vérifié** : `npm run build` OK, `npm run test:ci` → 37/37 ; tests backend du module et `AdminSpaceTest` verts après le changement d'enveloppe. Non vérifié au navigateur. La notification « témoignage publié » renvoie vers `/testimonials`, page créée à l'étape T.4.

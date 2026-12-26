@@ -19,7 +19,7 @@ Dernière exécution : **2026-09-10**.
 > reste le résultat de la vérification MVP du 2026-09-10.
 >
 > **Module « Écoles » (2026-12-25)** : backend **173 / 173**, frontend **37 / 37**, build OK, E2E API
-> **66 / 66 PASS** (dont 10 contrôles `SCH-01`→`SCH-10` sur le jeu de démo de l'école `LUMIERE`, voir §2).
+> **74 / 74 PASS** (dont 10 contrôles `SCH-01`→`SCH-10` sur le jeu de démo de l'école `LUMIERE` et 8 contrôles `TEST-01`→`TEST-08` sur les témoignages, voir §2 ; relancé le 2026-12-26).
 
 Le scénario E2E rejoue le parcours complet contre l'API réelle (`:8081`), de façon non destructive
 (formateur = compte de démo, apprenants créés à la volée, slug de cours unique).
@@ -91,6 +91,14 @@ Le scénario E2E rejoue le parcours complet contre l'API réelle (`:8081`), de f
 | SCH-08 | `GET /me/school/dashboard` | élèves ≥ 1, inscriptions ≥ 1 |
 | SCH-09 | `GET /instructor/sales` (formateur de Python) | ligne `SCHOOL_LICENSE` |
 | SCH-10 | élève archivé puis `GET /courses/{id}/progress` | 402, contenu verrouillé |
+| TEST-01 | `GET /testimonials?featured=true` (public) | ≥ 3 témoignages mis en avant (démo) |
+| TEST-02 | `GET /testimonials/summary` | ≥ 6 témoignages, moyenne > 0 |
+| TEST-03 | `GET /me/testimonial` + notifications de l'apprenant certifié du scénario | profil `LEARNER` autorisé, notification `TESTIMONIAL_INVITE` |
+| TEST-04 | `PUT /me/testimonial` | `PENDING`, absent de la liste publique |
+| TEST-05 | `POST /admin/testimonials/{id}/approve` | `APPROVED`, visible publiquement |
+| TEST-06 | nouveau `PUT /me/testimonial` | repasse `PENDING`, retiré du public |
+| TEST-07 | `POST …/reject` sans puis avec motif | 400, puis `REJECTED` avec le motif |
+| TEST-08 | `PUT /me/testimonial` par `LUMIERE-001`, puis `DELETE` par l'auteur | 403 pour l'élève, 204 pour le retrait |
 
 ---
 

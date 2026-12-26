@@ -95,7 +95,7 @@ npm run test:ci           # Karma headless (13 tests)
 Backend lancé (profil `dev`), puis :
 
 ```bash
-node scripts/e2e-mvp.mjs   # rejoue tout le parcours contre l'API — 66 contrôles (E2E_BASE pour une autre adresse)
+node scripts/e2e-mvp.mjs   # rejoue tout le parcours contre l'API — 74 contrôles (E2E_BASE pour une autre adresse)
 ```
 
 ### Comptes de démonstration (profil `dev`)

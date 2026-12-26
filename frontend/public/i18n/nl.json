@@ -428,7 +428,8 @@
       "instructorRequests": "Docentaanvragen",
       "courseReviews": "Te keuren cursussen",
       "schools": "Scholen",
-      "schoolSettings": "Formules en niveaus"
+      "schoolSettings": "Formules en niveaus",
+      "testimonials": "Getuigenissen"
     },
     "overview": {
       "subscribers": "Actieve abonnees",
@@ -448,7 +449,8 @@
       "disabledUsers": "{{count}} gedeactiveerd(e) account(s)",
       "latestPayments": "Laatste betalingen",
       "newestUsers": "Nieuwste gebruikers",
-      "instructorRequests": "{{count}} docentaanvraag/-aanvragen in afwachting"
+      "instructorRequests": "{{count}} docentaanvraag/-aanvragen in afwachting",
+      "pendingTestimonials": "{{count}} getuigenis(sen) te beoordelen"
     },
     "usersPage": {
       "subtitle": "{{count}} account(s)",
@@ -587,6 +589,24 @@
       "codePlaceholder": "Code (bijv. BTS1)",
       "namePlaceholder": "Naam (bijv. BTS 1e jaar)",
       "addLevel": "Toevoegen"
+    },
+    "testimonials": {
+      "pendingCount": "{{count}} wachten op beoordeling",
+      "allAudiences": "Alle profielen",
+      "empty": "Hier geen getuigenissen.",
+      "featured": "Uitgelicht",
+      "watch": "Video bekijken",
+      "updated": "Gewijzigd op {{date}}",
+      "feature": "Uitlichten (startpagina)",
+      "position": "Volgorde",
+      "approve": "Publiceren",
+      "unpublish": "Intrekken",
+      "approved": "Getuigenis van {{name}} gepubliceerd.",
+      "rejected": "Getuigenis van {{name}} geweigerd: de auteur is verwittigd.",
+      "updatedOk": "Getuigenis van {{name}} bijgewerkt.",
+      "deleted": "Getuigenis van {{name}} verwijderd.",
+      "confirmDelete": "Getuigenis van {{name}} definitief verwijderen?",
+      "videoError": "De video kon niet worden geladen."
     }
   },
   "footer": {
@@ -643,7 +663,8 @@
       "privacy": "Privacy",
       "notifications": "Meldingsvoorkeuren",
       "subscription": "Abonnementen",
-      "paymentMethods": "Betaalmethoden"
+      "paymentMethods": "Betaalmethoden",
+      "testimonial": "Mijn getuigenis"
     },
     "overview": {
       "subscriptionActive": "Geabonneerd",
@@ -994,7 +1015,11 @@
       "INSTRUCTOR_REQUEST_SUBMITTED": "Nieuwe docentaanvraag: {{detail}}. Klik om ze te behandelen.",
       "COURSE_SUBMITTED": "Te keuren cursus: \"{{subject}}\" ({{detail}}).",
       "COURSE_APPROVED": "Je cursus \"{{subject}}\" is goedgekeurd en gepubliceerd.",
-      "COURSE_REJECTED": "Je cursus \"{{subject}}\" is niet goedgekeurd. Klik om hem aan te passen."
+      "COURSE_REJECTED": "Je cursus \"{{subject}}\" is niet goedgekeurd. Klik om hem aan te passen.",
+      "TESTIMONIAL_SUBMITTED": "Getuigenis te beoordelen: {{subject}}. Klik om te behandelen.",
+      "TESTIMONIAL_APPROVED": "Uw getuigenis is gepubliceerd. Bedankt!",
+      "TESTIMONIAL_REJECTED": "Uw getuigenis is niet gepubliceerd. Klik om de reden te zien.",
+      "TESTIMONIAL_INVITE": "Deel uw ervaring met Omnia: klik om uw getuigenis te schrijven."
     }
   },
   "application": {
@@ -1323,5 +1348,57 @@
     "L1": "Bachelor jaar 1",
     "L2": "Bachelor jaar 2",
     "L3": "Bachelor jaar 3"
+  },
+  "testimonial": {
+    "audience": {
+      "LEARNER": "Cursist",
+      "INSTRUCTOR": "Docent",
+      "SCHOOL": "School"
+    },
+    "status": {
+      "PENDING": "Wacht op beoordeling",
+      "APPROVED": "Gepubliceerd",
+      "REJECTED": "Geweigerd"
+    },
+    "mine": {
+      "title": "Mijn getuigenis",
+      "intro": "Vertel in een paar regels wat Omnia u heeft opgeleverd. Uw getuigenis wordt nagelezen voordat het met uw naam, foto en titel wordt gepubliceerd.",
+      "notEligible": "U kunt een getuigenis schrijven zodra u Omnia hebt gebruikt:",
+      "ruleLearner": "cursist: een cursus afronden of een certificaat behalen;",
+      "ruleInstructor": "docent: een cursus publiceren;",
+      "ruleSchool": "school: over een licentie beschikken.",
+      "browse": "Cursussen ontdekken",
+      "reason": "Reden",
+      "audience": "Ik schrijf als",
+      "as": "U schrijft als: {{audience}}",
+      "stars": "Uw beoordeling",
+      "body": "Uw getuigenis",
+      "placeholder": "Wat u hebt geleerd, wat u beviel, wat er voor u veranderde…",
+      "min": "Minstens {{min}} tekens",
+      "language": "Taal van de tekst",
+      "consent": "Ik ga ermee akkoord dat deze getuigenis met mijn naam, foto en titel op Omnia wordt gepubliceerd. Ik kan haar altijd intrekken.",
+      "editHint": "Elke wijziging wordt opnieuw nagelezen vóór publicatie.",
+      "submit": "Getuigenis versturen",
+      "update": "Wijzigingen opslaan",
+      "delete": "Getuigenis intrekken",
+      "confirmDelete": "Uw getuigenis (inclusief video) definitief intrekken?",
+      "saved": "Getuigenis opgeslagen: ze wordt gepubliceerd na beoordeling.",
+      "deleted": "Getuigenis ingetrokken.",
+      "error": "Opslaan mislukt.",
+      "loadError": "Uw getuigenis kon niet worden geladen.",
+      "video": "Video (optioneel)",
+      "videoHint": "Een korte video (ongeveer een minuut, MP4 of WEBM, max. 50 MB). Toevoegen of vervangen stuurt de getuigenis opnieuw ter beoordeling.",
+      "addVideo": "Video toevoegen",
+      "replaceVideo": "Video vervangen",
+      "removeVideo": "Video verwijderen",
+      "videoSaved": "Video opgeslagen: ze wordt gepubliceerd na beoordeling.",
+      "videoTooBig": "Video te groot (max. 50 MB)."
+    },
+    "invite": {
+      "title": "Deel uw ervaring",
+      "text": "Uw mening helpt anderen om te beginnen. Een paar regels volstaan.",
+      "cta": "Mijn getuigenis schrijven",
+      "dismiss": "Verbergen"
+    }
   }
 }

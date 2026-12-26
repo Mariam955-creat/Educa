@@ -428,7 +428,8 @@
       "instructorRequests": "Demandes formateur",
       "courseReviews": "Cours à valider",
       "schools": "Écoles",
-      "schoolSettings": "Formules et niveaux"
+      "schoolSettings": "Formules et niveaux",
+      "testimonials": "Témoignages"
     },
     "overview": {
       "subscribers": "Abonnés actifs",
@@ -448,7 +449,8 @@
       "disabledUsers": "{{count}} compte(s) désactivé(s)",
       "latestPayments": "Derniers paiements",
       "newestUsers": "Derniers inscrits",
-      "instructorRequests": "{{count}} demande(s) de rôle formateur en attente"
+      "instructorRequests": "{{count}} demande(s) de rôle formateur en attente",
+      "pendingTestimonials": "{{count}} témoignage(s) à relire"
     },
     "usersPage": {
       "subtitle": "{{count}} compte(s)",
@@ -587,6 +589,24 @@
       "codePlaceholder": "Code (ex. BTS1)",
       "namePlaceholder": "Nom (ex. BTS 1re année)",
       "addLevel": "Ajouter"
+    },
+    "testimonials": {
+      "pendingCount": "{{count}} en attente de relecture",
+      "allAudiences": "Tous les profils",
+      "empty": "Aucun témoignage ici.",
+      "featured": "En avant",
+      "watch": "Voir la vidéo",
+      "updated": "Modifié le {{date}}",
+      "feature": "Mettre en avant (page d'accueil)",
+      "position": "Ordre",
+      "approve": "Publier",
+      "unpublish": "Retirer",
+      "approved": "Témoignage de {{name}} publié.",
+      "rejected": "Témoignage de {{name}} refusé : son auteur est prévenu.",
+      "updatedOk": "Témoignage de {{name}} mis à jour.",
+      "deleted": "Témoignage de {{name}} supprimé.",
+      "confirmDelete": "Supprimer définitivement le témoignage de {{name}} ?",
+      "videoError": "Impossible de charger la vidéo."
     }
   },
   "footer": {
@@ -643,7 +663,8 @@
       "privacy": "Confidentialité",
       "notifications": "Préférences de notification",
       "subscription": "Abonnements",
-      "paymentMethods": "Modes de paiement"
+      "paymentMethods": "Modes de paiement",
+      "testimonial": "Mon témoignage"
     },
     "overview": {
       "subscriptionActive": "Abonné",
@@ -994,7 +1015,11 @@
       "INSTRUCTOR_REQUEST_SUBMITTED": "Nouvelle demande de formateur : {{detail}}. Cliquez pour la traiter.",
       "COURSE_SUBMITTED": "Cours à valider : « {{subject}} » ({{detail}}).",
       "COURSE_APPROVED": "Votre cours « {{subject}} » est validé et publié.",
-      "COURSE_REJECTED": "Votre cours « {{subject}} » n'a pas été validé. Cliquez pour le corriger."
+      "COURSE_REJECTED": "Votre cours « {{subject}} » n'a pas été validé. Cliquez pour le corriger.",
+      "TESTIMONIAL_SUBMITTED": "Témoignage à relire : {{subject}}. Cliquez pour le traiter.",
+      "TESTIMONIAL_APPROVED": "Votre témoignage est publié. Merci !",
+      "TESTIMONIAL_REJECTED": "Votre témoignage n'a pas été publié. Cliquez pour voir le motif.",
+      "TESTIMONIAL_INVITE": "Partagez votre expérience sur Omnia : cliquez pour écrire votre témoignage."
     }
   },
   "application": {
@@ -1323,5 +1348,57 @@
     "L1": "Licence 1",
     "L2": "Licence 2",
     "L3": "Licence 3"
+  },
+  "testimonial": {
+    "audience": {
+      "LEARNER": "Apprenant",
+      "INSTRUCTOR": "Formateur",
+      "SCHOOL": "École"
+    },
+    "status": {
+      "PENDING": "En attente de relecture",
+      "APPROVED": "Publié",
+      "REJECTED": "Refusé"
+    },
+    "mine": {
+      "title": "Mon témoignage",
+      "intro": "Racontez en quelques lignes ce qu'Omnia vous a apporté. Votre témoignage est relu avant d'être publié avec votre nom, votre photo et votre titre.",
+      "notEligible": "Vous pourrez témoigner dès que vous aurez utilisé Omnia :",
+      "ruleLearner": "apprenant : terminer un cours ou obtenir un certificat ;",
+      "ruleInstructor": "formateur : publier un cours ;",
+      "ruleSchool": "école : disposer d'une licence.",
+      "browse": "Découvrir les cours",
+      "reason": "Motif",
+      "audience": "Je témoigne en tant que",
+      "as": "Vous témoignez en tant que : {{audience}}",
+      "stars": "Votre note",
+      "body": "Votre témoignage",
+      "placeholder": "Ce que vous avez appris, ce qui vous a plu, ce que cela a changé pour vous…",
+      "min": "{{min}} caractères minimum",
+      "language": "Langue du texte",
+      "consent": "J'accepte que ce témoignage soit publié sur Omnia avec mon nom, ma photo et mon titre. Je peux le retirer à tout moment.",
+      "editHint": "Toute modification sera relue à nouveau avant publication.",
+      "submit": "Envoyer mon témoignage",
+      "update": "Enregistrer les modifications",
+      "delete": "Retirer mon témoignage",
+      "confirmDelete": "Retirer définitivement votre témoignage (vidéo comprise) ?",
+      "saved": "Témoignage enregistré : il sera publié après relecture.",
+      "deleted": "Témoignage retiré.",
+      "error": "L'enregistrement a échoué.",
+      "loadError": "Impossible de charger votre témoignage.",
+      "video": "Vidéo (facultative)",
+      "videoHint": "Une courte vidéo (environ une minute, MP4 ou WEBM, 50 Mo au plus). L'ajouter ou la remplacer renvoie le témoignage en relecture.",
+      "addVideo": "Ajouter une vidéo",
+      "replaceVideo": "Remplacer la vidéo",
+      "removeVideo": "Retirer la vidéo",
+      "videoSaved": "Vidéo enregistrée : elle sera publiée après relecture.",
+      "videoTooBig": "Vidéo trop volumineuse (50 Mo au plus)."
+    },
+    "invite": {
+      "title": "Partagez votre expérience",
+      "text": "Votre avis aide d'autres personnes à se lancer. Quelques lignes suffisent.",
+      "cta": "Écrire mon témoignage",
+      "dismiss": "Masquer"
+    }
   }
 }

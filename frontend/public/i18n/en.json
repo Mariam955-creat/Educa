@@ -428,7 +428,8 @@
       "instructorRequests": "Instructor requests",
       "courseReviews": "Courses to review",
       "schools": "Schools",
-      "schoolSettings": "Plans and levels"
+      "schoolSettings": "Plans and levels",
+      "testimonials": "Testimonials"
     },
     "overview": {
       "subscribers": "Active subscribers",
@@ -448,7 +449,8 @@
       "disabledUsers": "{{count}} disabled account(s)",
       "latestPayments": "Latest payments",
       "newestUsers": "Newest users",
-      "instructorRequests": "{{count}} instructor request(s) pending"
+      "instructorRequests": "{{count}} instructor request(s) pending",
+      "pendingTestimonials": "{{count}} testimonial(s) to review"
     },
     "usersPage": {
       "subtitle": "{{count}} account(s)",
@@ -587,6 +589,24 @@
       "codePlaceholder": "Code (e.g. BTS1)",
       "namePlaceholder": "Name (e.g. BTS year 1)",
       "addLevel": "Add"
+    },
+    "testimonials": {
+      "pendingCount": "{{count}} awaiting review",
+      "allAudiences": "All profiles",
+      "empty": "No testimonials here.",
+      "featured": "Featured",
+      "watch": "Watch the video",
+      "updated": "Updated on {{date}}",
+      "feature": "Feature (home page)",
+      "position": "Order",
+      "approve": "Publish",
+      "unpublish": "Unpublish",
+      "approved": "{{name}}'s testimonial published.",
+      "rejected": "{{name}}'s testimonial rejected: the author has been notified.",
+      "updatedOk": "{{name}}'s testimonial updated.",
+      "deleted": "{{name}}'s testimonial deleted.",
+      "confirmDelete": "Permanently delete {{name}}'s testimonial?",
+      "videoError": "Could not load the video."
     }
   },
   "footer": {
@@ -643,7 +663,8 @@
       "privacy": "Privacy",
       "notifications": "Notification preferences",
       "subscription": "Subscriptions",
-      "paymentMethods": "Payment methods"
+      "paymentMethods": "Payment methods",
+      "testimonial": "My testimonial"
     },
     "overview": {
       "subscriptionActive": "Subscribed",
@@ -994,7 +1015,11 @@
       "INSTRUCTOR_REQUEST_SUBMITTED": "New instructor request: {{detail}}. Click to review it.",
       "COURSE_SUBMITTED": "Course to review: \"{{subject}}\" ({{detail}}).",
       "COURSE_APPROVED": "Your course \"{{subject}}\" is approved and published.",
-      "COURSE_REJECTED": "Your course \"{{subject}}\" was not approved. Click to fix it."
+      "COURSE_REJECTED": "Your course \"{{subject}}\" was not approved. Click to fix it.",
+      "TESTIMONIAL_SUBMITTED": "Testimonial to review: {{subject}}. Click to handle it.",
+      "TESTIMONIAL_APPROVED": "Your testimonial is published. Thank you!",
+      "TESTIMONIAL_REJECTED": "Your testimonial was not published. Click to see why.",
+      "TESTIMONIAL_INVITE": "Share your experience on Omnia: click to write your testimonial."
     }
   },
   "application": {
@@ -1323,5 +1348,57 @@
     "L1": "Bachelor year 1",
     "L2": "Bachelor year 2",
     "L3": "Bachelor year 3"
+  },
+  "testimonial": {
+    "audience": {
+      "LEARNER": "Learner",
+      "INSTRUCTOR": "Instructor",
+      "SCHOOL": "School"
+    },
+    "status": {
+      "PENDING": "Awaiting review",
+      "APPROVED": "Published",
+      "REJECTED": "Rejected"
+    },
+    "mine": {
+      "title": "My testimonial",
+      "intro": "Tell us in a few lines what Omnia brought you. Your testimonial is reviewed before being published with your name, photo and title.",
+      "notEligible": "You can write a testimonial once you have used Omnia:",
+      "ruleLearner": "learner: complete a course or earn a certificate;",
+      "ruleInstructor": "instructor: publish a course;",
+      "ruleSchool": "school: hold a licence.",
+      "browse": "Browse courses",
+      "reason": "Reason",
+      "audience": "I am writing as",
+      "as": "You are writing as: {{audience}}",
+      "stars": "Your rating",
+      "body": "Your testimonial",
+      "placeholder": "What you learned, what you liked, what changed for you…",
+      "min": "At least {{min}} characters",
+      "language": "Language of the text",
+      "consent": "I agree that this testimonial may be published on Omnia with my name, photo and title. I can withdraw it at any time.",
+      "editHint": "Any change will be reviewed again before publication.",
+      "submit": "Send my testimonial",
+      "update": "Save changes",
+      "delete": "Withdraw my testimonial",
+      "confirmDelete": "Permanently withdraw your testimonial (video included)?",
+      "saved": "Testimonial saved: it will be published after review.",
+      "deleted": "Testimonial withdrawn.",
+      "error": "Saving failed.",
+      "loadError": "Could not load your testimonial.",
+      "video": "Video (optional)",
+      "videoHint": "A short video (about one minute, MP4 or WEBM, 50 MB max). Adding or replacing it sends the testimonial back for review.",
+      "addVideo": "Add a video",
+      "replaceVideo": "Replace the video",
+      "removeVideo": "Remove the video",
+      "videoSaved": "Video saved: it will be published after review.",
+      "videoTooBig": "Video too large (50 MB max)."
+    },
+    "invite": {
+      "title": "Share your experience",
+      "text": "Your opinion helps others get started. A few lines are enough.",
+      "cta": "Write my testimonial",
+      "dismiss": "Hide"
+    }
   }
 }

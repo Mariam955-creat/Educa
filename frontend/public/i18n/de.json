@@ -428,7 +428,8 @@
       "instructorRequests": "Anträge Lehrkraft",
       "courseReviews": "Zu prüfende Kurse",
       "schools": "Schulen",
-      "schoolSettings": "Tarife und Stufen"
+      "schoolSettings": "Tarife und Stufen",
+      "testimonials": "Erfahrungsberichte"
     },
     "overview": {
       "subscribers": "Aktive Abonnenten",
@@ -448,7 +449,8 @@
       "disabledUsers": "{{count}} deaktivierte(s) Konto/Konten",
       "latestPayments": "Letzte Zahlungen",
       "newestUsers": "Neueste Nutzer",
-      "instructorRequests": "{{count}} offene Anträge als Lehrkraft"
+      "instructorRequests": "{{count}} offene Anträge als Lehrkraft",
+      "pendingTestimonials": "{{count}} Erfahrungsbericht(e) zu prüfen"
     },
     "usersPage": {
       "subtitle": "{{count}} Konto/Konten",
@@ -587,6 +589,24 @@
       "codePlaceholder": "Kürzel (z. B. BTS1)",
       "namePlaceholder": "Name (z. B. BTS 1. Jahr)",
       "addLevel": "Hinzufügen"
+    },
+    "testimonials": {
+      "pendingCount": "{{count}} warten auf Prüfung",
+      "allAudiences": "Alle Profile",
+      "empty": "Keine Erfahrungsberichte hier.",
+      "featured": "Hervorgehoben",
+      "watch": "Video ansehen",
+      "updated": "Geändert am {{date}}",
+      "feature": "Hervorheben (Startseite)",
+      "position": "Reihenfolge",
+      "approve": "Veröffentlichen",
+      "unpublish": "Zurückziehen",
+      "approved": "Erfahrungsbericht von {{name}} veröffentlicht.",
+      "rejected": "Erfahrungsbericht von {{name}} abgelehnt: Die Person wurde benachrichtigt.",
+      "updatedOk": "Erfahrungsbericht von {{name}} aktualisiert.",
+      "deleted": "Erfahrungsbericht von {{name}} gelöscht.",
+      "confirmDelete": "Erfahrungsbericht von {{name}} endgültig löschen?",
+      "videoError": "Das Video konnte nicht geladen werden."
     }
   },
   "footer": {
@@ -643,7 +663,8 @@
       "privacy": "Datenschutz",
       "notifications": "Benachrichtigungen",
       "subscription": "Abonnements",
-      "paymentMethods": "Zahlungsarten"
+      "paymentMethods": "Zahlungsarten",
+      "testimonial": "Mein Erfahrungsbericht"
     },
     "overview": {
       "subscriptionActive": "Abonniert",
@@ -994,7 +1015,11 @@
       "INSTRUCTOR_REQUEST_SUBMITTED": "Neuer Antrag als Lehrkraft: {{detail}}. Zum Bearbeiten klicken.",
       "COURSE_SUBMITTED": "Zu prüfender Kurs: „{{subject}}\" ({{detail}}).",
       "COURSE_APPROVED": "Ihr Kurs „{{subject}}\" ist freigegeben und veröffentlicht.",
-      "COURSE_REJECTED": "Ihr Kurs „{{subject}}\" wurde nicht freigegeben. Zum Überarbeiten klicken."
+      "COURSE_REJECTED": "Ihr Kurs „{{subject}}\" wurde nicht freigegeben. Zum Überarbeiten klicken.",
+      "TESTIMONIAL_SUBMITTED": "Erfahrungsbericht zu prüfen: {{subject}}. Zum Bearbeiten klicken.",
+      "TESTIMONIAL_APPROVED": "Ihr Erfahrungsbericht ist veröffentlicht. Vielen Dank!",
+      "TESTIMONIAL_REJECTED": "Ihr Erfahrungsbericht wurde nicht veröffentlicht. Klicken Sie, um den Grund zu sehen.",
+      "TESTIMONIAL_INVITE": "Teilen Sie Ihre Erfahrung mit Omnia: Klicken Sie, um Ihren Erfahrungsbericht zu schreiben."
     }
   },
   "application": {
@@ -1323,5 +1348,57 @@
     "L1": "Bachelor 1. Jahr",
     "L2": "Bachelor 2. Jahr",
     "L3": "Bachelor 3. Jahr"
+  },
+  "testimonial": {
+    "audience": {
+      "LEARNER": "Lernende/r",
+      "INSTRUCTOR": "Lehrende/r",
+      "SCHOOL": "Schule"
+    },
+    "status": {
+      "PENDING": "Wird geprüft",
+      "APPROVED": "Veröffentlicht",
+      "REJECTED": "Abgelehnt"
+    },
+    "mine": {
+      "title": "Mein Erfahrungsbericht",
+      "intro": "Erzählen Sie in wenigen Zeilen, was Omnia Ihnen gebracht hat. Ihr Bericht wird geprüft, bevor er mit Ihrem Namen, Foto und Titel veröffentlicht wird.",
+      "notEligible": "Sie können einen Erfahrungsbericht schreiben, sobald Sie Omnia genutzt haben:",
+      "ruleLearner": "Lernende: einen Kurs abschließen oder ein Zertifikat erhalten;",
+      "ruleInstructor": "Lehrende: einen Kurs veröffentlichen;",
+      "ruleSchool": "Schule: eine Lizenz besitzen.",
+      "browse": "Kurse entdecken",
+      "reason": "Grund",
+      "audience": "Ich schreibe als",
+      "as": "Sie schreiben als: {{audience}}",
+      "stars": "Ihre Bewertung",
+      "body": "Ihr Erfahrungsbericht",
+      "placeholder": "Was Sie gelernt haben, was Ihnen gefallen hat, was sich für Sie verändert hat…",
+      "min": "Mindestens {{min}} Zeichen",
+      "language": "Sprache des Textes",
+      "consent": "Ich bin einverstanden, dass dieser Bericht mit meinem Namen, Foto und Titel auf Omnia veröffentlicht wird. Ich kann ihn jederzeit zurückziehen.",
+      "editHint": "Jede Änderung wird vor der Veröffentlichung erneut geprüft.",
+      "submit": "Erfahrungsbericht senden",
+      "update": "Änderungen speichern",
+      "delete": "Erfahrungsbericht zurückziehen",
+      "confirmDelete": "Erfahrungsbericht (inklusive Video) endgültig zurückziehen?",
+      "saved": "Gespeichert: Der Bericht wird nach der Prüfung veröffentlicht.",
+      "deleted": "Erfahrungsbericht zurückgezogen.",
+      "error": "Speichern fehlgeschlagen.",
+      "loadError": "Ihr Erfahrungsbericht konnte nicht geladen werden.",
+      "video": "Video (optional)",
+      "videoHint": "Ein kurzes Video (etwa eine Minute, MP4 oder WEBM, max. 50 MB). Hinzufügen oder Ersetzen schickt den Bericht erneut zur Prüfung.",
+      "addVideo": "Video hinzufügen",
+      "replaceVideo": "Video ersetzen",
+      "removeVideo": "Video entfernen",
+      "videoSaved": "Video gespeichert: Es wird nach der Prüfung veröffentlicht.",
+      "videoTooBig": "Video zu groß (max. 50 MB)."
+    },
+    "invite": {
+      "title": "Teilen Sie Ihre Erfahrung",
+      "text": "Ihre Meinung hilft anderen beim Einstieg. Ein paar Zeilen genügen.",
+      "cta": "Erfahrungsbericht schreiben",
+      "dismiss": "Ausblenden"
+    }
   }
 }

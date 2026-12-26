@@ -1,3 +1,4 @@
+import { TestimonialListComponent } from '../../shared/testimonial/testimonial-list.component';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -10,7 +11,7 @@ import { AssistantIntroComponent } from '../../shared/assistant-intro/assistant-
 /** Présentation de la plateforme sous le catalogue (page d'accueil, visiteurs) : atouts, assistant, étapes, abonnement, écoles. */
 @Component({
   selector: 'app-catalog-extras',
-  imports: [RouterLink, TranslatePipe, MoneyPipe, AssistantIntroComponent],
+  imports: [RouterLink, TranslatePipe, MoneyPipe, AssistantIntroComponent, TestimonialListComponent],
   template: `
     <section class="block">
       <h2>{{ 'home.featuresTitle' | translate }}</h2>
@@ -58,6 +59,10 @@ import { AssistantIntroComponent } from '../../shared/assistant-intro/assistant-
         <p>{{ 'home.schoolsText' | translate }}</p>
         <a class="btn accent" routerLink="/for-schools">{{ 'home.schoolsCta' | translate }}</a>
       </div>
+    </section>
+
+    <section class="block">
+      <app-testimonial-list [featured]="true" [max]="6" [showSummary]="true" />
     </section>
 
     <section class="block final">

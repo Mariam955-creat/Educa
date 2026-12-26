@@ -300,6 +300,14 @@ public class SchoolService {
                 .max(Comparator.comparing(SchoolLicense::getEndsAt));
     }
 
+    /** Nom de l'école gérée par ce compte, si elle a déjà eu au moins une licence (essai compris). */
+    @Transactional(readOnly = true)
+    public java.util.Optional<String> licensedSchoolName(Long userId) {
+        return schoolRepository.findByManagerUserId(userId)
+                .filter(school -> licenseRepository.existsBySchoolId(school.getId()))
+                .map(School::getName);
+    }
+
     School requireManaged(Long userId) {
         return schoolRepository.findByManagerUserId(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Vous ne gérez aucune école"));

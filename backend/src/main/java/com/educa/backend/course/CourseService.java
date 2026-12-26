@@ -45,13 +45,17 @@ public class CourseService {
     /** Validation obligatoire avant publication par un formateur (désactivable pour les tests hors modération). */
     private final boolean reviewRequired;
 
+    private final org.springframework.context.ApplicationEventPublisher events;
+
     public CourseService(CourseRepository courseRepository, ContentRepository contentRepository,
                          CourseTranslationRepository courseTranslationRepository,
                          ChapterTranslationRepository chapterTranslationRepository,
                          CourseMapper mapper, UserService userService, LanguageService languageService,
                          List<CourseDeletionGuard> deletionGuards, CourseAudienceProvider audienceProvider,
                          CourseRatingProvider ratingProvider,
-                         @org.springframework.beans.factory.annotation.Value("${educa.courses.review-required:true}") boolean reviewRequired) {
+                         @org.springframework.beans.factory.annotation.Value("${educa.courses.review-required:true}") boolean reviewRequired,
+                         org.springframework.context.ApplicationEventPublisher events) {
+        this.events = events;
         this.courseRepository = courseRepository;
         this.contentRepository = contentRepository;
         this.courseTranslationRepository = courseTranslationRepository;
@@ -147,7 +151,11 @@ public class CourseService {
             throw new ConflictException(
                     "Ce cours doit d'abord être validé par l'administration : soumettez-le pour validation");
         }
+        boolean newlyPublished = published && !course.isPublished();
         course.setPublished(published);
+        if (newlyPublished) {
+            events.publishEvent(new CoursePublishedEvent(course.getId(), course.getInstructorId()));
+        }
         if (published && course.getReviewStatus() != CourseReviewStatus.APPROVED) {
             course.setReviewStatus(CourseReviewStatus.APPROVED);
             course.setReviewReason(null);

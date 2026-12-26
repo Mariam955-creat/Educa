@@ -36,9 +36,12 @@ public class CourseReviewService {
     private final String publicBaseUrl;
     private final CourseSchoolAccessService schoolAccessService;
 
+    private final org.springframework.context.ApplicationEventPublisher events;
+
     public CourseReviewService(CourseRepository courseRepository, CourseService courseService, UserService userService,
             NotificationService notificationService, EmailService emailService, EducaProperties properties,
-            CourseSchoolAccessService schoolAccessService) {
+            CourseSchoolAccessService schoolAccessService, org.springframework.context.ApplicationEventPublisher events) {
+        this.events = events;
         this.courseRepository = courseRepository;
         this.courseService = courseService;
         this.userService = userService;
@@ -96,7 +99,11 @@ public class CourseReviewService {
         course.setReviewStatus(CourseReviewStatus.APPROVED);
         course.setReviewReason(null);
         course.setReviewedAt(Instant.now());
+        boolean newlyPublished = !course.isPublished();
         course.setPublished(true);
+        if (newlyPublished) {
+            events.publishEvent(new CoursePublishedEvent(course.getId(), course.getInstructorId()));
+        }
         String link = "/courses/" + course.getSlug();
         notificationService.notify(course.getInstructorId(), NotificationType.COURSE_APPROVED, course.getTitle(), null,
                 link);

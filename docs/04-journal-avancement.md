@@ -1740,3 +1740,13 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Backend : les deux listes du module renvoient désormais l'enveloppe `PageResponse` du projet (`page`, `totalPages`…) au lieu de la page Spring brute.
 
 **Vérifié** : `npm run build` OK, `npm run test:ci` → 37/37 ; tests backend du module et `AdminSpaceTest` verts après le changement d'enveloppe. Non vérifié au navigateur. La notification « témoignage publié » renvoie vers `/testimonials`, page créée à l'étape T.4.
+
+## [2026-12-26] Module « Témoignages », étape T.4 : affichage et clôture
+
+**Fait**
+- `shared/testimonial` : carte (guillemet, étoiles, texte replié au-delà de 220 caractères avec « Lire la suite », vidéo ouverte seulement au clic, auteur avec photo ou initiales, titre ou école, pays, badge du profil) et liste réutilisable (titre, note moyenne facultative, grille, lien « Voir tous les témoignages » ; rien n'est affiché sans témoignage ; rechargée au changement de langue).
+- Emplacements : accueil (« Ils nous font confiance », 6 mis en avant + note moyenne, pour les visiteurs), page publique `/testimonials` (filtre Tous/Apprenants/Formateurs/Écoles, 12 par page, appel à témoigner), « Écoles » (3 témoignages d'écoles), inscription formateur `/register?teach=1` (2 témoignages de formateurs dans le panneau bleu), lien « Témoignages » du pied de page. La notification « témoignage publié » mène désormais à une vraie page.
+- Démo : `config/DemoTestimonialSeeder` (rejoué seulement s'il n'existe aucun témoignage) : Sara (apprenante), Karim (formateur) et Aïssatou (école LUMIERE) mis en avant ; Lucas, Hannah (en anglais) et Fatou publiés ; Mehdi en attente.
+- e2e : `TEST-01`→`TEST-08` dans `scripts/e2e-mvp.mjs`. Scénario de soutenance §7 bis. Diagramme de cas d'utilisation `docs/assets/cas-utilisation-temoignages.{puml,svg,png}`.
+
+**Vérifié** : `npm run build` OK ; backend démarré sur 8082 avec la base de dev → démo créée (7 témoignages), `E2E_BASE=http://localhost:8082/api/v1 node scripts/e2e-mvp.mjs` → **74/74 PASS**. Non vérifié au navigateur.

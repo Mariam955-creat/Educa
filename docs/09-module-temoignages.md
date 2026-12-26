@@ -2,6 +2,7 @@
 
 > Plan validé le 2026-12-25 (conditions pour témoigner, modération obligatoire, note obligatoire, quatre
 > emplacements, vidéo et invitation dès cette version). Suivi d'avancement : `03-plan-implementation.md` (T.1 → T.4).
+> **Statut : module terminé le 2026-12-26** (T.1 → T.4). Diagramme : `docs/assets/cas-utilisation-temoignages.{puml,svg,png}`.
 
 ## 1. Objectif
 

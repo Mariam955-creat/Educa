@@ -17,5 +17,7 @@ public enum NotificationType {
     /** Pour l'auteur : son témoignage est publié. */
     TESTIMONIAL_APPROVED,
     /** Pour l'auteur : son témoignage est refusé ou retiré (détail = motif). */
-    TESTIMONIAL_REJECTED
+    TESTIMONIAL_REJECTED,
+    /** Invitation à témoigner, une seule fois par compte (détail = profil : LEARNER, INSTRUCTOR, SCHOOL). */
+    TESTIMONIAL_INVITE
 }

@@ -90,6 +90,8 @@ export interface AdminStats {
   subscriptions: { active: number; revenue: number };
   certificates: number;
   reviews: { count: number; average: number | null };
+  /** Témoignages en attente de relecture. */
+  pendingTestimonials: number;
 }
 
 /** Compte à la corbeille. */

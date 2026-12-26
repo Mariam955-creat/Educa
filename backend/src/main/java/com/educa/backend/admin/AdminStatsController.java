@@ -30,10 +30,13 @@ public class AdminStatsController {
     private final PaymentService paymentService;
     private final CertificateService certificateService;
     private final RatingService ratingService;
+    private final com.educa.backend.testimonial.TestimonialService testimonialService;
 
     public AdminStatsController(UserService userService, CourseService courseService,
                                 EnrollmentService enrollmentService, PaymentService paymentService,
-                                CertificateService certificateService, RatingService ratingService) {
+                                CertificateService certificateService, RatingService ratingService,
+                                com.educa.backend.testimonial.TestimonialService testimonialService) {
+        this.testimonialService = testimonialService;
         this.userService = userService;
         this.courseService = courseService;
         this.enrollmentService = enrollmentService;
@@ -60,6 +63,7 @@ public class AdminStatsController {
                         revenue.currency()),
                 new AdminStatsDto.Subscriptions(subscriptions.active(), subscriptions.revenue()),
                 certificateService.count(),
-                new AdminStatsDto.Reviews(ratings.count(), ratings.count() == 0 ? null : ratings.average()));
+                new AdminStatsDto.Reviews(ratings.count(), ratings.count() == 0 ? null : ratings.average()),
+                testimonialService.countPending());
     }
 }

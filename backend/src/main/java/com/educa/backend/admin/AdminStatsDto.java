@@ -4,7 +4,8 @@ import java.math.BigDecimal;
 
 /** Indicateurs du tableau de bord admin ; « recent » = 30 derniers jours. */
 public record AdminStatsDto(Users users, Courses courses, Enrollments enrollments, Revenue revenue,
-                            Subscriptions subscriptions, long certificates, Reviews reviews) {
+                            Subscriptions subscriptions, long certificates, Reviews reviews,
+                            long pendingTestimonials) {
 
     /** {@code instructorRequests} : demandes de rôle formateur en attente. */
     public record Users(long total, long learners, long instructors, long admins, long disabled, long recent,

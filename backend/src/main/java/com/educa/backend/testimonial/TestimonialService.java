@@ -6,6 +6,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+
+import org.springframework.core.io.Resource;
+import org.springframework.web.multipart.MultipartFile;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -27,6 +31,8 @@ import com.educa.backend.notification.EmailService;
 import com.educa.backend.notification.NotificationService;
 import com.educa.backend.notification.NotificationType;
 import com.educa.backend.school.SchoolService;
+import com.educa.backend.storage.FileTypeDetector;
+import com.educa.backend.storage.StorageService;
 import com.educa.backend.testimonial.dto.AdminTestimonialDto;
 import com.educa.backend.testimonial.dto.MyTestimonialDto;
 import com.educa.backend.testimonial.dto.TestimonialAuthorDto;
@@ -46,6 +52,11 @@ import com.educa.backend.user.dto.UserDto;
 @Service
 public class TestimonialService {
 
+    private static final Set<String> VIDEO_MIME_TYPES = Set.of("video/mp4", "video/webm");
+
+    /** Environ une minute de vidéo, comme la vidéo de démo d'un cours. */
+    private static final long MAX_VIDEO_BYTES = 50L * 1024 * 1024;
+
     private final TestimonialRepository repository;
     private final UserService userService;
     private final EnrollmentService enrollmentService;
@@ -54,12 +65,16 @@ public class TestimonialService {
     private final SchoolService schoolService;
     private final NotificationService notificationService;
     private final EmailService emailService;
+    private final StorageService storageService;
+    private final FileTypeDetector fileTypeDetector;
     private final String publicBaseUrl;
 
     public TestimonialService(TestimonialRepository repository, UserService userService,
             EnrollmentService enrollmentService, CertificateService certificateService, CourseService courseService,
             SchoolService schoolService, NotificationService notificationService, EmailService emailService,
-            EducaProperties properties) {
+            EducaProperties properties, StorageService storageService, FileTypeDetector fileTypeDetector) {
+        this.storageService = storageService;
+        this.fileTypeDetector = fileTypeDetector;
         this.repository = repository;
         this.userService = userService;
         this.enrollmentService = enrollmentService;
@@ -123,19 +138,70 @@ public class TestimonialService {
         testimonial.setStatus(TestimonialStatus.PENDING);
         testimonial.setRejectionReason(null);
         repository.save(testimonial);
-        String author = userService.displayNameById(userId);
-        for (Long adminId : userService.activeAdminIds()) {
-            notificationService.notify(adminId, NotificationType.TESTIMONIAL_SUBMITTED, author,
-                    request.audience().name(), "/admin/testimonials");
+        notifyAdmins(testimonial);
+        return mine(userId);
+    }
+
+    /** Retire mon témoignage (suppression définitive, vidéo comprise). */
+    @Transactional
+    public void delete(Long userId) {
+        remove(requireMine(userId));
+    }
+
+    // ---------- vidéo ----------
+
+    /** Ajoute ou remplace la vidéo de mon témoignage : il repasse en attente (nouveau contenu à relire). */
+    @Transactional
+    public MyTestimonialDto uploadVideo(Long userId, MultipartFile file) {
+        Testimonial testimonial = requireMine(userId);
+        if (file == null || file.isEmpty()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Fichier vide");
+        }
+        if (file.getSize() > MAX_VIDEO_BYTES) {
+            throw new ApiException(HttpStatus.PAYLOAD_TOO_LARGE, "Vidéo trop volumineuse (max 50 Mo, environ une minute)");
+        }
+        String detected = fileTypeDetector.detect(file);
+        if (!VIDEO_MIME_TYPES.contains(detected)) {
+            throw new ApiException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Vidéo non autorisée (MP4 ou WEBM) : " + detected);
+        }
+        String previousKey = testimonial.getVideoKey();
+        testimonial.setVideoKey(storageService.store(file, "testimonials/" + testimonial.getId()));
+        testimonial.setVideoType(detected);
+        testimonial.setStatus(TestimonialStatus.PENDING);
+        testimonial.setRejectionReason(null);
+        repository.saveAndFlush(testimonial);
+        if (previousKey != null) {
+            storageService.delete(previousKey);
+        }
+        notifyAdmins(testimonial);
+        return mine(userId);
+    }
+
+    /** Retire la vidéo : le texte, déjà relu, garde son statut. */
+    @Transactional
+    public MyTestimonialDto removeVideo(Long userId) {
+        Testimonial testimonial = requireMine(userId);
+        if (testimonial.getVideoKey() != null) {
+            storageService.delete(testimonial.getVideoKey());
+            testimonial.setVideoKey(null);
+            testimonial.setVideoType(null);
         }
         return mine(userId);
     }
 
-    /** Retire mon témoignage (suppression définitive). */
-    @Transactional
-    public void delete(Long userId) {
-        repository.delete(repository.findByUserId(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("Vous n'avez pas de témoignage")));
+    /** Vidéo d'un témoignage : publique s'il est publié (auteur actif) ; sinon réservée à son auteur et aux admins. */
+    @Transactional(readOnly = true)
+    public Video video(Long id, Long viewerId, boolean admin) {
+        Testimonial t = require(id);
+        boolean isPublic = t.getStatus() == TestimonialStatus.APPROVED
+                && userService.activeAuthors(List.of(t.getUserId())).containsKey(t.getUserId());
+        if (t.getVideoKey() == null || !(isPublic || admin || t.getUserId().equals(viewerId))) {
+            throw new ResourceNotFoundException("Vidéo introuvable");
+        }
+        return new Video(storageService.loadAsResource(t.getVideoKey()), t.getVideoType());
+    }
+
+    public record Video(Resource resource, String mimeType) {
     }
 
     // ---------- affichage public ----------
@@ -250,10 +316,31 @@ public class TestimonialService {
 
     @Transactional
     public void adminDelete(Long id) {
-        repository.delete(require(id));
+        remove(require(id));
     }
 
     // ---------- outils ----------
+
+    private Testimonial requireMine(Long userId) {
+        return repository.findByUserId(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Vous n'avez pas de témoignage"));
+    }
+
+    private void remove(Testimonial testimonial) {
+        String videoKey = testimonial.getVideoKey();
+        repository.delete(testimonial);
+        if (videoKey != null) {
+            storageService.delete(videoKey);
+        }
+    }
+
+    private void notifyAdmins(Testimonial testimonial) {
+        String author = userService.displayNameById(testimonial.getUserId());
+        for (Long adminId : userService.activeAdminIds()) {
+            notificationService.notify(adminId, NotificationType.TESTIMONIAL_SUBMITTED, author,
+                    testimonial.getAudience().name(), "/admin/testimonials");
+        }
+    }
 
     private Testimonial require(Long id) {
         return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Témoignage introuvable"));

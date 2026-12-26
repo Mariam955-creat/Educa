@@ -1,6 +1,5 @@
 package com.educa.backend.testimonial;
 
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
@@ -20,6 +19,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.educa.backend.common.web.PageResponse;
 import com.educa.backend.security.CurrentUser;
 import com.educa.backend.testimonial.dto.MyTestimonialDto;
 import com.educa.backend.testimonial.dto.TestimonialDto;
@@ -40,11 +40,11 @@ public class TestimonialController {
     }
 
     @GetMapping("/testimonials")
-    public Page<TestimonialDto> published(@RequestParam(required = false) TestimonialAudience audience,
+    public PageResponse<TestimonialDto> published(@RequestParam(required = false) TestimonialAudience audience,
             @RequestParam(defaultValue = "false") boolean featured, @RequestParam(defaultValue = "fr") String lang,
             @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "12") int size) {
-        return service.published(audience, featured, lang,
-                PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 50)));
+        return PageResponse.of(service.published(audience, featured, lang,
+                PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 50))));
     }
 
     @GetMapping("/testimonials/summary")

@@ -1,6 +1,5 @@
 package com.educa.backend.testimonial;
 
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.educa.backend.common.web.PageResponse;
 import com.educa.backend.security.CurrentUser;
 import com.educa.backend.testimonial.dto.AdminTestimonialDto;
 import com.educa.backend.testimonial.dto.RejectTestimonialRequest;
@@ -36,10 +36,10 @@ public class AdminTestimonialController {
     }
 
     @GetMapping
-    public Page<AdminTestimonialDto> list(@RequestParam(required = false) TestimonialStatus status,
+    public PageResponse<AdminTestimonialDto> list(@RequestParam(required = false) TestimonialStatus status,
             @RequestParam(required = false) TestimonialAudience audience,
             @PageableDefault(size = 20) Pageable pageable) {
-        return service.adminList(status, audience, pageable);
+        return PageResponse.of(service.adminList(status, audience, pageable));
     }
 
     @PostMapping("/{id}/approve")

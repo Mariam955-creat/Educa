@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnDestroy, OnInit, computed, inject, signal, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -11,11 +11,13 @@ import { QuizApiService } from '../../core/quiz/quiz-api.service';
 import { CourseGrade, CourseQuizzes, QuizRef } from '../../core/quiz/quiz.models';
 import { AssistantChatComponent } from '../../shared/assistant-chat/assistant-chat.component';
 import { CourseReviewsComponent } from './course-reviews.component';
+import { LessonViewComponent } from './lesson-view.component';
 
 /** Une étape du parcours : une leçon, le contrôle d'un chapitre, ou l'examen final. */
 export type PlayerStep =
   | { key: string; kind: 'lesson'; chapter: ChapterItem; content: ContentItem; number: number; count: number }
-  | { key: string; kind: 'control'; chapter: ChapterItem; quiz: QuizRef }
+  /** Contrôle de chapitre, ou test de la leçon {@code lesson} quand il est renseigné. */
+  | { key: string; kind: 'control'; chapter: ChapterItem; quiz: QuizRef; lesson: ContentItem | null }
   | { key: string; kind: 'exam'; quiz: QuizRef };
 
 type Tab = 'overview' | 'assistant' | 'reviews';
@@ -27,7 +29,7 @@ type Tab = 'overview' | 'assistant' | 'reviews';
  */
 @Component({
   selector: 'app-course-player',
-  imports: [RouterLink, TranslatePipe, AssistantChatComponent, CourseReviewsComponent],
+  imports: [RouterLink, TranslatePipe, AssistantChatComponent, CourseReviewsComponent, LessonViewComponent],
   templateUrl: './course-player.component.html',
   styleUrl: './course-player.component.scss',
 })
@@ -53,8 +55,10 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
   readonly collapsed = signal<Set<number>>(new Set());
   /** Panneau « Contenu du cours » ouvert (écrans étroits). */
   readonly outlineOpen = signal(false);
-  /** Fichier de la leçon (vidéo lue sur place), chargé à la demande. */
+  /** Vidéo de la leçon (lue sur place), chargée à la demande. */
   readonly mediaUrl = signal<string | null>(null);
+  /** Photo de la leçon, chargée à la demande. */
+  readonly imageUrl = signal<string | null>(null);
 
   /** Toutes les étapes, dans l'ordre du cours. */
   readonly steps = computed<PlayerStep[]>(() => {
@@ -63,11 +67,13 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     const q = this.quizzes();
     const steps: PlayerStep[] = [];
     for (const chapter of c.chapters) {
-      chapter.contents.forEach((content, i) =>
-        steps.push({ key: 'l' + content.id, kind: 'lesson', chapter, content, number: i + 1, count: chapter.contents.length }),
-      );
+      chapter.contents.forEach((content, i) => {
+        steps.push({ key: 'l' + content.id, kind: 'lesson', chapter, content, number: i + 1, count: chapter.contents.length });
+        const test = q?.lessonTests?.find((x) => x.contentId === content.id);
+        if (test) steps.push({ key: 'q' + test.quizId, kind: 'control', chapter, quiz: test, lesson: content });
+      });
       const control = q?.controls.find((x) => x.chapterId === chapter.id);
-      if (control) steps.push({ key: 'q' + control.quizId, kind: 'control', chapter, quiz: control });
+      if (control) steps.push({ key: 'q' + control.quizId, kind: 'control', chapter, quiz: control, lesson: null });
     }
     if (q?.finalExam) steps.push({ key: 'q' + q.finalExam.quizId, kind: 'exam', quiz: q.finalExam });
     return steps;
@@ -128,6 +134,12 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     this.revokeMedia();
   }
 
+  /** L'étape suivante est le test de la leçon courante. */
+  nextIsTest(): boolean {
+    const n = this.next();
+    return n?.kind === 'control' && n.lesson !== null;
+  }
+
   isDone(content: ContentItem): boolean {
     return this.completedIds().includes(content.id);
   }
@@ -138,9 +150,21 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     return c && c.attempts > 0 ? c.bestScore : null;
   }
 
+  /** Test intermédiaire validé : réussi, ou toutes ses tentatives utilisées (règle du serveur). */
+  isValidated(quizId: number): boolean {
+    return this.grade()?.controls.find((x) => x.quizId === quizId)?.passed ?? false;
+  }
+
+  /** Icônes des supports remplis d'une leçon, dans l'ordre d'affichage. */
+  supportIcons(l: ContentItem): string {
+    return [l.hasVideo && '▶', l.textBody && '📖', l.hasImage && '🖼', l.hasFile && '📄', l.exerciseBody && '✍']
+      .filter(Boolean)
+      .join(' ');
+  }
+
   stepDone(step: PlayerStep): boolean {
     if (step.kind === 'lesson') return this.isDone(step.content);
-    if (step.kind === 'control') return this.bestScore(step.quiz.quizId) !== null;
+    if (step.kind === 'control') return this.isValidated(step.quiz.quizId);
     return this.grade()?.finalExamBestScore != null;
   }
 
@@ -192,7 +216,7 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
   }
 
   openFile(content: ContentItem): void {
-    this.courseApi.downloadFile(content.id).subscribe((blob) => {
+    this.courseApi.lessonFile(content.id, 'document').subscribe((blob) => {
       const url = URL.createObjectURL(blob);
       window.open(url, '_blank');
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
@@ -204,15 +228,10 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     return { course: this.course()?.slug ?? '', step: step.key };
   }
 
-  /** Première leçon non terminée, sinon premier contrôle jamais passé, sinon l'examen final. */
+  /** Première étape non validée (leçon non lue, test ou contrôle non validé), sinon l'examen final. */
   private resumeStep(): PlayerStep | null {
     const steps = this.steps();
-    return (
-      steps.find((s) => s.kind === 'lesson' && !this.isDone(s.content)) ??
-      steps.find((s) => s.kind === 'control' && this.bestScore(s.quiz.quizId) === null) ??
-      steps.find((s) => s.kind === 'exam') ??
-      null
-    );
+    return steps.find((s) => s.kind !== 'exam' && !this.stepDone(s)) ?? steps.find((s) => s.kind === 'exam') ?? null;
   }
 
   private refreshGrade(): void {
@@ -220,24 +239,29 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     if (c) this.quizApi.courseGrade(c.id).subscribe({ next: (g) => this.grade.set(g), error: () => undefined });
   }
 
-  /** Une vidéo se lit dans le lecteur : son fichier est chargé (requête authentifiée) quand on arrive sur l'étape. */
+  /** Vidéo et photo se chargent (requête authentifiée) quand on arrive sur la leçon. */
   private loadMedia(): void {
     this.revokeMedia();
     const step = this.current();
-    if (step?.kind !== 'lesson' || step.content.type !== 'VIDEO' || !step.content.hasFile) return;
+    if (step?.kind !== 'lesson') return;
     const id = step.content.id;
-    this.courseApi.downloadFile(id).subscribe({
-      next: (blob) => {
-        const still = this.current();
-        if (still?.kind === 'lesson' && still.content.id === id) this.mediaUrl.set(URL.createObjectURL(blob));
-      },
-      error: () => undefined,
-    });
+    const load = (slot: 'video' | 'image', target: WritableSignal<string | null>) =>
+      this.courseApi.lessonFile(id, slot).subscribe({
+        next: (blob) => {
+          const still = this.current();
+          if (still?.kind === 'lesson' && still.content.id === id) target.set(URL.createObjectURL(blob));
+        },
+        error: () => undefined,
+      });
+    if (step.content.hasVideo) load('video', this.mediaUrl);
+    if (step.content.hasImage) load('image', this.imageUrl);
   }
 
   private revokeMedia(): void {
-    const url = this.mediaUrl();
-    if (url) URL.revokeObjectURL(url);
-    this.mediaUrl.set(null);
+    for (const s of [this.mediaUrl, this.imageUrl]) {
+      const url = s();
+      if (url) URL.revokeObjectURL(url);
+      s.set(null);
+    }
   }
 }

@@ -31,35 +31,25 @@
                   <span class="crumb-count">{{ 'player.lessonOf' | translate: { n: s.number, total: s.count } }}</span>
                 </p>
                 <h1>{{ s.content.title }}</h1>
-                @if (s.content.type === 'TEXT') {
-                  <div class="reading">{{ s.content.textBody }}</div>
-                } @else if (s.content.type === 'VIDEO' && s.content.hasFile) {
-                  @if (mediaUrl(); as url) {
-                    <video class="video" [src]="url" controls preload="metadata"></video>
-                  } @else {
-                    <div class="video placeholder">{{ 'common.loading' | translate }}</div>
-                  }
-                } @else if (s.content.hasFile) {
-                  <div class="file-card">
-                    <span class="file-icon" aria-hidden="true">📄</span>
-                    <div>
-                      <strong>{{ s.content.fileName }}</strong>
-                      <p class="muted">{{ 'player.documentHint' | translate }}</p>
-                    </div>
-                    <button type="button" class="btn" (click)="openFile(s.content)">{{ 'player.openDocument' | translate }}</button>
-                  </div>
-                } @else {
-                  <p class="muted">{{ 'course.noFile' | translate }}</p>
-                }
+                <app-lesson-view [lesson]="s.content" [videoUrl]="mediaUrl()" [imageUrl]="imageUrl()" (openDocument)="openFile(s.content)" />
               }
               @case ('control') {
                 <div class="quiz-card">
                   <span class="quiz-icon" aria-hidden="true">📝</span>
-                  <p class="crumb">{{ 'player.section' | translate: { n: s.chapter.position } }} · {{ s.chapter.title }}</p>
+                  <p class="crumb">
+                    {{ 'player.section' | translate: { n: s.chapter.position } }} ·
+                    {{ s.lesson ? ('player.testOf' | translate: { lesson: s.lesson.title }) : s.chapter.title }}
+                  </p>
                   <h1>{{ s.quiz.title }}</h1>
-                  <p class="muted">{{ 'player.controlHint' | translate: { count: s.quiz.questionCount } }}</p>
+                  <p class="muted">
+                    {{ 'player.controlHint' | translate: { count: s.quiz.questionCount } }}
+                    {{ 'player.passHint' | translate: { threshold: s.quiz.passThreshold } }}
+                  </p>
                   @if (bestScore(s.quiz.quizId); as best) {
                     <p class="score">{{ 'player.bestScore' | translate: { score: best } }}</p>
+                  }
+                  @if (isValidated(s.quiz.quizId)) {
+                    <p class="done-badge">✓ {{ 'player.validated' | translate }}</p>
                   }
                   <a class="btn" [routerLink]="['/quizzes', s.quiz.quizId]" [queryParams]="quizQuery(s)">
                     {{ (bestScore(s.quiz.quizId) !== null ? 'player.retakeControl' : 'course.takeControl') | translate }}
@@ -84,7 +74,7 @@
                         <a class="btn ghost" routerLink="/account/certificates">{{ 'player.certificates' | translate }}</a>
                       }
                     } @else {
-                      <p class="locked">🔒 {{ 'course.finalExamLocked' | translate }}</p>
+                      <p class="locked">{{ 'course.finalExamLocked' | translate }}</p>
                       <p class="muted">{{ 'player.lessonsDone' | translate: { done: lessonsDone(), total: lessonCount() } }}</p>
                     }
                   }
@@ -104,7 +94,7 @@
               }
               @if (next()) {
                 <button type="button" class="nav primary" [disabled]="busy()" (click)="complete(true)">
-                  {{ (isDone(s.content) ? 'player.next' : 'player.completeAndNext') | translate }} →
+                  {{ (isDone(s.content) ? 'player.next' : nextIsTest() ? 'player.completeAndTest' : 'player.completeAndNext') | translate }} →
                 </button>
               }
             } @else {
@@ -172,9 +162,9 @@
                         </span>
                         <small>
                           @if (st.kind === 'lesson') {
-                            {{ (st.content.type === 'TEXT' ? '📖 ' : st.content.type === 'VIDEO' ? '▶ ' : '📄 ') }}{{ ('player.type.' + st.content.type) | translate }}
+                            {{ supportIcons(st.content) }} {{ ('player.type.' + st.content.type) | translate }}
                           } @else {
-                            📝 {{ 'player.type.CONTROL' | translate }}
+                            📝 {{ (st.kind === 'control' && st.lesson ? 'player.type.LESSON_TEST' : 'player.type.CONTROL') | translate }}
                           }
                         </small>
                       </span>

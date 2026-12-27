@@ -28,12 +28,6 @@
 .crumb { margin: 0 0 0.4rem; color: var(--accent, #2563eb); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
 .crumb-count { margin-inline-start: 0.5rem; color: var(--muted, #6b7280); font-weight: 600; }
 h1 { margin: 0 0 1.25rem; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.25; }
-.reading { max-width: 70ch; font-size: 1.06rem; line-height: 1.75; white-space: pre-line; }
-.video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
-.video.placeholder { display: grid; place-items: center; color: #9ca3af; }
-.file-card { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1.25rem; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; }
-.file-card div { flex: 1; }
-.file-card p { margin: 0.2rem 0 0; font-size: 0.85rem; }
 .file-icon, .quiz-icon { font-size: 2rem; }
 .quiz-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 2rem; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: var(--bg, #eff6ff); }
 .quiz-card h1 { margin: 0; }

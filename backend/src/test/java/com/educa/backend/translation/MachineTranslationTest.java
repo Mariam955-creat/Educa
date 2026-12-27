@@ -129,11 +129,56 @@ class MachineTranslationTest {
     }
 
     @Test
+    void quiz_traduit_pour_lapprenant_original_pour_le_formateur() throws Exception {
+        String prof = instructor("mt-prof4-" + suffix + "@example.com");
+        String body = mvc.perform(post("/api/v1/courses").header("Authorization", "Bearer " + prof)
+                        .contentType(APPLICATION_JSON)
+                        .content("{\"title\":\"Quiz " + suffix + "\",\"language\":\"fr\",\"price\":0}"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        long courseId = ((Number) JsonPath.read(body, "$.id")).longValue();
+        body = mvc.perform(post("/api/v1/courses/" + courseId + "/chapters").header("Authorization", "Bearer " + prof)
+                        .contentType(APPLICATION_JSON).content("{\"title\":\"Bases\",\"position\":1}"))
+                .andReturn().getResponse().getContentAsString();
+        long chapterId = ((Number) JsonPath.read(body, "$.id")).longValue();
+        body = mvc.perform(post("/api/v1/chapters/" + chapterId + "/control-quiz")
+                        .header("Authorization", "Bearer " + prof)
+                        .contentType(APPLICATION_JSON).content("{\"title\":\"Contrôle " + suffix + "\"}"))
+                .andReturn().getResponse().getContentAsString();
+        long quizId = ((Number) JsonPath.read(body, "$.id")).longValue();
+        mvc.perform(post("/api/v1/quizzes/" + quizId + "/questions").header("Authorization", "Bearer " + prof)
+                        .contentType(APPLICATION_JSON).content("{\"statement\":\"Combien font 2 + 2 ?\","
+                                + "\"type\":\"SINGLE_CHOICE\",\"position\":1,\"options\":["
+                                + "{\"label\":\"Quatre\",\"correct\":true,\"position\":1},"
+                                + "{\"label\":\"Cinq\",\"correct\":false,\"position\":2}]}"))
+                .andExpect(status().is2xxSuccessful());
+        mvc.perform(post("/api/v1/courses/" + courseId + "/publish").header("Authorization", "Bearer " + prof))
+                .andExpect(status().isOk());
+
+        String learner = withRole("mt-learner-" + suffix + "@example.com", RoleName.LEARNER);
+        mvc.perform(post("/api/v1/courses/" + courseId + "/enroll").header("Authorization", "Bearer " + learner))
+                .andExpect(status().is2xxSuccessful());
+        String url = "/api/v1/quizzes/" + quizId + "?displayLanguage=de";
+        waitFor(() -> JsonPath.read(mvc.perform(get(url).header("Authorization", "Bearer " + learner))
+                .andReturn().getResponse().getContentAsString(), "$.questions[0].options[0].label"), "[de] Quatre");
+        mvc.perform(get(url).header("Authorization", "Bearer " + learner))
+                .andExpect(jsonPath("$.title").value("[de] Contrôle " + suffix))
+                .andExpect(jsonPath("$.questions[0].statement").value("[de] Combien font 2 + 2 ?"));
+        mvc.perform(get("/api/v1/courses/" + courseId + "/quizzes?displayLanguage=de")
+                        .header("Authorization", "Bearer " + learner))
+                .andExpect(jsonPath("$.controls[0].title").value("[de] Contrôle " + suffix));
+        // Le formateur garde l'original (il le modifie)
+        mvc.perform(get(url).header("Authorization", "Bearer " + prof))
+                .andExpect(jsonPath("$.questions[0].statement").value("Combien font 2 + 2 ?"));
+    }
+
+    @Test
     void etat_et_traduction_du_catalogue_reserves_a_ladmin() throws Exception {
         String prof = instructor("mt-prof2-" + suffix + "@example.com");
         mvc.perform(get("/api/v1/admin/translations/status").header("Authorization", "Bearer " + prof))
                 .andExpect(status().isForbidden());
         mvc.perform(post("/api/v1/admin/courses/translate").header("Authorization", "Bearer " + prof))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/api/v1/admin/quizzes/translate").header("Authorization", "Bearer " + prof))
                 .andExpect(status().isForbidden());
         String admin = withRole("mt-adm-" + suffix + "@example.com", RoleName.ADMIN);
         mvc.perform(get("/api/v1/admin/translations/status").header("Authorization", "Bearer " + admin))
@@ -142,6 +187,9 @@ class MachineTranslationTest {
         mvc.perform(post("/api/v1/admin/courses/translate").header("Authorization", "Bearer " + admin))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.courses").isNumber());
+        mvc.perform(post("/api/v1/admin/quizzes/translate").header("Authorization", "Bearer " + admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.quizzes").isNumber());
     }
 
     // ---------- outils ----------

@@ -1,0 +1,100 @@
+<section class="card lesson-editor" [attr.aria-label]="'lessonEditor.title' | translate">
+  <header>
+    <h3>{{ 'lessonEditor.title' | translate }} — {{ lesson.title }}</h3>
+    <button type="button" class="ghost" (click)="closed.emit()">{{ 'lessonEditor.close' | translate }}</button>
+  </header>
+  <p class="muted">{{ 'lessonEditor.hint' | translate }}</p>
+  @if (isEmpty()) {
+    <p class="warn">{{ 'lessonEditor.empty' | translate }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="row">
+      <label class="grow">{{ 'courseEditor.titleField' | translate }} <input type="text" formControlName="title" /></label>
+      <label class="narrow">{{ 'courseEditor.positionField' | translate }} <input type="number" formControlName="position" min="1" /></label>
+    </div>
+
+    <fieldset>
+      <legend>{{ 'lessonEditor.video' | translate }}</legend>
+      <div class="file">
+        @if (lesson.hasVideo) {
+          <span>{{ lesson.videoName }}</span>
+          <button type="button" class="link-danger" [disabled]="busy()" (click)="remove('video')">{{ 'lessonEditor.remove' | translate }}</button>
+        } @else {
+          <span class="muted">{{ 'lessonEditor.none' | translate }}</span>
+        }
+        <label class="upload">
+          {{ (lesson.hasVideo ? 'lessonEditor.replace' : 'lessonEditor.add') | translate }}
+          <input type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime" [disabled]="busy()" (change)="pick('video', $event)" />
+        </label>
+        @if (busy() === 'video') { <span class="muted">{{ 'lessonEditor.uploading' | translate }}</span> }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{ 'lessonEditor.text' | translate }}</legend>
+      <textarea formControlName="textBody" rows="6"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{ 'lessonEditor.image' | translate }}</legend>
+      <div class="file">
+        @if (lesson.hasImage) {
+          <span>{{ 'lessonEditor.imageSet' | translate }}</span>
+          <button type="button" class="link-danger" [disabled]="busy()" (click)="remove('image')">{{ 'lessonEditor.remove' | translate }}</button>
+        } @else {
+          <span class="muted">{{ 'lessonEditor.none' | translate }}</span>
+        }
+        <label class="upload">
+          {{ (lesson.hasImage ? 'lessonEditor.replace' : 'lessonEditor.add') | translate }}
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" [disabled]="busy()" (change)="pick('image', $event)" />
+        </label>
+        @if (busy() === 'image') { <span class="muted">{{ 'lessonEditor.uploading' | translate }}</span> }
+      </div>
+      <label>{{ 'lessonEditor.caption' | translate }} <input type="text" formControlName="imageCaption" maxlength="300" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{ 'lessonEditor.document' | translate }}</legend>
+      <div class="file">
+        @if (lesson.hasFile) {
+          <span>{{ lesson.fileName }}</span>
+          <button type="button" class="link-danger" [disabled]="busy()" (click)="remove('document')">{{ 'lessonEditor.remove' | translate }}</button>
+        } @else {
+          <span class="muted">{{ 'lessonEditor.none' | translate }}</span>
+        }
+        <label class="upload">
+          {{ (lesson.hasFile ? 'lessonEditor.replace' : 'lessonEditor.add') | translate }}
+          <input type="file" [disabled]="busy()" (change)="pick('document', $event)" />
+        </label>
+        @if (busy() === 'document') { <span class="muted">{{ 'lessonEditor.uploading' | translate }}</span> }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{ 'lessonEditor.exercise' | translate }}</legend>
+      <label>{{ 'lessonEditor.exerciseBody' | translate }} <textarea formControlName="exerciseBody" rows="3"></textarea></label>
+      <label>{{ 'lessonEditor.exerciseSolution' | translate }} <textarea formControlName="exerciseSolution" rows="3"></textarea></label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" [disabled]="busy() === 'save'">{{ 'lessonEditor.save' | translate }}</button>
+      @if (saved()) { <span class="ok" role="status">{{ 'lessonEditor.saved' | translate }}</span> }
+    </div>
+  </form>
+
+  <div class="test">
+    <strong>{{ 'lessonEditor.test' | translate }}</strong>
+    @if (test) {
+      <span>{{ 'lessonEditor.testCount' | translate: { count: test.questionCount } }}</span>
+      <a class="ghost" [routerLink]="['/instructor/quizzes', test.quizId, 'edit']">{{ 'common.edit' | translate }}</a>
+    } @else {
+      <span class="muted">{{ 'lessonEditor.noTest' | translate }}</span>
+      <button type="button" class="ghost" (click)="createTest()">{{ 'lessonEditor.createTest' | translate }}</button>
+    }
+  </div>
+
+  @if (error(); as e) {
+    <p class="error" role="alert">{{ e }}</p>
+  }
+</section>

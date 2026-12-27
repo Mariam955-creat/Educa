@@ -109,7 +109,7 @@
           </div>
           <span>{{ progressPercent() }} %</span>
         </div>
-        <a class="start" [routerLink]="['/courses', c.slug, 'learn']">
+        <a class="start" [routerLink]="['/courses', c.slug, 'plan']">
           {{ (progressPercent() === 0 ? 'course.start' : progressPercent() < 100 ? 'course.resume' : 'course.goToEvaluation') | translate }} →
         </a>
       }
@@ -125,9 +125,6 @@
         }
       </ol>
     } @else {
-      <app-course-program [course]="c" [quizzes]="quizzes()" [grade]="grade()" [completedIds]="completedIds()" />
-
-
       @if (grade(); as g) {
         <article class="grade-panel" id="evaluation">
           <h2>{{ 'course.evaluation' | translate }}</h2>

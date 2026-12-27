@@ -20,7 +20,6 @@ import { CourseGrade, CourseQuizzes } from '../../core/quiz/quiz.models';
 import { CartButtonComponent } from '../../shared/cart-button.component';
 import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
 import { CoursePresentationComponent } from './course-presentation.component';
-import { CourseProgramComponent } from './course-program.component';
 import { CourseReviewsComponent } from './course-reviews.component';
 
 const ENROLL_RETRY_DELAY_MS = 2000;
@@ -28,7 +27,7 @@ const ENROLL_RETRIES_AFTER_PAYMENT = 5;
 
 @Component({
   selector: 'app-course-detail',
-  imports: [CartButtonComponent, RouterLink, CoursePresentationComponent, CourseProgramComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
+  imports: [CartButtonComponent, RouterLink, CoursePresentationComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
   templateUrl: './course-detail.component.html',
   styleUrl: './course-detail.component.scss',
 })

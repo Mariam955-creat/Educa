@@ -67,7 +67,7 @@ import { SchoolPlansComponent } from './school-plans.component';
             <p class="muted">{{ 'school.my.renewHint' | translate }}</p>
           }
           <app-school-plans [plans]="plans()" actionKey="school.my.buy" [showTrial]="d.trialAvailable"
-            [busy]="busy()" (choose)="choose($event)" />
+            [heldSeats]="d.school.currentLicense?.seats ?? 0" [busy]="busy()" (choose)="choose($event)" />
         }
 
         <h2>{{ 'admin.schools.licenses' | translate }}</h2>

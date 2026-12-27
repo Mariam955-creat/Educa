@@ -26,10 +26,14 @@ import { LicensePlan } from '../../core/school/school.models';
             <p class="per">{{ 'school.offer.perStudent' | translate: { price: (p.price / p.seats | money: 'EUR' : lang.current()) } }}</p>
           }
           @if (actionKey(); as key) {
-            <button type="button" class="cta" [class.trial]="p.trial" [class.main]="p.code === 'SCHOOL'"
-              [disabled]="busy() !== null" (click)="choose.emit(p)">
-              {{ (busy() === p.code ? 'school.offer.redirecting' : p.trial ? 'school.offer.startTrial' : key) | translate }}
-            </button>
+            @if (!p.trial && p.seats <= heldSeats()) {
+              <span class="held">{{ (p.seats === heldSeats() ? 'school.offer.current' : 'school.offer.included') | translate }}</span>
+            } @else {
+              <button type="button" class="cta" [class.trial]="p.trial" [class.main]="p.code === 'SCHOOL'"
+                [disabled]="busy() !== null" (click)="choose.emit(p)">
+                {{ (busy() === p.code ? 'school.offer.redirecting' : p.trial ? 'school.offer.startTrial' : heldSeats() ? 'school.offer.upgrade' : key) | translate }}
+              </button>
+            }
           }
         </article>
       }
@@ -57,6 +61,8 @@ import { LicensePlan } from '../../core/school/school.models';
     .cta.trial { border-color: var(--success, #10b981); color: var(--success-strong, #047857); }
     .cta.trial:hover:not(:disabled), .cta.trial:focus-visible { background: var(--success, #10b981); color: #fff; box-shadow: 0 4px 12px rgb(16 185 129 / 25%); }
     .cta:disabled { opacity: 0.55; cursor: wait; }
+    .held { margin-top: auto; padding: 0.7rem 1rem; border-radius: 10px; background: var(--bg, #f1f5f9); color: var(--muted, #6b7280);
+      font-weight: 700; font-size: 0.9rem; }
   `,
 })
 export class SchoolPlansComponent {
@@ -67,6 +73,8 @@ export class SchoolPlansComponent {
   readonly actionKey = input<string | null>(null);
   /** Affiche la formule d'essai. */
   readonly showTrial = input(true);
+  /** Places de la licence en cours : les formules identiques ou inférieures ne peuvent pas être achetées. */
+  readonly heldSeats = input(0);
   /** Code de la formule en cours de traitement. */
   readonly busy = input<string | null>(null);
   readonly choose = output<LicensePlan>();

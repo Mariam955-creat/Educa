@@ -2,7 +2,7 @@
   <div class="player">
     <!-- Barre du cours -->
     <header class="topbar">
-      <a class="back" [routerLink]="['/courses', c.slug]" [attr.aria-label]="'player.backToCourse' | translate">‹</a>
+      <a class="back" [routerLink]="['/courses', c.slug, 'plan']" [attr.aria-label]="'player.backToPlan' | translate">‹</a>
       <div class="top-title">
         <span class="top-kicker">{{ 'player.kicker' | translate }}</span>
         <strong>{{ c.title }}</strong>

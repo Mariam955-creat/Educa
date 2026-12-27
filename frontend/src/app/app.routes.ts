@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { authGuard, roleGuard } from './core/auth/auth.guard';
+import { authGuard, roleGuard, notSchoolStudentGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
@@ -27,6 +27,7 @@ export const routes: Routes = [
   },
   {
     path: 'cart', // public : la connexion n'est demandée qu'au moment de payer
+    canActivate: [notSchoolStudentGuard],
     loadComponent: () => import('./feature/cart/cart.component').then((m) => m.CartComponent),
   },
   {
@@ -138,6 +139,7 @@ export const routes: Routes = [
   },
   {
     path: 'subscription',
+    canActivate: [notSchoolStudentGuard],
     loadComponent: () =>
       import('./feature/subscription/subscription.component').then((m) => m.SubscriptionComponent),
   },
@@ -147,7 +149,8 @@ export const routes: Routes = [
       import('./feature/testimonial/testimonials-page.component').then((m) => m.TestimonialsPageComponent),
   },
   {
-    path: 'for-schools', // public : offre et inscription d'une école
+    path: 'for-schools', // public : offre et inscription d'une école (pas pour un élève d'école)
+    canActivate: [notSchoolStudentGuard],
     loadComponent: () => import('./feature/school/for-schools.component').then((m) => m.ForSchoolsComponent),
   },
   {

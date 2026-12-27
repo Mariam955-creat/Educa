@@ -109,9 +109,9 @@
           </div>
           <span>{{ progressPercent() }} %</span>
         </div>
-        <button type="button" class="start" (click)="goToNextStep()">
+        <a class="start" [routerLink]="['/courses', c.slug, 'learn']">
           {{ (progressPercent() === 0 ? 'course.start' : progressPercent() < 100 ? 'course.resume' : 'course.goToEvaluation') | translate }} →
-        </button>
+        </a>
       }
     </header>
 
@@ -125,56 +125,47 @@
         }
       </ol>
     } @else {
-      @for (ch of c.chapters; track ch.id) {
-        <article class="chapter">
-          <h2>{{ ch.position }}. {{ ch.title }}</h2>
-          @for (content of ch.contents; track content.id) {
-            <div class="content" [class.done]="isDone(content)" [id]="'content-' + content.id">
-              <div class="content-head">
-                <span class="type">
-                  {{
-                    (content.type === 'TEXT'
-                      ? 'courseEditor.typeText'
-                      : content.type === 'VIDEO'
-                        ? 'courseEditor.typeVideo'
-                        : 'courseEditor.typeDocument') | translate
-                  }}
-                </span>
-                <strong>{{ content.title }}</strong>
-              </div>
-              @if (content.type === 'TEXT') {
-                <p class="text-body">{{ content.textBody }}</p>
-              } @else if (content.hasFile) {
-                <button type="button" class="link-btn" (click)="openFile(content)">
-                  {{ 'course.openFile' | translate: { name: content.fileName } }}
-                </button>
-              } @else {
-                <p class="muted">{{ 'course.noFile' | translate }}</p>
-              }
-              <button
-                type="button"
-                class="complete-btn"
-                [disabled]="isDone(content)"
-                (click)="markComplete(content)"
-              >
-                {{ (isDone(content) ? 'course.completed' : 'course.markComplete') | translate }}
-              </button>
-            </div>
-          }
+      <!-- Programme du cours : chaque section se déplie ; une leçon ou un contrôle ouvre le lecteur à cette étape -->
+      <section class="program">
+        <div class="program-head">
+          <h2>{{ 'player.program' | translate }}</h2>
+          <span class="muted">{{ 'player.programMeta' | translate: { sections: c.chapters.length, lessons: lessonCount() } }}</span>
+        </div>
+        @for (ch of c.chapters; track ch.id) {
+          <div class="program-section">
+            <button type="button" class="program-toggle" (click)="toggleSection(ch.id)" [attr.aria-expanded]="openSections().has(ch.id)">
+              <span class="chev" [class.up]="openSections().has(ch.id)" aria-hidden="true">⌄</span>
+              <span class="program-title">{{ 'player.section' | translate: { n: ch.position } }} : {{ ch.title }}</span>
+              <span class="muted small">{{ 'player.lessonsDone' | translate: { done: chapterDone(ch), total: ch.contents.length } }}</span>
+            </button>
+            @if (openSections().has(ch.id)) {
+              <ul>
+                @for (content of ch.contents; track content.id) {
+                  <li>
+                    <a [routerLink]="['/courses', c.slug, 'learn']" [queryParams]="{ step: 'l' + content.id }">
+                      <span class="tick" [class.on]="isDone(content)" aria-hidden="true">{{ isDone(content) ? '✓' : '' }}</span>
+                      <span class="program-item">{{ content.title }}</span>
+                      <span class="muted small">{{ 'player.type.' + content.type | translate }}</span>
+                    </a>
+                  </li>
+                }
+                @if (controlFor(ch.id); as ctrl) {
+                  <li>
+                    <a [routerLink]="['/courses', c.slug, 'learn']" [queryParams]="{ step: 'q' + ctrl.quizId }">
+                      <span class="tick" [class.on]="controlBest(ctrl.quizId) !== null" aria-hidden="true">{{ controlBest(ctrl.quizId) !== null ? '✓' : '' }}</span>
+                      <span class="program-item">📝 {{ ctrl.title }}</span>
+                      @if (controlBest(ctrl.quizId) !== null) {
+                        <span class="muted small">{{ controlBest(ctrl.quizId) }} %</span>
+                      }
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        }
+      </section>
 
-          @if (controlFor(ch.id); as ctrl) {
-            <div class="quiz-line">
-              <span class="quiz-name">{{ ctrl.title }}</span>
-              @if (controlBest(ctrl.quizId) !== null) {
-                <span class="best">{{ 'course.controlBest' | translate: { score: controlBest(ctrl.quizId) } }}</span>
-              }
-              <a class="btn-sm" [routerLink]="['/quizzes', ctrl.quizId]">{{ 'course.takeControl' | translate }}</a>
-            </div>
-          }
-        </article>
-      }
-
-      <app-assistant-chat [courseId]="c.id" />
 
       @if (grade(); as g) {
         <article class="grade-panel" id="evaluation">

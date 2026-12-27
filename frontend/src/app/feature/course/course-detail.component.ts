@@ -19,7 +19,6 @@ import { QuizApiService } from '../../core/quiz/quiz-api.service';
 import { CourseGrade, CourseQuizzes, QuizRef } from '../../core/quiz/quiz.models';
 import { CartButtonComponent } from '../../shared/cart-button.component';
 import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
-import { AssistantChatComponent } from '../../shared/assistant-chat/assistant-chat.component';
 import { CoursePresentationComponent } from './course-presentation.component';
 import { CourseReviewsComponent } from './course-reviews.component';
 
@@ -28,7 +27,7 @@ const ENROLL_RETRIES_AFTER_PAYMENT = 5;
 
 @Component({
   selector: 'app-course-detail',
-  imports: [CartButtonComponent, RouterLink, AssistantChatComponent, CoursePresentationComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
+  imports: [CartButtonComponent, RouterLink, CoursePresentationComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
   templateUrl: './course-detail.component.html',
   styleUrl: './course-detail.component.scss',
 })
@@ -137,34 +136,25 @@ export class CourseDetailComponent implements OnInit {
     if (c) this.course.set({ ...c, averageRating: rating.average, ratingCount: rating.count });
   }
 
-  markComplete(content: ContentItem): void {
-    this.enrollmentApi.completeContent(content.id).subscribe((progress) => {
-      this.completedIds.set(progress.completedContentIds);
-      this.progressPercent.set(progress.progressPercent);
-      this.refreshGrade();
+  /** Sections dépliées du programme (la première l'est au chargement). */
+  readonly openSections = signal<Set<number>>(new Set());
+  readonly lessonCount = computed(() => this.course()?.chapters.reduce((n, ch) => n + ch.contents.length, 0) ?? 0);
+
+  toggleSection(id: number): void {
+    this.openSections.update((set) => {
+      const copy = new Set(set);
+      if (copy.has(id)) copy.delete(id);
+      else copy.add(id);
+      return copy;
     });
   }
 
-  /**
-   * « Commencer » / « Reprendre » : descend jusqu'à la première leçon non terminée ; tout est terminé → évaluation
-   * (contrôles restants et examen final).
-   */
-  goToNextStep(): void {
-    const next = this.course()?.chapters.flatMap((ch) => ch.contents).find((c) => !this.isDone(c));
-    const target = document.getElementById(next ? 'content-' + next.id : 'evaluation');
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  chapterDone(chapter: { contents: ContentItem[] }): number {
+    return chapter.contents.filter((c) => this.isDone(c)).length;
   }
 
   isDone(content: ContentItem): boolean {
     return this.completedIds().includes(content.id);
-  }
-
-  openFile(content: ContentItem): void {
-    this.api.downloadFile(content.id).subscribe((blob) => {
-      const url = URL.createObjectURL(blob);
-      window.open(url, '_blank');
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    });
   }
 
   controlFor(chapterId: number): QuizRef | undefined {
@@ -216,6 +206,7 @@ export class CourseDetailComponent implements OnInit {
     this.api.detail(slug, true).subscribe({
       next: (course) => {
         this.course.set(course);
+        if (course.chapters.length) this.openSections.set(new Set([course.chapters[0].id]));
         this.loading.set(false);
         this.enrolling.set(false);
         this.buying.set(null);

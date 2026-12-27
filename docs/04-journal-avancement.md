@@ -1781,3 +1781,9 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 
 **Vérifié** : `./mvnw test` → **185/185** (`LessonSupportTest` 4, `LessonTestFlowTest` 2) ; `npm run build` sans avertissement, `npm run test:ci` → 37/37 ; backend sur 8082 avec la base de dev (V34 appliquée, 18 enrichissements) → e2e **77/77 PASS**. Non vérifié au navigateur.
 
+
+## [2026-12-27] Page d'un cours allégée, page « Programme du cours »
+
+**Fait** : la page du cours (`/courses/:slug`) ne garde que la présentation (en-tête, objectifs, prérequis, public, carte du formateur restylée) et les avis : le programme et le bloc « Évaluation » en sont retirés. « Commencer / Reprendre le cours » ouvre la nouvelle page **`/courses/:slug/plan`** (`feature/course/course-plan`), qui affiche seulement le titre, la progression et le programme (`feature/course/course-program` : sections numérotées avec avancement, leçons, tests de leçon, contrôle, examen final) ; chaque ligne ouvre le lecteur, dont le bouton retour ramène au programme. Le certificat se télécharge depuis « Mes certificats » (lien aussi sur l'étape « Examen final » du lecteur).
+
+**Vérifié** : `npm run build` sans avertissement, `npm run test:ci` → 37/37. Non vérifié au navigateur.

@@ -380,6 +380,23 @@ async function req(method, path, { token, body, raw } = {}) {
   const removed = (await req('DELETE', '/me/testimonial', { token: tLearner })).status;
   check('TEST-08 élève d\'école refusé (403) ; retrait par l\'auteur (204)', !!tStudent && r.status === 403 && removed === 204, `élève=HTTP ${r.status} retrait=${removed}`);
 
+  // ---------- LEÇONS ENRICHIES (jeu de démo : cours Git, apprenante diplômée) ----------
+  r = await req('POST', '/auth/login', { body: { email: 'diplome@educa.dev', password: PW } });
+  const gradTok = r.json?.accessToken;
+  const gitCourse = (await req('GET', '/courses/git-et-github-travailler-en-equipe', { token: gradTok })).json;
+  const firstLesson = gitCourse?.chapters?.[0]?.contents?.[0];
+  r = await req('GET', `/contents/${firstLesson?.id}/image`, { token: gradTok });
+  check('LES-01 leçon avec photo + légende, photo servie en image', firstLesson?.hasImage === true && !!firstLesson?.imageCaption && r.status === 200,
+    `hasImage=${firstLesson?.hasImage} HTTP ${r.status}`);
+  r = await req('GET', `/courses/${gitCourse?.id}/quizzes`, { token: gradTok });
+  const lessonTests = r.json?.lessonTests ?? [];
+  check('LES-02 tests de leçon listés avec leur leçon', lessonTests.length >= 1 && lessonTests.every((q) => q.type === 'LESSON_TEST' && q.contentId != null),
+    `n=${lessonTests.length}`);
+  r = await req('GET', `/courses/${gitCourse?.id}/grade`, { token: gradTok });
+  const tests = (r.json?.controls ?? []).filter((x) => x.type === 'LESSON_TEST');
+  check('LES-03 tests de leçon comptés dans la note et validés', tests.length === lessonTests.length && tests.every((x) => x.passed) && r.json?.certificateId != null,
+    `tests=${tests.length} moyenne=${r.json?.controlsAverage} cert=${r.json?.certificateId}`);
+
   // ---------- NETTOYAGE ----------
   // le cours de test part à la corbeille (dépublié, hors catalogue) ; sa suppression définitive est refusée
   // car il a des inscrits (elle effacerait certificats et paiements)

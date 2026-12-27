@@ -1237,7 +1237,8 @@
       "choose": "Choose",
       "startTrial": "Start the trial",
       "redirecting": "Redirecting…",
-      "custom": "More than 1,000 students, bank transfer or partnership: contact us for a custom licence."
+      "custom": "More than 1,000 students, bank transfer or partnership: contact us for a custom licence.",
+      "whyTitle": "Why Omnia for your school"
     },
     "register": {
       "title": "Register my school",
@@ -1340,6 +1341,13 @@
       "byCourse": "By course",
       "levelLine": "{{students}} students · {{enrollments}} enrollments · {{certificates}} certificates",
       "courseLine": "{{enrollments}} enrolled · {{certificates}} certificates"
+    },
+    "signup": {
+      "intro": "Create your manager account and your school account in one go. You will then choose the free trial or a plan.",
+      "manager": "You, the manager",
+      "school": "Your school",
+      "submit": "Create the school account",
+      "haveAccount": "Already have an account?"
     }
   },
   "gradeLevels": {

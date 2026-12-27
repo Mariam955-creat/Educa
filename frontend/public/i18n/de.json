@@ -1237,7 +1237,8 @@
       "choose": "Auswählen",
       "startTrial": "Test starten",
       "redirecting": "Weiterleitung…",
-      "custom": "Mehr als 1.000 Schüler, Überweisung oder Partnerschaft: Kontaktieren Sie uns für eine individuelle Lizenz."
+      "custom": "Mehr als 1.000 Schüler, Überweisung oder Partnerschaft: Kontaktieren Sie uns für eine individuelle Lizenz.",
+      "whyTitle": "Warum Omnia für Ihre Schule"
     },
     "register": {
       "title": "Meine Schule anmelden",
@@ -1340,6 +1341,13 @@
       "byCourse": "Nach Kurs",
       "levelLine": "{{students}} Schüler · {{enrollments}} Einschreibungen · {{certificates}} Zertifikate",
       "courseLine": "{{enrollments}} eingeschrieben · {{certificates}} Zertifikate"
+    },
+    "signup": {
+      "intro": "Erstellen Sie Ihr Verwaltungskonto und das Konto Ihrer Schule in einem Schritt. Danach wählen Sie die kostenlose Testphase oder ein Paket.",
+      "manager": "Sie, die verwaltende Person",
+      "school": "Ihre Schule",
+      "submit": "Schulkonto erstellen",
+      "haveAccount": "Schon ein Konto?"
     }
   },
   "gradeLevels": {

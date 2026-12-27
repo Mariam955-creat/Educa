@@ -1237,7 +1237,8 @@
       "choose": "Choisir",
       "startTrial": "Commencer l'essai",
       "redirecting": "Redirection…",
-      "custom": "Plus de 1 000 élèves, virement ou partenariat : contactez-nous pour une licence sur mesure."
+      "custom": "Plus de 1 000 élèves, virement ou partenariat : contactez-nous pour une licence sur mesure.",
+      "whyTitle": "Pourquoi Omnia pour votre école"
     },
     "register": {
       "title": "Inscrire mon école",
@@ -1340,6 +1341,13 @@
       "byCourse": "Par cours",
       "levelLine": "{{students}} élèves · {{enrollments}} inscriptions · {{certificates}} certificats",
       "courseLine": "{{enrollments}} inscrits · {{certificates}} certificats"
+    },
+    "signup": {
+      "intro": "Créez en une fois votre compte de gestionnaire et celui de votre école. Vous choisirez ensuite l'essai gratuit ou une formule.",
+      "manager": "Vous, le gestionnaire",
+      "school": "Votre école",
+      "submit": "Créer le compte école",
+      "haveAccount": "Déjà un compte ?"
     }
   },
   "gradeLevels": {

@@ -1237,7 +1237,8 @@
       "choose": "Kiezen",
       "startTrial": "Proefperiode starten",
       "redirecting": "Doorsturen…",
-      "custom": "Meer dan 1.000 leerlingen, overschrijving of partnerschap: neem contact op voor een licentie op maat."
+      "custom": "Meer dan 1.000 leerlingen, overschrijving of partnerschap: neem contact op voor een licentie op maat.",
+      "whyTitle": "Waarom Omnia voor je school"
     },
     "register": {
       "title": "Mijn school inschrijven",
@@ -1340,6 +1341,13 @@
       "byCourse": "Per cursus",
       "levelLine": "{{students}} leerlingen · {{enrollments}} inschrijvingen · {{certificates}} certificaten",
       "courseLine": "{{enrollments}} ingeschreven · {{certificates}} certificaten"
+    },
+    "signup": {
+      "intro": "Maak in één keer je beheerdersaccount en het account van je school aan. Daarna kies je de gratis proefperiode of een formule.",
+      "manager": "Jij, de beheerder",
+      "school": "Je school",
+      "submit": "Schoolaccount aanmaken",
+      "haveAccount": "Al een account?"
     }
   },
   "gradeLevels": {

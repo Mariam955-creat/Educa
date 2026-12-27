@@ -43,7 +43,9 @@
       "errorServer": "Kan de server niet bereiken.",
       "identifier": "E-mail of schoollogin",
       "identifierPlaceholder": "u@voorbeeld.nl of LDK-0001",
-      "identifierRequired": "Vul uw e-mail of uw schoollogin in."
+      "identifierRequired": "Vul uw e-mail of uw schoollogin in.",
+      "schoolSuspended": "Je account is geschorst door je school ({{school}}). Neem contact op met je school.",
+      "schoolArchived": "Je account is gesloten door je school ({{school}}). Neem contact op met je school als dit een vergissing is."
     },
     "register": {
       "title": "Account aanmaken",
@@ -1328,7 +1330,12 @@
       "confirmReset": "Nieuw tijdelijk wachtwoord maken voor {{name}}? Het oude werkt dan niet meer.",
       "tracking": "Voortgang",
       "trackingLine": "{{courses}} cursussen · {{progress}} % · {{certificates}} 🎓",
-      "noCourses": "Nog niet ingeschreven voor een cursus."
+      "noCourses": "Nog niet ingeschreven voor een cursus.",
+      "blocked": "Geblokkeerd",
+      "block": "Blokkeren",
+      "unblock": "Deblokkeren",
+      "blockPrompt": "{{name}} blokkeren? De leerling wordt meteen afgemeld en kan niet meer inloggen; plaats en voortgang blijven bewaard.\n\nReden (optioneel, alleen zichtbaar voor de school):",
+      "confirmUnblock": "{{name}} deblokkeren? De leerling kan weer inloggen."
     },
     "access": {
       "nav": "Mijn schoolcursussen",

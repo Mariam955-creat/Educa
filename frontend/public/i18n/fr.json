@@ -43,7 +43,9 @@
       "errorServer": "Impossible de se connecter au serveur.",
       "identifier": "Email ou identifiant école",
       "identifierPlaceholder": "vous@exemple.com ou LDK-0001",
-      "identifierRequired": "Indiquez votre email ou votre identifiant école."
+      "identifierRequired": "Indiquez votre email ou votre identifiant école.",
+      "schoolSuspended": "Ton compte a été suspendu par ton école ({{school}}). Contacte ton école pour en savoir plus.",
+      "schoolArchived": "Ton compte a été fermé par ton école ({{school}}). Contacte ton école si c'est une erreur."
     },
     "register": {
       "title": "Créer un compte",
@@ -1328,7 +1330,12 @@
       "confirmReset": "Créer un nouveau mot de passe provisoire pour {{name}} ? L’ancien ne fonctionnera plus.",
       "tracking": "Suivi",
       "trackingLine": "{{courses}} cours · {{progress}} % · {{certificates}} 🎓",
-      "noCourses": "Pas encore inscrit à un cours."
+      "noCourses": "Pas encore inscrit à un cours.",
+      "blocked": "Bloqué",
+      "block": "Bloquer",
+      "unblock": "Débloquer",
+      "blockPrompt": "Bloquer {{name}} ? Il sera déconnecté tout de suite et ne pourra plus se connecter ; sa place et sa progression sont gardées.\n\nMotif (facultatif, visible seulement par l'école) :",
+      "confirmUnblock": "Débloquer {{name}} ? Il pourra de nouveau se connecter."
     },
     "access": {
       "nav": "Mes cours d'école",

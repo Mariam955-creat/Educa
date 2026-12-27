@@ -43,7 +43,9 @@
       "errorServer": "Keine Verbindung zum Server möglich.",
       "identifier": "E-Mail oder Schulkennung",
       "identifierPlaceholder": "sie@beispiel.de oder LDK-0001",
-      "identifierRequired": "Geben Sie Ihre E-Mail oder Ihre Schulkennung ein."
+      "identifierRequired": "Geben Sie Ihre E-Mail oder Ihre Schulkennung ein.",
+      "schoolSuspended": "Dein Konto wurde von deiner Schule ({{school}}) gesperrt. Bitte wende dich an deine Schule.",
+      "schoolArchived": "Dein Konto wurde von deiner Schule ({{school}}) geschlossen. Wende dich an deine Schule, falls es ein Irrtum ist."
     },
     "register": {
       "title": "Konto erstellen",
@@ -1328,7 +1330,12 @@
       "confirmReset": "Neues vorläufiges Passwort für {{name}} erstellen? Das alte funktioniert dann nicht mehr.",
       "tracking": "Fortschritt",
       "trackingLine": "{{courses}} Kurse · {{progress}} % · {{certificates}} 🎓",
-      "noCourses": "Noch in keinem Kurs eingeschrieben."
+      "noCourses": "Noch in keinem Kurs eingeschrieben.",
+      "blocked": "Gesperrt",
+      "block": "Sperren",
+      "unblock": "Entsperren",
+      "blockPrompt": "{{name}} sperren? Die Person wird sofort abgemeldet und kann sich nicht mehr anmelden; Platz und Fortschritt bleiben erhalten.\n\nGrund (optional, nur für die Schule sichtbar):",
+      "confirmUnblock": "{{name}} entsperren? Die Person kann sich wieder anmelden."
     },
     "access": {
       "nav": "Meine Schulkurse",

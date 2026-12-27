@@ -43,7 +43,9 @@
       "errorServer": "Cannot reach the server.",
       "identifier": "Email or school login",
       "identifierPlaceholder": "you@example.com or LDK-0001",
-      "identifierRequired": "Enter your email or your school login."
+      "identifierRequired": "Enter your email or your school login.",
+      "schoolSuspended": "Your account has been suspended by your school ({{school}}). Please contact your school.",
+      "schoolArchived": "Your account has been closed by your school ({{school}}). Contact your school if this is a mistake."
     },
     "register": {
       "title": "Create an account",
@@ -1328,7 +1330,12 @@
       "confirmReset": "Create a new temporary password for {{name}}? The old one will stop working.",
       "tracking": "Progress",
       "trackingLine": "{{courses}} courses · {{progress}} % · {{certificates}} 🎓",
-      "noCourses": "Not enrolled in any course yet."
+      "noCourses": "Not enrolled in any course yet.",
+      "blocked": "Blocked",
+      "block": "Block",
+      "unblock": "Unblock",
+      "blockPrompt": "Block {{name}}? They will be signed out immediately and can no longer sign in; their seat and progress are kept.\n\nReason (optional, only visible to the school):",
+      "confirmUnblock": "Unblock {{name}}? They will be able to sign in again."
     },
     "access": {
       "nav": "My school courses",

@@ -1,13 +1,14 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 
 import { LanguageService } from '../../core/i18n/language.service';
 import { LocalDatePipe } from '../../core/i18n/local-date.pipe';
 import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { SchoolApiService } from '../../core/school/school-api.service';
-import { AdminLicense, LicensePhase, LicenseRegistrySummary } from '../../core/school/school.models';
+import { AdminLicense, LicensePhase, LicenseRegistrySummary, LicenseTransfer } from '../../core/school/school.models';
 import { PagerComponent } from '../../shared/pager/pager.component';
 
 /**
@@ -21,6 +22,26 @@ import { PagerComponent } from '../../shared/pager/pager.component';
     <section class="page">
       <h1>{{ 'admin.licenses.title' | translate }}</h1>
       <p class="muted">{{ 'admin.licenses.intro' | translate }}</p>
+
+      @if (transfers().length > 0) {
+        <div class="transfers">
+          <h2>🔁 {{ 'admin.licenses.transfers.title' | translate: { count: transfers().length } }}</h2>
+          @for (t of transfers(); track t.id) {
+            <div class="transfer">
+              <div>
+                <strong>{{ t.fromSchoolName }}</strong> <code>{{ t.fromSchoolCode }}</code> → <strong>{{ t.toSchoolName }}</strong> <code>{{ t.toSchoolCode }}</code>
+                <small>{{ 'admin.licenses.transfers.detail' | translate: { seats: t.seats, end: (t.licenseEndsAt | localDate: 'short' : lang.current()) } }}</small>
+                @if (t.reason) { <small>« {{ t.reason }} »</small> }
+              </div>
+              <div class="actions">
+                <button type="button" class="ok" [disabled]="busy()" (click)="approve(t)">{{ 'admin.licenses.transfers.approve' | translate }}</button>
+                <button type="button" class="ko" [disabled]="busy()" (click)="reject(t)">{{ 'admin.licenses.transfers.reject' | translate }}</button>
+              </div>
+            </div>
+          }
+          @if (transferError(); as e) { <p class="error" role="alert">{{ e }}</p> }
+        </div>
+      }
 
       @if (summary(); as s) {
         <div class="kpis">
@@ -127,11 +148,23 @@ import { PagerComponent } from '../../shared/pager/pager.component';
     small { display: block; color: var(--muted, #6b7280); margin-top: 0.15rem; }
     code { font-size: 0.8rem; color: var(--muted, #6b7280); }
     .empty { padding: 1.5rem; text-align: center; }
+    .transfers { margin: 1rem 0; padding: 1rem; border: 1px solid #fcd34d; border-radius: 12px; background: #fffbeb;
+      h2 { margin: 0 0 0.5rem; font-size: 1.05rem; } }
+    .transfer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0; border-top: 1px solid #fde68a; }
+    .actions { display: flex; gap: 0.5rem; align-items: center;
+      button { padding: 0.45rem 0.9rem; border-radius: 8px; font: inherit; font-weight: 700; }
+      .ok { border: 0; background: var(--success, #10b981); color: #fff; }
+      .ko { border: 1px solid var(--danger, #b91c1c); background: #fff; color: var(--danger, #b91c1c); } }
+    .error { color: var(--danger, #b91c1c); }
   `,
 })
 export class AdminLicensesComponent implements OnInit {
   private readonly api = inject(SchoolApiService);
   readonly lang = inject(LanguageService);
+  private readonly translate = inject(TranslateService);
+  readonly transfers = signal<LicenseTransfer[]>([]);
+  readonly transferError = signal<string | null>(null);
+  readonly busy = signal(false);
 
   readonly phases: (LicensePhase | null)[] = [null, 'CURRENT', 'EXPIRING', 'UPCOMING', 'LAPSED', 'RENEWED', 'SUSPENDED'];
   readonly phase = signal<LicensePhase | null>(null);
@@ -143,12 +176,45 @@ export class AdminLicensesComponent implements OnInit {
   private query = '';
 
   ngOnInit(): void {
-    this.api.licenseSummary().subscribe({ next: (s) => this.summary.set(s) });
+    this.refreshTop();
     this.search$.pipe(debounceTime(300), distinctUntilChanged()).subscribe((q) => {
       this.query = q;
       this.load(0);
     });
     this.load(0);
+  }
+
+  /** Demandes de transfert en attente et indicateurs. */
+  private refreshTop(): void {
+    this.api.licenseSummary().subscribe({ next: (s) => this.summary.set(s) });
+    this.api.licenseTransfers('PENDING').subscribe({ next: (t) => this.transfers.set(t) });
+  }
+
+  approve(t: LicenseTransfer): void {
+    if (!confirm(this.translate.instant('admin.licenses.transfers.confirmApprove', { from: t.fromSchoolName, to: t.toSchoolName }))) return;
+    this.decide(this.api.approveLicenseTransfer(t.id));
+  }
+
+  reject(t: LicenseTransfer): void {
+    const reason = prompt(this.translate.instant('admin.licenses.transfers.rejectPrompt', { from: t.fromSchoolName }), '');
+    if (reason === null) return;
+    this.decide(this.api.rejectLicenseTransfer(t.id, reason.trim()));
+  }
+
+  private decide(request: ReturnType<SchoolApiService['approveLicenseTransfer']>): void {
+    this.busy.set(true);
+    this.transferError.set(null);
+    request.subscribe({
+      next: () => {
+        this.busy.set(false);
+        this.refreshTop();
+        this.load(this.page());
+      },
+      error: (err: HttpErrorResponse) => {
+        this.busy.set(false);
+        this.transferError.set(err.error?.message ?? null);
+      },
+    });
   }
 
   setPhase(phase: LicensePhase | null): void {

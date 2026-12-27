@@ -12,7 +12,9 @@ import com.educa.backend.course.dto.ContentDto;
 public interface CourseMapper {
 
     @Mapping(target = "hasFile", expression = "java(content.hasFile())")
-    ContentDto toContentDto(Content content);
+    default ContentDto toContentDto(Content content) {
+        return ContentDto.of(content);
+    }
 
     List<ContentDto> toContentDtos(List<Content> contents);
 

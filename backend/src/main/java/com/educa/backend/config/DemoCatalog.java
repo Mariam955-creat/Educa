@@ -40,6 +40,22 @@ final class DemoCatalog {
     record ReviewSpec(String by, int stars, String text) {
     }
 
+    /**
+     * Enrichissement d'une leçon de démo (chapitre et leçon numérotés à partir de 1) : photo (couverture du cours)
+     * si {@code caption}, exercice corrigé si {@code exercise}, test de leçon si {@code test} — chacun facultatif.
+     */
+    record LessonExtraSpec(String slug, int chapter, int lesson, String caption, String exercise, String solution,
+                           List<QuestionSpec> test) {
+    }
+
+    static List<LessonExtraSpec> lessonExtras() {
+        try (InputStream in = new ClassPathResource("demo/lesson-extras.json").getInputStream()) {
+            return List.of(JsonMapper.shared().readValue(in, LessonExtraSpec[].class));
+        } catch (IOException e) {
+            throw new UncheckedIOException("Enrichissements de démo illisibles", e);
+        }
+    }
+
     static List<CourseSpec> load() {
         try (InputStream in = new ClassPathResource("demo/courses.json").getInputStream()) {
             return List.of(JsonMapper.shared().readValue(in, CourseSpec[].class));

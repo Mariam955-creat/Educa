@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from '../api';
+import { LanguageService } from '../i18n/language.service';
 import {
   AnswerInput,
   AttemptResult,
@@ -18,13 +19,19 @@ import {
 export class QuizApiService {
   private readonly http = inject(HttpClient);
   private readonly base = API_BASE_URL;
+  private readonly language = inject(LanguageService);
+
+  /** Langue de l'interface : titres, questions et réponses traduits pour l'apprenant. */
+  private get lang() {
+    return { params: { displayLanguage: this.language.current() } };
+  }
 
   courseQuizzes(courseId: number): Observable<CourseQuizzes> {
-    return this.http.get<CourseQuizzes>(`${this.base}/courses/${courseId}/quizzes`);
+    return this.http.get<CourseQuizzes>(`${this.base}/courses/${courseId}/quizzes`, this.lang);
   }
 
   view(quizId: number): Observable<QuizView> {
-    return this.http.get<QuizView>(`${this.base}/quizzes/${quizId}`);
+    return this.http.get<QuizView>(`${this.base}/quizzes/${quizId}`, this.lang);
   }
 
   submit(quizId: number, answers: AnswerInput[]): Observable<AttemptResult> {

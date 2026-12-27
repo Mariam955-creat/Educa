@@ -41,6 +41,7 @@ export class AdminLayoutComponent implements OnInit {
     },
     { path: 'courses', icon: '📚', labelKey: 'admin.nav.courses' },
     { path: 'schools', icon: '🏫', labelKey: 'admin.nav.schools' },
+    { path: 'licenses', icon: '🎫', labelKey: 'admin.nav.licenses' },
     { path: 'school-settings', icon: '🎒', labelKey: 'admin.nav.schoolSettings' },
     { path: 'payments', icon: '💶', labelKey: 'admin.nav.payments' },
     { path: 'certificates', icon: '🎓', labelKey: 'admin.nav.certificates' },

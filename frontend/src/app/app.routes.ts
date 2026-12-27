@@ -264,6 +264,10 @@ export const routes: Routes = [
         loadComponent: () => import('./feature/admin/admin-schools.component').then((m) => m.AdminSchoolsComponent),
       },
       {
+        path: 'licenses',
+        loadComponent: () => import('./feature/admin/admin-licenses.component').then((m) => m.AdminLicensesComponent),
+      },
+      {
         path: 'schools/:id',
         loadComponent: () =>
           import('./feature/admin/admin-school-detail.component').then((m) => m.AdminSchoolDetailComponent),

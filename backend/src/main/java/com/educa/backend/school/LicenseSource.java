@@ -5,5 +5,7 @@ public enum LicenseSource {
     MANUAL,
     PAYMENT,
     /** Essai gratuit choisi par le gestionnaire (une fois par école). */
-    TRIAL
+    TRIAL,
+    /** Reçue d'une autre école qui a arrêté (temps et places restants), validée par l'administration. */
+    TRANSFER
 }

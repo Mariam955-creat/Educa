@@ -148,7 +148,7 @@
     "enrolling": "Bezig met inschrijven…",
     "notEnrolledHint": "Schrijf u in om de inhoud van de hoofdstukken te bekijken.",
     "openFile": "{{name}} openen",
-    "noFile": "Geen bestand beschikbaar.",
+    "noFile": "Deze les heeft nog geen inhoud.",
     "markComplete": "Als afgerond markeren",
     "completed": "✓ Afgerond",
     "takeControl": "Toets maken",
@@ -158,7 +158,7 @@
     "controlsAverage": "· Gemiddelde toetsen: {{avg}} %",
     "finalExamBest": "· beste: {{score}} %",
     "takeFinalExam": "Eindexamen maken",
-    "finalExamLocked": "🔒 beschikbaar bij 100% voortgang (inhoud + alle toetsen gemaakt)",
+    "finalExamLocked": "🔒 ontgrendeld zodra alle lessen gelezen en alle toetsen gevalideerd zijn",
     "finalGrade": "Eindcijfer: {{grade}} / 100 (slaaggrens {{threshold}})",
     "downloadCertificate": "🎓 Certificaat downloaden",
     "notFound": "Cursus niet gevonden.",
@@ -1461,10 +1461,18 @@
       "TEXT": "Lezen",
       "VIDEO": "Video",
       "DOCUMENT": "Document",
-      "CONTROL": "Toets"
+      "CONTROL": "Toets",
+      "LESSON_TEST": "Lestoets"
     },
     "program": "Cursusprogramma",
-    "programMeta": "{{sections}} secties · {{lessons}} lessen"
+    "programMeta": "{{sections}} secties · {{lessons}} lessen",
+    "exercise": "Oefening",
+    "showSolution": "Uitwerking bekijken",
+    "hideSolution": "Uitwerking verbergen",
+    "testOf": "Toets bij de les „{{lesson}}”",
+    "passHint": "Geslaagd vanaf {{threshold}} %.",
+    "validated": "Gevalideerd",
+    "completeAndTest": "Afronden en naar de toets"
   },
   "lessonEditor": {
     "title": "Les",

@@ -148,7 +148,7 @@
     "enrolling": "Enrolling…",
     "notEnrolledHint": "Enroll to access the chapter content.",
     "openFile": "Open {{name}}",
-    "noFile": "No file provided.",
+    "noFile": "This lesson has no content yet.",
     "markComplete": "Mark as complete",
     "completed": "✓ Completed",
     "takeControl": "Take the control",
@@ -158,7 +158,7 @@
     "controlsAverage": "· Controls average: {{avg}} %",
     "finalExamBest": "· best: {{score}} %",
     "takeFinalExam": "Take the final exam",
-    "finalExamLocked": "🔒 unlocked at 100% progress (content + all controls attempted)",
+    "finalExamLocked": "🔒 unlocked once every lesson is read and every test and quiz validated",
     "finalGrade": "Final grade: {{grade}} / 100 (threshold {{threshold}})",
     "downloadCertificate": "🎓 Download certificate",
     "notFound": "Course not found.",
@@ -1461,10 +1461,18 @@
       "TEXT": "Reading",
       "VIDEO": "Video",
       "DOCUMENT": "Document",
-      "CONTROL": "Quiz"
+      "CONTROL": "Quiz",
+      "LESSON_TEST": "Lesson test"
     },
     "program": "Course curriculum",
-    "programMeta": "{{sections}} sections · {{lessons}} lessons"
+    "programMeta": "{{sections}} sections · {{lessons}} lessons",
+    "exercise": "Exercise",
+    "showSolution": "Show the solution",
+    "hideSolution": "Hide the solution",
+    "testOf": "Test for the lesson “{{lesson}}”",
+    "passHint": "Pass mark: {{threshold}} %.",
+    "validated": "Validated",
+    "completeAndTest": "Complete and take the test"
   },
   "lessonEditor": {
     "title": "Lesson",

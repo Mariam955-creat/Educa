@@ -148,7 +148,7 @@
     "enrolling": "Einschreibung…",
     "notEnrolledHint": "Schreiben Sie sich ein, um auf die Kapitelinhalte zuzugreifen.",
     "openFile": "{{name}} öffnen",
-    "noFile": "Keine Datei vorhanden.",
+    "noFile": "Diese Lektion hat noch keinen Inhalt.",
     "markComplete": "Als erledigt markieren",
     "completed": "✓ Erledigt",
     "takeControl": "Test ablegen",
@@ -158,7 +158,7 @@
     "controlsAverage": "· Testdurchschnitt: {{avg}} %",
     "finalExamBest": "· beste: {{score}} %",
     "takeFinalExam": "Abschlussprüfung ablegen",
-    "finalExamLocked": "🔒 freigeschaltet bei 100 % Fortschritt (Inhalte + alle Tests)",
+    "finalExamLocked": "🔒 freigeschaltet, sobald alle Lektionen gelesen und alle Tests bestätigt sind",
     "finalGrade": "Endnote: {{grade}} / 100 (Bestehensgrenze {{threshold}})",
     "downloadCertificate": "🎓 Zertifikat herunterladen",
     "notFound": "Kurs nicht gefunden.",
@@ -1461,10 +1461,18 @@
       "TEXT": "Lektüre",
       "VIDEO": "Video",
       "DOCUMENT": "Dokument",
-      "CONTROL": "Test"
+      "CONTROL": "Test",
+      "LESSON_TEST": "Lektionstest"
     },
     "program": "Kursprogramm",
-    "programMeta": "{{sections}} Abschnitte · {{lessons}} Lektionen"
+    "programMeta": "{{sections}} Abschnitte · {{lessons}} Lektionen",
+    "exercise": "Übung",
+    "showSolution": "Lösung anzeigen",
+    "hideSolution": "Lösung ausblenden",
+    "testOf": "Test zur Lektion „{{lesson}}“",
+    "passHint": "Bestanden ab {{threshold}} %.",
+    "validated": "Bestätigt",
+    "completeAndTest": "Abschließen und zum Test"
   },
   "lessonEditor": {
     "title": "Lektion",

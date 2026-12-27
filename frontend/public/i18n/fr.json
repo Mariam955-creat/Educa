@@ -148,7 +148,7 @@
     "enrolling": "Inscription…",
     "notEnrolledHint": "Inscrivez-vous pour accéder au contenu des chapitres.",
     "openFile": "Ouvrir {{name}}",
-    "noFile": "Fichier non fourni.",
+    "noFile": "Cette leçon n'a pas encore de contenu.",
     "markComplete": "Marquer comme terminé",
     "completed": "✓ Terminé",
     "takeControl": "Passer le contrôle",
@@ -158,7 +158,7 @@
     "controlsAverage": "· Moyenne des contrôles : {{avg}} %",
     "finalExamBest": "· meilleur : {{score}} %",
     "takeFinalExam": "Passer l'examen final",
-    "finalExamLocked": "🔒 débloqué à 100 % de progression (contenus + tous les contrôles)",
+    "finalExamLocked": "🔒 débloqué quand toutes les leçons sont lues et tous les tests et contrôles validés",
     "finalGrade": "Note finale : {{grade}} / 100 (seuil {{threshold}})",
     "downloadCertificate": "🎓 Télécharger le certificat",
     "notFound": "Cours introuvable.",
@@ -1461,10 +1461,18 @@
       "TEXT": "Lecture",
       "VIDEO": "Vidéo",
       "DOCUMENT": "Document",
-      "CONTROL": "Contrôle"
+      "CONTROL": "Contrôle",
+      "LESSON_TEST": "Test de la leçon"
     },
     "program": "Programme du cours",
-    "programMeta": "{{sections}} sections · {{lessons}} leçons"
+    "programMeta": "{{sections}} sections · {{lessons}} leçons",
+    "exercise": "Exercice",
+    "showSolution": "Voir la correction",
+    "hideSolution": "Masquer la correction",
+    "testOf": "Test de la leçon « {{lesson}} »",
+    "passHint": "Réussite à partir de {{threshold}} %.",
+    "validated": "Validé",
+    "completeAndTest": "Terminer et passer au test"
   },
   "lessonEditor": {
     "title": "Leçon",

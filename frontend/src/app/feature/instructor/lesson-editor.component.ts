@@ -9,6 +9,8 @@ import { ContentItem, LessonFile } from '../../core/courses/course.models';
 import { QuizApiService } from '../../core/quiz/quiz-api.service';
 import { QuizRef } from '../../core/quiz/quiz.models';
 
+type Slot = 'video' | 'text' | 'image' | 'document' | 'exercise';
+
 /**
  * Édition d'une leçon : supports facultatifs (texte, vidéo, photo + légende, document, exercice + correction)
  * et test de la leçon. Le formateur remplit ce qu'il veut ; l'apprenant ne voit que ce qui est rempli.
@@ -36,6 +38,18 @@ export class LessonEditorComponent implements OnChanges {
   readonly busy = signal<LessonFile | 'save' | null>(null);
   readonly error = signal<string | null>(null);
   readonly saved = signal(false);
+  /** Supports affichés : ceux qui sont remplis, plus ceux que le formateur vient d'ajouter. */
+  readonly shown = signal<Set<Slot>>(new Set());
+  private lessonId: number | null = null;
+
+  /** Ordre d'affichage chez l'apprenant. */
+  readonly slots: { key: Slot; icon: string; accept?: string }[] = [
+    { key: 'video', icon: '🎬', accept: 'video/mp4,video/webm,video/ogg,video/quicktime' },
+    { key: 'text', icon: '📝' },
+    { key: 'image', icon: '🖼️', accept: 'image/png,image/jpeg,image/webp,image/gif' },
+    { key: 'document', icon: '📄', accept: '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt,.odp,.ods,.txt,.zip' },
+    { key: 'exercise', icon: '✏️' },
+  ];
 
   readonly form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(200)]],
@@ -47,6 +61,14 @@ export class LessonEditorComponent implements OnChanges {
   });
 
   ngOnChanges(): void {
+    const sameLesson = this.lessonId === this.lesson.id;
+    this.lessonId = this.lesson.id;
+    const filled = new Set<Slot>(this.slots.map((s) => s.key).filter((k) => this.isFilled(k)));
+    this.shown.set(sameLesson ? new Set([...this.shown(), ...filled]) : filled);
+    // Après l'envoi d'un fichier, le parent recharge la leçon : on garde ce qui est en cours de saisie
+    if (sameLesson && this.form.dirty) {
+      return;
+    }
     this.form.reset({
       title: this.lesson.title,
       position: this.lesson.position,
@@ -56,6 +78,59 @@ export class LessonEditorComponent implements OnChanges {
       exerciseSolution: this.lesson.exerciseSolution ?? '',
     });
     this.error.set(null);
+  }
+
+  isShown(slot: Slot): boolean {
+    return this.shown().has(slot);
+  }
+
+  show(slot: Slot): void {
+    this.shown.update((set) => new Set(set).add(slot));
+  }
+
+  /** Retire un support : vide ses champs (à enregistrer) ou supprime son fichier. */
+  hide(slot: Slot): void {
+    const c = this.form.controls;
+    if (slot === 'text') {
+      c.textBody.setValue('');
+      c.textBody.markAsDirty();
+    } else if (slot === 'exercise') {
+      c.exerciseBody.setValue('');
+      c.exerciseSolution.setValue('');
+      c.exerciseBody.markAsDirty();
+    } else {
+      if (slot === 'image' && c.imageCaption.value) {
+        c.imageCaption.setValue('');
+        c.imageCaption.markAsDirty();
+      }
+      if (this.isFilled(slot)) {
+        this.remove(slot);
+      }
+    }
+    this.shown.update((set) => {
+      const next = new Set(set);
+      next.delete(slot);
+      return next;
+    });
+  }
+
+  fileName(slot: Slot): string | null {
+    const l = this.lesson;
+    if (slot === 'video') return l.hasVideo ? (l.videoName ?? '✓') : null;
+    if (slot === 'image') return l.hasImage ? this.translate.instant('lessonEditor.imageSet') : null;
+    if (slot === 'document') return l.hasFile ? (l.fileName ?? '✓') : null;
+    return null;
+  }
+
+  private isFilled(slot: Slot): boolean {
+    const l = this.lesson;
+    switch (slot) {
+      case 'video': return l.hasVideo;
+      case 'text': return !!l.textBody;
+      case 'image': return l.hasImage;
+      case 'document': return l.hasFile;
+      case 'exercise': return !!l.exerciseBody;
+    }
   }
 
   /** Aucun support rempli : le cours ne pourra pas être soumis tant que la leçon reste vide. */
@@ -74,6 +149,7 @@ export class LessonEditorComponent implements OnChanges {
       next: () => {
         this.busy.set(null);
         this.saved.set(true);
+        this.form.markAsPristine();
         setTimeout(() => this.saved.set(false), 2500);
         this.changed.emit();
       },

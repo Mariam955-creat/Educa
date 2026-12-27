@@ -1,4 +1,4 @@
-export type QuizType = 'CONTROL' | 'FINAL_EXAM';
+export type QuizType = 'CONTROL' | 'FINAL_EXAM' | 'LESSON_TEST';
 export type QuestionType = 'SINGLE_CHOICE' | 'MULTIPLE_CHOICE' | 'TRUE_FALSE';
 
 export interface OptionView {
@@ -30,14 +30,18 @@ export interface QuizView {
 export interface QuizRef {
   quizId: number;
   chapterId: number | null;
+  /** Leçon testée (test de leçon). */
+  contentId: number | null;
   type: QuizType;
   title: string;
   questionCount: number;
   maxAttempts: number | null;
+  passThreshold: number;
 }
 
 export interface CourseQuizzes {
   controls: QuizRef[];
+  lessonTests: QuizRef[];
   finalExam: QuizRef | null;
 }
 
@@ -59,11 +63,15 @@ export interface AttemptSummary {
   submittedAt: string;
 }
 
+/** Score d'un test intermédiaire (contrôle de chapitre ou test de leçon). */
 export interface ControlScore {
   quizId: number;
   chapterId: number | null;
+  contentId: number | null;
+  type: QuizType;
   bestScore: number;
   attempts: number;
+  passed: boolean;
 }
 
 export interface CourseGrade {

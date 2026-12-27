@@ -45,6 +45,10 @@ export class QuizApiService {
     return this.http.post<QuizView>(`${this.base}/chapters/${chapterId}/control-quiz`, { title });
   }
 
+  createLessonTest(contentId: number, title: string): Observable<QuizView> {
+    return this.http.post<QuizView>(`${this.base}/contents/${contentId}/lesson-test`, { title });
+  }
+
   createFinalExam(courseId: number, title: string, maxAttempts = 3): Observable<QuizView> {
     return this.http.post<QuizView>(`${this.base}/courses/${courseId}/final-exam`, { title, maxAttempts });
   }

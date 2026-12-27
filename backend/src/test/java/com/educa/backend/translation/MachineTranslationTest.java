@@ -1,6 +1,8 @@
 package com.educa.backend.translation;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
@@ -61,7 +63,7 @@ class MachineTranslationTest {
         String nano = String.valueOf(System.nanoTime());
         suffix = nano.substring(nano.length() - 8);
         when(translator.enabled()).thenReturn(true);
-        when(translator.translate(anyList(), anyString(), anyString())).thenAnswer(call -> {
+        when(translator.translate(anyList(), any(), anyString())).thenAnswer(call -> {
             List<String> texts = call.getArgument(0);
             String target = call.getArgument(2);
             return texts.stream().map(text -> "[" + target + "] " + text).toList();
@@ -101,6 +103,29 @@ class MachineTranslationTest {
                 .andExpect(status().isOk());
         mvc.perform(get("/api/v1/courses/" + slug + "?displayLanguage=en"))
                 .andExpect(jsonPath("$.title").value("Baking by hand"));
+    }
+
+    @Test
+    void profil_du_formateur_traduit_langue_detectee_par_deepl() throws Exception {
+        String email = "mt-prof3-" + suffix + "@example.com";
+        String prof = instructor(email);
+        User user = userRepository.findByEmailIgnoreCase(email).orElseThrow();
+        user.setHeadline("Formatrice en anglais " + suffix);
+        user.setBio("Douze ans d'expérience " + suffix);
+        userRepository.save(user);
+        long id = publishedCourse(prof, "Anglais " + suffix);
+        String slug = slug(prof, id);
+
+        waitFor(() -> JsonPath.read(mvc.perform(get("/api/v1/courses/" + slug + "?displayLanguage=en"))
+                .andReturn().getResponse().getContentAsString(), "$.instructorBio"),
+                "[en] Douze ans d'expérience " + suffix);
+        // Langue d'origine inconnue : DeepL la détecte (pas de source_lang)
+        verify(translator).translate(eq(List.of("Formatrice en anglais " + suffix, "Douze ans d'expérience " + suffix)),
+                isNull(), eq("en"));
+        // Profil public : même traduction
+        mvc.perform(get("/api/v1/users/" + user.getId() + "/profile?displayLanguage=en")
+                        .header("Authorization", "Bearer " + prof))
+                .andExpect(jsonPath("$.headline").value("[en] Formatrice en anglais " + suffix));
     }
 
     @Test

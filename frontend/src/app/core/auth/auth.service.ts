@@ -79,8 +79,10 @@ export class AuthService {
     return this.http.patch<User>(`${API_BASE_URL}/auth/me`, body).pipe(tap((user) => this.storeUser(user)));
   }
 
-  memberProfile(id: number): Observable<MemberProfile> {
-    return this.http.get<MemberProfile>(`${API_BASE_URL}/users/${id}/profile`);
+  /** @param lang langue de l'interface : titre et biographie traduits */
+  memberProfile(id: number, lang?: string): Observable<MemberProfile> {
+    const params: Record<string, string> = lang ? { displayLanguage: lang } : {};
+    return this.http.get<MemberProfile>(`${API_BASE_URL}/users/${id}/profile`, { params });
   }
 
   uploadPhoto(file: File): Observable<User> {

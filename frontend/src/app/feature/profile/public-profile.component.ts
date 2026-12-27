@@ -1,5 +1,6 @@
+import { combineLatest } from 'rxjs';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -81,6 +82,7 @@ export class PublicProfileComponent implements OnInit {
   private readonly courseApi = inject(CourseApiService);
   private readonly params = inject(ActivatedRoute).paramMap.pipe(takeUntilDestroyed());
   readonly lang = inject(LanguageService);
+  private readonly langChanges = toObservable(this.lang.current).pipe(takeUntilDestroyed());
 
   readonly profile = signal<MemberProfile | null>(null);
   readonly courses = signal<CourseSummary[]>([]);
@@ -88,14 +90,15 @@ export class PublicProfileComponent implements OnInit {
   readonly isMe = computed(() => this.profile()?.id === this.auth.user()?.id);
 
   ngOnInit(): void {
-    this.params.subscribe((params) => this.load(Number(params.get('id'))));
+    // Rechargé aussi au changement de langue (titre et biographie traduits)
+    combineLatest([this.params, this.langChanges]).subscribe(([params]) => this.load(Number(params.get('id'))));
   }
 
   private load(id: number): void {
     this.profile.set(null);
     this.courses.set([]);
     this.notFound.set(false);
-    this.auth.memberProfile(id).subscribe({
+    this.auth.memberProfile(id, this.lang.current()).subscribe({
       next: (profile) => {
         this.profile.set(profile);
         if (profile.instructor) {

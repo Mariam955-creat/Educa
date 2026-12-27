@@ -34,6 +34,11 @@ export const routes: Routes = [
     loadComponent: () => import('./feature/assistant/assistant.component').then((m) => m.AssistantComponent),
   },
   {
+    path: 'courses/:slug/plan', // programme du cours, ouvert par « Commencer le cours »
+    canActivate: [authGuard],
+    loadComponent: () => import('./feature/course/course-plan.component').then((m) => m.CoursePlanComponent),
+  },
+  {
     path: 'courses/:slug/learn', // lecteur de cours : une étape à la fois, sommaire « Contenu du cours »
     canActivate: [authGuard],
     loadComponent: () =>

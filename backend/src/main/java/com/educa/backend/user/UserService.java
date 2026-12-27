@@ -33,10 +33,13 @@ public class UserService {
     private final List<UserDeletionGuard> deletionGuards;
     private final InstructorRequestService instructorRequestService;
     private final PasswordEncoder passwordEncoder;
+    private final com.educa.backend.security.AccessRevocations accessRevocations;
 
     public UserService(UserRepository userRepository, RoleRepository roleRepository, UserMapper userMapper,
                        RefreshTokenRepository refreshTokenRepository, List<UserDeletionGuard> deletionGuards,
-                       InstructorRequestService instructorRequestService, PasswordEncoder passwordEncoder) {
+                       InstructorRequestService instructorRequestService, PasswordEncoder passwordEncoder,
+                       com.educa.backend.security.AccessRevocations accessRevocations) {
+        this.accessRevocations = accessRevocations;
         this.passwordEncoder = passwordEncoder;
         this.instructorRequestService = instructorRequestService;
         this.userRepository = userRepository;
@@ -102,8 +105,16 @@ public class UserService {
         User user = loadById(userId);
         user.setEnabled(enabled);
         if (!enabled) {
-            refreshTokenRepository.findByUser_IdAndRevokedFalse(userId).forEach(token -> token.setRevoked(true));
+            closeSessions(userId);
+        } else {
+            accessRevocations.clear(userId);
         }
+    }
+
+    /** Ferme toutes les sessions du compte, y compris les jetons d'accès encore valides. */
+    private void closeSessions(Long userId) {
+        refreshTokenRepository.findByUser_IdAndRevokedFalse(userId).forEach(token -> token.setRevoked(true));
+        accessRevocations.revoke(userId);
     }
 
     @Transactional
@@ -289,6 +300,9 @@ public class UserService {
         }
         User user = loadById(id);
         user.setEnabled(enabled);
+        if (!enabled) {
+            closeSessions(id);
+        }
         return userMapper.toAdminDto(userRepository.save(user));
     }
 
@@ -307,7 +321,7 @@ public class UserService {
         if (user.getDeletedAt() == null) {
             user.setDeletedAt(java.time.Instant.now());
             user.setEnabled(false);
-            refreshTokenRepository.findByUser_IdAndRevokedFalse(id).forEach(token -> token.setRevoked(true));
+            closeSessions(id);
         }
     }
 

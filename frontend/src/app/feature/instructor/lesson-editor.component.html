@@ -1,100 +1,113 @@
-<section class="card lesson-editor" [attr.aria-label]="'lessonEditor.title' | translate">
+<section class="lesson-editor" [attr.aria-label]="'lessonEditor.title' | translate">
   <header>
-    <h3>{{ 'lessonEditor.title' | translate }} — {{ lesson.title }}</h3>
-    <button type="button" class="ghost" (click)="closed.emit()">{{ 'lessonEditor.close' | translate }}</button>
+    <span class="kicker">{{ 'lessonEditor.title' | translate }}</span>
+    <h3>{{ form.controls.title.value || lesson.title }}</h3>
+    <button type="button" class="close" [attr.aria-label]="'lessonEditor.close' | translate" (click)="closed.emit()">×</button>
   </header>
-  <p class="muted">{{ 'lessonEditor.hint' | translate }}</p>
-  @if (isEmpty()) {
-    <p class="warn">{{ 'lessonEditor.empty' | translate }}</p>
-  }
 
   <form [formGroup]="form" (ngSubmit)="save()">
     <div class="row">
-      <label class="grow">{{ 'courseEditor.titleField' | translate }} <input type="text" formControlName="title" /></label>
-      <label class="narrow">{{ 'courseEditor.positionField' | translate }} <input type="number" formControlName="position" min="1" /></label>
+      <label class="grow">{{ 'courseEditor.titleField' | translate }}
+        <input type="text" formControlName="title" maxlength="200" />
+      </label>
+      <label class="narrow">{{ 'courseEditor.positionField' | translate }}
+        <input type="number" formControlName="position" min="1" />
+      </label>
     </div>
 
-    <fieldset>
-      <legend>{{ 'lessonEditor.video' | translate }}</legend>
-      <div class="file">
-        @if (lesson.hasVideo) {
-          <span>{{ lesson.videoName }}</span>
-          <button type="button" class="link-danger" [disabled]="busy()" (click)="remove('video')">{{ 'lessonEditor.remove' | translate }}</button>
-        } @else {
-          <span class="muted">{{ 'lessonEditor.none' | translate }}</span>
+    <div class="toolbar">
+      <span class="label">{{ 'lessonEditor.addSupport' | translate }}</span>
+      @for (s of slots; track s.key) {
+        @if (!isShown(s.key)) {
+          <button type="button" class="chip" (click)="show(s.key)">
+            <span aria-hidden="true">{{ s.icon }}</span> {{ 'lessonEditor.' + s.key | translate }}
+          </button>
         }
-        <label class="upload">
-          {{ (lesson.hasVideo ? 'lessonEditor.replace' : 'lessonEditor.add') | translate }}
-          <input type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime" [disabled]="busy()" (change)="pick('video', $event)" />
-        </label>
-        @if (busy() === 'video') { <span class="muted">{{ 'lessonEditor.uploading' | translate }}</span> }
-      </div>
-    </fieldset>
+      }
+      @if (shown().size === slots.length) {
+        <span class="muted">{{ 'lessonEditor.allAdded' | translate }}</span>
+      }
+    </div>
 
-    <fieldset>
-      <legend>{{ 'lessonEditor.text' | translate }}</legend>
-      <textarea formControlName="textBody" rows="6"></textarea>
-    </fieldset>
+    @if (shown().size === 0) {
+      <p class="empty">{{ 'lessonEditor.empty' | translate }}</p>
+    }
 
-    <fieldset>
-      <legend>{{ 'lessonEditor.image' | translate }}</legend>
-      <div class="file">
-        @if (lesson.hasImage) {
-          <span>{{ 'lessonEditor.imageSet' | translate }}</span>
-          <button type="button" class="link-danger" [disabled]="busy()" (click)="remove('image')">{{ 'lessonEditor.remove' | translate }}</button>
-        } @else {
-          <span class="muted">{{ 'lessonEditor.none' | translate }}</span>
-        }
-        <label class="upload">
-          {{ (lesson.hasImage ? 'lessonEditor.replace' : 'lessonEditor.add') | translate }}
-          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" [disabled]="busy()" (change)="pick('image', $event)" />
-        </label>
-        @if (busy() === 'image') { <span class="muted">{{ 'lessonEditor.uploading' | translate }}</span> }
-      </div>
-      <label>{{ 'lessonEditor.caption' | translate }} <input type="text" formControlName="imageCaption" maxlength="300" /></label>
-    </fieldset>
+    @for (s of slots; track s.key) {
+      @if (isShown(s.key)) {
+        <div class="support">
+          <div class="support-head">
+            <span class="icon" aria-hidden="true">{{ s.icon }}</span>
+            <strong>{{ 'lessonEditor.' + s.key | translate }}</strong>
+            <button type="button" class="link-danger" [disabled]="busy() !== null" (click)="hide(s.key)">
+              {{ 'lessonEditor.removeSupport' | translate }}
+            </button>
+          </div>
 
-    <fieldset>
-      <legend>{{ 'lessonEditor.document' | translate }}</legend>
-      <div class="file">
-        @if (lesson.hasFile) {
-          <span>{{ lesson.fileName }}</span>
-          <button type="button" class="link-danger" [disabled]="busy()" (click)="remove('document')">{{ 'lessonEditor.remove' | translate }}</button>
-        } @else {
-          <span class="muted">{{ 'lessonEditor.none' | translate }}</span>
-        }
-        <label class="upload">
-          {{ (lesson.hasFile ? 'lessonEditor.replace' : 'lessonEditor.add') | translate }}
-          <input type="file" [disabled]="busy()" (change)="pick('document', $event)" />
-        </label>
-        @if (busy() === 'document') { <span class="muted">{{ 'lessonEditor.uploading' | translate }}</span> }
-      </div>
-    </fieldset>
+          @switch (s.key) {
+            @case ('text') {
+              <textarea formControlName="textBody" rows="7" [placeholder]="'lessonEditor.textPlaceholder' | translate"></textarea>
+            }
+            @case ('exercise') {
+              <label>{{ 'lessonEditor.exerciseBody' | translate }}
+                <textarea formControlName="exerciseBody" rows="3"></textarea>
+              </label>
+              <label>{{ 'lessonEditor.exerciseSolution' | translate }}
+                <textarea formControlName="exerciseSolution" rows="3"></textarea>
+              </label>
+            }
+            @default {
+              @let file = fileName(s.key);
+              <div class="drop" [class.filled]="file">
+                @if (busy() === s.key) {
+                  <span class="muted">{{ 'lessonEditor.uploading' | translate }}</span>
+                } @else if (file) {
+                  <span class="file-name">✓ {{ file }}</span>
+                } @else {
+                  <span class="muted">{{ 'lessonEditor.formats.' + s.key | translate }}</span>
+                }
+                <label class="upload">
+                  {{ (file ? 'lessonEditor.replace' : 'lessonEditor.chooseFile') | translate }}
+                  <input type="file" [accept]="s.accept" [disabled]="busy() !== null" (change)="pick($any(s.key), $event)" />
+                </label>
+              </div>
+              @if (s.key === 'image') {
+                <label>{{ 'lessonEditor.caption' | translate }}
+                  <input type="text" formControlName="imageCaption" maxlength="300" />
+                </label>
+              }
+            }
+          }
+        </div>
+      }
+    }
 
-    <fieldset>
-      <legend>{{ 'lessonEditor.exercise' | translate }}</legend>
-      <label>{{ 'lessonEditor.exerciseBody' | translate }} <textarea formControlName="exerciseBody" rows="3"></textarea></label>
-      <label>{{ 'lessonEditor.exerciseSolution' | translate }} <textarea formControlName="exerciseSolution" rows="3"></textarea></label>
-    </fieldset>
-
-    <div class="actions">
-      <button type="submit" [disabled]="busy() === 'save'">{{ 'lessonEditor.save' | translate }}</button>
-      @if (saved()) { <span class="ok" role="status">{{ 'lessonEditor.saved' | translate }}</span> }
+    <div class="savebar">
+      @if (form.dirty) {
+        <span class="dirty">{{ 'lessonEditor.unsaved' | translate }}</span>
+      } @else if (saved()) {
+        <span class="ok" role="status">✓ {{ 'lessonEditor.saved' | translate }}</span>
+      }
+      <button type="submit" class="primary" [disabled]="busy() === 'save'">{{ 'lessonEditor.save' | translate }}</button>
     </div>
   </form>
-
-  <div class="test">
-    <strong>{{ 'lessonEditor.test' | translate }}</strong>
-    @if (test) {
-      <span>{{ 'lessonEditor.testCount' | translate: { count: test.questionCount } }}</span>
-      <a class="ghost" [routerLink]="['/instructor/quizzes', test.quizId, 'edit']">{{ 'common.edit' | translate }}</a>
-    } @else {
-      <span class="muted">{{ 'lessonEditor.noTest' | translate }}</span>
-      <button type="button" class="ghost" (click)="createTest()">{{ 'lessonEditor.createTest' | translate }}</button>
-    }
-  </div>
 
   @if (error(); as e) {
     <p class="error" role="alert">{{ e }}</p>
   }
+
+  <div class="test">
+    <span class="icon" aria-hidden="true">✅</span>
+    <div>
+      <strong>{{ 'lessonEditor.test' | translate }}</strong>
+      <p class="muted">
+        {{ test ? ('lessonEditor.testCount' | translate: { count: test.questionCount }) : ('lessonEditor.testHint' | translate) }}
+      </p>
+    </div>
+    @if (test) {
+      <a class="btn-outline" [routerLink]="['/instructor/quizzes', test.quizId, 'edit']">{{ 'lessonEditor.editTest' | translate }}</a>
+    } @else {
+      <button type="button" class="btn-outline" (click)="createTest()">{{ 'lessonEditor.createTest' | translate }}</button>
+    }
+  </div>
 </section>

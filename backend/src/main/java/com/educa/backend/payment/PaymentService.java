@@ -30,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.educa.backend.common.YearlySequence;
 import com.educa.backend.common.error.ApiException;
+import com.educa.backend.common.error.ConflictException;
 import com.educa.backend.common.error.ResourceNotFoundException;
 import com.educa.backend.common.pdf.PdfDocuments;
 import com.educa.backend.config.EducaProperties;
@@ -171,6 +172,16 @@ public class PaymentService {
     @Transactional
     public CheckoutResponse startSchoolLicenseCheckout(Long userId, SchoolLicenseCheckout request) {
         UserDto user = userService.getById(userId);
+        // Un seul paiement ouvert par école : les sessions précédentes non payées sont annulées chez Stripe (elles ne
+        // peuvent plus être payées) ; si l'une d'elles vient d'être payée, on n'en ouvre pas une deuxième.
+        for (Payment pending : paymentRepository.findBySchoolIdAndKindAndStatus(request.schoolId(),
+                PaymentKind.SCHOOL_LICENSE, PaymentStatus.PENDING)) {
+            if (!stripeGateway.cancelCheckout(pending.getProviderReference())) {
+                throw new ConflictException(
+                        "Un paiement de licence vient d'être effectué pour cette école : la licence sera activée dans quelques instants");
+            }
+            pending.setStatus(PaymentStatus.FAILED);
+        }
         PaymentGateway.CheckoutResult result = stripeGateway.startCheckout(userId, user.email(),
                 List.of(new PaymentGateway.CheckoutItem(null, "Omnia — licence école " + request.schoolName()
                         + " (" + request.seats() + " places, " + request.days() + " jours)", request.price())),

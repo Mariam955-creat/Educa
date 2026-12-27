@@ -1239,7 +1239,10 @@
       "redirecting": "Redirecting…",
       "custom": "More than 1,000 students, bank transfer or partnership: contact us for a custom licence.",
       "whyTitle": "Why Omnia for your school",
-      "popular": "Most popular"
+      "popular": "Most popular",
+      "current": "Current plan",
+      "included": "Already covered by your licence",
+      "upgrade": "Upgrade to this plan"
     },
     "register": {
       "title": "Register my school",
@@ -1258,8 +1261,8 @@
       "noLicense": "No current licence",
       "noLicenseHint": "Start the free trial or choose a plan to open the courses to your students.",
       "chooseTitle": "Choose a plan",
-      "renewTitle": "Renew or buy a licence",
-      "renewHint": "A new licence starts when the current one ends.",
+      "renewTitle": "Change plan",
+      "renewHint": "During your licence you can upgrade to a larger plan: it applies immediately. The same or a smaller plan can be bought again once the licence ends.",
       "buy": "Pay online",
       "active": "Active",
       "inactive": "Inactive",

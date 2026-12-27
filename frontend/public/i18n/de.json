@@ -1239,7 +1239,10 @@
       "redirecting": "Weiterleitung…",
       "custom": "Mehr als 1.000 Schüler, Überweisung oder Partnerschaft: Kontaktieren Sie uns für eine individuelle Lizenz.",
       "whyTitle": "Warum Omnia für Ihre Schule",
-      "popular": "Am beliebtesten"
+      "popular": "Am beliebtesten",
+      "current": "Aktuelles Paket",
+      "included": "Bereits durch Ihre Lizenz abgedeckt",
+      "upgrade": "Zu diesem Paket wechseln"
     },
     "register": {
       "title": "Meine Schule anmelden",
@@ -1258,8 +1261,8 @@
       "noLicense": "Keine aktuelle Lizenz",
       "noLicenseHint": "Starten Sie den kostenlosen Test oder wählen Sie einen Tarif, um die Kurse für Ihre Schüler freizugeben.",
       "chooseTitle": "Tarif wählen",
-      "renewTitle": "Lizenz verlängern oder kaufen",
-      "renewHint": "Eine neue Lizenz beginnt am Ende der aktuellen Lizenz.",
+      "renewTitle": "Paket wechseln",
+      "renewHint": "Während Ihrer Lizenz können Sie auf ein größeres Paket wechseln: Es gilt sofort. Dasselbe oder ein kleineres Paket kann nach Ablauf der Lizenz erneut gekauft werden.",
       "buy": "Online bezahlen",
       "active": "Aktiv",
       "inactive": "Inaktiv",

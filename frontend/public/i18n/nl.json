@@ -1239,7 +1239,10 @@
       "redirecting": "Doorsturen…",
       "custom": "Meer dan 1.000 leerlingen, overschrijving of partnerschap: neem contact op voor een licentie op maat.",
       "whyTitle": "Waarom Omnia voor je school",
-      "popular": "Meest gekozen"
+      "popular": "Meest gekozen",
+      "current": "Huidige formule",
+      "included": "Al gedekt door je licentie",
+      "upgrade": "Overstappen naar deze formule"
     },
     "register": {
       "title": "Mijn school inschrijven",
@@ -1258,8 +1261,8 @@
       "noLicense": "Geen huidige licentie",
       "noLicenseHint": "Start de gratis proefperiode of kies een formule om de cursussen open te stellen voor uw leerlingen.",
       "chooseTitle": "Kies een formule",
-      "renewTitle": "Licentie verlengen of kopen",
-      "renewHint": "Een nieuwe licentie begint wanneer de huidige afloopt.",
+      "renewTitle": "Formule wijzigen",
+      "renewHint": "Tijdens je licentie kun je overstappen naar een grotere formule: die geldt meteen. Dezelfde of een kleinere formule kun je opnieuw kopen zodra de licentie afloopt.",
       "buy": "Online betalen",
       "active": "Actief",
       "inactive": "Inactief",

@@ -1239,7 +1239,10 @@
       "redirecting": "Redirection…",
       "custom": "Plus de 1 000 élèves, virement ou partenariat : contactez-nous pour une licence sur mesure.",
       "whyTitle": "Pourquoi Omnia pour votre école",
-      "popular": "Le plus choisi"
+      "popular": "Le plus choisi",
+      "current": "Formule actuelle",
+      "included": "Déjà couverte par votre licence",
+      "upgrade": "Passer à cette formule"
     },
     "register": {
       "title": "Inscrire mon école",
@@ -1258,8 +1261,8 @@
       "noLicense": "Aucune licence en cours",
       "noLicenseHint": "Commencez l'essai gratuit ou choisissez une formule pour ouvrir les cours à vos élèves.",
       "chooseTitle": "Choisir une formule",
-      "renewTitle": "Renouveler ou acheter une licence",
-      "renewHint": "Une nouvelle licence commence à la fin de la licence en cours.",
+      "renewTitle": "Changer de formule",
+      "renewHint": "Pendant votre licence, vous pouvez passer à une formule supérieure : elle s'applique tout de suite. La même formule ou une formule inférieure se reprend à la fin de la licence.",
       "buy": "Payer en ligne",
       "active": "Active",
       "inactive": "Inactive",

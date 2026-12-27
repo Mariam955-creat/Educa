@@ -1,3 +1,4 @@
+import { forkJoin } from 'rxjs';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -80,10 +81,14 @@ export class AdminMachineTranslationComponent implements OnInit {
   translateAll(): void {
     this.busy.set(true);
     this.message.set(null);
-    this.http.post<{ courses: number }>(`${API_BASE_URL}/admin/courses/translate`, {}).subscribe({
+    forkJoin({
+      courses: this.http.post<{ courses: number }>(`${API_BASE_URL}/admin/courses/translate`, {}),
+      quizzes: this.http.post<{ quizzes: number }>(`${API_BASE_URL}/admin/quizzes/translate`, {}),
+    }).subscribe({
       next: (r) => {
         this.busy.set(false);
-        this.message.set(this.translate.instant('admin.machineTranslation.started', { count: r.courses }));
+        this.message.set(this.translate.instant('admin.machineTranslation.started',
+          { count: r.courses.courses, quizzes: r.quizzes.quizzes }));
         setTimeout(() => this.load(), 3000);
       },
       error: (err: HttpErrorResponse) => {

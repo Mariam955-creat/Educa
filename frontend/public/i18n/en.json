@@ -676,12 +676,12 @@
     "machineTranslation": {
       "title": "Automatic content translation (DeepL)",
       "disabled": "Disabled: add DEEPL_API_KEY to the .env file and restart the backend. Meanwhile, content is shown in its original language.",
-      "hint": "Published courses (cards, chapters, lessons) are translated automatically into French, English, German and Dutch the first time they are viewed; a translation entered by the instructor always wins.",
+      "hint": "Published courses (cards, chapters, lessons, quizzes) are translated automatically into French, English, German and Dutch the first time they are viewed; a translation entered by the instructor always wins.",
       "quota": "DeepL quota this month: {{used}} / {{limit}} characters ({{percent}}%)",
       "stored": "{{stored}} saved translation(s) · {{pending}} in progress",
       "translateAll": "Translate the whole catalogue now",
       "refresh": "Refresh",
-      "started": "Translation started for {{count}} published courses: it runs in the background (a few minutes). Only texts not yet translated are sent to DeepL."
+      "started": "Translation started for {{count}} published courses and {{quizzes}} quizzes: it runs in the background (a few minutes). Only texts not yet translated are sent to DeepL."
     }
   },
   "footer": {

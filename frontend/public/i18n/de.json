@@ -676,12 +676,12 @@
     "machineTranslation": {
       "title": "Automatische Übersetzung der Inhalte (DeepL)",
       "disabled": "Deaktiviert: Fügen Sie DEEPL_API_KEY in die .env-Datei ein und starten Sie das Backend neu. Bis dahin werden Inhalte in ihrer Originalsprache angezeigt.",
-      "hint": "Veröffentlichte Kurse (Karten, Kapitel, Lektionen) werden beim ersten Aufruf automatisch ins Französische, Englische, Deutsche und Niederländische übersetzt; eine Übersetzung des Kursleiters hat Vorrang.",
+      "hint": "Veröffentlichte Kurse (Karten, Kapitel, Lektionen, Quiz) werden beim ersten Aufruf automatisch ins Französische, Englische, Deutsche und Niederländische übersetzt; eine Übersetzung des Kursleiters hat Vorrang.",
       "quota": "DeepL-Kontingent diesen Monat: {{used}} / {{limit}} Zeichen ({{percent}} %)",
       "stored": "{{stored}} gespeicherte Übersetzung(en) · {{pending}} in Arbeit",
       "translateAll": "Ganzen Katalog jetzt übersetzen",
       "refresh": "Aktualisieren",
-      "started": "Übersetzung für {{count}} veröffentlichte Kurse gestartet: Sie läuft im Hintergrund (einige Minuten). Nur noch nicht übersetzte Texte werden an DeepL gesendet."
+      "started": "Übersetzung für {{count}} veröffentlichte Kurse und {{quizzes}} Quiz gestartet: Sie läuft im Hintergrund (einige Minuten). Nur noch nicht übersetzte Texte werden an DeepL gesendet."
     }
   },
   "footer": {

@@ -1,0 +1,80 @@
+<section class="program">
+  <header class="head">
+    <div>
+      <h2>{{ 'player.program' | translate }}</h2>
+      <p class="meta">{{ 'player.programMeta' | translate: { sections: course().chapters.length, lessons: lessonCount() } }}</p>
+    </div>
+    <button type="button" class="all" (click)="toggleAll()">
+      {{ (allOpen() ? 'program.collapseAll' : 'program.expandAll') | translate }}
+    </button>
+  </header>
+
+  @for (ch of course().chapters; track ch.id) {
+    <div class="section" [class.open]="open().has(ch.id)" [class.complete]="percent(ch) === 100">
+      <button type="button" class="toggle" (click)="toggle(ch.id)" [attr.aria-expanded]="open().has(ch.id)">
+        <span class="num" aria-hidden="true">{{ percent(ch) === 100 ? '✓' : ch.position }}</span>
+        <span class="title">
+          <strong>{{ ch.title }}</strong>
+          <small>
+            {{ 'program.lessons' | translate: { count: ch.contents.length } }}
+            @if (testsOf(ch)) { · {{ 'program.tests' | translate: { count: testsOf(ch) } }} }
+          </small>
+        </span>
+        <span class="progress" [attr.aria-label]="'player.lessonsDone' | translate: { done: doneCount(ch), total: ch.contents.length }">
+          <span class="bar"><span [style.width.%]="percent(ch)"></span></span>
+          <small>{{ doneCount(ch) }}/{{ ch.contents.length }}</small>
+        </span>
+        <span class="chev" aria-hidden="true">⌄</span>
+      </button>
+
+      @if (open().has(ch.id)) {
+        <ol class="steps">
+          @for (l of ch.contents; track l.id; let i = $index) {
+            <li>
+              <a [routerLink]="['/courses', course().slug, 'learn']" [queryParams]="{ step: 'l' + l.id }" [class.done]="isDone(l)">
+                <span class="state" aria-hidden="true">{{ isDone(l) ? '✓' : icon(l) }}</span>
+                <span class="label">
+                  <span>{{ ch.position }}.{{ i + 1 }} · {{ l.title }}</span>
+                  <small>{{ 'player.type.' + l.type | translate }}@if (l.exerciseBody) { · {{ 'player.exercise' | translate }} }</small>
+                </span>
+              </a>
+            </li>
+            @if (lessonTestFor(l.id); as t) {
+              <li class="test">
+                <a [routerLink]="['/courses', course().slug, 'learn']" [queryParams]="{ step: 'q' + t.quizId }" [class.done]="validated(t.quizId)">
+                  <span class="state" aria-hidden="true">{{ validated(t.quizId) ? '✓' : '?' }}</span>
+                  <span class="label"><span>{{ 'player.type.LESSON_TEST' | translate }}</span></span>
+                  <span class="pill">{{ best(t.quizId) !== null ? best(t.quizId) + ' %' : ('program.testPill' | translate) }}</span>
+                </a>
+              </li>
+            }
+          }
+          @if (controlFor(ch.id); as ctrl) {
+            <li class="control">
+              <a [routerLink]="['/courses', course().slug, 'learn']" [queryParams]="{ step: 'q' + ctrl.quizId }" [class.done]="validated(ctrl.quizId)">
+                <span class="state" aria-hidden="true">{{ validated(ctrl.quizId) ? '✓' : '📝' }}</span>
+                <span class="label">
+                  <span>{{ ctrl.title }}</span>
+                  <small>{{ 'player.controlHint' | translate: { count: ctrl.questionCount } }}</small>
+                </span>
+                <span class="pill">{{ best(ctrl.quizId) !== null ? best(ctrl.quizId) + ' %' : ('player.type.CONTROL' | translate) }}</span>
+              </a>
+            </li>
+          }
+        </ol>
+      }
+    </div>
+  }
+
+  @if (quizzes()?.finalExam; as exam) {
+    <a class="exam" [routerLink]="['/courses', course().slug, 'learn']" [queryParams]="{ step: 'q' + exam.quizId }"
+       [class.locked]="!grade()?.finalExamUnlocked">
+      <span class="num" aria-hidden="true">🎓</span>
+      <span class="title">
+        <strong>{{ 'player.finalExam' | translate }}</strong>
+        <small>{{ (grade()?.finalExamUnlocked ? 'player.examUnlocked' : 'player.examLocked') | translate }}</small>
+      </span>
+      <span class="pill">{{ grade()?.finalExamUnlocked ? '→' : '🔒' }}</span>
+    </a>
+  }
+</section>

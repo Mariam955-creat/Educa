@@ -24,6 +24,11 @@ Parcours de l'apprenant dans le lecteur (`/courses/:slug/learn`) : leçon 1.1 �
 contrôle du chapitre 1 → … → examen final → certificat. Navigation libre : toute leçon s'ouvre à tout moment ;
 seul l'examen final est verrouillé.
 
+**Supports au choix du formateur** : une leçon contient seulement les blocs que le formateur y ajoute. Il peut
+mettre un seul support (par exemple une vidéo) ou en combiner plusieurs (texte + photo + exercice…), dans l'ordre
+qu'il veut. Aucun type n'est obligatoire : l'apprenant ne voit que les blocs ajoutés, et rien ne s'affiche pour un
+type absent (pas de zone « vidéo » vide, par exemple). Seule règle : une leçon a au moins un bloc pour être soumise.
+
 ## 2. Ce qui change par rapport à aujourd'hui
 
 | Aujourd'hui | Demain |
@@ -81,8 +86,9 @@ seul l'examen final est verrouillé.
 
 ## 7. Démo
 
-Les 16 cours de démo sont réécrits dans `demo/courses.json` : 3 chapitres × 2 leçons, chaque leçon avec un texte,
-une photo ou un schéma quand c'est utile, un exercice avec correction, et un test de 3 questions ; un contrôle
+Les 16 cours de démo sont réécrits dans `demo/courses.json` : 3 chapitres × 2 leçons, avec des supports
+**variés d'une leçon à l'autre** pour montrer le libre choix du formateur (une leçon avec un seul texte, une autre
+avec texte + photo, une autre avec texte + exercice corrigé…), et un test de 3 questions par leçon ; un contrôle
 par chapitre (les questions actuelles) et un examen final par cours. Les comptes de démo (diplômée, élèves, avis) sont rejoués sur la nouvelle structure.
 
 ## 8. Découpage

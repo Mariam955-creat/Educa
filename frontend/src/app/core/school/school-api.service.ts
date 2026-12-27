@@ -100,7 +100,7 @@ export class SchoolApiService {
     return this.http.post<StudentImportResult>(`${this.base}/me/school/students/import`, form);
   }
 
-  updateStudent(id: number, body: { fullName?: string; gradeLevelId?: number; active?: boolean }): Observable<Student> {
+  updateStudent(id: number, body: { fullName?: string; gradeLevelId?: number; active?: boolean; suspended?: boolean; suspensionReason?: string }): Observable<Student> {
     return this.http.patch<Student>(`${this.base}/me/school/students/${id}`, body);
   }
 

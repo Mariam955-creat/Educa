@@ -166,7 +166,14 @@ Moussa Ba;Terminale;2025001</pre>
                     </select>
                   </td>
                   <td [attr.data-label]="'admin.users.headerStatus' | translate">
-                    <span class="badge" [class.ko]="!s.active">{{ (s.active ? 'school.students.active' : 'school.students.archived') | translate }}</span>
+                    @if (s.suspended) {
+                      <span class="badge blocked" [attr.title]="s.suspensionReason">⛔ {{ 'school.students.blocked' | translate }}</span>
+                      @if (s.suspensionReason) {
+                        <small class="reason">{{ s.suspensionReason }}</small>
+                      }
+                    } @else {
+                      <span class="badge" [class.ko]="!s.active">{{ (s.active ? 'school.students.active' : 'school.students.archived') | translate }}</span>
+                    }
                     @if (s.active && s.passwordPending) {
                       <span class="badge pending">{{ 'school.students.pending' | translate }}</span>
                     }
@@ -179,6 +186,9 @@ Moussa Ba;Terminale;2025001</pre>
                   <td class="row-actions">
                     @if (s.active) {
                       <button type="button" [disabled]="busy()" (click)="reset(s)">{{ 'school.students.resetPassword' | translate }}</button>
+                      <button type="button" [class.warn]="!s.suspended" [disabled]="busy()" (click)="toggleBlock(s)">
+                        {{ (s.suspended ? 'school.students.unblock' : 'school.students.block') | translate }}
+                      </button>
                     }
                     <button type="button" [disabled]="busy()" (click)="toggle(s)">
                       {{ (s.active ? 'school.students.archive' : 'school.students.reactivate') | translate }}
@@ -239,6 +249,9 @@ Moussa Ba;Terminale;2025001</pre>
     .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
     .filters input { flex: 1 1 14rem; }
     .badge.pending { margin-left: 0.3rem; background: var(--warning-soft, #fef3c7); color: #92400e; }
+    .badge.blocked { background: #fee2e2; color: var(--danger, #b91c1c); }
+    .reason { display: block; margin-top: 0.2rem; color: var(--muted, #6b7280); font-size: 0.8rem; }
+    .row-actions button.warn { color: var(--danger, #b91c1c); border-color: var(--danger, #b91c1c); }
     .row-actions { display: flex; gap: 0.4rem; justify-content: flex-end; flex-wrap: wrap; }
     .row-actions button { padding: 0.35rem 0.6rem; font-size: 0.82rem; }
   `,
@@ -366,6 +379,18 @@ export class SchoolStudentsComponent implements OnInit {
     const key = s.active ? 'school.students.confirmArchive' : 'school.students.confirmReactivate';
     if (!confirm(this.translate.instant(key, { name: s.fullName }))) return;
     this.run(this.api.updateStudent(s.id, { active: !s.active }), () => undefined);
+  }
+
+  /** Bloquer (motif facultatif, visible seulement par l'école) ou débloquer un élève. */
+  toggleBlock(s: Student): void {
+    if (s.suspended) {
+      if (!confirm(this.translate.instant('school.students.confirmUnblock', { name: s.fullName }))) return;
+      this.run(this.api.updateStudent(s.id, { suspended: false }), () => undefined);
+      return;
+    }
+    const reason = prompt(this.translate.instant('school.students.blockPrompt', { name: s.fullName }), '');
+    if (reason === null) return;
+    this.run(this.api.updateStudent(s.id, { suspended: true, suspensionReason: reason.trim().slice(0, 300) }), () => undefined);
   }
 
   reset(s: Student): void {

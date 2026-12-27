@@ -73,6 +73,11 @@ export interface Student {
   courses: number;
   averageProgress: number;
   certificates: number;
+  /** Bloqué par l'école : place et progression gardées, connexion refusée. */
+  suspended: boolean;
+  /** Motif du blocage, visible seulement par l'école. */
+  suspensionReason: string | null;
+  suspendedAt: string | null;
 }
 
 /** Cours suivi par un élève (suivi du gestionnaire). */

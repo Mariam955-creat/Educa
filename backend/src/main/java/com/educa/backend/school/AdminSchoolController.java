@@ -33,9 +33,26 @@ import jakarta.validation.Valid;
 public class AdminSchoolController {
 
     private final SchoolService service;
+    private final LicenseRegistryService registry;
 
-    public AdminSchoolController(SchoolService service) {
+    public AdminSchoolController(SchoolService service, LicenseRegistryService registry) {
         this.service = service;
+        this.registry = registry;
+    }
+
+    /** Registre des licences, filtrable par situation (en cours, bientôt terminée, non renouvelée…) et par école. */
+    @GetMapping("/licenses")
+    public PageResponse<com.educa.backend.school.dto.AdminLicenseDto> licenses(
+            @RequestParam(required = false) LicensePhase phase,
+            @RequestParam(required = false) String q,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return registry.list(phase, q, Math.max(page, 0), Math.min(Math.max(size, 1), 100));
+    }
+
+    @GetMapping("/licenses/summary")
+    public com.educa.backend.school.dto.LicenseRegistrySummary licenseSummary() {
+        return registry.summary();
     }
 
     @GetMapping("/schools")

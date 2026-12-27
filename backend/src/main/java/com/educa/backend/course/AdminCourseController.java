@@ -32,4 +32,10 @@ public class AdminCourseController {
         int safeSize = Math.min(Math.max(size, 1), 100);
         return PageResponse.of(courseService.adminList(q, published, PageRequest.of(Math.max(page, 0), safeSize)));
     }
+
+    /** Traduit d'avance tout le catalogue publié (DeepL, en arrière-plan) ; renvoie le nombre de cours concernés. */
+    @org.springframework.web.bind.annotation.PostMapping("/translate")
+    public java.util.Map<String, Integer> translateCatalog() {
+        return java.util.Map.of("courses", courseService.prefillTranslations());
+    }
 }

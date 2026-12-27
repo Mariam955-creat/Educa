@@ -348,14 +348,12 @@ Plan détaillé : [`09-module-temoignages.md`](09-module-temoignages.md).
 | 5 — Tests & durcissement | terminée — backend 23 tests + frontend 13 ; revue RBAC ; uploads/downloads durcis ; `/security-review` 0 finding | 2026-09-09 | 2026-09-10 |
 | 6 — Rédaction finale & soutenance | **terminée** — 6.1→6.6 faites (README + docs 01→07, jeu de démo enrichi, diagrammes `docs/assets/`, vérif E2E API 47/47, stack Docker, relecture UI au navigateur le 2026-09-13 → 3 bugs corrigés, **`docker compose build`+`up` vérifiés le 2026-09-14**) | 2026-09-10 | 2026-09-14 |
 
-## Structure des cours (chapitres → leçons → blocs, test après chaque leçon)
+## Structure des cours (leçons enrichies, test après la leçon — version allégée)
 
-Plan détaillé : `docs/10-structure-des-cours.md` (décisions D1 à D4 prises le 2026-12-27).
+Plan : `docs/10-structure-des-cours.md` (version allégée retenue le 2026-12-27, décisions D1 à D4).
 
 | # | Tâche | État |
 |---|---|---|
-| C.1 | Backend : migration `V34` avec reprise des données, entités, API leçons et blocs, progression par leçon | [ ] |
-| C.2 | Backend : tests de leçon, notation 40/60, déverrouillage de l'examen, validation avant soumission, assistant IA | [ ] |
-| C.3 | Éditeur du formateur : chapitres → leçons → blocs, test de chaque leçon | [ ] |
-| C.4 | Présentation et lecteur sur la nouvelle structure | [ ] |
-| C.5 | Démo réécrite (16 cours), e2e, scénario de soutenance, documentation, MCD | [ ] |
+| C.1 | Backend : `V34`, supports facultatifs d'une leçon (texte, vidéo, photo, document, exercice), test de leçon, note 40/60 et déverrouillage, soumission, assistant IA | [ ] |
+| C.2 | Éditeur du formateur et lecteur (supports, exercice corrigé, test de leçon, programme) | [ ] |
+| C.3 | Démo (photos, exercices, tests sur une partie des leçons), e2e, scénario de soutenance, documentation | [ ] |

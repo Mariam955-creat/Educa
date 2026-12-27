@@ -10,6 +10,7 @@ import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { SchoolApiService } from '../../core/school/school-api.service';
 import { LicensePlan, MySchool } from '../../core/school/school.models';
 import { SchoolDashboardComponent } from './school-dashboard.component';
+import { SchoolHandoverComponent } from './school-handover.component';
 import { SchoolPlansComponent } from './school-plans.component';
 
 /**
@@ -18,7 +19,7 @@ import { SchoolPlansComponent } from './school-plans.component';
  */
 @Component({
   selector: 'app-my-school',
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe, MoneyPipe, SchoolPlansComponent, SchoolDashboardComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, LocalDatePipe, MoneyPipe, SchoolPlansComponent, SchoolDashboardComponent, SchoolHandoverComponent],
   template: `
     <section class="page">
       @if (notice(); as n) {
@@ -104,6 +105,8 @@ import { SchoolPlansComponent } from './school-plans.component';
           </div>
           <p class="muted small">{{ 'school.my.invoicesHint' | translate }}</p>
         }
+
+        <app-school-handover [hasLicense]="!!d.school.currentLicense" />
 
         <h2>{{ 'admin.schools.info' | translate }}</h2>
         <form class="card" [formGroup]="form" (ngSubmit)="save()">

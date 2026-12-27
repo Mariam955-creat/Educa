@@ -672,6 +672,16 @@
         "confirmApprove": "Transférer la licence de « {{from}} » à « {{to}} » ? La licence d'origine s'arrête et ses élèves sont archivés.",
         "rejectPrompt": "Refuser le transfert demandé par « {{from}} » ?\n\nMotif (envoyé au gestionnaire) :"
       }
+    },
+    "machineTranslation": {
+      "title": "Traduction automatique des contenus (DeepL)",
+      "disabled": "Désactivée : ajoutez DEEPL_API_KEY dans le fichier .env puis redémarrez le backend. En attendant, les contenus s'affichent dans leur langue d'origine.",
+      "hint": "Les cours publiés (fiches, chapitres, leçons) sont traduits automatiquement en français, anglais, allemand et néerlandais à leur première consultation ; une traduction saisie par le formateur reste prioritaire.",
+      "quota": "Quota DeepL du mois : {{used}} / {{limit}} caractères ({{percent}} %)",
+      "stored": "{{stored}} traduction(s) enregistrée(s) · {{pending}} en cours",
+      "translateAll": "Traduire tout le catalogue maintenant",
+      "refresh": "Actualiser",
+      "started": "Traduction lancée pour {{count}} cours publiés : elle se fait en arrière-plan (quelques minutes). Seuls les textes pas encore traduits sont envoyés à DeepL."
     }
   },
   "footer": {

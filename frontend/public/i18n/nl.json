@@ -672,6 +672,16 @@
         "confirmApprove": "De licentie van \"{{from}}\" overdragen aan \"{{to}}\"? De oorspronkelijke licentie stopt en de leerlingen worden gearchiveerd.",
         "rejectPrompt": "De door \"{{from}}\" gevraagde overdracht weigeren?\n\nReden (naar de beheerder):"
       }
+    },
+    "machineTranslation": {
+      "title": "Automatische vertaling van inhoud (DeepL)",
+      "disabled": "Uitgeschakeld: voeg DEEPL_API_KEY toe aan het .env-bestand en herstart de backend. Tot dan wordt inhoud in de oorspronkelijke taal getoond.",
+      "hint": "Gepubliceerde cursussen (kaarten, hoofdstukken, lessen) worden bij het eerste bezoek automatisch vertaald naar het Frans, Engels, Duits en Nederlands; een vertaling van de docent heeft altijd voorrang.",
+      "quota": "DeepL-quotum deze maand: {{used}} / {{limit}} tekens ({{percent}}%)",
+      "stored": "{{stored}} opgeslagen vertaling(en) · {{pending}} bezig",
+      "translateAll": "Hele catalogus nu vertalen",
+      "refresh": "Vernieuwen",
+      "started": "Vertaling gestart voor {{count}} gepubliceerde cursussen: dit gebeurt op de achtergrond (enkele minuten). Alleen nog niet vertaalde teksten gaan naar DeepL."
     }
   },
   "footer": {

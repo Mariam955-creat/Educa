@@ -30,6 +30,7 @@ import org.springframework.http.HttpStatus;
 public class AuthService {
 
     private final List<ManagedAccountLock> managedAccountLocks;
+    private final List<AccountClosureGuard> closureGuards;
 
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -45,8 +46,10 @@ public class AuthService {
     public AuthService(UserRepository userRepository, RoleRepository roleRepository,
                        RefreshTokenRepository refreshTokenRepository, PasswordEncoder passwordEncoder,
                        JwtService jwtService, AuthenticationManager authenticationManager,
-                       UserMapper userMapper, EducaProperties properties, List<ManagedAccountLock> managedAccountLocks) {
+                       UserMapper userMapper, EducaProperties properties, List<ManagedAccountLock> managedAccountLocks,
+            List<AccountClosureGuard> closureGuards) {
         this.managedAccountLocks = managedAccountLocks;
+        this.closureGuards = closureGuards;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.refreshTokenRepository = refreshTokenRepository;
@@ -155,6 +158,12 @@ public class AuthService {
         }
         if (user.getUsername() != null) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Ton compte est géré par ton école : demande-lui de l'archiver");
+        }
+        for (AccountClosureGuard guard : closureGuards) {
+            String reason = guard.blockingReason(userId);
+            if (reason != null) {
+                throw new ConflictException(reason);
+            }
         }
         user.setDeletedAt(Instant.now());
         user.setEnabled(false);

@@ -1,6 +1,7 @@
 package com.educa.backend.school;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -188,6 +189,48 @@ class SchoolAdminTest {
     }
 
     // --- outils ---
+
+    @Test
+    void registre_des_licences_par_situation() throws Exception {
+        String admin = tokenWithRole("adm-reg-" + suffix, RoleName.ADMIN);
+        long expiring = createSchool(admin, "X" + suffix);
+        long lapsed = createSchool(admin, "L" + suffix);
+        long renewed = createSchool(admin, "W" + suffix);
+        java.time.Instant now = java.time.Instant.now();
+        license(admin, expiring, now.minus(java.time.Duration.ofDays(5)), 15);
+        license(admin, lapsed, now.minus(java.time.Duration.ofDays(400)), 365);
+        license(admin, renewed, now.minus(java.time.Duration.ofDays(400)), 365);
+        license(admin, renewed, now.minus(java.time.Duration.ofDays(30)), 365);
+
+        String q = "&q=" + suffix;
+        mvc.perform(get("/api/v1/admin/licenses?phase=EXPIRING" + q).header("Authorization", "Bearer " + admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content", hasSize(1)))
+                .andExpect(jsonPath("$.content[0].schoolCode").value("X" + suffix))
+                .andExpect(jsonPath("$.content[0].daysLeft").value(9));
+        mvc.perform(get("/api/v1/admin/licenses?phase=LAPSED" + q).header("Authorization", "Bearer " + admin))
+                .andExpect(jsonPath("$.content", hasSize(1)))
+                .andExpect(jsonPath("$.content[0].schoolCode").value("L" + suffix));
+        mvc.perform(get("/api/v1/admin/licenses?phase=RENEWED" + q).header("Authorization", "Bearer " + admin))
+                .andExpect(jsonPath("$.content", hasSize(1)))
+                .andExpect(jsonPath("$.content[0].schoolCode").value("W" + suffix));
+        mvc.perform(get("/api/v1/admin/licenses?phase=CURRENT" + q).header("Authorization", "Bearer " + admin))
+                .andExpect(jsonPath("$.content", hasSize(1)));
+        mvc.perform(get("/api/v1/admin/licenses/summary").header("Authorization", "Bearer " + admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.lapsedSchools").isNumber());
+
+        String learner = tokenWithRole("lrn-reg-" + suffix, null);
+        mvc.perform(get("/api/v1/admin/licenses").header("Authorization", "Bearer " + learner))
+                .andExpect(status().isForbidden());
+    }
+
+    private void license(String admin, long schoolId, java.time.Instant start, int days) throws Exception {
+        mvc.perform(post("/api/v1/admin/schools/" + schoolId + "/licenses").header("Authorization", "Bearer " + admin)
+                        .contentType(APPLICATION_JSON)
+                        .content("{\"seats\":30,\"durationDays\":" + days + ",\"startsAt\":\"" + start + "\"}"))
+                .andExpect(status().isCreated());
+    }
 
     private long createSchool(String admin, String code) throws Exception {
         String body = mvc.perform(post("/api/v1/admin/schools").header("Authorization", "Bearer " + admin)

@@ -37,6 +37,13 @@ public class QuizController {
         return quizService.createControlQuiz(chapterId, request);
     }
 
+    @PostMapping("/contents/{contentId}/lesson-test")
+    @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+    @ResponseStatus(HttpStatus.CREATED)
+    public QuizViewDto createLessonTest(@PathVariable Long contentId, @Valid @RequestBody QuizRequest request) {
+        return quizService.createLessonTest(contentId, request);
+    }
+
     @PostMapping("/courses/{courseId}/final-exam")
     @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)

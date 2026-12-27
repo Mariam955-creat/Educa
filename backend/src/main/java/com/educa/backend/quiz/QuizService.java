@@ -29,10 +29,13 @@ public class QuizService {
     private final ChapterService chapterService;
     private final EnrollmentService enrollmentService;
     private final QuizUnlockService unlockService;
+    private final com.educa.backend.course.ContentService contentService;
 
     public QuizService(QuizRepository quizRepository, QuestionRepository questionRepository,
                        CourseService courseService, ChapterService chapterService,
-                       EnrollmentService enrollmentService, QuizUnlockService unlockService) {
+                       EnrollmentService enrollmentService, QuizUnlockService unlockService,
+                       com.educa.backend.course.ContentService contentService) {
+        this.contentService = contentService;
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
         this.courseService = courseService;
@@ -74,6 +77,24 @@ public class QuizService {
         quiz.setType(QuizType.CONTROL);
         quiz.setCourseId(chapter.getCourse().getId());
         quiz.setChapterId(chapterId);
+        quiz.setTitle(request.title().trim());
+        quiz.setPassThreshold(request.passThreshold() != null ? request.passThreshold() : 50);
+        quiz.setMaxAttempts(request.maxAttempts());
+        return toView(quizRepository.save(quiz), true);
+    }
+
+    /** Test d'une leçon : un seul par leçon, rattaché aussi au chapitre de la leçon. */
+    @Transactional
+    public QuizViewDto createLessonTest(Long contentId, QuizRequest request) {
+        com.educa.backend.course.Content lesson = contentService.requireOwned(contentId);
+        if (quizRepository.existsByContentIdAndType(contentId, QuizType.LESSON_TEST)) {
+            throw new ApiException(HttpStatus.CONFLICT, "Cette leçon a déjà un test");
+        }
+        Quiz quiz = new Quiz();
+        quiz.setType(QuizType.LESSON_TEST);
+        quiz.setCourseId(lesson.getChapter().getCourse().getId());
+        quiz.setChapterId(lesson.getChapter().getId());
+        quiz.setContentId(contentId);
         quiz.setTitle(request.title().trim());
         quiz.setPassThreshold(request.passThreshold() != null ? request.passThreshold() : 50);
         quiz.setMaxAttempts(request.maxAttempts());
@@ -176,15 +197,19 @@ public class QuizService {
         var controls = quizRepository.findByCourseIdAndTypeOrderByIdAsc(courseId, QuizType.CONTROL).stream()
                 .map(this::toRef)
                 .toList();
+        var lessonTests = quizRepository.findByCourseIdAndTypeOrderByIdAsc(courseId, QuizType.LESSON_TEST).stream()
+                .map(this::toRef)
+                .toList();
         var finalExam = quizRepository.findByCourseIdAndType(courseId, QuizType.FINAL_EXAM)
                 .map(this::toRef)
                 .orElse(null);
-        return new com.educa.backend.quiz.dto.CourseQuizzesDto(controls, finalExam);
+        return new com.educa.backend.quiz.dto.CourseQuizzesDto(controls, lessonTests, finalExam);
     }
 
     private com.educa.backend.quiz.dto.CourseQuizzesDto.QuizRefDto toRef(Quiz quiz) {
         return new com.educa.backend.quiz.dto.CourseQuizzesDto.QuizRefDto(quiz.getId(), quiz.getChapterId(),
-                quiz.getType().name(), quiz.getTitle(), quiz.getQuestions().size(), quiz.getMaxAttempts());
+                quiz.getContentId(), quiz.getType().name(), quiz.getTitle(), quiz.getQuestions().size(),
+                quiz.getMaxAttempts(), quiz.getPassThreshold());
     }
 
     public QuizViewDto toView(Quiz quiz, boolean answersVisible) {

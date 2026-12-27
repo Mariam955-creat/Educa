@@ -53,7 +53,7 @@ public class QuestionSuggestionService {
         Source source = readOnly.execute(status -> {
             Quiz quiz = quizService.requireOwned(quizId);
             int lastPosition = quiz.getQuestions().stream().mapToInt(Question::getPosition).max().orElse(0);
-            Long chapterId = quiz.getType() == QuizType.CONTROL ? quiz.getChapterId() : null;
+            Long chapterId = quiz.getType() != QuizType.FINAL_EXAM ? quiz.getChapterId() : null;
             return new Source(courseService.aiContext(quiz.getCourseId(), chapterId, MAX_CONTEXT_CHARS), lastPosition);
         });
 

@@ -1,0 +1,81 @@
+[
+  {
+    "slug": "python-apprendre-a-programmer-par-la-pratique",
+    "chapter": 1, "lesson": 1,
+    "caption": "Écrire, lancer, corriger : la boucle de travail de tout programmeur.",
+    "exercise": "Créez un fichier « carte.py » qui affiche sur trois lignes votre prénom, votre ville et votre plat préféré, puis lancez-le avec « python carte.py ».",
+    "solution": "print(\"Prénom : Aïcha\")\nprint(\"Ville : Dakar\")\nprint(\"Plat préféré : thiéboudiène\")\n\nChaque « print » affiche une ligne. Si le terminal répond « python n'est pas reconnu », reprenez l'installation en cochant « Add Python to PATH ».",
+    "test": [
+      { "q": "Quelle commande vérifie que Python est installé ?", "ok": ["python --version"], "ko": ["python install", "pip check"] },
+      { "q": "« print(\"Bonjour\") » affiche le mot Bonjour dans le terminal.", "tf": true }
+    ]
+  },
+  {
+    "slug": "python-apprendre-a-programmer-par-la-pratique",
+    "chapter": 2, "lesson": 2,
+    "exercise": "Écrivez une boucle qui affiche la table de multiplication de 7, de « 7 x 1 = 7 » à « 7 x 10 = 70 ».",
+    "solution": "for i in range(1, 11):\n    print(f\"7 x {i} = {7 * i}\")\n\n« range(1, 11) » va de 1 à 10 : la borne de fin n'est jamais incluse.",
+    "test": [
+      { "q": "Combien de fois « for i in range(5): » répète-t-elle son bloc ?", "ok": ["5 fois"], "ko": ["4 fois", "6 fois"] },
+      { "q": "Quelle boucle répète tant qu'une condition reste vraie ?", "ok": ["while"], "ko": ["for", "if"] }
+    ]
+  },
+  {
+    "slug": "python-apprendre-a-programmer-par-la-pratique",
+    "chapter": 3, "lesson": 1,
+    "exercise": "Écrivez une fonction « moyenne(a, b, c) » qui renvoie la moyenne de trois notes, puis affichez « moyenne(12, 15, 18) ».",
+    "solution": "def moyenne(a, b, c):\n    return (a + b + c) / 3\n\nprint(moyenne(12, 15, 18))  # 15.0"
+  },
+  {
+    "slug": "git-et-github-travailler-en-equipe",
+    "chapter": 1, "lesson": 1,
+    "caption": "Le dossier de travail, l'index puis le dépôt : chaque modification franchit ces trois étapes.",
+    "test": [
+      { "q": "Quelle commande place une modification dans l'index ?", "ok": ["git add"], "ko": ["git commit", "git push"] },
+      { "q": "« git init » crée un nouveau dépôt dans le dossier courant.", "tf": true }
+    ]
+  },
+  {
+    "slug": "git-et-github-travailler-en-equipe",
+    "chapter": 2, "lesson": 2,
+    "exercise": "Deux branches ont modifié la même ligne d'un fichier « README.md ». Décrivez, dans l'ordre, les commandes et actions pour résoudre le conflit et terminer la fusion.",
+    "solution": "1. Ouvrir « README.md » et repérer les marques <<<<<<<, ======= et >>>>>>>.\n2. Garder la bonne version (ou combiner les deux) et supprimer les marques.\n3. « git add README.md »\n4. « git commit » pour terminer la fusion.",
+    "test": [
+      { "q": "Quelles marques Git ajoute-t-il dans un fichier en conflit ?", "ok": ["<<<<<<<, ======= et >>>>>>>"], "ko": ["/* et */", "## et ##"] },
+      { "q": "Après avoir corrigé le fichier, il faut l'ajouter avec « git add » avant de terminer la fusion.", "tf": true }
+    ]
+  },
+  {
+    "slug": "sql-et-analyse-de-donnees",
+    "chapter": 1, "lesson": 1,
+    "caption": "Une requête se lit comme une phrase : quelles colonnes, dans quelle table, avec quelle condition.",
+    "exercise": "La table « clients » a les colonnes nom, ville et pays. Écrivez la requête qui affiche le nom des clients de Liège.",
+    "solution": "SELECT nom\nFROM clients\nWHERE ville = 'Liège';\n\nLe texte s'écrit entre apostrophes droites ; le point-virgule termine la requête.",
+    "test": [
+      { "q": "Quel mot-clé filtre les lignes d'une table ?", "ok": ["WHERE"], "ko": ["ORDER BY", "LIMIT"] },
+      { "q": "« SELECT * » affiche toutes les colonnes de la table.", "tf": true }
+    ]
+  },
+  {
+    "slug": "sql-et-analyse-de-donnees",
+    "chapter": 2, "lesson": 2,
+    "exercise": "Affichez tous les clients, y compris ceux qui n'ont jamais commandé, avec le montant de leurs commandes (tables clients c et commandes o, liées par o.client_id = c.id).",
+    "solution": "SELECT c.nom, o.montant\nFROM clients c\nLEFT JOIN commandes o ON o.client_id = c.id;\n\nUn client sans commande apparaît avec un montant vide (NULL)."
+  },
+  {
+    "slug": "photographie-maitriser-son-appareil-et-la-lumiere",
+    "chapter": 1, "lesson": 1,
+    "caption": "Grande ouverture (f/1.8) : le sujet se détache sur un arrière-plan flou.",
+    "test": [
+      { "q": "Quelle ouverture donne l'arrière-plan le plus flou ?", "ok": ["f/1.8"], "ko": ["f/8", "f/16"] },
+      { "q": "Une petite ouverture (f/16) garde net presque tout le paysage.", "tf": true }
+    ]
+  },
+  {
+    "slug": "photographie-maitriser-son-appareil-et-la-lumiere",
+    "chapter": 2, "lesson": 1,
+    "caption": "Le sujet placé sur une ligne des tiers plutôt qu'au centre.",
+    "exercise": "Prenez trois photos du même sujet : une centrée, une sur l'intersection gauche des tiers, une sur l'intersection droite. Laquelle préférez-vous, et pourquoi ?",
+    "solution": "Il n'y a pas de réponse unique. En général, la photo décentrée paraît plus vivante, surtout si le sujet « regarde » vers l'espace libre de l'image. La photo centrée convient aux sujets symétriques."
+  }
+]

@@ -1,0 +1,19 @@
+:host { display: block; }
+.reading { max-width: 70ch; font-size: 1.06rem; line-height: 1.75; white-space: pre-line; }
+.video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+.video.placeholder { display: grid; place-items: center; color: #9ca3af; }
+.photo { margin: 1.25rem 0; max-width: 70ch; }
+.photo img { display: block; max-width: 100%; border-radius: 12px; }
+.photo-wait { padding: 3rem; text-align: center; background: var(--bg, #eff6ff); border-radius: 12px; }
+.photo figcaption { margin-top: 0.4rem; font-size: 0.88rem; color: var(--muted, #6b7280); }
+.exercise { margin-top: 1.5rem; padding: 1.25rem; border-left: 4px solid var(--warning, #f59e0b); border-radius: 12px; background: var(--bg, #eff6ff); }
+.exercise h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.solution { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border, #e5e7eb); }
+.file-card { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1.25rem; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; }
+.file-card div { flex: 1; }
+.file-card p { margin: 0.2rem 0 0; font-size: 0.85rem; }
+.video + .reading, .reading + .file-card, .photo + .file-card, .video + .file-card { margin-top: 1.25rem; }
+.file-icon { font-size: 2rem; }
+.muted { color: var(--muted, #6b7280); }
+.btn { padding: 0.65rem 1.2rem; border: 1px solid var(--accent, #2563eb); border-radius: 8px; background: var(--accent, #2563eb); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent, #2563eb); }

@@ -1,0 +1,50 @@
+<!-- Supports remplis par le formateur, toujours dans cet ordre : vidéo, texte, photo, document, exercice -->
+@if (lesson.hasVideo) {
+  @if (videoUrl; as url) {
+    <video class="video" [src]="url" controls preload="metadata"></video>
+  } @else {
+    <div class="video placeholder">{{ 'common.loading' | translate }}</div>
+  }
+}
+@if (lesson.textBody) {
+  <div class="reading">{{ lesson.textBody }}</div>
+}
+@if (lesson.hasImage) {
+  <figure class="photo">
+    @if (imageUrl; as img) {
+      <img [src]="img" [alt]="lesson.imageCaption || lesson.title" />
+    } @else {
+      <div class="photo-wait">{{ 'common.loading' | translate }}</div>
+    }
+    @if (lesson.imageCaption) {
+      <figcaption>{{ lesson.imageCaption }}</figcaption>
+    }
+  </figure>
+}
+@if (lesson.hasFile) {
+  <div class="file-card">
+    <span class="file-icon" aria-hidden="true">📄</span>
+    <div>
+      <strong>{{ lesson.fileName }}</strong>
+      <p class="muted">{{ 'player.documentHint' | translate }}</p>
+    </div>
+    <button type="button" class="btn" (click)="openDocument.emit()">{{ 'player.openDocument' | translate }}</button>
+  </div>
+}
+@if (lesson.exerciseBody) {
+  <section class="exercise">
+    <h2>✍ {{ 'player.exercise' | translate }}</h2>
+    <div class="reading">{{ lesson.exerciseBody }}</div>
+    @if (lesson.exerciseSolution) {
+      <button type="button" class="btn ghost" [attr.aria-expanded]="showSolution()" (click)="showSolution.set(!showSolution())">
+        {{ (showSolution() ? 'player.hideSolution' : 'player.showSolution') | translate }}
+      </button>
+      @if (showSolution()) {
+        <div class="reading solution">{{ lesson.exerciseSolution }}</div>
+      }
+    }
+  </section>
+}
+@if (isEmpty()) {
+  <p class="muted">{{ 'course.noFile' | translate }}</p>
+}

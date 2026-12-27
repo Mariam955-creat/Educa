@@ -70,6 +70,11 @@ educa:
     model: ${AI_MODEL:claude-sonnet-5}
     timeout-ms: ${AI_TIMEOUT_MS:15000}
     max-context-chars: ${AI_MAX_CONTEXT_CHARS:4000}
+  # Traduction automatique des contenus saisis (cours, leçons, témoignages) vers fr/en/de/nl.
+  # Sans DEEPL_API_KEY, rien n'est traduit et l'original s'affiche.
+  translation:
+    deepl:
+      api-key: ${DEEPL_API_KEY:}
   subscription:
     # Abonnement « accès à tous les cours » : pass de N jours renouvelable.
     monthly-price: ${SUBSCRIPTION_MONTHLY_PRICE:39.99}

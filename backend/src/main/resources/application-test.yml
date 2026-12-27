@@ -16,6 +16,10 @@ educa:
     refresh-ttl-seconds: 1209600
   ai:
     enabled: false
+  # Jamais d'appel DeepL pendant les tests (la clé du .env est ignorée)
+  translation:
+    deepl:
+      api-key: ""
   payment:
     stripe:
       enabled: false

@@ -9,12 +9,14 @@ import { AuthService } from '../../core/auth/auth.service';
 import { SchoolApiService } from '../../core/school/school-api.service';
 import { LicensePlan } from '../../core/school/school.models';
 import { TestimonialListComponent } from '../../shared/testimonial/testimonial-list.component';
+import { PASSWORD_PATTERN, PasswordFieldComponent } from '../../shared/password/password-field.component';
+import { LanguageService } from '../../core/i18n/language.service';
 import { SchoolPlansComponent } from './school-plans.component';
 
 /** Offre publique « Écoles » : atouts, formules, et inscription d'une école par un utilisateur connecté. */
 @Component({
   selector: 'app-for-schools',
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, SchoolPlansComponent, TestimonialListComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, SchoolPlansComponent, TestimonialListComponent, PasswordFieldComponent],
   template: `
     <section class="hero">
       <div class="hero-inner">
@@ -24,28 +26,41 @@ import { SchoolPlansComponent } from './school-plans.component';
     </section>
 
     <section class="page">
-      <ul class="benefits">
-        @for (b of benefits; track b) {
-          <li class="card">
-            <strong>{{ 'school.offer.benefits.' + b + '.title' | translate }}</strong>
-            <span class="muted">{{ 'school.offer.benefits.' + b + '.text' | translate }}</span>
-          </li>
-        }
-      </ul>
-
-      <h2>{{ 'school.offer.plansTitle' | translate }}</h2>
-      <app-school-plans [plans]="plans()" actionKey="school.offer.choose" (choose)="choose($event)" />
-      <p class="muted small">{{ 'school.offer.custom' | translate }}</p>
-
-      <h2 id="register">{{ 'school.register.title' | translate }}</h2>
+      <h2 id="register" class="first">{{ 'school.register.title' | translate }}</h2>
       @if (!auth.isAuthenticated()) {
-        <div class="card">
-          <p>{{ 'school.register.needAccount' | translate }}</p>
-          <div class="form-actions">
-            <a class="btn primary" routerLink="/register" [queryParams]="{ returnUrl: '/for-schools' }">{{ 'nav.register' | translate }}</a>
-            <a class="btn" routerLink="/login" [queryParams]="{ returnUrl: '/for-schools' }">{{ 'nav.login' | translate }}</a>
+        <form class="card" [formGroup]="signup" (ngSubmit)="createAccount()" novalidate>
+          <p class="muted">{{ 'school.signup.intro' | translate }}</p>
+          <h3>{{ 'school.signup.manager' | translate }}</h3>
+          <div class="grid">
+            <label>{{ 'auth.register.fullName' | translate }} *<input formControlName="fullName" maxlength="150" autocomplete="name" /></label>
+            <label>{{ 'auth.register.email' | translate }} *<input type="email" formControlName="email" autocomplete="email" /></label>
+            <label for="school-password">{{ 'auth.register.password' | translate }} *
+              <app-password-field inputId="school-password" [control]="signup.controls.password" autocomplete="new-password" [showStrength]="true" />
+              @if (signup.controls.password.touched && signup.controls.password.invalid) {
+                <small class="error">{{ 'password.rules' | translate }}</small>
+              }
+            </label>
           </div>
-        </div>
+          <h3>{{ 'school.signup.school' | translate }}</h3>
+          <div class="grid" [formGroup]="form">
+            <label>{{ 'admin.schools.name' | translate }} *<input formControlName="name" maxlength="200" autocomplete="organization" /></label>
+            <label>
+              {{ 'admin.schools.code' | translate }} *<input formControlName="code" maxlength="10" />
+              <small>{{ 'school.register.codeHint' | translate }}</small>
+            </label>
+            <label>{{ 'admin.schools.city' | translate }}<input formControlName="city" maxlength="100" /></label>
+            <label>{{ 'admin.schools.country' | translate }}<input formControlName="country" maxlength="100" /></label>
+            <label>{{ 'admin.schools.phone' | translate }}<input formControlName="phone" maxlength="40" autocomplete="tel" /></label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary" [disabled]="signup.invalid || form.invalid || busy()">{{ 'school.signup.submit' | translate }}</button>
+            <span class="muted">{{ 'school.signup.haveAccount' | translate }}
+              <a routerLink="/login" [queryParams]="{ returnUrl: '/for-schools' }">{{ 'nav.login' | translate }}</a></span>
+            @if (error(); as e) {
+              <span class="error" role="alert">{{ e }}</span>
+            }
+          </div>
+        </form>
       } @else if (auth.hasRole('SCHOOL_ADMIN')) {
         <div class="card">
           <p>{{ 'school.register.alreadyManager' | translate }}</p>
@@ -74,6 +89,21 @@ import { SchoolPlansComponent } from './school-plans.component';
         </form>
       }
 
+      <h2>{{ 'school.offer.whyTitle' | translate }}</h2>
+      <ul class="benefits">
+        @for (b of benefits; track b) {
+          <li class="card">
+            <strong>{{ 'school.offer.benefits.' + b + '.title' | translate }}</strong>
+            <span class="muted">{{ 'school.offer.benefits.' + b + '.text' | translate }}</span>
+          </li>
+        }
+      </ul>
+
+      <h2>{{ 'school.offer.plansTitle' | translate }}</h2>
+      <app-school-plans [plans]="plans()" actionKey="school.offer.choose" (choose)="choose($event)" />
+      <p class="muted small">{{ 'school.offer.custom' | translate }}</p>
+
+
       <app-testimonial-list class="testimonials" audience="SCHOOL" titleKey="testimonial.list.schools" [max]="3" [showAllLink]="false" />
     </section>
   `,
@@ -84,6 +114,9 @@ import { SchoolPlansComponent } from './school-plans.component';
       margin: 0; padding: 0; list-style: none; }
     .benefits li { display: flex; flex-direction: column; gap: 0.35rem; }
     .small { margin-top: 0.75rem; font-size: 0.85rem; }
+    h2.first { margin-top: 0; }
+    form h3 { margin: 1rem 0 0.5rem; font-size: 1rem; }
+    .grid label:has(app-password-field) { display: flex; flex-direction: column; gap: 0.25rem; }
   `,
 })
 export class ForSchoolsComponent implements OnInit {
@@ -92,6 +125,7 @@ export class ForSchoolsComponent implements OnInit {
   private readonly translate = inject(TranslateService);
   private readonly fb = inject(FormBuilder);
   readonly auth = inject(AuthService);
+  private readonly lang = inject(LanguageService);
 
   readonly benefits = ['students', 'levels', 'tracking', 'noCard'] as const;
   readonly plans = signal<LicensePlan[]>([]);
@@ -107,6 +141,13 @@ export class ForSchoolsComponent implements OnInit {
     phone: [''],
   });
 
+  /** Compte du gestionnaire, pour un visiteur qui crée son compte école en une fois. */
+  readonly signup = this.fb.nonNullable.group({
+    fullName: ['', [Validators.required, Validators.maxLength(150)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100), Validators.pattern(PASSWORD_PATTERN)]],
+  });
+
   ngOnInit(): void {
     this.api.plans().subscribe({ next: (plans) => this.plans.set(plans), error: () => this.plans.set([]) });
   }
@@ -118,6 +159,32 @@ export class ForSchoolsComponent implements OnInit {
       return;
     }
     document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /** Visiteur : crée son compte, le connecte, inscrit l'école puis ouvre « Mon école ». */
+  createAccount(): void {
+    if (this.signup.invalid || this.form.invalid) {
+      this.signup.markAllAsTouched();
+      this.form.markAllAsTouched();
+      return;
+    }
+    const account = this.signup.getRawValue();
+    this.busy.set(true);
+    this.error.set(null);
+    this.auth
+      .register({ ...account, preferredLanguage: this.lang.current() })
+      .pipe(switchMap(() => this.auth.login(account.email, account.password)))
+      .subscribe({
+        next: () => this.register(),
+        error: (err: HttpErrorResponse) => {
+          this.busy.set(false);
+          this.error.set(
+            err.status === 409
+              ? this.translate.instant('auth.register.errorExists')
+              : (err.error?.message ?? this.translate.instant('school.register.error')),
+          );
+        },
+      });
   }
 
   register(): void {

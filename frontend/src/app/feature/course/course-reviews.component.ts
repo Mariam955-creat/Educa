@@ -1,4 +1,6 @@
-import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
+import { Component, DestroyRef, Injector, OnInit, computed, inject, input, output, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { skip } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -51,7 +53,14 @@ export class CourseReviewsComponent implements OnInit {
   ngOnInit(): void {
     this.api.rating(this.courseId()).subscribe({ next: (r) => this.setRating(r), error: () => undefined });
     this.loadReviews(true);
+    // Langue de l'interface changée : avis rechargés dans la nouvelle langue
+    toObservable(this.lang.current, { injector: this.injector })
+      .pipe(skip(1), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.loadReviews(true));
   }
+
+  private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
 
   submit(): void {
     const stars = this.draftStars();

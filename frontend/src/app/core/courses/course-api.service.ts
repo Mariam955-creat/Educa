@@ -233,7 +233,9 @@ export class CourseApiService {
   }
 
   reviews(courseId: number, page = 0, size = 5): Observable<Page<CourseReview>> {
-    const params = new HttpParams().set('page', page).set('size', size);
+    // Avis traduits dans la langue de l'interface (traduction automatique)
+    const params = new HttpParams().set('page', page).set('size', size)
+      .set('displayLanguage', this.language.current());
     return this.http.get<Page<CourseReview>>(`${this.base}/courses/${courseId}/reviews`, { params });
   }
 

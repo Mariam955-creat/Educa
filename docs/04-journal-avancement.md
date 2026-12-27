@@ -1812,3 +1812,14 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Passation de la gestion, garde `AccountClosureGuard` sur la suppression de compte, transfert de licence (V36) validé par l'admin, notifications.
 
 **Vérifié** : `./mvnw test` → **192/192** ; `npm run build` + `test:ci` 37/37. Non vérifié au navigateur. Migrations V35 et V36 à appliquer au redémarrage du backend.
+
+## [2026-12-27] Traduction automatique des contenus avec DeepL (étapes 1 et 2)
+
+- **Module `translation`** : table `machine_translations` (`V37`, une ligne par entité, champ et langue, avec l'empreinte SHA-256 du texte d'origine) ; client `DeepLTranslator` (HTTP, `api-free` pour une clé `:fx`, lots de 40 textes, `EN` → `EN-GB`), repli `DisabledTranslator` sans `DEEPL_API_KEY` ; `TranslationService` relit les traductions à jour et lance les manquantes sur un fil unique en arrière-plan (la page n'attend jamais DeepL, l'original s'affiche en attendant ; un même texte n'est demandé qu'une fois).
+- **Cours** : `CourseLocalizer` (module `course`) traduit les cours publiés — catalogue, fiche (sous-titre, objectifs, prérequis, public visé), chapitres, leçons. Priorité : traduction du formateur, puis traduction automatique, puis original.
+- **Admin** : bloc « Traduction automatique » dans Langues (quota du mois, traductions enregistrées, bouton « Traduire tout le catalogue »).
+- **Catalogue existant traduit** : 17 cours publiés, 1 089 textes en EN/DE/NL/FR, 128 950 caractères (13 % du quota gratuit mensuel).
+- Frontend : le catalogue et la page d'un cours se rechargent quand on change la langue de l'interface.
+- Tests : `application-test.yml` vide la clé (le `.env` est lu aussi pendant les tests) ; `MachineTranslationTest` (traducteur simulé : une seule traduction, retraduction après modification, priorité du formateur, accès admin). `./mvnw test` → **194 verts** ; `npm run build` + `test:ci` (37/37) OK.
+- Reste (étape 3) : témoignages, avis, profils des formateurs, quiz.
+

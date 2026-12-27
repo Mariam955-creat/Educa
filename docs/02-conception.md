@@ -625,6 +625,17 @@ cours reçoit autant de parts que d'inscriptions. Les parts apparaissent dans `G
 `kind = SCHOOL_LICENSE` et le nom de l'école comme acheteur. Une licence gratuite (essai, licence offerte) ne
 rapporte rien. L'injection est `@Lazy` côté `PaymentService` (`school` dépend de `payment`).
 
+### Traductions automatiques (`V37__machine_translations.sql`, module `translation`, 2026-12-27)
+
+| Colonne | Type | Rôle |
+|---|---|---|
+| `entity_type` / `entity_id` / `field` | VARCHAR / BIGINT / VARCHAR | texte traduit (ex. `COURSE`, 12, `objectives`) — pas de FK : table générique |
+| `lang` | VARCHAR(2) | langue cible (fr, en, de, nl) |
+| `source_hash` | CHAR(64) | SHA-256 du texte d'origine : s'il change, la traduction est périmée et refaite |
+| `text` | TEXT | traduction DeepL |
+
+Unicité (`entity_type`, `entity_id`, `field`, `lang`). Ordre d'affichage : traduction du formateur (`course_translations`/`chapter_translations`) > traduction automatique > original. Traduction paresseuse (à la lecture, en arrière-plan), cours publiés seulement.
+
 ### Tables — chatbot (Should have : persistance)
 
 ```

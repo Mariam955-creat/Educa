@@ -1,5 +1,6 @@
-import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { skip } from 'rxjs';
+import { Component, DestroyRef, OnInit, inject, signal, Injector } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -44,6 +45,7 @@ export class CatalogComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly lang = inject(LanguageService);
+  private readonly injector = inject(Injector);
 
   readonly categories = COURSE_CATEGORIES;
   readonly levels = COURSE_LEVELS;
@@ -85,6 +87,11 @@ export class CatalogComponent implements OnInit {
       this.applyToForm(params);
       this.load(params);
     });
+
+    // Langue de l'interface changée : cartes rechargées dans la nouvelle langue (traductions)
+    toObservable(this.lang.current, { injector: this.injector })
+      .pipe(skip(1), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.load(this.route.snapshot.queryParamMap));
 
     this.search.valueChanges
       .pipe(debounceTime(300), takeUntilDestroyed(this.destroyRef))

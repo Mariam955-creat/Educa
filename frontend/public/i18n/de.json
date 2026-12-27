@@ -835,7 +835,8 @@
     "prerequisites": "Voraussetzungen",
     "audience": "Für wen ist dieser Kurs",
     "duration": "{{hours}} Std.",
-    "instructor": "Ihre Kursleitung"
+    "instructor": "Ihre Kursleitung",
+    "viewProfile": "Profil ansehen"
   },
   "password": {
     "show": "Anzeigen",
@@ -1505,5 +1506,12 @@
     "tooLarge": "Datei zu groß.",
     "badType": "Dateiformat für dieses Material nicht zulässig.",
     "error": "Der Vorgang ist fehlgeschlagen."
+  },
+  "program": {
+    "expandAll": "Alle aufklappen",
+    "collapseAll": "Alle zuklappen",
+    "lessons": "{{count}} Lektion(en)",
+    "tests": "{{count}} Test(s)",
+    "testPill": "Test"
   }
 }

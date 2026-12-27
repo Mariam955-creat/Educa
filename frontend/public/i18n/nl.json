@@ -835,7 +835,8 @@
     "prerequisites": "Voorkennis",
     "audience": "Voor wie is deze cursus",
     "duration": "{{hours}} u",
-    "instructor": "Je docent"
+    "instructor": "Je docent",
+    "viewProfile": "Profiel bekijken"
   },
   "password": {
     "show": "Tonen",
@@ -1505,5 +1506,12 @@
     "tooLarge": "Bestand te groot.",
     "badType": "Bestandsformaat niet toegestaan voor dit materiaal.",
     "error": "De bewerking is mislukt."
+  },
+  "program": {
+    "expandAll": "Alles uitklappen",
+    "collapseAll": "Alles inklappen",
+    "lessons": "{{count}} les(sen)",
+    "tests": "{{count}} toets(en)",
+    "testPill": "Toets"
   }
 }

@@ -835,7 +835,8 @@
     "prerequisites": "Prérequis",
     "audience": "À qui s'adresse ce cours",
     "duration": "{{hours}} h",
-    "instructor": "Votre formateur"
+    "instructor": "Votre formateur",
+    "viewProfile": "Voir le profil"
   },
   "password": {
     "show": "Afficher",
@@ -1505,5 +1506,12 @@
     "tooLarge": "Fichier trop volumineux.",
     "badType": "Format de fichier non accepté pour ce support.",
     "error": "L'opération a échoué."
+  },
+  "program": {
+    "expandAll": "Tout déplier",
+    "collapseAll": "Tout replier",
+    "lessons": "{{count}} leçon(s)",
+    "tests": "{{count}} test(s)",
+    "testPill": "Test"
   }
 }

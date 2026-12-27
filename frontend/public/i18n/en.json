@@ -835,7 +835,8 @@
     "prerequisites": "Prerequisites",
     "audience": "Who this course is for",
     "duration": "{{hours}} h",
-    "instructor": "Your instructor"
+    "instructor": "Your instructor",
+    "viewProfile": "View profile"
   },
   "password": {
     "show": "Show",
@@ -1505,5 +1506,12 @@
     "tooLarge": "File too large.",
     "badType": "File format not accepted for this support.",
     "error": "The operation failed."
+  },
+  "program": {
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "lessons": "{{count}} lesson(s)",
+    "tests": "{{count}} test(s)",
+    "testPill": "Test"
   }
 }

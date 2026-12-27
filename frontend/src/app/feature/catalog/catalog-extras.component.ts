@@ -3,6 +3,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { AuthService } from '../../core/auth/auth.service';
 import { LanguageService } from '../../core/i18n/language.service';
 import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { PaymentApiService, Subscription } from '../../core/payment/payment-api.service';
@@ -43,23 +44,25 @@ import { AssistantIntroComponent } from '../../shared/assistant-intro/assistant-
       </ol>
     </section>
 
-    <section class="block offers">
-      @if (offer(); as o) {
-        <div class="offer plan">
-          <span class="tag">{{ 'nav.subscription' | translate }}</span>
-          <h2>{{ 'home.planTitle' | translate }}</h2>
-          <p>{{ 'home.planText' | translate: { days: o.days } }}</p>
-          <p class="price"><strong>{{ o.price | money: o.currency : lang.current() }}</strong> {{ 'subscription.perMonth' | translate }}</p>
-          <a class="btn primary" routerLink="/subscription">{{ 'home.planCta' | translate }}</a>
+    @if (!auth.isSchoolStudent()) {
+      <section class="block offers">
+        @if (offer(); as o) {
+          <div class="offer plan">
+            <span class="tag">{{ 'nav.subscription' | translate }}</span>
+            <h2>{{ 'home.planTitle' | translate }}</h2>
+            <p>{{ 'home.planText' | translate: { days: o.days } }}</p>
+            <p class="price"><strong>{{ o.price | money: o.currency : lang.current() }}</strong> {{ 'subscription.perMonth' | translate }}</p>
+            <a class="btn primary" routerLink="/subscription">{{ 'home.planCta' | translate }}</a>
+          </div>
+        }
+        <div class="offer schools">
+          <span class="tag">{{ 'nav.schools' | translate }}</span>
+          <h2>{{ 'home.schoolsTitle' | translate }}</h2>
+          <p>{{ 'home.schoolsText' | translate }}</p>
+          <a class="btn accent" routerLink="/for-schools">{{ 'home.schoolsCta' | translate }}</a>
         </div>
-      }
-      <div class="offer schools">
-        <span class="tag">{{ 'nav.schools' | translate }}</span>
-        <h2>{{ 'home.schoolsTitle' | translate }}</h2>
-        <p>{{ 'home.schoolsText' | translate }}</p>
-        <a class="btn accent" routerLink="/for-schools">{{ 'home.schoolsCta' | translate }}</a>
-      </div>
-    </section>
+      </section>
+    }
 
     <section class="block">
       <app-testimonial-list [featured]="true" [max]="6" [showSummary]="true" />
@@ -106,6 +109,7 @@ import { AssistantIntroComponent } from '../../shared/assistant-intro/assistant-
 export class CatalogExtrasComponent implements OnInit {
   private readonly paymentApi = inject(PaymentApiService);
   readonly lang = inject(LanguageService);
+  readonly auth = inject(AuthService);
 
   readonly offer = signal<Subscription | null>(null);
   readonly features = ['courses', 'quiz', 'certificate', 'ai'] as const;

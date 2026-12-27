@@ -40,6 +40,7 @@ import com.educa.backend.testimonial.dto.TestimonialDto;
 import com.educa.backend.testimonial.dto.TestimonialRequest;
 import com.educa.backend.testimonial.dto.TestimonialSummaryDto;
 import com.educa.backend.testimonial.dto.UpdateTestimonialRequest;
+import com.educa.backend.translation.TranslationService;
 import com.educa.backend.user.UserService;
 import com.educa.backend.user.dto.PublicAuthorDto;
 import com.educa.backend.user.dto.UserDto;
@@ -69,10 +70,14 @@ public class TestimonialService {
     private final FileTypeDetector fileTypeDetector;
     private final String publicBaseUrl;
 
+    private final TranslationService translations;
+
     public TestimonialService(TestimonialRepository repository, UserService userService,
             EnrollmentService enrollmentService, CertificateService certificateService, CourseService courseService,
             SchoolService schoolService, NotificationService notificationService, EmailService emailService,
-            EducaProperties properties, StorageService storageService, FileTypeDetector fileTypeDetector) {
+            EducaProperties properties, StorageService storageService, FileTypeDetector fileTypeDetector,
+            TranslationService translations) {
+        this.translations = translations;
         this.storageService = storageService;
         this.fileTypeDetector = fileTypeDetector;
         this.repository = repository;
@@ -224,21 +229,39 @@ public class TestimonialService {
                 : Comparator.<Testimonial, Boolean>comparing(t -> !t.getLanguage().equals(lang))
                         .thenComparing(t -> !t.isFeatured())
                         .thenComparingInt(Testimonial::getPosition);
-        List<TestimonialDto> visible = approved.stream()
+        List<Testimonial> sorted = approved.stream()
                 .filter(t -> authors.containsKey(t.getUserId()))
                 .sorted(order.thenComparing(Testimonial::getReviewedAt,
                         Comparator.nullsLast(Comparator.reverseOrder())))
-                .map(t -> new TestimonialDto(t.getId(), t.getAudience(), t.getBody(), t.getStars(), t.getLanguage(),
-                        t.getVideoKey() != null, author(t, authors.get(t.getUserId())), t.getReviewedAt()))
                 .toList();
-        int from = (int) Math.min(pageable.getOffset(), visible.size());
-        int to = Math.min(from + pageable.getPageSize(), visible.size());
-        return new PageImpl<>(visible.subList(from, to), pageable, visible.size());
+        int from = (int) Math.min(pageable.getOffset(), sorted.size());
+        int to = Math.min(from + pageable.getPageSize(), sorted.size());
+        List<Testimonial> shown = sorted.subList(from, to);
+        // Texte traduit dans la langue de l'interface (traduction automatique), sinon l'original
+        var found = translations.localize(lang, shown.stream().map(t -> new TranslationService.Item(TESTIMONIAL,
+                t.getId(), t.getLanguage(), Map.of("body", t.getBody()))).toList());
+        Map<Long, String> headlines = new java.util.HashMap<>();
+        shown.forEach(t -> {
+            PublicAuthorDto a = authors.get(t.getUserId());
+            if (a.headline() != null) headlines.put(t.getUserId(), a.headline());
+        });
+        Map<Long, String> localizedHeadlines = userService.localizedHeadlines(headlines, lang);
+        List<TestimonialDto> visible = shown.stream().map(t -> {
+            PublicAuthorDto a = authors.get(t.getUserId());
+            PublicAuthorDto shownAuthor = new PublicAuthorDto(a.fullName(),
+                    localizedHeadlines.getOrDefault(t.getUserId(), a.headline()), a.country(), a.photoUrl());
+            return new TestimonialDto(t.getId(), t.getAudience(),
+                    TranslationService.pick(found, TESTIMONIAL, t.getId(), "body", t.getBody()), t.getStars(),
+                    t.getLanguage(), t.getVideoKey() != null, author(t, shownAuthor), t.getReviewedAt());
+        }).toList();
+        return new PageImpl<>(visible, pageable, sorted.size());
     }
+
+    private static final String TESTIMONIAL = "TESTIMONIAL";
 
     @Transactional(readOnly = true)
     public TestimonialSummaryDto summary() {
-        List<TestimonialDto> all = published(null, false, "fr", PageRequest.of(0, Integer.MAX_VALUE)).getContent();
+        List<TestimonialDto> all = published(null, false, null, PageRequest.of(0, Integer.MAX_VALUE)).getContent();
         return new TestimonialSummaryDto(
                 all.isEmpty() ? null : Math.round(all.stream().mapToInt(TestimonialDto::stars).average().orElse(0)
                         * 10) / 10.0,

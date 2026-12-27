@@ -3,6 +3,7 @@ package com.educa.backend.school;
 import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -155,6 +156,67 @@ class SchoolManagerTest {
         mvc.perform(get("/api/v1/payments/" + paymentId + "/invoice/download")
                         .header("Authorization", "Bearer " + manager))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void un_seul_paiement_ouvert_par_ecole() throws Exception {
+        String manager = manager("mgr-once-" + suffix, "O" + suffix);
+        java.util.concurrent.atomic.AtomicInteger n = new java.util.concurrent.atomic.AtomicInteger();
+        when(stripe.startCheckout(any(), any(), any(), eq("/my-school"))).thenAnswer(call -> {
+            List<PaymentGateway.CheckoutItem> items = call.getArgument(2);
+            return new PaymentGateway.CheckoutResult("https://stripe.test/school", "cs_once_" + suffix + "_" + n.incrementAndGet(),
+                    items.stream().map(PaymentGateway.CheckoutItem::amount).toList(), "EUR");
+        });
+        // 1er paiement abandonné : sa session est annulée chez Stripe quand on en ouvre une autre
+        when(stripe.cancelCheckout("cs_once_" + suffix + "_1")).thenReturn(true);
+        checkout(manager, "CLASS").andExpect(status().isOk());
+        checkout(manager, "CLASS").andExpect(status().isOk());
+        verify(stripe).cancelCheckout("cs_once_" + suffix + "_1");
+
+        // 2e session déjà payée (confirmation pas encore reçue) : pas de troisième paiement
+        when(stripe.cancelCheckout("cs_once_" + suffix + "_2")).thenReturn(false);
+        checkout(manager, "CLASS").andExpect(status().isConflict());
+    }
+
+    @Test
+    void pendant_une_licence_seule_une_formule_superieure_peut_etre_achetee() throws Exception {
+        String manager = manager("mgr-up-" + suffix, "U" + suffix);
+        java.util.concurrent.atomic.AtomicInteger n = new java.util.concurrent.atomic.AtomicInteger();
+        when(stripe.startCheckout(any(), any(), any(), eq("/my-school"))).thenAnswer(call -> {
+            List<PaymentGateway.CheckoutItem> items = call.getArgument(2);
+            return new PaymentGateway.CheckoutResult("https://stripe.test/school", "cs_up_" + suffix + "_" + n.incrementAndGet(),
+                    items.stream().map(PaymentGateway.CheckoutItem::amount).toList(), "EUR");
+        });
+        when(stripe.cancelCheckout(any())).thenReturn(true);
+
+        // licence Établissement (200 places) payée
+        checkout(manager, "SCHOOL").andExpect(status().isOk());
+        when(stripe.parseWebhook(any(), any())).thenReturn(
+                new StripePaymentGateway.StripeEventResult("checkout.session.completed", "cs_up_" + suffix + "_1"));
+        mvc.perform(post("/api/v1/payments/webhooks/stripe").header("Stripe-Signature", "s").content("{}"))
+                .andExpect(status().isOk());
+
+        // même formule ou formule inférieure : refusées
+        checkout(manager, "SCHOOL").andExpect(status().isConflict());
+        checkout(manager, "CLASS").andExpect(status().isConflict());
+
+        // formule supérieure : acceptée, et elle s'applique tout de suite
+        checkout(manager, "CAMPUS").andExpect(status().isOk());
+        when(stripe.parseWebhook(any(), any())).thenReturn(
+                new StripePaymentGateway.StripeEventResult("checkout.session.completed", "cs_up_" + suffix + "_2"));
+        mvc.perform(post("/api/v1/payments/webhooks/stripe").header("Stripe-Signature", "s").content("{}"))
+                .andExpect(status().isOk());
+        mvc.perform(get("/api/v1/me/school").header("Authorization", "Bearer " + manager))
+                .andExpect(jsonPath("$.school.licenses", hasSize(2)))
+                .andExpect(jsonPath("$.school.currentLicense.planCode").value("CAMPUS"))
+                .andExpect(jsonPath("$.school.currentLicense.seats").value(1000));
+        mvc.perform(get("/api/v1/payments/me").header("Authorization", "Bearer " + manager))
+                .andExpect(jsonPath("$", hasSize(2)));
+    }
+
+    private org.springframework.test.web.servlet.ResultActions checkout(String token, String plan) throws Exception {
+        return mvc.perform(post("/api/v1/me/school/checkout").header("Authorization", "Bearer " + token)
+                .contentType(APPLICATION_JSON).content("{\"planCode\":\"" + plan + "\"}"));
     }
 
     @Test

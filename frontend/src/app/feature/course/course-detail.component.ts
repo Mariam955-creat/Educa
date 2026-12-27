@@ -8,7 +8,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { SchoolApiService } from '../../core/school/school-api.service';
 import { CertificateApiService } from '../../core/certificates/certificate-api.service';
 import { CourseApiService } from '../../core/courses/course-api.service';
-import { ContentItem, CourseDetail, CourseRating, discountPercent } from '../../core/courses/course.models';
+import { CourseDetail, CourseRating, discountPercent } from '../../core/courses/course.models';
 import { EnrollmentApiService } from '../../core/enrollments/enrollment-api.service';
 import { intlLocale } from '../../core/i18n/intl-locale';
 import { LanguageService } from '../../core/i18n/language.service';
@@ -16,10 +16,11 @@ import { LocalDatePipe } from '../../core/i18n/local-date.pipe';
 import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { PaymentApiService, PaymentProvider, Subscription } from '../../core/payment/payment-api.service';
 import { QuizApiService } from '../../core/quiz/quiz-api.service';
-import { CourseGrade, CourseQuizzes, QuizRef } from '../../core/quiz/quiz.models';
+import { CourseGrade, CourseQuizzes } from '../../core/quiz/quiz.models';
 import { CartButtonComponent } from '../../shared/cart-button.component';
 import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
 import { CoursePresentationComponent } from './course-presentation.component';
+import { CourseProgramComponent } from './course-program.component';
 import { CourseReviewsComponent } from './course-reviews.component';
 
 const ENROLL_RETRY_DELAY_MS = 2000;
@@ -27,7 +28,7 @@ const ENROLL_RETRIES_AFTER_PAYMENT = 5;
 
 @Component({
   selector: 'app-course-detail',
-  imports: [CartButtonComponent, RouterLink, CoursePresentationComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
+  imports: [CartButtonComponent, RouterLink, CoursePresentationComponent, CourseProgramComponent, CourseReviewsComponent, TranslatePipe, MoneyPipe, LocalDatePipe, StarRatingComponent],
   templateUrl: './course-detail.component.html',
   styleUrl: './course-detail.component.scss',
 })
@@ -136,45 +137,6 @@ export class CourseDetailComponent implements OnInit {
     if (c) this.course.set({ ...c, averageRating: rating.average, ratingCount: rating.count });
   }
 
-  /** Sections dépliées du programme (la première l'est au chargement). */
-  readonly openSections = signal<Set<number>>(new Set());
-  readonly lessonCount = computed(() => this.course()?.chapters.reduce((n, ch) => n + ch.contents.length, 0) ?? 0);
-
-  toggleSection(id: number): void {
-    this.openSections.update((set) => {
-      const copy = new Set(set);
-      if (copy.has(id)) copy.delete(id);
-      else copy.add(id);
-      return copy;
-    });
-  }
-
-  chapterDone(chapter: { contents: ContentItem[] }): number {
-    return chapter.contents.filter((c) => this.isDone(c)).length;
-  }
-
-  isDone(content: ContentItem): boolean {
-    return this.completedIds().includes(content.id);
-  }
-
-  controlFor(chapterId: number): QuizRef | undefined {
-    return this.quizzes()?.controls.find((q) => q.chapterId === chapterId);
-  }
-
-  lessonTestFor(contentId: number): QuizRef | undefined {
-    return this.quizzes()?.lessonTests?.find((q) => q.contentId === contentId);
-  }
-
-  /** Test validé : réussi, ou toutes ses tentatives utilisées. */
-  validated(quizId: number): boolean {
-    return this.grade()?.controls.find((c) => c.quizId === quizId)?.passed ?? false;
-  }
-
-  controlBest(quizId: number): number | null {
-    const control = this.grade()?.controls.find((c) => c.quizId === quizId);
-    return control && control.attempts > 0 ? control.bestScore : null;
-  }
-
   downloadCertificate(): void {
     const id = this.grade()?.certificateId;
     if (!id) return;
@@ -215,7 +177,6 @@ export class CourseDetailComponent implements OnInit {
     this.api.detail(slug, true).subscribe({
       next: (course) => {
         this.course.set(course);
-        if (course.chapters.length) this.openSections.set(new Set([course.chapters[0].id]));
         this.loading.set(false);
         this.enrolling.set(false);
         this.buying.set(null);

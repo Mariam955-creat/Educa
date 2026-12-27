@@ -125,57 +125,7 @@
         }
       </ol>
     } @else {
-      <!-- Programme du cours : chaque section se déplie ; une leçon ou un contrôle ouvre le lecteur à cette étape -->
-      <section class="program">
-        <div class="program-head">
-          <h2>{{ 'player.program' | translate }}</h2>
-          <span class="muted">{{ 'player.programMeta' | translate: { sections: c.chapters.length, lessons: lessonCount() } }}</span>
-        </div>
-        @for (ch of c.chapters; track ch.id) {
-          <div class="program-section">
-            <button type="button" class="program-toggle" (click)="toggleSection(ch.id)" [attr.aria-expanded]="openSections().has(ch.id)">
-              <span class="chev" [class.up]="openSections().has(ch.id)" aria-hidden="true">⌄</span>
-              <span class="program-title">{{ 'player.section' | translate: { n: ch.position } }} : {{ ch.title }}</span>
-              <span class="muted small">{{ 'player.lessonsDone' | translate: { done: chapterDone(ch), total: ch.contents.length } }}</span>
-            </button>
-            @if (openSections().has(ch.id)) {
-              <ul>
-                @for (content of ch.contents; track content.id) {
-                  <li>
-                    <a [routerLink]="['/courses', c.slug, 'learn']" [queryParams]="{ step: 'l' + content.id }">
-                      <span class="tick" [class.on]="isDone(content)" aria-hidden="true">{{ isDone(content) ? '✓' : '' }}</span>
-                      <span class="program-item">{{ content.title }}</span>
-                      <span class="muted small">{{ 'player.type.' + content.type | translate }}</span>
-                    </a>
-                  </li>
-                  @if (lessonTestFor(content.id); as t) {
-                    <li class="sub">
-                      <a [routerLink]="['/courses', c.slug, 'learn']" [queryParams]="{ step: 'q' + t.quizId }">
-                        <span class="tick" [class.on]="validated(t.quizId)" aria-hidden="true">{{ validated(t.quizId) ? '✓' : '' }}</span>
-                        <span class="program-item">📝 {{ 'player.type.LESSON_TEST' | translate }}</span>
-                        @if (controlBest(t.quizId) !== null) {
-                          <span class="muted small">{{ controlBest(t.quizId) }} %</span>
-                        }
-                      </a>
-                    </li>
-                  }
-                }
-                @if (controlFor(ch.id); as ctrl) {
-                  <li>
-                    <a [routerLink]="['/courses', c.slug, 'learn']" [queryParams]="{ step: 'q' + ctrl.quizId }">
-                      <span class="tick" [class.on]="validated(ctrl.quizId)" aria-hidden="true">{{ validated(ctrl.quizId) ? '✓' : '' }}</span>
-                      <span class="program-item">📝 {{ ctrl.title }}</span>
-                      @if (controlBest(ctrl.quizId) !== null) {
-                        <span class="muted small">{{ controlBest(ctrl.quizId) }} %</span>
-                      }
-                    </a>
-                  </li>
-                }
-              </ul>
-            }
-          </div>
-        }
-      </section>
+      <app-course-program [course]="c" [quizzes]="quizzes()" [grade]="grade()" [completedIds]="completedIds()" />
 
 
       @if (grade(); as g) {

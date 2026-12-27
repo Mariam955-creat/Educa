@@ -347,3 +347,15 @@ Plan détaillé : [`09-module-temoignages.md`](09-module-temoignages.md).
 | 4 — Multilingue & IA (MVP) | terminée — i18n validé au navigateur (FR/EN/AR + RTL au MVP, **FR/EN/DE/NL depuis le 2026-09-28**) ; certificat/facture PDF localisés (4.13, 2026-09-26) ; chatbot (SDK Anthropic + repli) ; réponse IA live en attente d'une clé Anthropic. **Résiduel Should have 4.9 fait le 2026-09-15** : tables `languages`/`course_translations`/`chapter_translations`, gestion admin des langues actives, traductions de contenu de cours par le formateur | 2026-09-08 | 2026-09-15 |
 | 5 — Tests & durcissement | terminée — backend 23 tests + frontend 13 ; revue RBAC ; uploads/downloads durcis ; `/security-review` 0 finding | 2026-09-09 | 2026-09-10 |
 | 6 — Rédaction finale & soutenance | **terminée** — 6.1→6.6 faites (README + docs 01→07, jeu de démo enrichi, diagrammes `docs/assets/`, vérif E2E API 47/47, stack Docker, relecture UI au navigateur le 2026-09-13 → 3 bugs corrigés, **`docker compose build`+`up` vérifiés le 2026-09-14**) | 2026-09-10 | 2026-09-14 |
+
+## Structure des cours (chapitres → leçons → blocs, test après chaque leçon)
+
+Plan détaillé : `docs/10-structure-des-cours.md` (décisions D1 à D4 prises le 2026-12-27).
+
+| # | Tâche | État |
+|---|---|---|
+| C.1 | Backend : migration `V34` avec reprise des données, entités, API leçons et blocs, progression par leçon | [ ] |
+| C.2 | Backend : tests de leçon, notation 40/60, déverrouillage de l'examen, validation avant soumission, assistant IA | [ ] |
+| C.3 | Éditeur du formateur : chapitres → leçons → blocs, test de chaque leçon | [ ] |
+| C.4 | Présentation et lecteur sur la nouvelle structure | [ ] |
+| C.5 | Démo réécrite (16 cours), e2e, scénario de soutenance, documentation, MCD | [ ] |

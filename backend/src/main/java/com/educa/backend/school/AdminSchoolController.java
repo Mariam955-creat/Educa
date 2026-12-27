@@ -34,8 +34,11 @@ public class AdminSchoolController {
 
     private final SchoolService service;
     private final LicenseRegistryService registry;
+    private final LicenseTransferService transfers;
 
-    public AdminSchoolController(SchoolService service, LicenseRegistryService registry) {
+    public AdminSchoolController(SchoolService service, LicenseRegistryService registry,
+            LicenseTransferService transfers) {
+        this.transfers = transfers;
         this.service = service;
         this.registry = registry;
     }
@@ -96,5 +99,22 @@ public class AdminSchoolController {
     @PatchMapping("/licenses/{id}")
     public SchoolDetailDto updateLicense(@PathVariable Long id, @Valid @RequestBody UpdateLicenseRequest request) {
         return service.updateLicense(id, request);
+    }
+
+    @GetMapping("/license-transfers")
+    public java.util.List<com.educa.backend.school.dto.LicenseTransferDto> licenseTransfers(
+            @RequestParam(required = false) LicenseTransferStatus status) {
+        return transfers.list(status);
+    }
+
+    @PostMapping("/license-transfers/{id}/approve")
+    public com.educa.backend.school.dto.LicenseTransferDto approveTransfer(@PathVariable Long id) {
+        return transfers.approve(id);
+    }
+
+    @PostMapping("/license-transfers/{id}/reject")
+    public com.educa.backend.school.dto.LicenseTransferDto rejectTransfer(@PathVariable Long id,
+            @Valid @RequestBody com.educa.backend.school.dto.RejectTransferRequest request) {
+        return transfers.reject(id, request.reason());
     }
 }

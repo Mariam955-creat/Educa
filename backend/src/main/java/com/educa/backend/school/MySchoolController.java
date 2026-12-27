@@ -26,8 +26,11 @@ public class MySchoolController {
 
     private final SchoolService service;
     private final SchoolStudentService studentService;
+    private final LicenseTransferService transferService;
 
-    public MySchoolController(SchoolService service, SchoolStudentService studentService) {
+    public MySchoolController(SchoolService service, SchoolStudentService studentService,
+            LicenseTransferService transferService) {
+        this.transferService = transferService;
         this.service = service;
         this.studentService = studentService;
     }
@@ -69,5 +72,32 @@ public class MySchoolController {
     @PreAuthorize("hasRole('SCHOOL_ADMIN')")
     public CheckoutResponse checkout(@Valid @RequestBody LicenseCheckoutRequest request) {
         return service.checkout(CurrentUser.id(), request.planCode());
+    }
+
+    /** Passation : la gestion de l'école passe à un autre compte (confirmé par le mot de passe). */
+    @PostMapping("/handover")
+    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    public void handOver(@Valid @RequestBody com.educa.backend.school.dto.HandoverRequest request) {
+        service.handOver(CurrentUser.id(), request.email(), request.password());
+    }
+
+    /** Dernière demande de transfert de licence de l'école ({@code 204} s'il n'y en a pas). */
+    @GetMapping("/license-transfer")
+    public org.springframework.http.ResponseEntity<com.educa.backend.school.dto.LicenseTransferDto> licenseTransfer() {
+        return transferService.latest(CurrentUser.id()).map(org.springframework.http.ResponseEntity::ok)
+                .orElse(org.springframework.http.ResponseEntity.noContent().build());
+    }
+
+    @PostMapping("/license-transfer")
+    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.CREATED)
+    public com.educa.backend.school.dto.LicenseTransferDto requestTransfer(
+            @Valid @RequestBody com.educa.backend.school.dto.LicenseTransferRequest request) {
+        return transferService.request(CurrentUser.id(), request.targetCode(), request.reason());
+    }
+
+    @org.springframework.web.bind.annotation.DeleteMapping("/license-transfer")
+    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    public void cancelTransfer() {
+        transferService.cancel(CurrentUser.id());
     }
 }

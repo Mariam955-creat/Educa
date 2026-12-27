@@ -88,7 +88,17 @@ export class QuizTakeComponent implements OnInit {
     this.selection.set(new Map());
   }
 
+  /** Ouvert depuis le lecteur (`?course=…&step=…`) : retour à cette étape ; sinon, retour à « Mes cours ». */
+  readonly backLink = computed(() => {
+    const p = this.route.snapshot.queryParamMap;
+    const course = p.get('course');
+    return course
+      ? { path: ['/courses', course, 'learn'], query: { step: p.get('step') } }
+      : { path: ['/account/courses'], query: {} };
+  });
+
   backToCourse(): void {
-    void this.router.navigate(['/account/courses']);
+    const back = this.backLink();
+    void this.router.navigate(back.path, { queryParams: back.query });
   }
 }

@@ -10,6 +10,7 @@ import { LocalDatePipe } from '../../core/i18n/local-date.pipe';
 import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { CourseLanguage } from '../../core/language/language-api.service';
 import { PagerComponent } from '../../shared/pager/pager.component';
+import { AdminMachineTranslationComponent } from './admin-machine-translation.component';
 import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
 
 const PAGE_SIZE = 20;
@@ -307,7 +308,7 @@ export class AdminReviewsComponent implements OnInit {
 /** Langues de contenu des cours : activer / désactiver (la dernière langue active ne peut pas l'être). */
 @Component({
   selector: 'app-admin-languages',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, AdminMachineTranslationComponent],
   template: `
     <section class="page">
       <div class="head">
@@ -355,6 +356,7 @@ export class AdminReviewsComponent implements OnInit {
           </table>
         </div>
       }
+      <app-admin-machine-translation />
     </section>
   `,
   styleUrl: './admin-shared.scss',

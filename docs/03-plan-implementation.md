@@ -354,6 +354,6 @@ Plan : `docs/10-structure-des-cours.md` (version allégée retenue le 2026-12-27
 
 | # | Tâche | État |
 |---|---|---|
-| C.1 | Backend : `V34`, supports facultatifs d'une leçon (texte, vidéo, photo, document, exercice), test de leçon, note 40/60 et déverrouillage, soumission, assistant IA | [ ] |
-| C.2 | Éditeur du formateur et lecteur (supports, exercice corrigé, test de leçon, programme) | [ ] |
-| C.3 | Démo (photos, exercices, tests sur une partie des leçons), e2e, scénario de soutenance, documentation | [ ] |
+| C.1 | Backend : `V34`, supports facultatifs d'une leçon (texte, vidéo, photo, document, exercice), test de leçon, note 40/60 et déverrouillage, soumission, assistant IA | [x] |
+| C.2 | Éditeur du formateur et lecteur (supports, exercice corrigé, test de leçon, programme) | [x] |
+| C.3 | Démo (photos, exercices, tests sur une partie des leçons), e2e, scénario de soutenance, documentation | [x] |

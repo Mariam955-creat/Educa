@@ -27,9 +27,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private static final String PREFIX = "Bearer ";
 
     private final JwtService jwtService;
+    private final AccessRevocations revocations;
 
-    public JwtAuthenticationFilter(JwtService jwtService) {
+    public JwtAuthenticationFilter(JwtService jwtService, AccessRevocations revocations) {
         this.jwtService = jwtService;
+        this.revocations = revocations;
     }
 
     @Override
@@ -42,6 +44,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
 
             Claims claims = jwtService.parse(header.substring(PREFIX.length()));
+            if (claims != null && revocations.isRevoked(Long.valueOf(claims.getSubject()), claims.getIssuedAt())) {
+                claims = null; // compte bloqué depuis : requête traitée comme anonyme (401)
+            }
             if (claims != null && Boolean.TRUE.equals(claims.get(JwtService.PASSWORD_CHANGE_CLAIM, Boolean.class))
                     && !allowedBeforePasswordChange(request)) {
                 // Mot de passe provisoire : le jeton ne sert qu'à le changer (et à lire ou régler son profil)

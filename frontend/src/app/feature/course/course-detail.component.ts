@@ -161,6 +161,15 @@ export class CourseDetailComponent implements OnInit {
     return this.quizzes()?.controls.find((q) => q.chapterId === chapterId);
   }
 
+  lessonTestFor(contentId: number): QuizRef | undefined {
+    return this.quizzes()?.lessonTests?.find((q) => q.contentId === contentId);
+  }
+
+  /** Test validé : réussi, ou toutes ses tentatives utilisées. */
+  validated(quizId: number): boolean {
+    return this.grade()?.controls.find((c) => c.quizId === quizId)?.passed ?? false;
+  }
+
   controlBest(quizId: number): number | null {
     const control = this.grade()?.controls.find((c) => c.quizId === quizId);
     return control && control.attempts > 0 ? control.bestScore : null;

@@ -444,6 +444,10 @@ button:disabled {
   text-decoration: none;
 }
 
+.program li.sub a {
+  padding-left: 3.6rem;
+}
+
 .program li a:hover {
   background: var(--accent-soft, #eff6ff);
 }

@@ -148,11 +148,22 @@
                       <span class="muted small">{{ 'player.type.' + content.type | translate }}</span>
                     </a>
                   </li>
+                  @if (lessonTestFor(content.id); as t) {
+                    <li class="sub">
+                      <a [routerLink]="['/courses', c.slug, 'learn']" [queryParams]="{ step: 'q' + t.quizId }">
+                        <span class="tick" [class.on]="validated(t.quizId)" aria-hidden="true">{{ validated(t.quizId) ? '✓' : '' }}</span>
+                        <span class="program-item">📝 {{ 'player.type.LESSON_TEST' | translate }}</span>
+                        @if (controlBest(t.quizId) !== null) {
+                          <span class="muted small">{{ controlBest(t.quizId) }} %</span>
+                        }
+                      </a>
+                    </li>
+                  }
                 }
                 @if (controlFor(ch.id); as ctrl) {
                   <li>
                     <a [routerLink]="['/courses', c.slug, 'learn']" [queryParams]="{ step: 'q' + ctrl.quizId }">
-                      <span class="tick" [class.on]="controlBest(ctrl.quizId) !== null" aria-hidden="true">{{ controlBest(ctrl.quizId) !== null ? '✓' : '' }}</span>
+                      <span class="tick" [class.on]="validated(ctrl.quizId)" aria-hidden="true">{{ validated(ctrl.quizId) ? '✓' : '' }}</span>
                       <span class="program-item">📝 {{ ctrl.title }}</span>
                       @if (controlBest(ctrl.quizId) !== null) {
                         <span class="muted small">{{ controlBest(ctrl.quizId) }} %</span>

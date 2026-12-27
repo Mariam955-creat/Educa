@@ -86,12 +86,14 @@ public class QuizController {
     // ---------- lecture (apprenant inscrit, ou propriétaire/ADMIN) ----------
 
     @GetMapping("/quizzes/{id}")
-    public QuizViewDto view(@PathVariable Long id) {
-        return quizService.getViewForCurrentUser(id);
+    public QuizViewDto view(@PathVariable Long id,
+            @org.springframework.web.bind.annotation.RequestParam(required = false) String displayLanguage) {
+        return quizService.getViewForCurrentUser(id, displayLanguage);
     }
 
     @GetMapping("/courses/{courseId}/quizzes")
-    public com.educa.backend.quiz.dto.CourseQuizzesDto courseQuizzes(@PathVariable Long courseId) {
-        return quizService.listForCourse(courseId);
+    public com.educa.backend.quiz.dto.CourseQuizzesDto courseQuizzes(@PathVariable Long courseId,
+            @org.springframework.web.bind.annotation.RequestParam(required = false) String displayLanguage) {
+        return quizService.listForCourse(courseId, displayLanguage);
     }
 }

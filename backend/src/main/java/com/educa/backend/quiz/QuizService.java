@@ -11,6 +11,7 @@ import com.educa.backend.common.error.ResourceNotFoundException;
 import com.educa.backend.course.Chapter;
 import com.educa.backend.course.ChapterService;
 import com.educa.backend.course.CourseService;
+import com.educa.backend.translation.TranslationService;
 import com.educa.backend.enrollment.EnrollmentService;
 import com.educa.backend.security.CurrentUser;
 import com.educa.backend.quiz.dto.OptionRequest;
@@ -31,10 +32,13 @@ public class QuizService {
     private final QuizUnlockService unlockService;
     private final com.educa.backend.course.ContentService contentService;
 
+    private final TranslationService translations;
+
     public QuizService(QuizRepository quizRepository, QuestionRepository questionRepository,
                        CourseService courseService, ChapterService chapterService,
                        EnrollmentService enrollmentService, QuizUnlockService unlockService,
-                       com.educa.backend.course.ContentService contentService) {
+                       com.educa.backend.course.ContentService contentService, TranslationService translations) {
+        this.translations = translations;
         this.contentService = contentService;
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
@@ -51,6 +55,15 @@ public class QuizService {
      */
     @Transactional(readOnly = true)
     public QuizViewDto getViewForCurrentUser(Long quizId) {
+        return getViewForCurrentUser(quizId, null);
+    }
+
+    /**
+     * Idem ; pour l'apprenant, titre, énoncés et réponses traduits dans {@code lang} (traduction automatique,
+     * cours publiés). Le propriétaire voit toujours l'original, qu'il modifie.
+     */
+    @Transactional(readOnly = true)
+    public QuizViewDto getViewForCurrentUser(Long quizId, String lang) {
         Quiz quiz = requireQuiz(quizId);
         if (courseService.isOwnerOrAdmin(quiz.getCourseId())) {
             return toView(quiz, true);
@@ -62,7 +75,7 @@ public class QuizService {
             throw new ApiException(HttpStatus.FORBIDDEN,
                     "L'examen final se débloque à 100 % de progression");
         }
-        return toView(quiz, false);
+        return localize(toView(quiz, false), quiz.getCourseId(), lang);
     }
 
     // ---------- CRUD quiz (formateur propriétaire / ADMIN) ----------
@@ -191,9 +204,89 @@ public class QuizService {
     /** Liste des quiz d'un cours (contrôles + examen final) pour l'apprenant inscrit ou le propriétaire. */
     @Transactional(readOnly = true)
     public com.educa.backend.quiz.dto.CourseQuizzesDto listForCourse(Long courseId) {
-        if (!courseService.isOwnerOrAdmin(courseId)) {
+        return listForCourse(courseId, null);
+    }
+
+    /** Idem ; titres des quiz traduits dans {@code lang} pour l'apprenant. */
+    @Transactional(readOnly = true)
+    public com.educa.backend.quiz.dto.CourseQuizzesDto listForCourse(Long courseId, String lang) {
+        boolean owner = courseService.isOwnerOrAdmin(courseId);
+        if (!owner) {
             enrollmentService.requireCourseAccess(CurrentUser.id(), courseId);
         }
+        com.educa.backend.quiz.dto.CourseQuizzesDto list = listRefs(courseId);
+        String source = owner ? null : sourceLanguage(courseId, lang);
+        if (source == null) {
+            return list;
+        }
+        List<com.educa.backend.quiz.dto.CourseQuizzesDto.QuizRefDto> all = new java.util.ArrayList<>(list.controls());
+        all.addAll(list.lessonTests());
+        if (list.finalExam() != null) all.add(list.finalExam());
+        var found = translations.localize(lang, all.stream().map(r -> new TranslationService.Item(QUIZ, r.quizId(), source,
+                java.util.Map.of("title", r.title()))).toList());
+        java.util.function.UnaryOperator<com.educa.backend.quiz.dto.CourseQuizzesDto.QuizRefDto> tr = r -> r == null ? null
+                : new com.educa.backend.quiz.dto.CourseQuizzesDto.QuizRefDto(r.quizId(), r.chapterId(), r.contentId(),
+                        r.type(), TranslationService.pick(found, QUIZ, r.quizId(), "title", r.title()), r.questionCount(),
+                        r.maxAttempts(), r.passThreshold());
+        return new com.educa.backend.quiz.dto.CourseQuizzesDto(list.controls().stream().map(tr).toList(),
+                list.lessonTests().stream().map(tr).toList(), tr.apply(list.finalExam()));
+    }
+
+    private static final String QUIZ = "QUIZ";
+    private static final String QUESTION = "QUESTION";
+    private static final String OPTION = "OPTION";
+
+    /** Langue d'origine du cours, ou {@code null} s'il n'y a rien à traduire (pas de langue, cours non publié). */
+    private String sourceLanguage(Long courseId, String lang) {
+        if (lang == null || lang.isBlank()) {
+            return null;
+        }
+        var course = courseService.requireCourse(courseId);
+        return course.isPublished() ? course.getLanguage() : null;
+    }
+
+    private QuizViewDto localize(QuizViewDto view, Long courseId, String lang) {
+        String source = sourceLanguage(courseId, lang);
+        if (source == null) {
+            return view;
+        }
+        var found = translations.localize(lang, items(view, source));
+        List<QuestionViewDto> questions = view.questions().stream().map(q -> new QuestionViewDto(q.id(),
+                TranslationService.pick(found, QUESTION, q.id(), "statement", q.statement()), q.type(), q.points(),
+                q.position(), q.options().stream().map(o -> new OptionViewDto(o.id(),
+                        TranslationService.pick(found, OPTION, o.id(), "label", o.label()), o.position(), o.correct()))
+                        .toList())).toList();
+        return new QuizViewDto(view.id(), view.type(), TranslationService.pick(found, QUIZ, view.id(), "title",
+                view.title()), view.passThreshold(), view.maxAttempts(), view.answersVisible(), questions);
+    }
+
+    private static List<TranslationService.Item> items(QuizViewDto view, String source) {
+        List<TranslationService.Item> items = new java.util.ArrayList<>();
+        items.add(new TranslationService.Item(QUIZ, view.id(), source, java.util.Map.of("title", view.title())));
+        for (QuestionViewDto q : view.questions()) {
+            items.add(new TranslationService.Item(QUESTION, q.id(), source, java.util.Map.of("statement", q.statement())));
+            for (OptionViewDto o : q.options()) {
+                items.add(new TranslationService.Item(OPTION, o.id(), source, java.util.Map.of("label", o.label())));
+            }
+        }
+        return items;
+    }
+
+    /** Fait traduire d'avance, dans toutes les langues, les quiz des cours publiés ; renvoie le nombre de quiz. */
+    @Transactional(readOnly = true)
+    public int prefillTranslations() {
+        int count = 0;
+        for (Quiz quiz : quizRepository.findAll()) {
+            var course = courseService.requireCourse(quiz.getCourseId());
+            if (course.isPublished() && !course.isDeleted()) {
+                translations.prefill(items(toView(quiz, false), course.getLanguage()));
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private com.educa.backend.quiz.dto.CourseQuizzesDto listRefs(Long courseId) {
         var controls = quizRepository.findByCourseIdAndTypeOrderByIdAsc(courseId, QuizType.CONTROL).stream()
                 .map(this::toRef)
                 .toList();

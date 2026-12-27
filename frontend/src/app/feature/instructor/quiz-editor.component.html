@@ -1,5 +1,5 @@
 <section class="page">
-  <a class="back" routerLink="/instructor/courses">‹ {{ 'instructor.nav.courses' | translate }}</a>
+  <a class="back" routerLink="/instructor/courses" (click)="back($event)">‹ {{ 'quizEditor.backToCourse' | translate }}</a>
 
   @if (quiz(); as q) {
     <h1>{{ q.title }}</h1>

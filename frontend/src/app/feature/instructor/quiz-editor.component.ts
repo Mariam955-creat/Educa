@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { Location } from '@angular/common';
 import { FormArray, FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -17,6 +18,7 @@ export class QuizEditorComponent implements OnInit {
   private readonly api = inject(QuizApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly translate = inject(TranslateService);
+  private readonly location = inject(Location);
 
   readonly quiz = signal<QuizView | null>(null);
   readonly message = signal<string | null>(null);
@@ -43,6 +45,14 @@ export class QuizEditorComponent implements OnInit {
 
   ngOnInit(): void {
     this.reload();
+  }
+
+  /** Retour à l'étape Programme de l'éditeur de cours d'où l'on vient ; sinon, liste des cours. */
+  back(event: Event): void {
+    if (window.history.length > 1) {
+      event.preventDefault();
+      this.location.back();
+    }
   }
 
   addOption(): void {

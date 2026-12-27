@@ -42,11 +42,13 @@ export class LoginComponent {
         this.router.navigateByUrl(
           res?.user?.mustChangePassword ? '/account/security' : (returnUrl(this.route) ?? this.auth.homePathForRole()),
         ),
-      error: (err: { status?: number }) => {
+      error: (err: { status?: number; error?: { code?: string; details?: { school?: string } } }) => {
+        const code = err?.error?.code;
         this.error.set(
-          this.i18n.instant(
-            err?.status === 401 ? 'auth.login.errorCredentials' : 'auth.login.errorServer',
-          ),
+          code === 'SCHOOL_ACCOUNT_SUSPENDED' || code === 'SCHOOL_ACCOUNT_ARCHIVED'
+            ? this.i18n.instant(code === 'SCHOOL_ACCOUNT_SUSPENDED' ? 'auth.login.schoolSuspended' : 'auth.login.schoolArchived',
+                { school: err.error?.details?.school ?? '' })
+            : this.i18n.instant(err?.status === 401 ? 'auth.login.errorCredentials' : 'auth.login.errorServer'),
         );
         this.loading.set(false);
       },

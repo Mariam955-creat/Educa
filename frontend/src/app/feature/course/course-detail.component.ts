@@ -1,6 +1,7 @@
+import { skip } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, DestroyRef, OnInit, computed, inject, signal, Injector } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -38,6 +39,7 @@ export class CourseDetailComponent implements OnInit {
   readonly auth = inject(AuthService);
   private readonly schoolApi = inject(SchoolApiService);
   readonly lang = inject(LanguageService);
+  private readonly injector = inject(Injector);
 
   readonly course = signal<CourseDetail | null>(null);
   readonly progressPercent = signal(0);
@@ -71,6 +73,10 @@ export class CourseDetailComponent implements OnInit {
       this.reload(params.get('slug')!, first && payment === 'success');
       first = false;
     });
+    // Langue de l'interface changée : textes du cours rechargés dans la nouvelle langue (traductions)
+    toObservable(this.lang.current, { injector: this.injector })
+      .pipe(skip(1), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.reload(this.route.snapshot.paramMap.get('slug')!));
   }
 
   enroll(retriesLeft = 0): void {

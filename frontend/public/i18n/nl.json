@@ -447,7 +447,8 @@
       "courseReviews": "Te keuren cursussen",
       "schools": "Scholen",
       "schoolSettings": "Formules en niveaus",
-      "testimonials": "Getuigenissen"
+      "testimonials": "Getuigenissen",
+      "licenses": "Licenties"
     },
     "overview": {
       "subscribers": "Actieve abonnees",
@@ -625,6 +626,42 @@
       "deleted": "Getuigenis van {{name}} verwijderd.",
       "confirmDelete": "Getuigenis van {{name}} definitief verwijderen?",
       "videoError": "De video kon niet worden geladen."
+    },
+    "licenses": {
+      "title": "Schoollicenties",
+      "intro": "Alle schoollicenties: die binnenkort aflopen (opvolgen) en scholen die niet hebben verlengd.",
+      "search": "School zoeken (naam of code)",
+      "empty": "Geen licentie in deze categorie.",
+      "school": "School",
+      "plan": "Formule",
+      "seats": "Plaatsen",
+      "period": "Periode",
+      "status": "Situatie",
+      "source": "Herkomst",
+      "custom": "Op maat",
+      "daysLeft": "nog {{days}} dag(en)",
+      "daysAgo": "{{days}} dag(en) geleden afgelopen",
+      "kpi": {
+        "schools": "scholen met een licentie",
+        "expiring": "lopen af binnen 30 dagen",
+        "lapsed": "scholen niet verlengd",
+        "seats": "plaatsen gebruikt / verkocht",
+        "revenue": "betaalde licenties (12 maanden)"
+      },
+      "phase": {
+        "ALL": "Alle",
+        "CURRENT": "Lopend",
+        "EXPIRING": "Loopt binnenkort af",
+        "UPCOMING": "Gepland",
+        "RENEWED": "Verlengd",
+        "LAPSED": "Niet verlengd",
+        "SUSPENDED": "Geschorst"
+      },
+      "sources": {
+        "MANUAL": "Door admin ingevoerd",
+        "PAYMENT": "Online betaald",
+        "TRIAL": "Gratis proef"
+      }
     }
   },
   "footer": {

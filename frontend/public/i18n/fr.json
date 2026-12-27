@@ -447,7 +447,8 @@
       "courseReviews": "Cours à valider",
       "schools": "Écoles",
       "schoolSettings": "Formules et niveaux",
-      "testimonials": "Témoignages"
+      "testimonials": "Témoignages",
+      "licenses": "Licences"
     },
     "overview": {
       "subscribers": "Abonnés actifs",
@@ -625,6 +626,42 @@
       "deleted": "Témoignage de {{name}} supprimé.",
       "confirmDelete": "Supprimer définitivement le témoignage de {{name}} ?",
       "videoError": "Impossible de charger la vidéo."
+    },
+    "licenses": {
+      "title": "Licences école",
+      "intro": "Toutes les licences des écoles : celles qui se terminent bientôt (à relancer) et les écoles qui n'ont pas renouvelé.",
+      "search": "Rechercher une école (nom ou code)",
+      "empty": "Aucune licence dans cette catégorie.",
+      "school": "École",
+      "plan": "Formule",
+      "seats": "Places",
+      "period": "Période",
+      "status": "Situation",
+      "source": "Origine",
+      "custom": "Sur mesure",
+      "daysLeft": "{{days}} jour(s) restant(s)",
+      "daysAgo": "terminée il y a {{days}} jour(s)",
+      "kpi": {
+        "schools": "écoles avec une licence",
+        "expiring": "se terminent sous 30 jours",
+        "lapsed": "écoles non renouvelées",
+        "seats": "places utilisées / vendues",
+        "revenue": "licences payées sur 12 mois"
+      },
+      "phase": {
+        "ALL": "Toutes",
+        "CURRENT": "En cours",
+        "EXPIRING": "Bientôt terminée",
+        "UPCOMING": "À venir",
+        "RENEWED": "Renouvelée",
+        "LAPSED": "Non renouvelée",
+        "SUSPENDED": "Suspendue"
+      },
+      "sources": {
+        "MANUAL": "Saisie admin",
+        "PAYMENT": "Payée en ligne",
+        "TRIAL": "Essai gratuit"
+      }
     }
   },
   "footer": {

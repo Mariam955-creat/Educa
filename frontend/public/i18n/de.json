@@ -447,7 +447,8 @@
       "courseReviews": "Zu prüfende Kurse",
       "schools": "Schulen",
       "schoolSettings": "Tarife und Stufen",
-      "testimonials": "Erfahrungsberichte"
+      "testimonials": "Erfahrungsberichte",
+      "licenses": "Lizenzen"
     },
     "overview": {
       "subscribers": "Aktive Abonnenten",
@@ -625,6 +626,42 @@
       "deleted": "Erfahrungsbericht von {{name}} gelöscht.",
       "confirmDelete": "Erfahrungsbericht von {{name}} endgültig löschen?",
       "videoError": "Das Video konnte nicht geladen werden."
+    },
+    "licenses": {
+      "title": "Schullizenzen",
+      "intro": "Alle Schullizenzen: bald endende (nachfassen) und Schulen, die nicht verlängert haben.",
+      "search": "Schule suchen (Name oder Code)",
+      "empty": "Keine Lizenz in dieser Kategorie.",
+      "school": "Schule",
+      "plan": "Paket",
+      "seats": "Plätze",
+      "period": "Zeitraum",
+      "status": "Stand",
+      "source": "Herkunft",
+      "custom": "Individuell",
+      "daysLeft": "noch {{days}} Tag(e)",
+      "daysAgo": "vor {{days}} Tag(en) beendet",
+      "kpi": {
+        "schools": "Schulen mit Lizenz",
+        "expiring": "enden in 30 Tagen",
+        "lapsed": "nicht verlängerte Schulen",
+        "seats": "Plätze genutzt / verkauft",
+        "revenue": "bezahlte Lizenzen (12 Monate)"
+      },
+      "phase": {
+        "ALL": "Alle",
+        "CURRENT": "Laufend",
+        "EXPIRING": "Endet bald",
+        "UPCOMING": "Geplant",
+        "RENEWED": "Verlängert",
+        "LAPSED": "Nicht verlängert",
+        "SUSPENDED": "Gesperrt"
+      },
+      "sources": {
+        "MANUAL": "Vom Admin erfasst",
+        "PAYMENT": "Online bezahlt",
+        "TRIAL": "Kostenloser Test"
+      }
     }
   },
   "footer": {

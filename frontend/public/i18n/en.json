@@ -447,7 +447,8 @@
       "courseReviews": "Courses to review",
       "schools": "Schools",
       "schoolSettings": "Plans and levels",
-      "testimonials": "Testimonials"
+      "testimonials": "Testimonials",
+      "licenses": "Licences"
     },
     "overview": {
       "subscribers": "Active subscribers",
@@ -625,6 +626,42 @@
       "deleted": "{{name}}'s testimonial deleted.",
       "confirmDelete": "Permanently delete {{name}}'s testimonial?",
       "videoError": "Could not load the video."
+    },
+    "licenses": {
+      "title": "School licences",
+      "intro": "All school licences: those ending soon (to follow up) and schools that haven't renewed.",
+      "search": "Search a school (name or code)",
+      "empty": "No licence in this category.",
+      "school": "School",
+      "plan": "Plan",
+      "seats": "Seats",
+      "period": "Period",
+      "status": "Status",
+      "source": "Source",
+      "custom": "Custom",
+      "daysLeft": "{{days}} day(s) left",
+      "daysAgo": "ended {{days}} day(s) ago",
+      "kpi": {
+        "schools": "schools with a licence",
+        "expiring": "ending within 30 days",
+        "lapsed": "schools not renewed",
+        "seats": "seats used / sold",
+        "revenue": "licences paid over 12 months"
+      },
+      "phase": {
+        "ALL": "All",
+        "CURRENT": "Active",
+        "EXPIRING": "Ending soon",
+        "UPCOMING": "Upcoming",
+        "RENEWED": "Renewed",
+        "LAPSED": "Not renewed",
+        "SUSPENDED": "Suspended"
+      },
+      "sources": {
+        "MANUAL": "Added by admin",
+        "PAYMENT": "Paid online",
+        "TRIAL": "Free trial"
+      }
     }
   },
   "footer": {

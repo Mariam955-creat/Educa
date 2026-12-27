@@ -331,7 +331,8 @@ public class CourseService {
                 : machine.get(CourseLocalizer.COURSE, id, "description", course.getDescription());
         CourseStats stats = statsFor(List.of(course));
         CourseRatingProvider.RatingStats rating = stats.rating(course.getId());
-        PublicProfileDto instructor = userService.publicProfile(course.getInstructorId());
+        PublicProfileDto instructor = userService.publicProfile(course.getInstructorId(),
+                course.isPublished() ? displayLanguage : null);
 
         return new CourseDetailDto(course.getId(), course.getSlug(), title, description,
                 course.getLanguage(), course.isPublished(), course.getInstructorId(), instructor.fullName(),

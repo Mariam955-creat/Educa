@@ -84,3 +84,16 @@ remplacé.
 ![Tables du module Écoles](assets/mcd-ecoles.png)
 
 Hors périmètre de cette version : comptes enseignants de l'école, mode hors ligne, changement de formule au prorata, répartition selon la progression.
+
+
+## 8. Gestion des licences et des comptes (après S.6, 2026-12-27)
+
+| Besoin | Fonctionnement | Où |
+|---|---|---|
+| **Registre des licences** (admin) | Toutes les licences, classées par situation calculée (`LicensePhase`) : en cours, bientôt terminée (≤ 30 jours), à venir, renouvelée, **non renouvelée** (école qui a perdu l'accès), suspendue ; recherche par école ; indicateurs (écoles avec licence, fins sous 30 jours, écoles non renouvelées, places utilisées / vendues, licences payées sur 12 mois) | `GET /admin/licenses?phase=&q=`, `GET /admin/licenses/summary` ; page `/admin/licenses` |
+| **Blocage d'un élève** (école) | Motif facultatif, visible seulement par l'école ; l'élève **garde sa place et sa progression** (contrairement à l'archivage, qui libère la place) ; ses sessions sont fermées tout de suite (refresh tokens révoqués + `security/AccessRevocations` refuse les jetons d'accès émis avant le blocage) ; à la connexion, avec le bon mot de passe : `403` `SCHOOL_ACCOUNT_SUSPENDED` (ou `SCHOOL_ACCOUNT_ARCHIVED`) + nom de l'école → « Ton compte a été suspendu par ton école (…). Contacte ton école. » | `PATCH /me/school/students/{id}` `{suspended, suspensionReason}` (V35) ; interface `user/ManagedAccountLock` implémentée par `school/SchoolStudentLock` |
+| **Passation** (gestionnaire) | La gestion de l'école passe à un autre compte existant (confirmé par le mot de passe) ; licence, élèves et factures restent à l'école ; l'ancien gestionnaire perd le rôle `SCHOOL_ADMIN` (aussi quand l'admin change le gestionnaire) ; notification `SCHOOL_HANDOVER` | `POST /me/school/handover` ; carte « Passation et transfert » de `/my-school` |
+| **Suppression du compte du gestionnaire** | Refusée (`409`) tant que son école a une licence non terminée ou des élèves actifs : passation ou transfert d'abord | `user/AccountClosureGuard` implémentée par `school/SchoolManagerClosureGuard` |
+| **Transfert de licence** (école qui arrête) | Le gestionnaire demande le transfert de sa licence en cours (pas un essai) vers une autre école, par son code ; une seule demande en attente ; **l'admin valide** (contre la revente) : la licence d'origine s'arrête, l'école destinataire reçoit une licence `TRANSFER` (mêmes places, jusqu'à la même date, prix 0 — pas de nouveau chiffre d'affaires), les élèves de l'école d'origine sont archivés ; refus avec motif ; notifications aux deux gestionnaires | `GET/POST/DELETE /me/school/license-transfer`, `GET /admin/license-transfers`, `POST …/{id}/approve`, `POST …/{id}/reject` (V36) ; demandes en attente en tête de `/admin/licenses` |
+
+Tests : `SchoolStudentTest` (blocage), `SchoolAdminTest` (registre), `SchoolHandoverTransferTest` 3.

@@ -72,10 +72,11 @@ Déroulé pas à pas pour présenter **educa** en ~15 min. Chaque étape indique
 | 3.1 | Apprenant (fenêtre privée) | Créer un compte **neuf** (« Inscription ») → **Catalogue** | Seuls les cours publiés apparaissent ; recherche avec debounce |
 | 3.2 | Apprenant | Ouvrir « Python : apprendre à programmer par la pratique » → contenus **masqués** | Détail public mais corps des contenus caché tant que non inscrit |
 | 3.3 | Apprenant | **Acheter** le cours (bouton Stripe, carte de test `4242 4242 4242 4242`, `12/34`, CVC `123`) → retour sur la page, inscription automatique → les contenus apparaissent | Inscription refusée (`402`) tant que le paiement n'est pas confirmé par le webhook Stripe signé ; facture PDF dans « Mes achats » ; unicité de l'inscription (une 2ᵉ tentative → 409) |
-| 3.4 | Apprenant | Lire les contenus, cliquer « Marquer comme terminé » sur chacun | Barre de progression = contenus vus / total |
+| 3.4 | Apprenant | « Commencer le cours » → lecteur : lire chaque leçon, « Terminer et continuer » | Barre de progression = leçons lues / total ; une leçon n'affiche que les supports remplis (vidéo, texte, photo, document, exercice) |
+| 3.4 bis | Apprenant | Cours **Git** ou **Python** : leçon 1.1 → photo avec légende ; leçon avec **exercice** → « Voir la correction » ; « Terminer et passer au test » → **test de la leçon** | Supports au choix du formateur ; exercices non notés ; le test de leçon compte dans les 40 % et doit être validé pour ouvrir l'examen |
 | 3.5 | Apprenant | Passer le **contrôle** du chapitre 1 | Correction automatique ; question juste = ensemble des options cochées == bonnes réponses ; score = points obtenus / total |
 | 3.3 bis | Apprenant | *(Variante)* Ajouter deux cours au **panier** depuis leurs cartes (icône de l'en-tête) → « Panier » → payer en une seule fois | Une seule redirection Stripe, puis un paiement, une facture et une inscription par cours ; prix relus côté serveur (le panier du navigateur ne garde que les identifiants) ; un cours déjà acheté → `409` |
-| 3.6 | Apprenant | Revenir à la page cours → progression **100 %** | Examen final déverrouillé seulement quand : 100 % des contenus vus **ET** tous les contrôles tentés |
+| 3.6 | Apprenant | Revenir à la page cours → progression **100 %** | Examen final déverrouillé seulement quand : toutes les leçons lues **ET** tous les tests de leçon et contrôles validés (réussis, ou toutes leurs tentatives utilisées) |
 
 ---
 

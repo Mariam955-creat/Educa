@@ -5,7 +5,10 @@ import { Observable } from 'rxjs';
 import { API_BASE_URL } from '../api';
 import { CourseSchoolAccess, GradeLevel, Page } from '../courses/course.models';
 import {
+  AdminLicense,
   CreateLicenseValue,
+  LicensePhase,
+  LicenseRegistrySummary,
   LicensePlan,
   MySchool,
   SchoolCourses,
@@ -123,6 +126,18 @@ export class SchoolApiService {
     return this.http.put<SchoolDetail>(`${this.base}/admin/schools/${schoolId}/manager`, { email });
   }
 
+
+  /** Registre des licences (administration). */
+  licenses(phase: LicensePhase | null, q = '', page = 0, size = 20): Observable<Page<AdminLicense>> {
+    let params = new HttpParams().set('page', page).set('size', size);
+    if (phase) params = params.set('phase', phase);
+    if (q.trim()) params = params.set('q', q.trim());
+    return this.http.get<Page<AdminLicense>>(`${this.base}/admin/licenses`, { params });
+  }
+
+  licenseSummary(): Observable<LicenseRegistrySummary> {
+    return this.http.get<LicenseRegistrySummary>(`${this.base}/admin/licenses/summary`);
+  }
 
   schools(q = '', page = 0, size = 20): Observable<Page<SchoolSummary>> {
     let params = new HttpParams().set('page', page).set('size', size);

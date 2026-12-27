@@ -154,3 +154,32 @@ export interface UpdateLicensePlanValue {
   price?: number;
   active?: boolean;
 }
+
+/** Situation d'une licence dans le registre de l'administration. */
+export type LicensePhase = 'CURRENT' | 'EXPIRING' | 'UPCOMING' | 'RENEWED' | 'LAPSED' | 'SUSPENDED';
+
+export interface AdminLicense {
+  id: number;
+  schoolId: number;
+  schoolName: string;
+  schoolCode: string;
+  planCode: string | null;
+  seats: number;
+  usedSeats: number;
+  startsAt: string;
+  endsAt: string;
+  daysLeft: number;
+  price: number;
+  source: 'MANUAL' | 'PAYMENT' | 'TRIAL';
+  phase: LicensePhase;
+}
+
+export interface LicenseRegistrySummary {
+  schoolsWithLicense: number;
+  expiringSoon: number;
+  lapsedSchools: number;
+  upcoming: number;
+  seatsSold: number;
+  seatsUsed: number;
+  revenue12Months: number;
+}

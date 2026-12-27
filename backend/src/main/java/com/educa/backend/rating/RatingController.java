@@ -44,8 +44,10 @@ public class RatingController {
     @GetMapping("/reviews")
     public PageResponse<CourseReviewDto> reviews(@PathVariable Long courseId,
                                                  @RequestParam(defaultValue = "0") int page,
-                                                 @RequestParam(defaultValue = "10") int size) {
+                                                 @RequestParam(defaultValue = "10") int size,
+                                                 @RequestParam(required = false) String displayLanguage) {
         int safeSize = Math.min(Math.max(size, 1), MAX_PAGE_SIZE);
-        return PageResponse.of(ratingService.reviews(courseId, PageRequest.of(Math.max(page, 0), safeSize)));
+        return PageResponse.of(ratingService.reviews(courseId, displayLanguage,
+                PageRequest.of(Math.max(page, 0), safeSize)));
     }
 }

@@ -21,6 +21,7 @@ import com.educa.backend.rating.dto.AdminReviewDto;
 import com.educa.backend.rating.dto.CourseRatingDto;
 import com.educa.backend.rating.dto.CourseReviewDto;
 import com.educa.backend.rating.dto.MyReviewDto;
+import com.educa.backend.translation.TranslationService;
 import com.educa.backend.user.UserService;
 
 @Service
@@ -35,8 +36,12 @@ public class RatingService {
     private final EnrollmentService enrollmentService;
     private final UserService userService;
 
+    private final TranslationService translations;
+
     public RatingService(CourseRatingRepository ratingRepository, RatingCourseStatsProvider statsProvider,
-                         CourseService courseService, EnrollmentService enrollmentService, UserService userService) {
+                         CourseService courseService, EnrollmentService enrollmentService, UserService userService,
+                         TranslationService translations) {
+        this.translations = translations;
         this.ratingRepository = ratingRepository;
         this.statsProvider = statsProvider;
         this.courseService = courseService;
@@ -179,12 +184,25 @@ public class RatingService {
     /** Avis écrits d'un cours publié (ou visible par son propriétaire/ADMIN), du plus récent au plus ancien. */
     @Transactional(readOnly = true)
     public Page<CourseReviewDto> reviews(Long courseId, Pageable pageable) {
+        return reviews(courseId, null, pageable);
+    }
+
+    /** Avis publics d'un cours ; commentaires traduits dans {@code lang} (langue détectée par DeepL). */
+    @Transactional(readOnly = true)
+    public Page<CourseReviewDto> reviews(Long courseId, String lang, Pageable pageable) {
         Course course = courseService.requireCourse(courseId);
         if (!course.isPublished() && !courseService.isOwnerOrAdmin(courseId)) {
             throw new ResourceNotFoundException("Cours introuvable");
         }
-        return ratingRepository.findByCourseIdAndCommentIsNotNullOrderByUpdatedAtDesc(courseId, pageable)
-                .map(r -> new CourseReviewDto(r.getId(), userService.displayNameById(r.getUserId()), r.getStars(),
-                        r.getComment(), r.getUpdatedAt()));
+        Page<CourseRating> page = ratingRepository.findByCourseIdAndCommentIsNotNullOrderByUpdatedAtDesc(courseId,
+                pageable);
+        Map<Long, String> comments = new HashMap<>();
+        page.forEach(r -> comments.put(r.getId(), r.getComment()));
+        var found = lang == null || !course.isPublished() ? Map.<String, Map<Long, Map<String, String>>>of()
+                : translations.localize(lang, TranslationService.items(REVIEW, "comment", comments));
+        return page.map(r -> new CourseReviewDto(r.getId(), userService.displayNameById(r.getUserId()), r.getStars(),
+                TranslationService.pick(found, REVIEW, r.getId(), "comment", r.getComment()), r.getUpdatedAt()));
     }
+
+    private static final String REVIEW = "REVIEW";
 }

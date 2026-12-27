@@ -14,7 +14,7 @@ export interface LicensePlan {
 
 export type SchoolStatus = 'ACTIVE' | 'SUSPENDED';
 export type LicenseStatus = 'ACTIVE' | 'SUSPENDED';
-export type LicenseSource = 'MANUAL' | 'PAYMENT' | 'TRIAL';
+export type LicenseSource = 'MANUAL' | 'PAYMENT' | 'TRIAL' | 'TRANSFER';
 
 export interface SchoolLicense {
   id: number;
@@ -170,7 +170,7 @@ export interface AdminLicense {
   endsAt: string;
   daysLeft: number;
   price: number;
-  source: 'MANUAL' | 'PAYMENT' | 'TRIAL';
+  source: LicenseSource;
   phase: LicensePhase;
 }
 
@@ -182,4 +182,24 @@ export interface LicenseRegistrySummary {
   seatsSold: number;
   seatsUsed: number;
   revenue12Months: number;
+}
+
+export type LicenseTransferStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'CANCELLED';
+
+/** Demande de transfert de la licence en cours vers une autre école. */
+export interface LicenseTransfer {
+  id: number;
+  fromSchoolId: number;
+  fromSchoolName: string;
+  fromSchoolCode: string;
+  toSchoolId: number;
+  toSchoolName: string;
+  toSchoolCode: string;
+  seats: number;
+  licenseEndsAt: string;
+  reason: string | null;
+  status: LicenseTransferStatus;
+  adminReason: string | null;
+  createdAt: string;
+  decidedAt: string | null;
 }

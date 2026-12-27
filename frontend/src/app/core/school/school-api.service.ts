@@ -8,6 +8,8 @@ import {
   AdminLicense,
   CreateLicenseValue,
   LicensePhase,
+  LicenseTransfer,
+  LicenseTransferStatus,
   LicenseRegistrySummary,
   LicensePlan,
   MySchool,
@@ -126,6 +128,37 @@ export class SchoolApiService {
     return this.http.put<SchoolDetail>(`${this.base}/admin/schools/${schoolId}/manager`, { email });
   }
 
+
+  /** Passation : la gestion de l'école passe à un autre compte. */
+  handOver(email: string, password: string): Observable<void> {
+    return this.http.post<void>(`${this.base}/me/school/handover`, { email, password });
+  }
+
+  /** Dernière demande de transfert de licence de l'école (null s'il n'y en a pas). */
+  myLicenseTransfer(): Observable<LicenseTransfer | null> {
+    return this.http.get<LicenseTransfer | null>(`${this.base}/me/school/license-transfer`);
+  }
+
+  requestLicenseTransfer(targetCode: string, reason: string): Observable<LicenseTransfer> {
+    return this.http.post<LicenseTransfer>(`${this.base}/me/school/license-transfer`, { targetCode, reason });
+  }
+
+  cancelLicenseTransfer(): Observable<void> {
+    return this.http.delete<void>(`${this.base}/me/school/license-transfer`);
+  }
+
+  licenseTransfers(status: LicenseTransferStatus | null): Observable<LicenseTransfer[]> {
+    const params = status ? new HttpParams().set('status', status) : undefined;
+    return this.http.get<LicenseTransfer[]>(`${this.base}/admin/license-transfers`, { params });
+  }
+
+  approveLicenseTransfer(id: number): Observable<LicenseTransfer> {
+    return this.http.post<LicenseTransfer>(`${this.base}/admin/license-transfers/${id}/approve`, {});
+  }
+
+  rejectLicenseTransfer(id: number, reason: string): Observable<LicenseTransfer> {
+    return this.http.post<LicenseTransfer>(`${this.base}/admin/license-transfers/${id}/reject`, { reason });
+  }
 
   /** Registre des licences (administration). */
   licenses(phase: LicensePhase | null, q = '', page = 0, size = 20): Observable<Page<AdminLicense>> {

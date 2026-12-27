@@ -1428,5 +1428,42 @@
         "SCHOOL": "Schulen"
       }
     }
+  },
+  "player": {
+    "kicker": "Kurs",
+    "backToCourse": "Zurück zur Kursübersicht",
+    "outline": "Kursinhalt",
+    "closeOutline": "Inhalt schließen",
+    "lessonsDone": "{{done}}/{{total}} Lektionen abgeschlossen",
+    "section": "Abschnitt {{n}}",
+    "lessonOf": "Lektion {{n}} von {{total}}",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "completeAndNext": "Abschließen und weiter",
+    "documentHint": "Das Dokument öffnet sich in einem neuen Tab.",
+    "openDocument": "Dokument öffnen",
+    "controlHint": "Abschnittstest: {{count}} Frage(n). Er zählt 40 % der Endnote.",
+    "bestScore": "Ihr bestes Ergebnis: {{score}} %",
+    "retakeControl": "Test wiederholen",
+    "examHint": "{{count}} Frage(n). Endnote = 40 % Tests + 60 % Prüfung; Zertifikat ab {{threshold}} %.",
+    "certificates": "Meine Zertifikate",
+    "finalExam": "Abschlussprüfung",
+    "examUnlocked": "Freigeschaltet",
+    "examLocked": "Ab 100 % Fortschritt freigeschaltet",
+    "about": "Über diesen Kurs",
+    "objectives": "Was Sie lernen",
+    "tabs": {
+      "overview": "Überblick",
+      "assistant": "KI-Assistent",
+      "reviews": "Bewertungen"
+    },
+    "type": {
+      "TEXT": "Lektüre",
+      "VIDEO": "Video",
+      "DOCUMENT": "Dokument",
+      "CONTROL": "Test"
+    },
+    "program": "Kursprogramm",
+    "programMeta": "{{sections}} Abschnitte · {{lessons}} Lektionen"
   }
 }

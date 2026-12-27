@@ -1428,5 +1428,42 @@
         "SCHOOL": "Scholen"
       }
     }
+  },
+  "player": {
+    "kicker": "Cursus",
+    "backToCourse": "Terug naar het cursusoverzicht",
+    "outline": "Cursusinhoud",
+    "closeOutline": "Inhoud sluiten",
+    "lessonsDone": "{{done}}/{{total}} lessen voltooid",
+    "section": "Sectie {{n}}",
+    "lessonOf": "Les {{n}} van {{total}}",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "completeAndNext": "Voltooien en verder",
+    "documentHint": "Het document opent in een nieuw tabblad.",
+    "openDocument": "Document openen",
+    "controlHint": "Sectietoets: {{count}} vra(a)g(en). Telt voor 40 % van het eindcijfer.",
+    "bestScore": "Uw beste score: {{score}} %",
+    "retakeControl": "Toets opnieuw maken",
+    "examHint": "{{count}} vra(a)g(en). Eindcijfer = 40 % toetsen + 60 % examen; certificaat vanaf {{threshold}} %.",
+    "certificates": "Mijn certificaten",
+    "finalExam": "Eindexamen",
+    "examUnlocked": "Ontgrendeld",
+    "examLocked": "Ontgrendeld bij 100 % voortgang",
+    "about": "Over deze cursus",
+    "objectives": "Wat u leert",
+    "tabs": {
+      "overview": "Overzicht",
+      "assistant": "AI-assistent",
+      "reviews": "Beoordelingen"
+    },
+    "type": {
+      "TEXT": "Lezen",
+      "VIDEO": "Video",
+      "DOCUMENT": "Document",
+      "CONTROL": "Toets"
+    },
+    "program": "Cursusprogramma",
+    "programMeta": "{{sections}} secties · {{lessons}} lessen"
   }
 }

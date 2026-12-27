@@ -1428,5 +1428,42 @@
         "SCHOOL": "Schools"
       }
     }
+  },
+  "player": {
+    "kicker": "Course",
+    "backToCourse": "Back to the course overview",
+    "outline": "Course content",
+    "closeOutline": "Close the outline",
+    "lessonsDone": "{{done}}/{{total}} lessons completed",
+    "section": "Section {{n}}",
+    "lessonOf": "Lesson {{n}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next",
+    "completeAndNext": "Complete and continue",
+    "documentHint": "The document opens in a new tab.",
+    "openDocument": "Open the document",
+    "controlHint": "End-of-section quiz: {{count}} question(s). It counts for 40% of the final grade.",
+    "bestScore": "Your best score: {{score}}%",
+    "retakeControl": "Retake the quiz",
+    "examHint": "{{count}} question(s). Final grade = 40% quizzes + 60% exam; certificate from {{threshold}}%.",
+    "certificates": "See my certificates",
+    "finalExam": "Final exam",
+    "examUnlocked": "Unlocked",
+    "examLocked": "Unlocked at 100% progress",
+    "about": "About this course",
+    "objectives": "What you will learn",
+    "tabs": {
+      "overview": "Overview",
+      "assistant": "AI assistant",
+      "reviews": "Reviews"
+    },
+    "type": {
+      "TEXT": "Reading",
+      "VIDEO": "Video",
+      "DOCUMENT": "Document",
+      "CONTROL": "Quiz"
+    },
+    "program": "Course curriculum",
+    "programMeta": "{{sections}} sections · {{lessons}} lessons"
   }
 }

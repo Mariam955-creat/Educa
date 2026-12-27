@@ -1428,5 +1428,42 @@
         "SCHOOL": "Écoles"
       }
     }
+  },
+  "player": {
+    "kicker": "Cours",
+    "backToCourse": "Retour à la présentation du cours",
+    "outline": "Contenu du cours",
+    "closeOutline": "Fermer le sommaire",
+    "lessonsDone": "{{done}}/{{total}} leçons terminées",
+    "section": "Section {{n}}",
+    "lessonOf": "Leçon {{n}} sur {{total}}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "completeAndNext": "Terminer et continuer",
+    "documentHint": "Le document s'ouvre dans un nouvel onglet.",
+    "openDocument": "Ouvrir le document",
+    "controlHint": "Contrôle de fin de section : {{count}} question(s). Il compte pour 40 % de la note finale.",
+    "bestScore": "Votre meilleur score : {{score}} %",
+    "retakeControl": "Repasser le contrôle",
+    "examHint": "{{count}} question(s). Note finale = 40 % des contrôles + 60 % de l'examen ; certificat à partir de {{threshold}} %.",
+    "certificates": "Voir mes certificats",
+    "finalExam": "Examen final",
+    "examUnlocked": "Débloqué",
+    "examLocked": "Débloqué à 100 % de progression",
+    "about": "À propos de ce cours",
+    "objectives": "Ce que vous apprendrez",
+    "tabs": {
+      "overview": "Vue d'ensemble",
+      "assistant": "Assistant IA",
+      "reviews": "Avis"
+    },
+    "type": {
+      "TEXT": "Lecture",
+      "VIDEO": "Vidéo",
+      "DOCUMENT": "Document",
+      "CONTROL": "Contrôle"
+    },
+    "program": "Programme du cours",
+    "programMeta": "{{sections}} sections · {{lessons}} leçons"
   }
 }

@@ -281,6 +281,18 @@
       "levels": "Voorgestelde schoolniveaus",
       "confirmed": "Bevestigd door de beheerder",
       "pending": "Wacht op bevestiging door de beheerder"
+    },
+    "wizard": {
+      "label": "Stappen voor het maken van de cursus",
+      "info": "Gegevens",
+      "pricing": "Prijs en beoordeling",
+      "media": "Presentatie",
+      "program": "Programma",
+      "schools": "Scholen",
+      "translations": "Vertalingen",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "newHint": "Begin met de presentatie en de prijs: de andere stappen worden geopend zodra de cursus is aangemaakt."
     }
   },
   "instructorDashboard": {
@@ -330,7 +342,8 @@
       "addAll": "Alle {{count}} vragen toevoegen",
       "none": "De AI heeft geen bruikbare vraag voorgesteld. Voeg tekst toe aan het hoofdstuk en probeer het opnieuw.",
       "failed": "Het genereren van vragen is mislukt. Probeer het zo meteen opnieuw."
-    }
+    },
+    "backToCourse": "Terug naar de cursus"
   },
   "quizTake": {
     "passed": "✅ Geslaagd",

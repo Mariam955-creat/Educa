@@ -281,6 +281,18 @@
       "levels": "Suggested school levels",
       "confirmed": "Confirmed by the administration",
       "pending": "Awaiting confirmation by the administration"
+    },
+    "wizard": {
+      "label": "Course creation steps",
+      "info": "Details",
+      "pricing": "Price & grading",
+      "media": "Presentation",
+      "program": "Curriculum",
+      "schools": "Schools",
+      "translations": "Translations",
+      "previous": "Previous",
+      "next": "Next",
+      "newHint": "Start with the presentation and the price: the other steps open once the course is created."
     }
   },
   "instructorDashboard": {
@@ -330,7 +342,8 @@
       "addAll": "Add all {{count}} questions",
       "none": "The AI did not suggest any usable question. Add text content to the chapter, then try again.",
       "failed": "Question generation failed. Please try again in a moment."
-    }
+    },
+    "backToCourse": "Back to the course"
   },
   "quizTake": {
     "passed": "✅ Passed",

@@ -281,6 +281,18 @@
       "levels": "Niveaux scolaires proposés",
       "confirmed": "Confirmé par l’administration",
       "pending": "En attente de confirmation par l’administration"
+    },
+    "wizard": {
+      "label": "Étapes de création du cours",
+      "info": "Informations",
+      "pricing": "Prix et évaluation",
+      "media": "Présentation",
+      "program": "Programme",
+      "schools": "Écoles",
+      "translations": "Traductions",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "newHint": "Commencez par la présentation et le prix : les autres étapes s'ouvrent une fois le cours créé."
     }
   },
   "instructorDashboard": {
@@ -330,7 +342,8 @@
       "addAll": "Ajouter les {{count}} questions",
       "none": "L'IA n'a proposé aucune question exploitable. Ajoutez du contenu texte au chapitre, puis réessayez.",
       "failed": "La génération de questions a échoué. Réessayez dans un instant."
-    }
+    },
+    "backToCourse": "Retour au cours"
   },
   "quizTake": {
     "passed": "✅ Réussi",

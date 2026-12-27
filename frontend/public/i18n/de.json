@@ -281,6 +281,18 @@
       "levels": "Vorgeschlagene Schulstufen",
       "confirmed": "Von der Verwaltung bestätigt",
       "pending": "Wartet auf Bestätigung durch die Verwaltung"
+    },
+    "wizard": {
+      "label": "Schritte der Kurserstellung",
+      "info": "Angaben",
+      "pricing": "Preis & Bewertung",
+      "media": "Präsentation",
+      "program": "Lehrplan",
+      "schools": "Schulen",
+      "translations": "Übersetzungen",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "newHint": "Beginnen Sie mit der Präsentation und dem Preis: Die weiteren Schritte öffnen sich, sobald der Kurs erstellt ist."
     }
   },
   "instructorDashboard": {
@@ -330,7 +342,8 @@
       "addAll": "Alle {{count}} Fragen hinzufügen",
       "none": "Die KI hat keine verwendbare Frage vorgeschlagen. Fügen Sie dem Kapitel Textinhalt hinzu und versuchen Sie es erneut.",
       "failed": "Die Erstellung der Fragen ist fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal."
-    }
+    },
+    "backToCourse": "Zurück zum Kurs"
   },
   "quizTake": {
     "passed": "✅ Bestanden",

@@ -1750,3 +1750,9 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - e2e : `TEST-01`→`TEST-08` dans `scripts/e2e-mvp.mjs`. Scénario de soutenance §7 bis. Diagramme de cas d'utilisation `docs/assets/cas-utilisation-temoignages.{puml,svg,png}`.
 
 **Vérifié** : `npm run build` OK ; backend démarré sur 8082 avec la base de dev → démo créée (7 témoignages), `E2E_BASE=http://localhost:8082/api/v1 node scripts/e2e-mvp.mjs` → **74/74 PASS**. Non vérifié au navigateur.
+
+## [2026-12-27] Page d'un cours : bouton « Commencer le cours »
+
+**Fait** : une fois inscrit, l'en-tête du cours n'affichait que la barre de progression ; les leçons commencent plus bas, après la présentation, et rien n'invitait à démarrer. Ajout d'un bouton sous la barre : « Commencer le cours » (0 %), « Reprendre le cours » (en cours) ou « Passer à l'évaluation » (100 %), qui fait défiler jusqu'à la première leçon non terminée, ou jusqu'au bloc d'évaluation. Textes FR/EN/DE/NL.
+
+**Vérifié** : `npm run build` OK, `npm run test:ci` → 37/37. Non vérifié au navigateur.

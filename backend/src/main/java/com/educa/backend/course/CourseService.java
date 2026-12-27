@@ -46,6 +46,7 @@ public class CourseService {
     private final boolean reviewRequired;
 
     private final org.springframework.context.ApplicationEventPublisher events;
+    private final CourseLocalizer localizer;
 
     public CourseService(CourseRepository courseRepository, ContentRepository contentRepository,
                          CourseTranslationRepository courseTranslationRepository,
@@ -54,7 +55,8 @@ public class CourseService {
                          List<CourseDeletionGuard> deletionGuards, CourseAudienceProvider audienceProvider,
                          CourseRatingProvider ratingProvider,
                          @org.springframework.beans.factory.annotation.Value("${educa.courses.review-required:true}") boolean reviewRequired,
-                         org.springframework.context.ApplicationEventPublisher events) {
+                         org.springframework.context.ApplicationEventPublisher events, CourseLocalizer localizer) {
+        this.localizer = localizer;
         this.events = events;
         this.courseRepository = courseRepository;
         this.contentRepository = contentRepository;
@@ -196,8 +198,9 @@ public class CourseService {
         int to = Math.min(from + pageable.getPageSize(), sorted.size());
         List<Course> pageContent = sorted.subList(from, to);
         Map<Long, CourseTranslation> translations = courseTranslationsFor(pageContent, displayLanguage);
+        CourseLocalizer.Localized machine = localizer.cards(pageContent, displayLanguage);
         List<CourseSummaryDto> summaries = pageContent.stream()
-                .map(course -> toSummary(course, translations.get(course.getId()), stats))
+                .map(course -> toSummary(course, translations.get(course.getId()), stats, machine))
                 .toList();
         return new PageImpl<>(summaries, pageable, sorted.size());
     }
@@ -244,7 +247,9 @@ public class CourseService {
                 .toList();
         CourseStats stats = statsFor(courses);
         Map<Long, CourseTranslation> translations = courseTranslationsFor(courses, displayLanguage);
-        return courses.stream().map(course -> toSummary(course, translations.get(course.getId()), stats)).toList();
+        CourseLocalizer.Localized machine = localizer.cards(courses, displayLanguage);
+        return courses.stream().map(course -> toSummary(course, translations.get(course.getId()), stats, machine))
+                .toList();
     }
 
     /** Le cours est proposé aux élèves de ce niveau (voir {@link Course#isOpenToSchoolLevel}). */
@@ -306,18 +311,24 @@ public class CourseService {
                 ? courseTranslationRepository.findByCourseIdAndLanguageCode(course.getId(), displayLanguage).orElse(null)
                 : null;
         Map<Long, String> chapterTitles = chapterTranslationTitlesFor(course.getChapters(), displayLanguage);
+        CourseLocalizer.Localized machine = localizer.detail(course, displayLanguage, showContents);
 
         List<ChapterDto> chapters = course.getChapters().stream()
                 .map(ch -> {
-                    String title = chapterTitles.getOrDefault(ch.getId(), ch.getTitle());
+                    String title = chapterTitles.containsKey(ch.getId()) ? chapterTitles.get(ch.getId())
+                            : machine.get(CourseLocalizer.CHAPTER, ch.getId(), "title", ch.getTitle());
                     return showContents
-                            ? new ChapterDto(ch.getId(), title, ch.getPosition(), mapper.toContentDtos(ch.getContents()))
+                            ? new ChapterDto(ch.getId(), title, ch.getPosition(),
+                                    mapper.toContentDtos(ch.getContents()).stream().map(machine::content).toList())
                             : new ChapterDto(ch.getId(), title, ch.getPosition(), List.of());
                 })
                 .toList();
 
-        String title = translation != null ? translation.getTitle() : course.getTitle();
-        String description = translation != null ? translation.getDescription() : course.getDescription();
+        Long id = course.getId();
+        String title = translation != null ? translation.getTitle()
+                : machine.get(CourseLocalizer.COURSE, id, "title", course.getTitle());
+        String description = translation != null && translation.getDescription() != null ? translation.getDescription()
+                : machine.get(CourseLocalizer.COURSE, id, "description", course.getDescription());
         CourseStats stats = statsFor(List.of(course));
         CourseRatingProvider.RatingStats rating = stats.rating(course.getId());
         PublicProfileDto instructor = userService.publicProfile(course.getInstructorId());
@@ -327,11 +338,25 @@ public class CourseService {
                 course.getControlWeight(), course.getExamWeight(), course.getPassThreshold(), showContents, chapters,
                 course.getPrice(), coverImageUrl(course), stats.learners(course.getId()),
                 rating != null ? rating.average() : null, rating != null ? rating.count() : 0,
-                course.getSubtitle(), course.getCategory(), course.getLevel(), course.getDurationHours(),
-                splitLines(course.getObjectives()), splitLines(course.getPrerequisites()), course.getTargetAudience(),
+                machine.get(CourseLocalizer.COURSE, id, "subtitle", course.getSubtitle()), course.getCategory(),
+                course.getLevel(), course.getDurationHours(),
+                splitLines(machine.get(CourseLocalizer.COURSE, id, "objectives", course.getObjectives())),
+                splitLines(machine.get(CourseLocalizer.COURSE, id, "prerequisites", course.getPrerequisites())),
+                machine.get(CourseLocalizer.COURSE, id, "targetAudience", course.getTargetAudience()),
                 instructor.headline(), instructor.bio(), instructor.photoUrl(),
                 course.getPromoPrice(), course.getPromoEndsAt(), course.isPromoActive(Instant.now()), previewVideoUrl(course),
                 course.getReviewStatus(), isOwnerOrAdmin(course) ? course.getReviewReason() : null, course.getSubmittedAt());
+    }
+
+    /**
+     * Fait traduire d'avance tous les cours publiés (fiche, chapitres, leçons) dans les langues de l'interface ;
+     * seuls les textes pas encore traduits, ou modifiés depuis, partent chez DeepL. Renvoie le nombre de cours.
+     */
+    @Transactional(readOnly = true)
+    public int prefillTranslations() {
+        List<Course> published = courseRepository.findPublished(null, null, null, null);
+        published.forEach(localizer::prefill);
+        return published.size();
     }
 
     // ---------- helpers inter-modules ----------
@@ -459,15 +484,28 @@ public class CourseService {
     }
 
     private CourseSummaryDto toSummary(Course course, CourseTranslation translation, CourseStats stats) {
-        String title = translation != null ? translation.getTitle() : course.getTitle();
-        String description = translation != null ? translation.getDescription() : course.getDescription();
+        return toSummary(course, translation, stats, CourseLocalizer.Localized.NONE);
+    }
+
+    /**
+     * Fiche d'un cours. Textes : traduction du formateur ({@code translation}), sinon traduction automatique
+     * ({@code machine}), sinon l'original.
+     */
+    private CourseSummaryDto toSummary(Course course, CourseTranslation translation, CourseStats stats,
+            CourseLocalizer.Localized machine) {
+        Long id = course.getId();
+        String title = translation != null ? translation.getTitle()
+                : machine.get(CourseLocalizer.COURSE, id, "title", course.getTitle());
+        String description = translation != null && translation.getDescription() != null ? translation.getDescription()
+                : machine.get(CourseLocalizer.COURSE, id, "description", course.getDescription());
+        String subtitle = machine.get(CourseLocalizer.COURSE, id, "subtitle", course.getSubtitle());
         CourseRatingProvider.RatingStats rating = stats.rating(course.getId());
         return new CourseSummaryDto(course.getId(), course.getSlug(), title, description,
                 course.getLanguage(), course.isPublished(),
                 userService.displayNameById(course.getInstructorId()), course.getChapters().size(),
                 course.getPrice(), coverImageUrl(course), stats.learners(course.getId()),
                 rating != null ? rating.average() : null, rating != null ? rating.count() : 0,
-                course.getSubtitle(), course.getCategory(), course.getLevel(), course.getDurationHours(),
+                subtitle, course.getCategory(), course.getLevel(), course.getDurationHours(),
                 course.getPromoPrice(), course.getPromoEndsAt(), course.isPromoActive(Instant.now()), previewVideoUrl(course),
                 course.getReviewStatus(), isOwnerOrAdmin(course) ? course.getReviewReason() : null, course.getSubmittedAt());
     }

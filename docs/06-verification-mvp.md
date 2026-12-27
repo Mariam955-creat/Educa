@@ -20,6 +20,8 @@ Dernière exécution : **2026-09-10**.
 >
 > **Module « Écoles » (2026-12-25)** : backend **173 / 173**, frontend **37 / 37**, build OK, E2E API
 > **74 / 74 PASS** (dont 10 contrôles `SCH-01`→`SCH-10` sur le jeu de démo de l'école `LUMIERE` et 8 contrôles `TEST-01`→`TEST-08` sur les témoignages, voir §2 ; relancé le 2026-12-26).
+>
+> **Leçons enrichies (2026-12-27)** : backend **185 / 185**, frontend **37 / 37**, build OK, E2E API **77 / 77 PASS** (`LES-01`→`LES-03` sur les leçons de démo du cours Git).
 
 Le scénario E2E rejoue le parcours complet contre l'API réelle (`:8081`), de façon non destructive
 (formateur = compte de démo, apprenants créés à la volée, slug de cours unique).
@@ -99,6 +101,9 @@ Le scénario E2E rejoue le parcours complet contre l'API réelle (`:8081`), de f
 | TEST-06 | nouveau `PUT /me/testimonial` | repasse `PENDING`, retiré du public |
 | TEST-07 | `POST …/reject` sans puis avec motif | 400, puis `REJECTED` avec le motif |
 | TEST-08 | `PUT /me/testimonial` par `LUMIERE-001`, puis `DELETE` par l'auteur | 403 pour l'élève, 204 pour le retrait |
+| LES-01 | Leçon de démo Git 1.1 : photo + légende, `GET /contents/{id}/image` | 200 |
+| LES-02 | `GET /courses/{id}/quizzes` : `lessonTests` rattachés à leur leçon | ≥ 1 |
+| LES-03 | `GET /courses/{id}/grade` (diplômée) : tests de leçon comptés et validés, certificat conservé | 2 validés |
 
 ---
 

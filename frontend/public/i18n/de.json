@@ -1450,7 +1450,7 @@
     "certificates": "Meine Zertifikate",
     "finalExam": "Abschlussprüfung",
     "examUnlocked": "Freigeschaltet",
-    "examLocked": "Ab 100 % Fortschritt freigeschaltet",
+    "examLocked": "Gesperrt: Lektionen lesen und Tests bestehen",
     "about": "Über diesen Kurs",
     "objectives": "Was Sie lernen",
     "tabs": {
@@ -1473,7 +1473,8 @@
     "testOf": "Test zur Lektion „{{lesson}}“",
     "passHint": "Bestanden ab {{threshold}} %.",
     "validated": "Bestätigt",
-    "completeAndTest": "Abschließen und zum Test"
+    "completeAndTest": "Abschließen und zum Test",
+    "backToPlan": "Zurück zum Kursprogramm"
   },
   "lessonEditor": {
     "title": "Lektion",

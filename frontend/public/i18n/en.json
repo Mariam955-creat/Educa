@@ -1450,7 +1450,7 @@
     "certificates": "See my certificates",
     "finalExam": "Final exam",
     "examUnlocked": "Unlocked",
-    "examLocked": "Unlocked at 100% progress",
+    "examLocked": "Locked: read the lessons and pass the tests",
     "about": "About this course",
     "objectives": "What you will learn",
     "tabs": {
@@ -1473,7 +1473,8 @@
     "testOf": "Test for the lesson “{{lesson}}”",
     "passHint": "Pass mark: {{threshold}} %.",
     "validated": "Validated",
-    "completeAndTest": "Complete and take the test"
+    "completeAndTest": "Complete and take the test",
+    "backToPlan": "Back to the course outline"
   },
   "lessonEditor": {
     "title": "Lesson",

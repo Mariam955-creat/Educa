@@ -1450,7 +1450,7 @@
     "certificates": "Voir mes certificats",
     "finalExam": "Examen final",
     "examUnlocked": "Débloqué",
-    "examLocked": "Débloqué à 100 % de progression",
+    "examLocked": "Verrouillé : lisez les leçons et validez les tests",
     "about": "À propos de ce cours",
     "objectives": "Ce que vous apprendrez",
     "tabs": {
@@ -1473,7 +1473,8 @@
     "testOf": "Test de la leçon « {{lesson}} »",
     "passHint": "Réussite à partir de {{threshold}} %.",
     "validated": "Validé",
-    "completeAndTest": "Terminer et passer au test"
+    "completeAndTest": "Terminer et passer au test",
+    "backToPlan": "Retour au programme"
   },
   "lessonEditor": {
     "title": "Leçon",

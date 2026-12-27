@@ -1450,7 +1450,7 @@
     "certificates": "Mijn certificaten",
     "finalExam": "Eindexamen",
     "examUnlocked": "Ontgrendeld",
-    "examLocked": "Ontgrendeld bij 100 % voortgang",
+    "examLocked": "Vergrendeld: lees de lessen en haal de toetsen",
     "about": "Over deze cursus",
     "objectives": "Wat u leert",
     "tabs": {
@@ -1473,7 +1473,8 @@
     "testOf": "Toets bij de les „{{lesson}}”",
     "passHint": "Geslaagd vanaf {{threshold}} %.",
     "validated": "Gevalideerd",
-    "completeAndTest": "Afronden en naar de toets"
+    "completeAndTest": "Afronden en naar de toets",
+    "backToPlan": "Terug naar het programma"
   },
   "lessonEditor": {
     "title": "Les",

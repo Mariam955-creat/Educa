@@ -171,6 +171,23 @@ public class UserService {
         }
     }
 
+    /** Retire un rôle (sans effet s'il ne l'a pas) ; effet au prochain rafraîchissement du jeton. */
+    @Transactional
+    public void revokeRole(Long userId, RoleName roleName) {
+        User user = loadById(userId);
+        if (user.getRoles().removeIf(role -> role.getName() == roleName)) {
+            userRepository.save(user);
+        }
+    }
+
+    /** Confirmation d'une action sensible par le mot de passe du compte ({@code 400} s'il est faux). */
+    @Transactional(readOnly = true)
+    public void requirePassword(Long userId, String password) {
+        if (password == null || !passwordEncoder.matches(password, loadById(userId).getPasswordHash())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Mot de passe incorrect");
+        }
+    }
+
     /** Nom d'affichage d'un utilisateur (pour les DTO d'autres modules). */
     @Transactional(readOnly = true)
     public String displayNameById(Long id) {

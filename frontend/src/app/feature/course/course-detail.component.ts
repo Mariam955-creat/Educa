@@ -145,6 +145,16 @@ export class CourseDetailComponent implements OnInit {
     });
   }
 
+  /**
+   * « Commencer » / « Reprendre » : descend jusqu'à la première leçon non terminée ; tout est terminé → évaluation
+   * (contrôles restants et examen final).
+   */
+  goToNextStep(): void {
+    const next = this.course()?.chapters.flatMap((ch) => ch.contents).find((c) => !this.isDone(c));
+    const target = document.getElementById(next ? 'content-' + next.id : 'evaluation');
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   isDone(content: ContentItem): boolean {
     return this.completedIds().includes(content.id);
   }

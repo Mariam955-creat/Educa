@@ -109,6 +109,9 @@
           </div>
           <span>{{ progressPercent() }} %</span>
         </div>
+        <button type="button" class="start" (click)="goToNextStep()">
+          {{ (progressPercent() === 0 ? 'course.start' : progressPercent() < 100 ? 'course.resume' : 'course.goToEvaluation') | translate }} →
+        </button>
       }
     </header>
 
@@ -126,7 +129,7 @@
         <article class="chapter">
           <h2>{{ ch.position }}. {{ ch.title }}</h2>
           @for (content of ch.contents; track content.id) {
-            <div class="content" [class.done]="isDone(content)">
+            <div class="content" [class.done]="isDone(content)" [id]="'content-' + content.id">
               <div class="content-head">
                 <span class="type">
                   {{
@@ -174,7 +177,7 @@
       <app-assistant-chat [courseId]="c.id" />
 
       @if (grade(); as g) {
-        <article class="grade-panel">
+        <article class="grade-panel" id="evaluation">
           <h2>{{ 'course.evaluation' | translate }}</h2>
           <p>
             {{ 'course.progress' | translate: { percent: g.progressPercent } }}

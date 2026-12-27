@@ -118,7 +118,7 @@ async function req(method, path, { token, body, raw } = {}) {
 
   // Contrôle de chapitre + questions
   r = await req('POST', `/chapters/${chapterId}/control-quiz`, {
-    token: instrTok, body: { title: 'Contrôle ch.1', passThreshold: 50 },
+    token: instrTok, body: { title: 'Contrôle ch.1', passThreshold: 50, maxAttempts: 1 },
   });
   const controlId = r.json?.id;
   check('QUIZ-01 création contrôle de chapitre (201)', r.status === 201 && !!controlId, `id=${controlId}`);
@@ -295,7 +295,7 @@ async function req(method, path, { token, body, raw } = {}) {
   const t3 = (await req('POST', '/auth/login', { body: { email: learner3, password: PW } })).json?.accessToken;
   await req('POST', `/courses/${courseId}/enroll`, { token: t3 });
   for (const cid of contentIds) await req('POST', `/contents/${cid}/complete`, { token: t3 });
-  // contrôle : toutes les réponses fausses → score 0
+  // contrôle : toutes les réponses fausses → score 0 ; sa seule tentative est utilisée, il est validé (D2) et l'examen s'ouvre
   const wrongAnswers = (view) => view.questions.map(q => ({
     questionId: q.id, selectedOptionIds: q.options.filter(o => !o.correct).map(o => o.id).slice(0, 1),
   }));

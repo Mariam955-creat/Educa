@@ -84,6 +84,12 @@ class DeepLTranslator implements MachineTranslator {
                     .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)))
                     .build();
             HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
+            // 429 / 503 : DeepL demande de ralentir — nouvel essai après 1 s, 2 s puis 4 s
+            for (long wait = 1000; (response.statusCode() == 429 || response.statusCode() == 503) && wait <= 4000;
+                    wait *= 2) {
+                Thread.sleep(wait);
+                response = http.send(request, HttpResponse.BodyHandlers.ofString());
+            }
             if (response.statusCode() != 200) {
                 // 456 : quota du mois épuisé ; 429 : trop de requêtes ; 403 : clé refusée
                 throw new IllegalStateException("DeepL a répondu " + response.statusCode());

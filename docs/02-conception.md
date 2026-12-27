@@ -26,6 +26,7 @@ Le périmètre **Must have** est intégralement réalisé et vérifié (`docs/06
 | §4 / §11 | Accès gratuit à tous les cours (brief initial) | **achat individuel par cours** (`courses.price`, table `payments`, Stripe, factures) — extension post-MVP, voir §11 |
 | §4 | Suppression d'un cours | **corbeille depuis le 2026-10-04** : `DELETE /courses/{id}` met à la corbeille (dépublie) ; la suppression **définitive** (`DELETE /courses/{id}/permanent`, depuis la corbeille) reste refusée en **`409`** si le cours a des inscrits (`CourseDeletionGuard`) |
 | §1.1 / §3 / §4 | Pas d'image de cours ni de notes | **ajoutés le 2026-10-04** : image de couverture téléversée par le formateur (`courses.cover_image_key`/`cover_image_type`, `V12`), notes 1 à 5 + avis écrit facultatif des inscrits (nouveau module `rating`, table `course_ratings`, `V12`/`V13`), modération admin ; les cartes du catalogue affichent couverture, nombre d'inscrits et note moyenne |
+| §3 / §4 | Un contenu = un texte, une vidéo **ou** un document ; un contrôle par chapitre ; examen ouvert quand les contrôles sont tentés | **leçons enrichies le 2026-12-27** (`V34`, `docs/10-structure-des-cours.md`) : une leçon (`contents`) cumule texte, vidéo, photo + légende, document, exercice + correction, tous facultatifs ; **test de leçon** facultatif (`quizzes.type = LESSON_TEST`, `content_id`) ; 40 % = moyenne des contrôles et tests de leçon ; examen ouvert quand les leçons sont lues et ces tests validés (réussis, ou tentatives épuisées) |
 
 Le reste du document correspond à ce qui a été construit.
 

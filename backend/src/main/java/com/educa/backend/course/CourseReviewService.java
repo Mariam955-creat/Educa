@@ -1,6 +1,7 @@
 package com.educa.backend.course;
 
 import java.time.Instant;
+import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -66,6 +67,17 @@ public class CourseReviewService {
         }
         if (course.getChapters().isEmpty()) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Ajoutez au moins un chapitre avant de soumettre le cours");
+        }
+        // Supports au choix du formateur, mais une leçon vide (ni texte, ni fichier, ni exercice) n'est pas soumise
+        List<String> empty = course.getChapters().stream()
+                .flatMap(ch -> ch.getContents().stream())
+                .filter(c -> c.getTextBody() == null && !c.hasFile() && !c.hasVideo() && !c.hasImage()
+                        && c.getExerciseBody() == null)
+                .map(Content::getTitle)
+                .toList();
+        if (!empty.isEmpty()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST,
+                    "Ajoutez au moins un support (texte, vidéo, photo, document ou exercice) à : " + String.join(", ", empty));
         }
         course.setReviewStatus(CourseReviewStatus.PENDING);
         course.setSubmittedAt(Instant.now());

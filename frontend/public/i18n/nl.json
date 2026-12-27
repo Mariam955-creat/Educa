@@ -573,7 +573,8 @@
       "price": "Prijs",
       "source": {
         "MANUAL": "Ingevoerd door een admin",
-        "PAYMENT": "Online betaling"
+        "PAYMENT": "Online betaling",
+        "TRANSFER": "Overdracht"
       },
       "edit": "Wijzigen",
       "licenseState": {
@@ -660,7 +661,16 @@
       "sources": {
         "MANUAL": "Door admin ingevoerd",
         "PAYMENT": "Online betaald",
-        "TRIAL": "Gratis proef"
+        "TRIAL": "Gratis proef",
+        "TRANSFER": "Overgedragen"
+      },
+      "transfers": {
+        "title": "{{count}} overdrachtsaanvraag/-aanvragen te behandelen",
+        "detail": "{{seats}} plaatsen, tot {{end}}",
+        "approve": "Goedkeuren",
+        "reject": "Weigeren",
+        "confirmApprove": "De licentie van \"{{from}}\" overdragen aan \"{{to}}\"? De oorspronkelijke licentie stopt en de leerlingen worden gearchiveerd.",
+        "rejectPrompt": "De door \"{{from}}\" gevraagde overdracht weigeren?\n\nReden (naar de beheerder):"
       }
     }
   },
@@ -1076,7 +1086,12 @@
       "TESTIMONIAL_SUBMITTED": "Getuigenis te beoordelen: {{subject}}. Klik om te behandelen.",
       "TESTIMONIAL_APPROVED": "Uw getuigenis is gepubliceerd. Bedankt!",
       "TESTIMONIAL_REJECTED": "Uw getuigenis is niet gepubliceerd. Klik om de reden te zien.",
-      "TESTIMONIAL_INVITE": "Deel uw ervaring met Omnia: klik om uw getuigenis te schrijven."
+      "TESTIMONIAL_INVITE": "Deel uw ervaring met Omnia: klik om uw getuigenis te schrijven.",
+      "SCHOOL_HANDOVER": "Je beheert nu de school \"{{subject}}\". Klik om te openen.",
+      "LICENSE_TRANSFER_SUBMITTED": "Licentieoverdracht te beoordelen: {{subject}} → {{detail}}.",
+      "LICENSE_TRANSFER_APPROVED": "De overdracht van je licentie naar \"{{subject}}\" is goedgekeurd.",
+      "LICENSE_TRANSFER_REJECTED": "De overdracht van je licentie naar \"{{subject}}\" is geweigerd.",
+      "LICENSE_TRANSFER_RECEIVED": "Je school heeft de licentie van \"{{subject}}\" ontvangen. Klik om te bekijken."
     }
   },
   "application": {
@@ -1409,6 +1424,33 @@
       "school": "Je school",
       "submit": "Schoolaccount aanmaken",
       "haveAccount": "Al een account?"
+    },
+    "handover": {
+      "title": "Overdracht",
+      "manager": "Beheer overdragen",
+      "managerHint": "Het beheer van de school (licentie, leerlingen, facturen) gaat naar iemand anders, die al een Omnia-account moet hebben. Je bent daarna geen beheerder meer en kunt je account verwijderen.",
+      "email": "E-mail van de nieuwe beheerder",
+      "password": "Je wachtwoord (bevestiging)",
+      "submit": "Beheer overdragen",
+      "confirm": "De school overdragen aan {{email}}? Je verliest de toegang tot \"Mijn school\"."
+    },
+    "transfer": {
+      "title": "Licentie overdragen",
+      "hint": "Stopt je school? De resterende tijd en plaatsen van je lopende licentie kunnen naar een andere school gaan na goedkeuring door de administratie. Je leerlingen worden dan gearchiveerd (hun voortgang blijft bewaard).",
+      "target": "Code van de ontvangende school",
+      "reason": "Reden (optioneel)",
+      "submit": "Overdracht aanvragen",
+      "confirm": "De overdracht van je licentie naar school {{code}} aanvragen? Na goedkeuring heeft je school geen licentie meer en worden je leerlingen gearchiveerd.",
+      "sent": "Aanvraag verstuurd: de administratie bekijkt ze.",
+      "cancel": "Aanvraag annuleren",
+      "noLicense": "Je school heeft geen lopende licentie om over te dragen.",
+      "adminReason": "Reden",
+      "status": {
+        "PENDING": "Overdracht naar {{school}} wacht op goedkeuring",
+        "APPROVED": "Licentie overgedragen aan {{school}}",
+        "REJECTED": "Overdracht naar {{school}} geweigerd",
+        "CANCELLED": "Aanvraag geannuleerd"
+      }
     }
   },
   "gradeLevels": {

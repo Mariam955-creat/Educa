@@ -573,7 +573,8 @@
       "price": "Preis",
       "source": {
         "MANUAL": "Von einem Admin erfasst",
-        "PAYMENT": "Online-Zahlung"
+        "PAYMENT": "Online-Zahlung",
+        "TRANSFER": "Übertragung"
       },
       "edit": "Bearbeiten",
       "licenseState": {
@@ -660,7 +661,16 @@
       "sources": {
         "MANUAL": "Vom Admin erfasst",
         "PAYMENT": "Online bezahlt",
-        "TRIAL": "Kostenloser Test"
+        "TRIAL": "Kostenloser Test",
+        "TRANSFER": "Übertragen"
+      },
+      "transfers": {
+        "title": "{{count}} Übertragungsantrag/-anträge zu prüfen",
+        "detail": "{{seats}} Plätze, bis {{end}}",
+        "approve": "Genehmigen",
+        "reject": "Ablehnen",
+        "confirmApprove": "Lizenz von „{{from}}“ an „{{to}}“ übertragen? Die ursprüngliche Lizenz endet und ihre Schüler werden archiviert.",
+        "rejectPrompt": "Die von „{{from}}“ beantragte Übertragung ablehnen?\n\nGrund (an den Verwalter):"
       }
     }
   },
@@ -1076,7 +1086,12 @@
       "TESTIMONIAL_SUBMITTED": "Erfahrungsbericht zu prüfen: {{subject}}. Zum Bearbeiten klicken.",
       "TESTIMONIAL_APPROVED": "Ihr Erfahrungsbericht ist veröffentlicht. Vielen Dank!",
       "TESTIMONIAL_REJECTED": "Ihr Erfahrungsbericht wurde nicht veröffentlicht. Klicken Sie, um den Grund zu sehen.",
-      "TESTIMONIAL_INVITE": "Teilen Sie Ihre Erfahrung mit Omnia: Klicken Sie, um Ihren Erfahrungsbericht zu schreiben."
+      "TESTIMONIAL_INVITE": "Teilen Sie Ihre Erfahrung mit Omnia: Klicken Sie, um Ihren Erfahrungsbericht zu schreiben.",
+      "SCHOOL_HANDOVER": "Sie verwalten jetzt die Schule „{{subject}}“. Klicken zum Öffnen.",
+      "LICENSE_TRANSFER_SUBMITTED": "Lizenzübertragung zu prüfen: {{subject}} → {{detail}}.",
+      "LICENSE_TRANSFER_APPROVED": "Die Übertragung Ihrer Lizenz an „{{subject}}“ wurde genehmigt.",
+      "LICENSE_TRANSFER_REJECTED": "Die Übertragung Ihrer Lizenz an „{{subject}}“ wurde abgelehnt.",
+      "LICENSE_TRANSFER_RECEIVED": "Ihre Schule hat die Lizenz von „{{subject}}“ erhalten. Klicken zum Ansehen."
     }
   },
   "application": {
@@ -1409,6 +1424,33 @@
       "school": "Ihre Schule",
       "submit": "Schulkonto erstellen",
       "haveAccount": "Schon ein Konto?"
+    },
+    "handover": {
+      "title": "Übergabe und Übertragung",
+      "manager": "Verwaltung übergeben",
+      "managerHint": "Die Verwaltung der Schule (Lizenz, Schüler, Rechnungen) geht an eine andere Person, die bereits ein Omnia-Konto haben muss. Sie sind dann nicht mehr Verwalter und können Ihr Konto löschen.",
+      "email": "E-Mail des neuen Verwalters",
+      "password": "Ihr Passwort (Bestätigung)",
+      "submit": "Verwaltung übergeben",
+      "confirm": "Die Schule an {{email}} übergeben? Sie verlieren den Zugriff auf „Meine Schule“."
+    },
+    "transfer": {
+      "title": "Lizenz übertragen",
+      "hint": "Schließt Ihre Schule? Restlaufzeit und Plätze Ihrer laufenden Lizenz können nach Genehmigung durch die Verwaltung an eine andere Schule gehen. Ihre Schüler werden dann archiviert (Fortschritt bleibt erhalten).",
+      "target": "Code der empfangenden Schule",
+      "reason": "Grund (optional)",
+      "submit": "Übertragung beantragen",
+      "confirm": "Übertragung Ihrer Lizenz an die Schule {{code}} beantragen? Nach Genehmigung hat Ihre Schule keine Lizenz mehr und Ihre Schüler werden archiviert.",
+      "sent": "Antrag gesendet: Die Verwaltung prüft ihn.",
+      "cancel": "Antrag zurückziehen",
+      "noLicense": "Ihre Schule hat keine laufende Lizenz zum Übertragen.",
+      "adminReason": "Grund",
+      "status": {
+        "PENDING": "Übertragung an {{school}} wartet auf Genehmigung",
+        "APPROVED": "Lizenz an {{school}} übertragen",
+        "REJECTED": "Übertragung an {{school}} abgelehnt",
+        "CANCELLED": "Antrag zurückgezogen"
+      }
     }
   },
   "gradeLevels": {

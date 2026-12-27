@@ -573,7 +573,8 @@
       "price": "Prix",
       "source": {
         "MANUAL": "Saisie par un admin",
-        "PAYMENT": "Paiement en ligne"
+        "PAYMENT": "Paiement en ligne",
+        "TRANSFER": "Transfert"
       },
       "edit": "Modifier",
       "licenseState": {
@@ -660,7 +661,16 @@
       "sources": {
         "MANUAL": "Saisie admin",
         "PAYMENT": "Payée en ligne",
-        "TRIAL": "Essai gratuit"
+        "TRIAL": "Essai gratuit",
+        "TRANSFER": "Transférée"
+      },
+      "transfers": {
+        "title": "{{count}} demande(s) de transfert à traiter",
+        "detail": "{{seats}} places, jusqu'au {{end}}",
+        "approve": "Valider",
+        "reject": "Refuser",
+        "confirmApprove": "Transférer la licence de « {{from}} » à « {{to}} » ? La licence d'origine s'arrête et ses élèves sont archivés.",
+        "rejectPrompt": "Refuser le transfert demandé par « {{from}} » ?\n\nMotif (envoyé au gestionnaire) :"
       }
     }
   },
@@ -1076,7 +1086,12 @@
       "TESTIMONIAL_SUBMITTED": "Témoignage à relire : {{subject}}. Cliquez pour le traiter.",
       "TESTIMONIAL_APPROVED": "Votre témoignage est publié. Merci !",
       "TESTIMONIAL_REJECTED": "Votre témoignage n'a pas été publié. Cliquez pour voir le motif.",
-      "TESTIMONIAL_INVITE": "Partagez votre expérience sur Omnia : cliquez pour écrire votre témoignage."
+      "TESTIMONIAL_INVITE": "Partagez votre expérience sur Omnia : cliquez pour écrire votre témoignage.",
+      "SCHOOL_HANDOVER": "Vous êtes maintenant gestionnaire de l'école « {{subject}} ». Cliquez pour l'ouvrir.",
+      "LICENSE_TRANSFER_SUBMITTED": "Transfert de licence à valider : {{subject}} → {{detail}}.",
+      "LICENSE_TRANSFER_APPROVED": "Le transfert de votre licence vers « {{subject}} » est validé.",
+      "LICENSE_TRANSFER_REJECTED": "Le transfert de votre licence vers « {{subject}} » a été refusé.",
+      "LICENSE_TRANSFER_RECEIVED": "Votre école a reçu la licence de « {{subject}} ». Cliquez pour la voir."
     }
   },
   "application": {
@@ -1409,6 +1424,33 @@
       "school": "Votre école",
       "submit": "Créer le compte école",
       "haveAccount": "Déjà un compte ?"
+    },
+    "handover": {
+      "title": "Passation et transfert",
+      "manager": "Transmettre la gestion",
+      "managerHint": "La gestion de l'école (licence, élèves, factures) passe à une autre personne, qui doit déjà avoir un compte Omnia. Vous ne serez plus gestionnaire et pourrez ensuite supprimer votre compte.",
+      "email": "Email du nouveau gestionnaire",
+      "password": "Votre mot de passe (confirmation)",
+      "submit": "Transmettre la gestion",
+      "confirm": "Transmettre la gestion de l'école à {{email}} ? Vous n'aurez plus accès à « Mon école »."
+    },
+    "transfer": {
+      "title": "Transférer la licence",
+      "hint": "Votre école arrête ? Le temps et les places restants de votre licence en cours peuvent passer à une autre école, après validation par l'administration. Vos élèves seront alors archivés (leur progression est gardée).",
+      "target": "Code de l'école qui reçoit la licence",
+      "reason": "Motif (facultatif)",
+      "submit": "Demander le transfert",
+      "confirm": "Demander le transfert de votre licence à l'école {{code}} ? Après validation, votre école n'aura plus de licence et vos élèves seront archivés.",
+      "sent": "Demande envoyée : l'administration va l'examiner.",
+      "cancel": "Annuler la demande",
+      "noLicense": "Votre école n'a pas de licence en cours à transférer.",
+      "adminReason": "Motif",
+      "status": {
+        "PENDING": "Transfert vers {{school}} en attente de validation",
+        "APPROVED": "Licence transférée à {{school}}",
+        "REJECTED": "Transfert vers {{school}} refusé",
+        "CANCELLED": "Demande de transfert annulée"
+      }
     }
   },
   "gradeLevels": {

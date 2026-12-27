@@ -573,7 +573,8 @@
       "price": "Price",
       "source": {
         "MANUAL": "Entered by an admin",
-        "PAYMENT": "Online payment"
+        "PAYMENT": "Online payment",
+        "TRANSFER": "Transfer"
       },
       "edit": "Edit",
       "licenseState": {
@@ -660,7 +661,16 @@
       "sources": {
         "MANUAL": "Added by admin",
         "PAYMENT": "Paid online",
-        "TRIAL": "Free trial"
+        "TRIAL": "Free trial",
+        "TRANSFER": "Transferred"
+      },
+      "transfers": {
+        "title": "{{count}} transfer request(s) to review",
+        "detail": "{{seats}} seats, until {{end}}",
+        "approve": "Approve",
+        "reject": "Decline",
+        "confirmApprove": "Transfer the licence of “{{from}}” to “{{to}}”? The original licence ends and its pupils are archived.",
+        "rejectPrompt": "Decline the transfer requested by “{{from}}”?\n\nReason (sent to the manager):"
       }
     }
   },
@@ -1076,7 +1086,12 @@
       "TESTIMONIAL_SUBMITTED": "Testimonial to review: {{subject}}. Click to handle it.",
       "TESTIMONIAL_APPROVED": "Your testimonial is published. Thank you!",
       "TESTIMONIAL_REJECTED": "Your testimonial was not published. Click to see why.",
-      "TESTIMONIAL_INVITE": "Share your experience on Omnia: click to write your testimonial."
+      "TESTIMONIAL_INVITE": "Share your experience on Omnia: click to write your testimonial.",
+      "SCHOOL_HANDOVER": "You now manage the school “{{subject}}”. Click to open it.",
+      "LICENSE_TRANSFER_SUBMITTED": "Licence transfer to review: {{subject}} → {{detail}}.",
+      "LICENSE_TRANSFER_APPROVED": "The transfer of your licence to “{{subject}}” has been approved.",
+      "LICENSE_TRANSFER_REJECTED": "The transfer of your licence to “{{subject}}” was declined.",
+      "LICENSE_TRANSFER_RECEIVED": "Your school received the licence of “{{subject}}”. Click to see it."
     }
   },
   "application": {
@@ -1409,6 +1424,33 @@
       "school": "Your school",
       "submit": "Create the school account",
       "haveAccount": "Already have an account?"
+    },
+    "handover": {
+      "title": "Handover and transfer",
+      "manager": "Hand over management",
+      "managerHint": "Management of the school (licence, pupils, invoices) moves to another person, who must already have an Omnia account. You will no longer be the manager and can then delete your account.",
+      "email": "New manager's email",
+      "password": "Your password (confirmation)",
+      "submit": "Hand over management",
+      "confirm": "Hand over the school to {{email}}? You will lose access to “My school”."
+    },
+    "transfer": {
+      "title": "Transfer the licence",
+      "hint": "Is your school closing? The remaining time and seats of your current licence can move to another school once the administration approves. Your pupils will then be archived (their progress is kept).",
+      "target": "Code of the receiving school",
+      "reason": "Reason (optional)",
+      "submit": "Request the transfer",
+      "confirm": "Request the transfer of your licence to school {{code}}? Once approved, your school will have no licence and your pupils will be archived.",
+      "sent": "Request sent: the administration will review it.",
+      "cancel": "Cancel the request",
+      "noLicense": "Your school has no current licence to transfer.",
+      "adminReason": "Reason",
+      "status": {
+        "PENDING": "Transfer to {{school}} awaiting approval",
+        "APPROVED": "Licence transferred to {{school}}",
+        "REJECTED": "Transfer to {{school}} declined",
+        "CANCELLED": "Transfer request cancelled"
+      }
     }
   },
   "gradeLevels": {

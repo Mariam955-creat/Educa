@@ -397,8 +397,11 @@ public class CourseService {
             sb.append("\n## ").append(chapter.getPosition()).append(". ").append(chapter.getTitle()).append('\n');
             for (Content content : chapter.getContents()) {
                 sb.append("- ").append(content.getTitle());
-                if (content.getType() == ContentType.TEXT && content.getTextBody() != null) {
+                if (content.getTextBody() != null) {
                     sb.append(" : ").append(content.getTextBody());
+                }
+                if (content.getExerciseBody() != null) {
+                    sb.append("\n  Exercice : ").append(content.getExerciseBody());
                 }
                 sb.append('\n');
                 if (sb.length() >= maxChars) {

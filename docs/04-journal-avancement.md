@@ -1787,3 +1787,16 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Fait** : la page du cours (`/courses/:slug`) ne garde que la présentation (en-tête, objectifs, prérequis, public, carte du formateur restylée) et les avis : le programme et le bloc « Évaluation » en sont retirés. « Commencer / Reprendre le cours » ouvre la nouvelle page **`/courses/:slug/plan`** (`feature/course/course-plan`), qui affiche seulement le titre, la progression et le programme (`feature/course/course-program` : sections numérotées avec avancement, leçons, tests de leçon, contrôle, examen final) ; chaque ligne ouvre le lecteur, dont le bouton retour ramène au programme. Le certificat se télécharge depuis « Mes certificats » (lien aussi sur l'étape « Examen final » du lecteur).
 
 **Vérifié** : `npm run build` sans avertissement, `npm run test:ci` → 37/37. Non vérifié au navigateur.
+
+## [2026-12-27] Licences école : un seul paiement à la fois, montée de formule seulement
+
+**Constat** : un gestionnaire a payé deux fois la formule Classe (deux sessions Stripe ouvertes l'une après l'autre) ; le backend, lancé avant la mise à jour du secret du webhook, avait refusé les deux confirmations (`400`, signature invalide).
+
+**Fait**
+- `PaymentGateway.cancelCheckout` (Stripe : session ouverte → expirée ; déjà payée → `false`) ; toute session Checkout expire après 31 min (minimum Stripe : 30).
+- `PaymentService.startSchoolLicenseCheckout` : avant d'ouvrir un paiement, les paiements de licence en attente de l'école sont annulés chez Stripe et passés à `FAILED` ; si l'un vient d'être payé → `409` (« la licence sera activée dans quelques instants »). La double confirmation d'un même paiement ne créait déjà qu'une licence et une facture.
+- `SchoolService.checkout` : pendant une licence active (en cours ou à venir, essai compris), seule une formule **supérieure** (plus de places) peut être achetée (`409` sinon) ; elle prend effet tout de suite. La licence « en cours » est désormais la plus grande de celles qui se chevauchent.
+- « Mon école » : formule actuelle et formules inférieures affichées « Formule actuelle » / « Déjà couverte par votre licence », sans bouton ; « Passer à cette formule » pour les supérieures.
+- Données de dev : premier paiement de Kady School confirmé (licence Classe 50 places, facture `INV-2026-000064`), second remboursé dans Stripe (mode test) et passé à `FAILED`.
+
+**Vérifié** : `SchoolManagerTest` 6/6 (2 nouveaux), `CoursePaymentFlowTest`, `CartCheckoutTest`, `SchoolDashboardShareTest`, `SchoolAccessTest` verts ; `npm run build` + `test:ci` 37/37. Non vérifié au navigateur.

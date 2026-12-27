@@ -1821,5 +1821,6 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - **Catalogue existant traduit** : 17 cours publiés, 1 089 textes en EN/DE/NL/FR, 128 950 caractères (13 % du quota gratuit mensuel).
 - Frontend : le catalogue et la page d'un cours se rechargent quand on change la langue de l'interface.
 - Tests : `application-test.yml` vide la clé (le `.env` est lu aussi pendant les tests) ; `MachineTranslationTest` (traducteur simulé : une seule traduction, retraduction après modification, priorité du formateur, accès admin). `./mvnw test` → **194 verts** ; `npm run build` + `test:ci` (37/37) OK.
-- Reste (étape 3) : témoignages, avis, profils des formateurs, quiz.
-
+- **Étape 3** : témoignages (texte + titre de l'auteur), avis des cours (`GET /courses/{id}/reviews?displayLanguage=`), profils (`instructorHeadline`/`instructorBio` de la page d'un cours, `GET /users/{id}/profile?displayLanguage=`) ; langue d'origine inconnue → `source_lang` omis, DeepL la détecte ; avis et profil public rechargés au changement de langue.
+- Bug trouvé en traduisant l'existant : DeepL renvoie `429` quand les requêtes s'enchaînent → nouvel essai après 1 s, 2 s, 4 s. Données existantes traduites : 1 277 traductions, 147 568 caractères du quota (15 %).
+- `./mvnw test` → **195 verts** (`MachineTranslationTest` 3). Reste : questions des quiz.

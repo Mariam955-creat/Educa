@@ -1,5 +1,6 @@
 package com.educa.backend.school;
 
+import java.time.Instant;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -194,8 +195,19 @@ public class SchoolStudentService {
                 requireSeats(school, 1);
             }
             student.setActive(request.active());
-            userService.setManagedEnabled(student.getUserId(), request.active());
         }
+        if (request.suspended() != null && request.suspended() != student.isSuspended()) {
+            if (!student.isActive() && request.suspended()) {
+                throw new ConflictException("Un élève archivé ne peut pas être bloqué");
+            }
+            student.setSuspended(request.suspended());
+            student.setSuspendedAt(request.suspended() ? Instant.now() : null);
+            student.setSuspensionReason(request.suspended() ? blankToNull(request.suspensionReason()) : null);
+        } else if (request.suspensionReason() != null && student.isSuspended()) {
+            student.setSuspensionReason(blankToNull(request.suspensionReason()));
+        }
+        // Le compte n'est ouvert que pour un élève actif et non bloqué ; le fermer coupe aussi les sessions en cours
+        userService.setManagedEnabled(student.getUserId(), student.isActive() && !student.isSuspended());
         return toDtos(List.of(student)).get(0);
     }
 
@@ -285,7 +297,7 @@ public class SchoolStudentService {
         student.setGradeLevelId(level.id());
         repository.save(student);
         return new StudentCredentialDto(new StudentDto(student.getId(), fullName.trim(), username, finalMatricule,
-                level, true, true, student.getCreatedAt(), 0, 0, 0), password);
+                level, true, true, student.getCreatedAt(), 0, 0, 0, false, null, null), password);
     }
 
     /** Numéro attribué automatiquement (« 0001 », « 0002 »…), en sautant ceux déjà pris. */
@@ -348,7 +360,8 @@ public class SchoolStudentService {
             return new StudentDto(s.getId(), account != null ? account.fullName() : "—",
                     account != null ? account.username() : null, s.getMatricule(), levels.get(s.getGradeLevelId()),
                     s.isActive(), account != null && account.mustChangePassword(), s.getCreatedAt(), mine.size(),
-                    average(mine), certificates.getOrDefault(s.getUserId(), 0L).intValue());
+                    average(mine), certificates.getOrDefault(s.getUserId(), 0L).intValue(), s.isSuspended(),
+                    s.getSuspensionReason(), s.getSuspendedAt());
         }).toList();
     }
 
@@ -422,5 +435,9 @@ public class SchoolStudentService {
         chars[random.nextInt(PASSWORD_LENGTH / 2)] = LETTERS.charAt(random.nextInt(LETTERS.length()));
         chars[PASSWORD_LENGTH / 2 + random.nextInt(PASSWORD_LENGTH / 2)] = DIGITS.charAt(random.nextInt(DIGITS.length()));
         return new String(chars);
+    }
+
+    private static String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
     }
 }

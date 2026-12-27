@@ -47,6 +47,17 @@ public class SchoolStudent {
     @Column(nullable = false)
     private boolean active = true;
 
+    /** Bloqué par l'école : compte fermé, mais la place et la progression sont gardées. */
+    @Column(nullable = false)
+    private boolean suspended;
+
+    /** Motif du blocage, visible seulement par l'école. */
+    @Column(name = "suspension_reason", length = 300)
+    private String suspensionReason;
+
+    @Column(name = "suspended_at")
+    private Instant suspendedAt;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;

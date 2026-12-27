@@ -15,5 +15,5 @@ import com.educa.backend.course.dto.GradeLevelDto;
  */
 public record StudentDto(Long id, String fullName, String username, String matricule, GradeLevelDto gradeLevel,
         boolean active, boolean passwordPending, Instant createdAt, int courses, int averageProgress,
-        int certificates) {
+        int certificates, boolean suspended, String suspensionReason, Instant suspendedAt) {
 }

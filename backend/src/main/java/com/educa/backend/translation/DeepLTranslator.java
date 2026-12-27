@@ -70,7 +70,10 @@ class DeepLTranslator implements MachineTranslator {
     private List<String> call(List<String> texts, String sourceLang, String targetLang) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("text", texts);
-        body.put("source_lang", sourceLang.toUpperCase(Locale.ROOT));
+        if (sourceLang != null) {
+            // Sans langue d'origine (avis, profils, témoignages), DeepL la détecte
+            body.put("source_lang", sourceLang.toUpperCase(Locale.ROOT));
+        }
         body.put("target_lang", target(targetLang));
         body.put("preserve_formatting", true);
         try {

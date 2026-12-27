@@ -63,7 +63,7 @@ public class TranslationService {
      * Textes d'une entité à traduire.
      *
      * @param type       type d'entité (ex. {@code COURSE}, {@code CONTENT})
-     * @param sourceLang langue d'origine des textes
+     * @param sourceLang langue d'origine des textes ; {@code null} si inconnue (DeepL la détecte)
      * @param fields     nom du champ → texte d'origine (les textes vides sont ignorés)
      */
     public record Item(String type, Long id, String sourceLang, Map<String, String> fields) {
@@ -115,6 +115,19 @@ public class TranslationService {
         return result;
     }
 
+    /** Traduction trouvée par {@link #localize}, sinon {@code original}. */
+    public static String pick(Map<String, Map<Long, Map<String, String>>> found, String type, Long id, String field,
+            String original) {
+        String value = found.getOrDefault(type, Map.of()).getOrDefault(id, Map.of()).get(field);
+        return value != null ? value : original;
+    }
+
+    /** Textes d'un seul champ, de langue inconnue (avis, titres de profil…) : id → texte. */
+    public static List<Item> items(String type, String field, Map<Long, String> texts) {
+        return texts.entrySet().stream().filter(e -> e.getValue() != null && !e.getValue().isBlank())
+                .map(e -> new Item(type, e.getKey(), null, Map.of(field, e.getValue()))).toList();
+    }
+
     /** Fait traduire d'avance, dans toutes les langues de l'interface, les textes qui ne le sont pas encore. */
     @Transactional(readOnly = true)
     public void prefill(Collection<Item> items) {
@@ -150,13 +163,13 @@ public class TranslationService {
         if (!translator.enabled() || pending.isEmpty()) {
             return;
         }
-        List<Pending> fresh = pending.stream().filter(p -> p.sourceLang() != null && inFlight.add(p.key())).toList();
+        List<Pending> fresh = pending.stream().filter(p -> inFlight.add(p.key())).toList();
         if (fresh.isEmpty()) {
             return;
         }
         // Un appel DeepL par couple de langues
         Map<String, List<Pending>> byPair = fresh.stream()
-                .collect(Collectors.groupingBy(p -> p.sourceLang() + '>' + p.targetLang(), LinkedHashMap::new,
+                .collect(Collectors.groupingBy(p -> (p.sourceLang() == null ? "auto" : p.sourceLang()) + '>' + p.targetLang(), LinkedHashMap::new,
                         Collectors.toList()));
         byPair.values().forEach(group -> worker.submit(() -> translateGroup(group)));
     }

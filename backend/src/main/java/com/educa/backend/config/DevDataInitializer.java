@@ -60,7 +60,8 @@ import com.educa.backend.user.UserRepository;
  *   <li>le parcours complet du compte « diplômé » sur le cours Git (achat enregistré → inscription → 100 % →
  *       contrôles → examen final réussi → certificat émis), joué via les services réels ;</li>
  *   <li>la démo des licences école ({@link DemoSchoolSeeder}) ;</li>
- *   <li>la démo des témoignages ({@link DemoTestimonialSeeder}).</li>
+ *   <li>la démo des témoignages ({@link DemoTestimonialSeeder}) ;</li>
+ *   <li>des leçons enrichies — photo, exercice corrigé, test de leçon ({@link DemoLessonSeeder}).</li>
  * </ul>
  */
 @Component
@@ -84,6 +85,7 @@ public class DevDataInitializer implements ApplicationRunner {
     private final StorageService storageService;
     private final DemoSchoolSeeder schoolSeeder;
     private final DemoTestimonialSeeder testimonialSeeder;
+    private final DemoLessonSeeder lessonSeeder;
 
     public DevDataInitializer(UserRepository userRepository, RoleRepository roleRepository,
                               PasswordEncoder passwordEncoder, CourseRepository courseRepository,
@@ -91,7 +93,8 @@ public class DevDataInitializer implements ApplicationRunner {
                               QuizAttemptService quizAttemptService, CertificateService certificateService,
                               PaymentService paymentService, RatingService ratingService,
                               StorageService storageService, DemoSchoolSeeder schoolSeeder,
-                              DemoTestimonialSeeder testimonialSeeder) {
+                              DemoTestimonialSeeder testimonialSeeder, DemoLessonSeeder lessonSeeder) {
+        this.lessonSeeder = lessonSeeder;
         this.schoolSeeder = schoolSeeder;
         this.testimonialSeeder = testimonialSeeder;
         this.userRepository = userRepository;
@@ -133,6 +136,7 @@ public class DevDataInitializer implements ApplicationRunner {
             }
         }
         courseRepository.findBySlug(CERTIFIED_COURSE_SLUG).ifPresent(course -> seedCertifiedLearner(graduate, course));
+        lessonSeeder.seed(graduate.getId(), CERTIFIED_COURSE_SLUG);
 
         seedInstructorProfile(instructor, "Développeur full-stack, formateur depuis 2015", """
                 Ingénieur logiciel pendant dix ans (Java, Python, bases de données), j'enseigne aujourd'hui \
@@ -367,7 +371,7 @@ public class DevDataInitializer implements ApplicationRunner {
         return quiz;
     }
 
-    private static Question question(QuestionSpec spec, int position) {
+    static Question question(QuestionSpec spec, int position) {
         Question question = new Question();
         question.setStatement(spec.q());
         question.setPoints(1);

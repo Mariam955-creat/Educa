@@ -14,10 +14,17 @@ public record CourseGradeDto(
         int passThreshold,
         Long certificateId) {
 
+    /**
+     * Score d'un test intermédiaire (contrôle de chapitre ou test de leçon) ; {@code passed} = validé : réussi, ou
+     * toutes ses tentatives utilisées.
+     */
     public record ControlScoreDto(
             Long quizId,
             Long chapterId,
+            Long contentId,
+            String type,
             BigDecimal bestScore,
-            long attempts) {
+            long attempts,
+            boolean passed) {
     }
 }

@@ -26,6 +26,9 @@ import com.educa.backend.user.UserService;
 @Service
 public class QuizAttemptService {
 
+    /** Tests intermédiaires, qui forment ensemble la part « contrôles » de la note finale. */
+    private static final java.util.List<QuizType> INTERMEDIATE = java.util.List.of(QuizType.CONTROL, QuizType.LESSON_TEST);
+
     private final QuizRepository quizRepository;
     private final QuizAttemptRepository attemptRepository;
     private final AttemptAnswerRepository attemptAnswerRepository;
@@ -130,12 +133,14 @@ public class QuizAttemptService {
     @Transactional(readOnly = true)
     public CourseGradeDto courseGrade(Long userId, Long courseId) {
         Course course = courseService.requireCourse(courseId);
-        List<Quiz> controls = quizRepository.findByCourseIdAndTypeOrderByIdAsc(courseId, QuizType.CONTROL);
+        List<Quiz> controls = quizRepository.findByCourseIdAndTypeInOrderByIdAsc(courseId, INTERMEDIATE);
 
         List<ControlScoreDto> controlScores = controls.stream().map(q -> {
             BigDecimal best = bestScore(userId, q.getId());
             long attempts = attemptRepository.countByUserIdAndQuizId(userId, q.getId());
-            return new ControlScoreDto(q.getId(), q.getChapterId(), best == null ? BigDecimal.ZERO : best, attempts);
+            boolean passed = unlockService.isValidated(userId, q);
+            return new ControlScoreDto(q.getId(), q.getChapterId(), q.getContentId(), q.getType().name(),
+                    best == null ? BigDecimal.ZERO : best, attempts, passed);
         }).toList();
 
         BigDecimal controlsAverage = controlScores.isEmpty() ? null
@@ -162,8 +167,9 @@ public class QuizAttemptService {
 
     // ---------- privé ----------
 
+    /** Moyenne des meilleurs scores des tests intermédiaires (contrôles de chapitre et tests de leçon) : les 40 %. */
     private BigDecimal controlsAverage(Long userId, Long courseId) {
-        List<Quiz> controls = quizRepository.findByCourseIdAndTypeOrderByIdAsc(courseId, QuizType.CONTROL);
+        List<Quiz> controls = quizRepository.findByCourseIdAndTypeInOrderByIdAsc(courseId, INTERMEDIATE);
         if (controls.isEmpty()) {
             return null;
         }

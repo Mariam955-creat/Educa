@@ -52,10 +52,13 @@ public class SchoolService {
     private final SchoolStudentRepository studentRepository;
 
     private final org.springframework.context.ApplicationEventPublisher events;
+    private final com.educa.backend.notification.NotificationService notifications;
 
     public SchoolService(SchoolRepository schoolRepository, SchoolLicenseRepository licenseRepository,
             LicensePlanService planService, UserService userService, PaymentService paymentService,
-            SchoolStudentRepository studentRepository, org.springframework.context.ApplicationEventPublisher events) {
+            SchoolStudentRepository studentRepository, org.springframework.context.ApplicationEventPublisher events,
+            com.educa.backend.notification.NotificationService notifications) {
+        this.notifications = notifications;
         this.events = events;
         this.studentRepository = studentRepository;
         this.schoolRepository = schoolRepository;
@@ -116,8 +119,12 @@ public class SchoolService {
                 .ifPresent(other -> {
                     throw new ConflictException("Ce compte gère déjà l'école « " + other.getName() + " »");
                 });
+        Long previous = school.getManagerUserId();
         school.setManagerUserId(userId);
         userService.grantRole(userId, RoleName.SCHOOL_ADMIN);
+        if (previous != null && !previous.equals(userId)) {
+            userService.revokeRole(previous, RoleName.SCHOOL_ADMIN);
+        }
         if (licenseRepository.existsBySchoolId(schoolId)) {
             events.publishEvent(new SchoolLicenseActivatedEvent(schoolId, userId));
         }
@@ -125,6 +132,30 @@ public class SchoolService {
     }
 
     // ---------- espace du gestionnaire ----------
+
+    /**
+     * Passation : le gestionnaire transmet la gestion de son école à un autre compte (licence, élèves et historique
+     * restent attachés à l'école). Il perd son rôle de gestionnaire et peut ensuite supprimer son compte.
+     */
+    @Transactional
+    public void handOver(Long userId, String email, String password) {
+        School school = requireManaged(userId);
+        userService.requirePassword(userId, password);
+        Long next = userService.findActiveIdByEmail(email).orElseThrow(() -> new ResourceNotFoundException(
+                "Aucun compte actif avec cet email : la personne doit d'abord créer un compte Omnia"));
+        if (next.equals(userId)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Indiquez le compte d'une autre personne");
+        }
+        userService.forbidManagedAccount(next, "Un compte élève ne peut pas gérer une école");
+        schoolRepository.findByManagerUserId(next).ifPresent(other -> {
+            throw new ConflictException("Ce compte gère déjà l'école « " + other.getName() + " »");
+        });
+        school.setManagerUserId(next);
+        userService.grantRole(next, RoleName.SCHOOL_ADMIN);
+        userService.revokeRole(userId, RoleName.SCHOOL_ADMIN);
+        notifications.notify(next, com.educa.backend.notification.NotificationType.SCHOOL_HANDOVER, school.getName(),
+                null, "/my-school");
+    }
 
     /**
      * Inscription d'une école par un utilisateur connecté, qui en devient le gestionnaire (rôle SCHOOL_ADMIN).

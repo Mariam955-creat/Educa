@@ -104,8 +104,18 @@ export interface ContentItem {
   textBody?: string;
   fileName?: string;
   mimeType?: string;
+  /** Document de la leçon. */
   hasFile: boolean;
+  hasVideo: boolean;
+  videoName?: string;
+  hasImage: boolean;
+  imageCaption?: string;
+  exerciseBody?: string;
+  exerciseSolution?: string;
 }
+
+/** Fichiers facultatifs d'une leçon. */
+export type LessonFile = 'video' | 'document' | 'image';
 
 export interface ChapterItem {
   id: number;
@@ -232,10 +242,13 @@ export interface ChapterFormValue {
 }
 
 export interface ContentFormValue {
-  type: ContentType;
+  type?: ContentType;
   title: string;
   position: number;
   textBody?: string;
+  imageCaption?: string;
+  exerciseBody?: string;
+  exerciseSolution?: string;
 }
 
 export interface ChapterTranslationItem {

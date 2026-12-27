@@ -10,6 +10,7 @@ import {
   ChapterItem,
   ContentFormValue,
   ContentItem,
+  LessonFile,
   CourseDetail,
   CourseFormValue,
   CourseRating,
@@ -144,6 +145,25 @@ export class CourseApiService {
 
   addContent(chapterId: number, body: ContentFormValue): Observable<ContentItem> {
     return this.http.post<ContentItem>(`${this.base}/chapters/${chapterId}/contents`, body);
+  }
+
+  updateContent(id: number, body: ContentFormValue): Observable<ContentItem> {
+    return this.http.put<ContentItem>(`${this.base}/contents/${id}`, body);
+  }
+
+  /** Ajoute ou remplace la vidéo, le document ou la photo d'une leçon. */
+  uploadLessonFile(contentId: number, slot: LessonFile, file: File): Observable<ContentItem> {
+    const form = new FormData();
+    form.append('file', file);
+    return this.http.post<ContentItem>(`${this.base}/contents/${contentId}/${slot}`, form);
+  }
+
+  removeLessonFile(contentId: number, slot: LessonFile): Observable<ContentItem> {
+    return this.http.delete<ContentItem>(`${this.base}/contents/${contentId}/${slot}`);
+  }
+
+  lessonFile(contentId: number, slot: LessonFile): Observable<Blob> {
+    return this.http.get(`${this.base}/contents/${contentId}/${slot}`, { responseType: 'blob' });
   }
 
   deleteContent(id: number): Observable<void> {

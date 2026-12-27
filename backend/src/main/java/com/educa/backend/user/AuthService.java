@@ -1,5 +1,6 @@
 package com.educa.backend.user;
 
+import java.util.Optional;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
@@ -28,6 +29,8 @@ import org.springframework.http.HttpStatus;
 @Service
 public class AuthService {
 
+    private final List<ManagedAccountLock> managedAccountLocks;
+
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final UserRepository userRepository;
@@ -42,7 +45,8 @@ public class AuthService {
     public AuthService(UserRepository userRepository, RoleRepository roleRepository,
                        RefreshTokenRepository refreshTokenRepository, PasswordEncoder passwordEncoder,
                        JwtService jwtService, AuthenticationManager authenticationManager,
-                       UserMapper userMapper, EducaProperties properties) {
+                       UserMapper userMapper, EducaProperties properties, List<ManagedAccountLock> managedAccountLocks) {
+        this.managedAccountLocks = managedAccountLocks;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.refreshTokenRepository = refreshTokenRepository;
@@ -73,6 +77,7 @@ public class AuthService {
 
     @Transactional
     public TokenResponse login(LoginRequest request) {
+        explainClosedManagedAccount(request);
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.email(), request.password()));
 
@@ -154,6 +159,25 @@ public class AuthService {
         user.setDeletedAt(Instant.now());
         user.setEnabled(false);
         refreshTokenRepository.findByUser_IdAndRevokedFalse(userId).forEach(token -> token.setRevoked(true));
+    }
+
+    /**
+     * Compte d'élève fermé par son école, avec le bon mot de passe : on explique pourquoi (au lieu de « identifiants
+     * invalides »), sans rien révéler à qui ne connaît pas le mot de passe.
+     */
+    private void explainClosedManagedAccount(LoginRequest request) {
+        userRepository.findByLogin(request.email())
+                .filter(user -> user.getUsername() != null && !user.isEnabled() && user.getDeletedAt() == null)
+                .filter(user -> passwordEncoder.matches(request.password(), user.getPasswordHash()))
+                .flatMap(user -> managedAccountLocks.stream().map(l -> l.lockOf(user.getId()))
+                        .flatMap(Optional::stream).findFirst())
+                .ifPresent(lock -> {
+                    throw new ApiException(HttpStatus.FORBIDDEN, lock.suspended()
+                            ? "Ton compte a été suspendu par ton école (" + lock.schoolName() + "). Contacte ton école."
+                            : "Ton compte a été fermé par ton école (" + lock.schoolName() + "). Contacte ton école.",
+                            lock.suspended() ? "SCHOOL_ACCOUNT_SUSPENDED" : "SCHOOL_ACCOUNT_ARCHIVED",
+                            java.util.Map.of("school", lock.schoolName()));
+                });
     }
 
     @Transactional

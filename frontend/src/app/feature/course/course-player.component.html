@@ -1,0 +1,207 @@
+@if (course(); as c) {
+  <div class="player">
+    <!-- Barre du cours -->
+    <header class="topbar">
+      <a class="back" [routerLink]="['/courses', c.slug]" [attr.aria-label]="'player.backToCourse' | translate">‹</a>
+      <div class="top-title">
+        <span class="top-kicker">{{ 'player.kicker' | translate }}</span>
+        <strong>{{ c.title }}</strong>
+      </div>
+      <div class="top-progress" [title]="'player.lessonsDone' | translate: { done: lessonsDone(), total: lessonCount() }">
+        <span class="ring" [style.--p]="progress()"><span>{{ progress() }} %</span></span>
+        <span class="top-progress-text">{{ 'player.lessonsDone' | translate: { done: lessonsDone(), total: lessonCount() } }}</span>
+      </div>
+      <button type="button" class="outline-toggle" (click)="outlineOpen.set(!outlineOpen())" [attr.aria-expanded]="outlineOpen()">
+        ☰ {{ 'player.outline' | translate }}
+      </button>
+    </header>
+
+    <div class="layout">
+      <!-- Étape courante -->
+      <main class="stage">
+        @if (loading()) {
+          <p class="muted pad">{{ 'common.loading' | translate }}</p>
+        } @else {
+        @if (current(); as s) {
+          <div class="frame">
+            @switch (s.kind) {
+              @case ('lesson') {
+                <p class="crumb">
+                  {{ 'player.section' | translate: { n: s.chapter.position } }} · {{ s.chapter.title }}
+                  <span class="crumb-count">{{ 'player.lessonOf' | translate: { n: s.number, total: s.count } }}</span>
+                </p>
+                <h1>{{ s.content.title }}</h1>
+                @if (s.content.type === 'TEXT') {
+                  <div class="reading">{{ s.content.textBody }}</div>
+                } @else if (s.content.type === 'VIDEO' && s.content.hasFile) {
+                  @if (mediaUrl(); as url) {
+                    <video class="video" [src]="url" controls preload="metadata"></video>
+                  } @else {
+                    <div class="video placeholder">{{ 'common.loading' | translate }}</div>
+                  }
+                } @else if (s.content.hasFile) {
+                  <div class="file-card">
+                    <span class="file-icon" aria-hidden="true">📄</span>
+                    <div>
+                      <strong>{{ s.content.fileName }}</strong>
+                      <p class="muted">{{ 'player.documentHint' | translate }}</p>
+                    </div>
+                    <button type="button" class="btn" (click)="openFile(s.content)">{{ 'player.openDocument' | translate }}</button>
+                  </div>
+                } @else {
+                  <p class="muted">{{ 'course.noFile' | translate }}</p>
+                }
+              }
+              @case ('control') {
+                <div class="quiz-card">
+                  <span class="quiz-icon" aria-hidden="true">📝</span>
+                  <p class="crumb">{{ 'player.section' | translate: { n: s.chapter.position } }} · {{ s.chapter.title }}</p>
+                  <h1>{{ s.quiz.title }}</h1>
+                  <p class="muted">{{ 'player.controlHint' | translate: { count: s.quiz.questionCount } }}</p>
+                  @if (bestScore(s.quiz.quizId); as best) {
+                    <p class="score">{{ 'player.bestScore' | translate: { score: best } }}</p>
+                  }
+                  <a class="btn" [routerLink]="['/quizzes', s.quiz.quizId]" [queryParams]="quizQuery(s)">
+                    {{ (bestScore(s.quiz.quizId) !== null ? 'player.retakeControl' : 'course.takeControl') | translate }}
+                  </a>
+                </div>
+              }
+              @case ('exam') {
+                <div class="quiz-card exam">
+                  <span class="quiz-icon" aria-hidden="true">🎓</span>
+                  <h1>{{ s.quiz.title }}</h1>
+                  @if (grade(); as g) {
+                    @if (g.finalExamUnlocked) {
+                      <p class="muted">{{ 'player.examHint' | translate: { count: s.quiz.questionCount, threshold: g.passThreshold } }}</p>
+                      @if (g.finalExamBestScore !== null) {
+                        <p class="score">{{ 'course.finalExamBest' | translate: { score: g.finalExamBestScore } }}</p>
+                      }
+                      @if (g.finalGrade !== null) {
+                        <p class="score">{{ 'course.finalGrade' | translate: { grade: g.finalGrade, threshold: g.passThreshold } }}</p>
+                      }
+                      <a class="btn" [routerLink]="['/quizzes', s.quiz.quizId]" [queryParams]="quizQuery(s)">{{ 'course.takeFinalExam' | translate }}</a>
+                      @if (g.certificateId) {
+                        <a class="btn ghost" routerLink="/account/certificates">{{ 'player.certificates' | translate }}</a>
+                      }
+                    } @else {
+                      <p class="locked">🔒 {{ 'course.finalExamLocked' | translate }}</p>
+                      <p class="muted">{{ 'player.lessonsDone' | translate: { done: lessonsDone(), total: lessonCount() } }}</p>
+                    }
+                  }
+                </div>
+              }
+            }
+          </div>
+
+          <!-- Navigation entre les étapes -->
+          <div class="step-nav">
+            <button type="button" class="nav" [disabled]="!previous()" (click)="go(previous())">← {{ 'player.previous' | translate }}</button>
+            @if (s.kind === 'lesson') {
+              @if (isDone(s.content)) {
+                <span class="done-badge">✓ {{ 'course.completed' | translate }}</span>
+              } @else {
+                <button type="button" class="nav ghost" [disabled]="busy()" (click)="complete(false)">{{ 'course.markComplete' | translate }}</button>
+              }
+              @if (next()) {
+                <button type="button" class="nav primary" [disabled]="busy()" (click)="complete(true)">
+                  {{ (isDone(s.content) ? 'player.next' : 'player.completeAndNext') | translate }} →
+                </button>
+              }
+            } @else {
+              <button type="button" class="nav primary" [disabled]="!next()" (click)="go(next())">{{ 'player.next' | translate }} →</button>
+            }
+          </div>
+
+          <!-- Onglets sous la leçon -->
+          <nav class="tabs" role="tablist">
+            @for (t of ['overview', 'assistant', 'reviews']; track t) {
+              <button type="button" role="tab" [class.active]="tab() === t" [attr.aria-selected]="tab() === t" (click)="tab.set($any(t))">
+                {{ 'player.tabs.' + t | translate }}
+              </button>
+            }
+          </nav>
+          <div class="tab-panel">
+            @switch (tab()) {
+              @case ('overview') {
+                <h2>{{ 'player.about' | translate }}</h2>
+                <p>{{ c.description }}</p>
+                @if (c.objectives.length) {
+                  <h3>{{ 'player.objectives' | translate }}</h3>
+                  <ul class="objectives">
+                    @for (o of c.objectives; track o) {
+                      <li>{{ o }}</li>
+                    }
+                  </ul>
+                }
+                <p class="muted">{{ 'course.by' | translate: { instructor: c.instructorName, language: c.language } }}</p>
+              }
+              @case ('assistant') {
+                <app-assistant-chat [courseId]="c.id" />
+              }
+              @case ('reviews') {
+                <app-course-reviews [courseId]="c.id" [progress]="progress()" />
+              }
+            }
+          </div>
+        }
+        }
+      </main>
+
+      <!-- Contenu du cours -->
+      <aside class="outline" [class.open]="outlineOpen()">
+        <div class="outline-head">
+          <h2>{{ 'player.outline' | translate }}</h2>
+          <button type="button" class="close" (click)="outlineOpen.set(false)" [attr.aria-label]="'player.closeOutline' | translate">✕</button>
+        </div>
+        @for (ch of c.chapters; track ch.id) {
+          <section class="section">
+            <button type="button" class="section-head" (click)="toggleChapter(ch.id)" [attr.aria-expanded]="!collapsed().has(ch.id)">
+              <span class="section-title">{{ 'player.section' | translate: { n: ch.position } }} : {{ ch.title }}</span>
+              <span class="section-meta">{{ chapterDone(ch) }}/{{ ch.contents.length }}</span>
+              <span class="chevron" [class.up]="!collapsed().has(ch.id)" aria-hidden="true">⌄</span>
+            </button>
+            @if (!collapsed().has(ch.id)) {
+              <ul>
+                @for (st of stepsOf(ch); track st.key) {
+                  <li>
+                    <button type="button" class="item" [class.active]="current()?.key === st.key" (click)="go(st)">
+                      <span class="check" [class.on]="stepDone(st)" aria-hidden="true">{{ stepDone(st) ? '✓' : '' }}</span>
+                      <span class="item-text">
+                        <span class="item-title">
+                          @if (st.kind === 'lesson') { {{ st.number }}. {{ st.content.title }} } @else { {{ st.quiz.title }} }
+                        </span>
+                        <small>
+                          @if (st.kind === 'lesson') {
+                            {{ (st.content.type === 'TEXT' ? '📖 ' : st.content.type === 'VIDEO' ? '▶ ' : '📄 ') }}{{ ('player.type.' + st.content.type) | translate }}
+                          } @else {
+                            📝 {{ 'player.type.CONTROL' | translate }}
+                          }
+                        </small>
+                      </span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        }
+        @if (examStep(); as ex) {
+          <button type="button" class="item exam-item" [class.active]="current()?.key === ex.key" (click)="go(ex)">
+            <span class="check" [class.on]="stepDone(ex)" aria-hidden="true">{{ grade()?.finalExamUnlocked ? (stepDone(ex) ? '✓' : '') : '🔒' }}</span>
+            <span class="item-text">
+              <span class="item-title">{{ 'player.finalExam' | translate }}</span>
+              <small>🎓 {{ (grade()?.finalExamUnlocked ? 'player.examUnlocked' : 'player.examLocked') | translate }}</small>
+            </span>
+          </button>
+        }
+      </aside>
+      @if (outlineOpen()) {
+        <div class="backdrop" (click)="outlineOpen.set(false)"></div>
+      }
+    </div>
+  </div>
+} @else if (error()) {
+  <p class="form-error pad">{{ 'course.loadError' | translate }}</p>
+} @else {
+  <p class="muted pad">{{ 'common.loading' | translate }}</p>
+}

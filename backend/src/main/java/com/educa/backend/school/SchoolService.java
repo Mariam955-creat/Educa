@@ -40,6 +40,10 @@ import com.educa.backend.user.dto.UserDto;
 @Service
 public class SchoolService {
 
+    /** Entre licences qui se chevauchent (montée de formule) : la plus grande, puis celle qui finit le plus tard. */
+    private static final Comparator<SchoolLicense> CURRENT_FIRST =
+            Comparator.comparingInt(SchoolLicense::getSeats).thenComparing(SchoolLicense::getEndsAt);
+
     private final SchoolRepository schoolRepository;
     private final SchoolLicenseRepository licenseRepository;
     private final LicensePlanService planService;
@@ -175,6 +179,12 @@ public class SchoolService {
         if (!plan.isActive() || plan.isTrial() || plan.getPrice().signum() <= 0) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Cette formule ne peut pas être achetée en ligne");
         }
+        // Pendant une licence (en cours ou à venir), seule une formule supérieure peut être achetée
+        int held = heldSeats(school.getId(), Instant.now());
+        if (held > 0 && plan.getSeats() <= held) {
+            throw new ConflictException("Votre école a déjà une licence de " + held
+                    + " places en cours : seule une formule supérieure peut être achetée");
+        }
         return paymentService.startSchoolLicenseCheckout(userId, new SchoolLicenseCheckout(school.getId(),
                 school.getName(), plan.getCode(), plan.getSeats(), plan.getDurationDays(), plan.getPrice()));
     }
@@ -192,8 +202,9 @@ public class SchoolService {
         School school = require(event.schoolId());
         LicensePlan plan = planService.find(event.planCode()).orElse(null);
         Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
-        createLicense(school, plan, event.seats(), event.days(), event.amount(), nextStart(school.getId(), now),
-                LicenseSource.PAYMENT, event.paymentId());
+        // Une formule supérieure prend effet tout de suite ; sans licence en cours, la licence commence aussi maintenant
+        createLicense(school, plan, event.seats(), event.days(), event.amount(), now, LicenseSource.PAYMENT,
+                event.paymentId());
     }
 
     @Transactional
@@ -297,17 +308,26 @@ public class SchoolService {
                 .orElse(now);
     }
 
+    /** Places de la plus grande licence active non terminée (en cours ou à venir), essai compris ; 0 sinon. */
+    private int heldSeats(Long schoolId, Instant now) {
+        return licenseRepository.findBySchoolIdOrderByStartsAtDesc(schoolId).stream()
+                .filter(license -> license.getStatus() == LicenseStatus.ACTIVE && license.getEndsAt().isAfter(now))
+                .mapToInt(SchoolLicense::getSeats)
+                .max()
+                .orElse(0);
+    }
+
     /** Places de la licence en cours (0 sans licence en cours). */
     int currentSeats(School school) {
         return currentLicense(school).map(SchoolLicense::getSeats).orElse(0);
     }
 
-    /** Licence en cours (celle qui finit le plus tard si plusieurs se chevauchent). */
+    /** Licence en cours : si plusieurs se chevauchent (montée de formule), celle qui a le plus de places, puis qui finit le plus tard. */
     java.util.Optional<SchoolLicense> currentLicense(School school) {
         Instant now = Instant.now();
         return licenseRepository.findBySchoolIdOrderByStartsAtDesc(school.getId()).stream()
                 .filter(license -> license.isCurrent(now))
-                .max(Comparator.comparing(SchoolLicense::getEndsAt));
+                .max(CURRENT_FIRST);
     }
 
     /** Nom de l'école gérée par ce compte, si elle a déjà eu au moins une licence (essai compris). */
@@ -355,7 +375,7 @@ public class SchoolService {
     private static LicenseDto currentOf(List<SchoolLicense> licenses, Instant now) {
         return licenses.stream()
                 .filter(license -> license.isCurrent(now))
-                .max(Comparator.comparing(SchoolLicense::getEndsAt))
+                .max(CURRENT_FIRST)
                 .map(license -> toDto(license, now))
                 .orElse(null);
     }

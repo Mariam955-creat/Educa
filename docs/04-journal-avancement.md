@@ -1800,3 +1800,15 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 - Données de dev : premier paiement de Kady School confirmé (licence Classe 50 places, facture `INV-2026-000064`), second remboursé dans Stripe (mode test) et passé à `FAILED`.
 
 **Vérifié** : `SchoolManagerTest` 6/6 (2 nouveaux), `CoursePaymentFlowTest`, `CartCheckoutTest`, `SchoolDashboardShareTest`, `SchoolAccessTest` verts ; `npm run build` + `test:ci` 37/37. Non vérifié au navigateur.
+
+
+## [2026-12-27] Licences école : registre admin, blocage des élèves, passation et transfert
+
+**Demandé** : voir côté admin les écoles qui ont une licence et celles qui ne renouvellent pas ; pouvoir passer sa licence à quelqu'un d'autre quand un gestionnaire supprime son compte ou qu'une école arrête ; qu'une école puisse bloquer un élève, qui doit voir « compte suspendu, contacte ton école ». Choix validés : registre des licences, passation + transfert validé par l'admin, blocage immédiat avec motif privé.
+
+**Fait** (détail : `docs/08-module-ecoles.md` §8)
+- Registre `/admin/licenses` (`LicenseRegistryService`, situations calculées, indicateurs).
+- Blocage d'un élève (V35) : place et progression gardées, sessions fermées tout de suite (`AccessRevocations`, jetons d'accès émis avant le blocage refusés), `403` avec `code` + `details` (nouveaux champs facultatifs de `ApiError`) ; l'archivage renvoie aussi désormais `SCHOOL_ACCOUNT_ARCHIVED` au lieu de « identifiants invalides ». Désactiver un compte depuis l'admin ferme aussi ses sessions.
+- Passation de la gestion, garde `AccountClosureGuard` sur la suppression de compte, transfert de licence (V36) validé par l'admin, notifications.
+
+**Vérifié** : `./mvnw test` → **192/192** ; `npm run build` + `test:ci` 37/37. Non vérifié au navigateur. Migrations V35 et V36 à appliquer au redémarrage du backend.

@@ -45,6 +45,8 @@ export class CourseInfoFormComponent implements OnDestroy {
   readonly course = input<CourseDetail | null>(null);
   readonly languages = input<CourseLanguage[]>([]);
   readonly saving = input(false);
+  /** Sections affichées (assistant) : présentation (1-2), prix (3, + couverture à la création) ou tout. */
+  readonly part = input<'all' | 'about' | 'pricing'>('all');
   readonly submitted = output<CourseFormSubmit>();
 
   readonly categories = COURSE_CATEGORIES;

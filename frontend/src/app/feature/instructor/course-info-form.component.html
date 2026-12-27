@@ -1,6 +1,6 @@
 <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
   <!-- 1. Informations générales -->
-  <fieldset class="section">
+  <fieldset class="section" [hidden]="part() === 'pricing'">
     <legend>
       <span class="step">1</span>
       <span>
@@ -58,7 +58,7 @@
   </fieldset>
 
   <!-- 2. Ce que les apprenants vont acquérir -->
-  <fieldset class="section">
+  <fieldset class="section" [hidden]="part() === 'pricing'">
     <legend>
       <span class="step">2</span>
       <span>
@@ -109,7 +109,7 @@
   </fieldset>
 
   <!-- 3. Prix et évaluation -->
-  <fieldset class="section">
+  <fieldset class="section" [hidden]="part() === 'about'">
     <legend>
       <span class="step">3</span>
       <span>
@@ -161,7 +161,7 @@
 
   <!-- 4. Couverture (à la création ; ensuite, section dédiée de l'éditeur) -->
   @if (!course()) {
-    <fieldset class="section">
+    <fieldset class="section" [hidden]="part() === 'about'">
       <legend>
         <span class="step">4</span>
         <span>
@@ -189,11 +189,16 @@
   }
 
   <div class="submit-bar">
+    @if (course() || part() !== 'about') {
+      <button type="submit" class="primary" [disabled]="saving()">
+        {{ (course() ? 'courseEditor.save' : 'courseEditor.create') | translate }}
+      </button>
+    }
     @if (form.invalid && form.touched) {
       <span class="field-error">{{ 'courseForm.fixErrors' | translate }}</span>
     }
-    <button type="submit" class="primary" [disabled]="saving()">
-      {{ (course() ? 'courseEditor.save' : 'courseEditor.create') | translate }}
-    </button>
+    <!-- boutons de l'assistant (Précédent / Suivant), fournis par l'éditeur -->
+    <span class="bar-spacer"></span>
+    <ng-content />
   </div>
 </form>

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -26,9 +27,12 @@ interface TranslationDraft {
   chapters: ChapterTranslationDraft[];
 }
 
+type EditorStep = 'info' | 'pricing' | 'media' | 'program' | 'schools' | 'translations';
+
 @Component({
   selector: 'app-course-editor',
   imports: [
+    NgTemplateOutlet,
     LessonEditorComponent,
     FormsModule,
     ReactiveFormsModule,
@@ -58,6 +62,11 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
   readonly quizzes = signal<CourseQuizzes | null>(null);
   readonly languages = signal<CourseLanguage[]>([]);
   readonly isNew = computed(() => this.course() === null);
+
+  /** Étapes de l'assistant ; l'étape courante est gardée dans l'URL (?step=). */
+  readonly steps = ['info', 'pricing', 'media', 'program', 'schools', 'translations'] as const;
+  readonly step = signal<EditorStep>('info');
+  readonly stepIndex = computed(() => this.steps.indexOf(this.step()));
   /** Langues actives + langue déjà choisie par ce cours, même si désactivée depuis (évite de perdre la sélection visuelle). */
   readonly selectableLanguages = computed<CourseLanguage[]>(() => {
     const active = this.languages();
@@ -132,7 +141,29 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
     position: [1, [Validators.required, Validators.min(1)]],
   });
 
+  goTo(step: EditorStep): void {
+    if (!this.canOpen(step)) return;
+    this.step.set(step);
+    this.editingLessonId.set(null);
+    void this.router.navigate([], { queryParams: { step }, queryParamsHandling: 'merge', replaceUrl: true });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /** Avant la création du cours, seules les étapes du formulaire (informations, prix) sont ouvertes. */
+  canOpen(step: EditorStep): boolean {
+    return !this.isNew() || step === 'info' || step === 'pricing';
+  }
+
+  move(delta: number): void {
+    const next = this.steps[this.stepIndex() + delta];
+    if (next) this.goTo(next);
+  }
+
   ngOnInit(): void {
+    const wanted = this.route.snapshot.queryParamMap.get('step') as EditorStep | null;
+    if (wanted && this.steps.includes(wanted)) {
+      this.step.set(wanted);
+    }
     this.languageApi.active().subscribe({ next: (list) => this.languages.set(list), error: () => undefined });
     const slug = this.route.snapshot.paramMap.get('slug');
     if (slug) {
@@ -204,7 +235,7 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
         // Création : la couverture choisie dans le formulaire est téléversée une fois le cours créé
         const openEditor = () => {
           this.saving.set(false);
-          void this.router.navigate(['/instructor/courses', summary.slug, 'edit']);
+          void this.router.navigate(['/instructor/courses', summary.slug, 'edit'], { queryParams: { step: 'media' } });
         };
         if (!cover) {
           openEditor();

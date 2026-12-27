@@ -10,14 +10,33 @@
     <app-course-review-banner [course]="current" (changed)="reload()" />
   }
 
-  <app-course-info-form
-    [course]="course()"
-    [languages]="selectableLanguages()"
-    [saving]="saving()"
-    (submitted)="saveCourse($event)"
-  />
+  <nav class="wizard" [attr.aria-label]="'courseEditor.wizard.label' | translate">
+    @for (s of steps; track s; let i = $index) {
+      <button type="button" class="step" [class.active]="step() === s" [class.done]="stepIndex() > i"
+        [disabled]="!canOpen(s)" [attr.aria-current]="step() === s ? 'step' : null" (click)="goTo(s)">
+        <span class="num">{{ stepIndex() > i ? '✓' : i + 1 }}</span>
+        <span class="name">{{ 'courseEditor.wizard.' + s | translate }}</span>
+      </button>
+    }
+  </nav>
+  @if (isNew()) {
+    <p class="muted wizard-hint">{{ 'courseEditor.wizard.newHint' | translate }}</p>
+  }
+
+  @if (step() === 'info' || step() === 'pricing') {
+    <app-course-info-form
+      [part]="step() === 'info' ? 'about' : 'pricing'"
+      [course]="course()"
+      [languages]="selectableLanguages()"
+      [saving]="saving()"
+      (submitted)="saveCourse($event)"
+    >
+      <ng-container *ngTemplateOutlet="wizardButtons" />
+    </app-course-info-form>
+  }
 
   @if (course(); as c) {
+    @if (step() === 'media') {
     <h2>{{ 'courseEditor.cover' | translate }}</h2>
     <div class="card cover-card">
       <div class="cover-preview">
@@ -60,9 +79,14 @@
       </div>
     </div>
 
+    }
+
+    @if (step() === 'schools') {
     <h2>{{ 'courseEditor.school.title' | translate }}</h2>
     <app-course-school-access [courseId]="c.id" />
+    }
 
+    @if (step() === 'program') {
     <h2>{{ 'courseEditor.chapters' | translate }}</h2>
     @if (c.chapters.length === 0) {
       <p class="muted">{{ 'courseEditor.noChapters' | translate }}</p>
@@ -154,6 +178,9 @@
       </form>
     }
 
+    }
+
+    @if (step() === 'translations') {
     <article class="card sub translations">
       <h3>{{ 'courseEditor.translations.title' | translate }}</h3>
       <label>
@@ -212,5 +239,24 @@
         }
       }
     </article>
+    }
   }
+
+  @if (step() !== 'info' && step() !== 'pricing') {
+    <div class="wizard-nav">
+      <span class="spacer"></span>
+      <ng-container *ngTemplateOutlet="wizardButtons" />
+    </div>
+  }
+
+  <ng-template #wizardButtons>
+    @if (stepIndex() > 0) {
+      <button type="button" class="ghost" (click)="move(-1)">‹ {{ 'courseEditor.wizard.previous' | translate }}</button>
+    }
+    @if (stepIndex() < steps.length - 1 && canOpen(steps[stepIndex() + 1])) {
+      <button type="button" class="next" (click)="move(1)">
+        {{ 'courseEditor.wizard.next' | translate }} : {{ 'courseEditor.wizard.' + steps[stepIndex() + 1] | translate }} ›
+      </button>
+    }
+  </ng-template>
 </section>

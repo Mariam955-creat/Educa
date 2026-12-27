@@ -7,7 +7,9 @@
     } @else {
       <a routerLink="/subscription" routerLinkActive="active">{{ 'nav.subscribe' | translate }}</a>
     }
-    <a routerLink="/for-schools" routerLinkActive="active">{{ 'nav.schools' | translate }}</a>
+    @if (!auth.isSchoolStudent()) {
+      <a routerLink="/for-schools" routerLinkActive="active">{{ 'nav.schools' | translate }}</a>
+    }
   </nav>
 
   @if (auth.isAuthenticated()) {

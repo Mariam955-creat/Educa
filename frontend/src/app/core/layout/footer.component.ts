@@ -45,7 +45,9 @@ import { LanguageService } from '../i18n/language.service';
 
         <nav class="col" [attr.aria-label]="'nav.schools' | translate">
           <h3>{{ 'nav.schools' | translate }}</h3>
-          <a routerLink="/for-schools">{{ 'footer.forSchools' | translate }}</a>
+          @if (!auth.isSchoolStudent()) {
+            <a routerLink="/for-schools">{{ 'footer.forSchools' | translate }}</a>
+          }
           @if (auth.hasRole('SCHOOL_ADMIN')) {
             <a routerLink="/my-school">{{ 'school.my.nav' | translate }}</a>
           }

@@ -1769,3 +1769,15 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Vérifié** : `npm run build` sans avertissement, `npm run test:ci` → 37/37. Non vérifié au navigateur.
 
 **Écart avec la structure demandée** (à décider) : aujourd'hui une « leçon » = un seul contenu (texte, vidéo ou document) et le test est par chapitre ; la demande prévoit des leçons à plusieurs blocs (texte, vidéo, photo…) avec exercices et un test après chaque leçon → évolution du modèle (backend + éditeur formateur + démo).
+
+## [2026-12-27] Structure des cours, version allégée : leçons enrichies et tests de leçon (C.1 → C.3)
+
+**Décision** : le plan complet (chapitres → leçons → blocs, nouvelle table et reprise des données) est remplacé par une **version allégée** : on garde le modèle (une leçon = une ligne `contents`) et on l'enrichit. Plan : `docs/10-structure-des-cours.md`.
+
+**Fait**
+- **C.1 — backend** : `V34__lesson_supports_and_tests.sql` (colonnes `video_*`, `image_*`, `exercise_body/solution` sur `contents`, vidéos existantes déplacées dans `video_*` ; `quizzes.content_id` + type `LESSON_TEST`, un test au plus par leçon). Une leçon cumule texte, vidéo, photo + légende, document, exercice + correction, tous facultatifs ; routes `POST/DELETE/GET /contents/{id}/video|document|image` (type réel vérifié, photo ≤ 5 Mo) ; `POST /contents/{id}/lesson-test` ; `lessonTests` dans `GET /courses/{id}/quizzes` ; la note (40 %) fait la moyenne des contrôles **et** des tests de leçon ; l'examen final s'ouvre quand les leçons sont lues et tous ces tests **validés** (réussis, ou toutes leurs tentatives utilisées — pour ne jamais bloquer un apprenant) ; soumission refusée si une leçon n'a aucun support ; l'assistant IA lit les exercices.
+- **C.2 — frontend** : `feature/instructor/lesson-editor` (sections facultatives, ajout/remplacement/retrait des fichiers, test de la leçon), ouvert depuis chaque leçon de `course-editor` ; création d'une leçon simplifiée (titre + position, l'éditeur s'ouvre ensuite). Lecteur : `feature/course/lesson-view` affiche les supports remplis dans l'ordre fixe (vidéo, texte, photo, document, exercice avec « Voir la correction »), le test de la leçon devient l'étape suivante (« Terminer et passer au test »), cases cochées = validé, reprise à la première étape non validée ; programme du cours avec les tests de leçon. Textes FR/EN/DE/NL.
+- **C.3 — démo** : `demo/lesson-extras.json` + `config/DemoLessonSeeder` (idempotent, s'applique aussi à une base existante) : 18 ajouts sur Python, Git, SQL et Photographie (5 photos, 7 exercices, 6 tests de leçon) ; l'apprenante diplômée réussit les tests ajoutés au cours Git (certificat et note 100 inchangés). e2e : contrôle de démo du scénario limité à une tentative (le cas « sous le seuil » reste valide avec D2) + `LES-01`→`LES-03`.
+
+**Vérifié** : `./mvnw test` → **185/185** (`LessonSupportTest` 4, `LessonTestFlowTest` 2) ; `npm run build` sans avertissement, `npm run test:ci` → 37/37 ; backend sur 8082 avec la base de dev (V34 appliquée, 18 enrichissements) → e2e **77/77 PASS**. Non vérifié au navigateur.
+

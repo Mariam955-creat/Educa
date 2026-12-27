@@ -70,38 +70,112 @@ public class ContentController {
         return contentService.attachFile(id, file);
     }
 
+    /** Route historique : le document de la leçon, ou à défaut sa vidéo. */
     @GetMapping("/contents/{id}/file")
     public ResponseEntity<Resource> downloadFile(@PathVariable Long id) {
+        Content content = readable(id);
+        return content.hasFile() || !content.hasVideo() ? serve(content, LessonFile.DOCUMENT) : serve(content, LessonFile.VIDEO);
+    }
+
+    // ---------- supports d'une leçon : vidéo, document, photo (chacun facultatif) ----------
+
+    @PostMapping("/contents/{id}/video")
+    @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+    public ContentDto uploadVideo(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
+        return contentService.attach(id, LessonFile.VIDEO, file);
+    }
+
+    @PostMapping("/contents/{id}/document")
+    @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+    public ContentDto uploadDocument(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
+        return contentService.attach(id, LessonFile.DOCUMENT, file);
+    }
+
+    @PostMapping("/contents/{id}/image")
+    @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+    public ContentDto uploadImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
+        return contentService.attach(id, LessonFile.IMAGE, file);
+    }
+
+    @DeleteMapping("/contents/{id}/video")
+    @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+    public ContentDto removeVideo(@PathVariable Long id) {
+        return contentService.detach(id, LessonFile.VIDEO);
+    }
+
+    @DeleteMapping("/contents/{id}/document")
+    @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+    public ContentDto removeDocument(@PathVariable Long id) {
+        return contentService.detach(id, LessonFile.DOCUMENT);
+    }
+
+    @DeleteMapping("/contents/{id}/image")
+    @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+    public ContentDto removeImage(@PathVariable Long id) {
+        return contentService.detach(id, LessonFile.IMAGE);
+    }
+
+    @GetMapping("/contents/{id}/video")
+    public ResponseEntity<Resource> video(@PathVariable Long id) {
+        return serve(readable(id), LessonFile.VIDEO);
+    }
+
+    @GetMapping("/contents/{id}/document")
+    public ResponseEntity<Resource> document(@PathVariable Long id) {
+        return serve(readable(id), LessonFile.DOCUMENT);
+    }
+
+    @GetMapping("/contents/{id}/image")
+    public ResponseEntity<Resource> image(@PathVariable Long id) {
+        return serve(readable(id), LessonFile.IMAGE);
+    }
+
+    /** Leçon lisible par l'utilisateur courant : propriétaire, admin, ou inscrit au cours. */
+    private Content readable(Long id) {
         Content content = contentService.requireForReading(id);
         Long courseId = contentService.courseIdOf(id);
-
         if (!courseService.isOwnerOrAdmin(courseId)) {
             enrollmentService.requireCourseAccess(CurrentUser.id(), courseId);
         }
-        if (!content.hasFile()) {
+        return content;
+    }
+
+    private ResponseEntity<Resource> serve(Content content, LessonFile slot) {
+        String key = switch (slot) {
+            case VIDEO -> content.getVideoKey();
+            case DOCUMENT -> content.getFileKey();
+            case IMAGE -> content.getImageKey();
+        };
+        if (key == null || key.isBlank()) {
             throw new ApiException(HttpStatus.NOT_FOUND, "Aucun fichier associé à ce contenu");
         }
-
-        Resource resource = contentService.loadFile(content);
-
-        // Le type MIME est fourni par le téléverseur : on le parse défensivement et on ne
-        // sert « inline » que les formats sûrs (les autres en pièce jointe) pour éviter
-        // qu'un HTML/SVG piégé s'exécute sur l'origine de l'API.
+        String mime = switch (slot) {
+            case VIDEO -> content.getVideoType();
+            case DOCUMENT -> content.getMimeType();
+            case IMAGE -> content.getImageType();
+        };
+        String name = switch (slot) {
+            case VIDEO -> content.getVideoName();
+            case DOCUMENT -> content.getFileName();
+            case IMAGE -> "photo";
+        };
+        // Type détecté au téléversement, parsé défensivement ; seuls les formats sûrs sont servis « inline »
+        // (les autres en pièce jointe) pour qu'un HTML/SVG piégé ne s'exécute pas sur l'origine de l'API.
         MediaType mediaType = MediaType.APPLICATION_OCTET_STREAM;
-        if (content.getMimeType() != null) {
+        if (mime != null) {
             try {
-                mediaType = MediaType.parseMediaType(content.getMimeType());
+                mediaType = MediaType.parseMediaType(mime);
             } catch (InvalidMediaTypeException ignored) {
                 // reste application/octet-stream
             }
         }
         String disposition = (isInlineSafe(mediaType) ? "inline" : "attachment")
-                + "; filename=\"" + sanitizeFilename(content.getFileName()) + "\"";
+                + "; filename=\"" + sanitizeFilename(name) + "\"";
         return ResponseEntity.ok()
                 .contentType(mediaType)
                 .header(HttpHeaders.CONTENT_DISPOSITION, disposition)
                 .header("X-Content-Type-Options", "nosniff")
-                .body(resource);
+                .body(contentService.load(key));
     }
 
     private static final List<MediaType> INLINE_SAFE = List.of(

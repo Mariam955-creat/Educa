@@ -124,45 +124,6 @@
           <li>{{ ch.title }}</li>
         }
       </ol>
-    } @else {
-      @if (grade(); as g) {
-        <article class="grade-panel" id="evaluation">
-          <h2>{{ 'course.evaluation' | translate }}</h2>
-          <p>
-            {{ 'course.progress' | translate: { percent: g.progressPercent } }}
-            @if (g.controlsAverage !== null) {
-              {{ 'course.controlsAverage' | translate: { avg: g.controlsAverage } }}
-            }
-          </p>
-
-          @if (quizzes()?.finalExam; as exam) {
-            <div class="final-exam">
-              <div>
-                <strong>{{ exam.title }}</strong>
-                @if (g.finalExamBestScore !== null) {
-                  <span class="best">{{ 'course.finalExamBest' | translate: { score: g.finalExamBestScore } }}</span>
-                }
-              </div>
-              @if (g.finalExamUnlocked) {
-                <a class="btn-sm" [routerLink]="['/quizzes', exam.quizId]">{{ 'course.takeFinalExam' | translate }}</a>
-              } @else {
-                <span class="locked">{{ 'course.finalExamLocked' | translate }}</span>
-              }
-            </div>
-
-            @if (g.finalGrade !== null) {
-              <p class="final-grade">
-                {{ 'course.finalGrade' | translate: { grade: g.finalGrade, threshold: g.passThreshold } }}
-              </p>
-            }
-            @if (g.certificateId) {
-              <button type="button" class="cert-btn" (click)="downloadCertificate()">
-                {{ 'course.downloadCertificate' | translate }}
-              </button>
-            }
-          }
-        </article>
-      }
     }
 
     <app-course-reviews [courseId]="c.id" [progress]="progressPercent()" (ratingChange)="onRatingChange($event)" />

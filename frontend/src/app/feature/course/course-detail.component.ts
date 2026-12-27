@@ -6,7 +6,6 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { SchoolApiService } from '../../core/school/school-api.service';
-import { CertificateApiService } from '../../core/certificates/certificate-api.service';
 import { CourseApiService } from '../../core/courses/course-api.service';
 import { CourseDetail, CourseRating, discountPercent } from '../../core/courses/course.models';
 import { EnrollmentApiService } from '../../core/enrollments/enrollment-api.service';
@@ -15,8 +14,6 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { LocalDatePipe } from '../../core/i18n/local-date.pipe';
 import { MoneyPipe } from '../../core/i18n/money.pipe';
 import { PaymentApiService, PaymentProvider, Subscription } from '../../core/payment/payment-api.service';
-import { QuizApiService } from '../../core/quiz/quiz-api.service';
-import { CourseGrade, CourseQuizzes } from '../../core/quiz/quiz.models';
 import { CartButtonComponent } from '../../shared/cart-button.component';
 import { StarRatingComponent } from '../../shared/star-rating/star-rating.component';
 import { CoursePresentationComponent } from './course-presentation.component';
@@ -37,18 +34,13 @@ export class CourseDetailComponent implements OnInit {
   readonly api = inject(CourseApiService);
   private readonly enrollmentApi = inject(EnrollmentApiService);
   private readonly paymentApi = inject(PaymentApiService);
-  private readonly quizApi = inject(QuizApiService);
-  private readonly certificateApi = inject(CertificateApiService);
   private readonly translate = inject(TranslateService);
   readonly auth = inject(AuthService);
   private readonly schoolApi = inject(SchoolApiService);
   readonly lang = inject(LanguageService);
 
   readonly course = signal<CourseDetail | null>(null);
-  readonly completedIds = signal<number[]>([]);
   readonly progressPercent = signal(0);
-  readonly quizzes = signal<CourseQuizzes | null>(null);
-  readonly grade = signal<CourseGrade | null>(null);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
   readonly enrolling = signal(false);
@@ -136,39 +128,16 @@ export class CourseDetailComponent implements OnInit {
     if (c) this.course.set({ ...c, averageRating: rating.average, ratingCount: rating.count });
   }
 
-  downloadCertificate(): void {
-    const id = this.grade()?.certificateId;
-    if (!id) return;
-    this.certificateApi.download(id).subscribe((blob) => {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `certificat-${id}.pdf`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-    });
-  }
-
   /** Vide la page avant d'afficher un autre cours (recrée aussi les avis, le chatbot…). */
   private clear(): void {
     this.course.set(null);
-    this.completedIds.set([]);
     this.progressPercent.set(0);
-    this.quizzes.set(null);
-    this.grade.set(null);
     this.error.set(null);
     this.enrollError.set(null);
     this.paymentNotice.set(null);
     this.purchased.set(false);
     this.subscription.set(null);
     this.schoolAccess.set(null);
-  }
-
-  private refreshGrade(): void {
-    const c = this.course();
-    if (c?.contentsVisible) {
-      this.quizApi.courseGrade(c.id).subscribe({ next: (g) => this.grade.set(g), error: () => undefined });
-    }
   }
 
   private reload(slug: string, autoEnrollAfterPayment = false): void {
@@ -204,13 +173,10 @@ export class CourseDetailComponent implements OnInit {
         if (course.contentsVisible) {
           this.enrollmentApi.courseProgress(course.id).subscribe({
             next: (p) => {
-              this.completedIds.set(p.completedContentIds);
               this.progressPercent.set(p.progressPercent);
             },
             error: () => undefined,
           });
-          this.quizApi.courseQuizzes(course.id).subscribe({ next: (q) => this.quizzes.set(q), error: () => undefined });
-          this.refreshGrade();
         }
       },
       error: (err: { status?: number }) => {

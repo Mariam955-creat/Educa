@@ -125,61 +125,6 @@ button:disabled {
   margin: 0.4rem 0;
 }
 
-.best {
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.btn-sm {
-  background: var(--accent, #2563eb);
-  color: #fff;
-  text-decoration: none;
-  padding: 0.4rem 0.75rem;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.grade-panel {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
-  background: var(--surface);
-  margin-top: 1.5rem;
-}
-
-.grade-panel h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.15rem;
-}
-
-.final-exam {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 0.85rem 0;
-  border-top: 1px solid var(--border);
-  margin-top: 0.5rem;
-}
-
-.locked {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.final-grade {
-  margin: 0.75rem 0 0;
-}
-
-/* Récompense : jaune de la palette */
-.cert-btn {
-  margin-top: 0.85rem;
-  background: var(--warning, #f59e0b);
-  color: var(--text, #1f2937);
-}
-
 /* --- Couverture, statistiques et note --- */
 .cover {
   display: block;

@@ -2,8 +2,10 @@ package com.educa.backend.user;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
+import com.educa.backend.translation.TranslationService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -35,10 +37,14 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final com.educa.backend.security.AccessRevocations accessRevocations;
 
+    private final TranslationService translations;
+
     public UserService(UserRepository userRepository, RoleRepository roleRepository, UserMapper userMapper,
                        RefreshTokenRepository refreshTokenRepository, List<UserDeletionGuard> deletionGuards,
                        InstructorRequestService instructorRequestService, PasswordEncoder passwordEncoder,
-                       com.educa.backend.security.AccessRevocations accessRevocations) {
+                       com.educa.backend.security.AccessRevocations accessRevocations,
+                       TranslationService translations) {
+        this.translations = translations;
         this.accessRevocations = accessRevocations;
         this.passwordEncoder = passwordEncoder;
         this.instructorRequestService = instructorRequestService;
@@ -224,6 +230,12 @@ public class UserService {
      */
     @Transactional(readOnly = true)
     public MemberProfileDto memberProfile(Long id, Long viewerId) {
+        return memberProfile(id, viewerId, null);
+    }
+
+    /** Idem, titre et biographie traduits dans {@code lang} quand une traduction automatique existe. */
+    @Transactional(readOnly = true)
+    public MemberProfileDto memberProfile(Long id, Long viewerId, String lang) {
         User user = userRepository.findById(id)
                 .filter(u -> u.isEnabled() && u.getDeletedAt() == null)
                 .orElseThrow(() -> new ResourceNotFoundException("Profil introuvable"));
@@ -232,7 +244,10 @@ public class UserService {
         if (!visible && !id.equals(viewerId)) {
             throw new ResourceNotFoundException("Profil introuvable");
         }
-        return new MemberProfileDto(user.getId(), user.getFullName(), user.getHeadline(), user.getBio(),
+        var found = localizeProfile(user, lang);
+        return new MemberProfileDto(user.getId(), user.getFullName(),
+                TranslationService.pick(found, PROFILE, user.getId(), "headline", user.getHeadline()),
+                TranslationService.pick(found, PROFILE, user.getId(), "bio", user.getBio()),
                 UserPhotoService.photoUrl(user), instructor, user.getCreatedAt(), visible);
     }
 
@@ -252,10 +267,46 @@ public class UserService {
     /** Profil public (formateur d'un cours) : nom, titre et biographie — jamais d'email ni de téléphone. */
     @Transactional(readOnly = true)
     public PublicProfileDto publicProfile(Long id) {
+        return publicProfile(id, null);
+    }
+
+    /** Idem, titre et biographie traduits dans {@code lang} quand une traduction automatique existe. */
+    @Transactional(readOnly = true)
+    public PublicProfileDto publicProfile(Long id, String lang) {
         return userRepository.findById(id)
-                .map(u -> new PublicProfileDto(u.getFullName(), u.getHeadline(), u.getBio(),
-                        UserPhotoService.photoUrl(u)))
+                .map(u -> {
+                    var found = localizeProfile(u, lang);
+                    return new PublicProfileDto(u.getFullName(),
+                            TranslationService.pick(found, PROFILE, u.getId(), "headline", u.getHeadline()),
+                            TranslationService.pick(found, PROFILE, u.getId(), "bio", u.getBio()),
+                            UserPhotoService.photoUrl(u));
+                })
                 .orElse(new PublicProfileDto("—", null, null, null));
+    }
+
+    /** Titres de profil traduits (auteurs de témoignages…) : id → titre, l'original sans traduction. */
+    @Transactional(readOnly = true)
+    public Map<Long, String> localizedHeadlines(Map<Long, String> headlines, String lang) {
+        if (lang == null || lang.isBlank() || headlines.isEmpty()) {
+            return headlines;
+        }
+        var found = translations.localize(lang, TranslationService.items(PROFILE, "headline", headlines));
+        Map<Long, String> out = new java.util.HashMap<>();
+        headlines.forEach((id, h) -> out.put(id, TranslationService.pick(found, PROFILE, id, "headline", h)));
+        return out;
+    }
+
+    static final String PROFILE = "PROFILE";
+
+    private Map<String, Map<Long, Map<String, String>>> localizeProfile(User u, String lang) {
+        if (lang == null || lang.isBlank()) {
+            return Map.of();
+        }
+        Map<String, String> fields = new java.util.LinkedHashMap<>();
+        if (StringUtils.hasText(u.getHeadline())) fields.put("headline", u.getHeadline());
+        if (StringUtils.hasText(u.getBio())) fields.put("bio", u.getBio());
+        return fields.isEmpty() ? Map.of()
+                : translations.localize(lang, List.of(new TranslationService.Item(PROFILE, u.getId(), null, fields)));
     }
 
     private static String blankToNull(String value) {

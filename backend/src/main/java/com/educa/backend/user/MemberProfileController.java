@@ -20,7 +20,8 @@ public class MemberProfileController {
     }
 
     @GetMapping("/{id}/profile")
-    public MemberProfileDto profile(@PathVariable Long id) {
-        return userService.memberProfile(id, CurrentUser.id());
+    public MemberProfileDto profile(@PathVariable Long id,
+            @org.springframework.web.bind.annotation.RequestParam(required = false) String displayLanguage) {
+        return userService.memberProfile(id, CurrentUser.id(), displayLanguage);
     }
 }

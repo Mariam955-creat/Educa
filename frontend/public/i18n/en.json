@@ -1491,15 +1491,12 @@
   "lessonEditor": {
     "title": "Lesson",
     "close": "Close",
-    "hint": "Every support is optional: fill in the ones you want; learners only see what is filled in. They are shown in this order: video, text, photo, document, exercise.",
-    "empty": "This lesson has no support yet: add at least one before submitting the course.",
+    "empty": "Empty lesson: add at least one item with the buttons above (learners only see what you add).",
     "video": "Video",
     "text": "Text",
     "image": "Photo",
     "document": "Document",
     "exercise": "Exercise",
-    "none": "None",
-    "add": "Add a file",
     "replace": "Replace",
     "remove": "Remove",
     "uploading": "Uploading…",
@@ -1518,7 +1515,20 @@
     "addHint": "The lesson is created empty, then opens so you can add its supports and test.",
     "tooLarge": "File too large.",
     "badType": "File format not accepted for this support.",
-    "error": "The operation failed."
+    "error": "The operation failed.",
+    "addSupport": "Add content:",
+    "allAdded": "All content types added.",
+    "removeSupport": "Remove",
+    "chooseFile": "Choose a file",
+    "textPlaceholder": "Write the lesson: explanations, examples, key points…",
+    "unsaved": "Unsaved changes",
+    "editTest": "Edit the test",
+    "testHint": "Optional: a few questions to check the lesson is understood (counted in the 40% for quizzes).",
+    "formats": {
+      "video": "MP4 or WEBM, 200 MB max",
+      "image": "PNG, JPEG, WEBP or GIF, 5 MB max",
+      "document": "PDF, Word, PowerPoint or Excel, 200 MB max"
+    }
   },
   "program": {
     "expandAll": "Expand all",

@@ -1491,15 +1491,12 @@
   "lessonEditor": {
     "title": "Leçon",
     "close": "Fermer",
-    "hint": "Tous les supports sont facultatifs : remplissez ceux que vous voulez, l'apprenant ne voit que ceux qui sont remplis. Ils s'affichent dans cet ordre : vidéo, texte, photo, document, exercice.",
-    "empty": "Cette leçon n'a encore aucun support : ajoutez-en au moins un avant de soumettre le cours.",
+    "empty": "Leçon vide : ajoutez au moins un support avec les boutons ci-dessus (l'apprenant ne voit que les supports ajoutés).",
     "video": "Vidéo",
     "text": "Texte",
     "image": "Photo",
     "document": "Document",
     "exercise": "Exercice",
-    "none": "Aucun",
-    "add": "Ajouter un fichier",
     "replace": "Remplacer",
     "remove": "Retirer",
     "uploading": "Envoi en cours…",
@@ -1518,7 +1515,20 @@
     "addHint": "La leçon est créée vide, puis s'ouvre pour que vous ajoutiez ses supports et son test.",
     "tooLarge": "Fichier trop volumineux.",
     "badType": "Format de fichier non accepté pour ce support.",
-    "error": "L'opération a échoué."
+    "error": "L'opération a échoué.",
+    "addSupport": "Ajouter un support :",
+    "allAdded": "Tous les supports sont ajoutés.",
+    "removeSupport": "Retirer",
+    "chooseFile": "Choisir un fichier",
+    "textPlaceholder": "Rédigez le cours : explications, exemples, points clés…",
+    "unsaved": "Modifications non enregistrées",
+    "editTest": "Modifier le test",
+    "testHint": "Facultatif : quelques questions pour vérifier que la leçon est comprise (comptées dans les 40 % des contrôles).",
+    "formats": {
+      "video": "MP4 ou WEBM, 200 Mo max",
+      "image": "PNG, JPEG, WEBP ou GIF, 5 Mo max",
+      "document": "PDF, Word, PowerPoint ou Excel, 200 Mo max"
+    }
   },
   "program": {
     "expandAll": "Tout déplier",

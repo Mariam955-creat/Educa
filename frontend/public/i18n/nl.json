@@ -1491,15 +1491,12 @@
   "lessonEditor": {
     "title": "Les",
     "close": "Sluiten",
-    "hint": "Alle materialen zijn optioneel: vul in wat je wilt; cursisten zien alleen wat is ingevuld. Volgorde van weergave: video, tekst, foto, document, oefening.",
-    "empty": "Deze les heeft nog geen materiaal: voeg er minstens één toe voordat je de cursus indient.",
+    "empty": "Lege les: voeg met de knoppen hierboven minstens één onderdeel toe (cursisten zien alleen wat je toevoegt).",
     "video": "Video",
     "text": "Tekst",
     "image": "Foto",
     "document": "Document",
     "exercise": "Oefening",
-    "none": "Geen",
-    "add": "Bestand toevoegen",
     "replace": "Vervangen",
     "remove": "Verwijderen",
     "uploading": "Bezig met uploaden…",
@@ -1518,7 +1515,20 @@
     "addHint": "De les wordt leeg aangemaakt en daarna geopend, zodat je materialen en een toets toevoegt.",
     "tooLarge": "Bestand te groot.",
     "badType": "Bestandsformaat niet toegestaan voor dit materiaal.",
-    "error": "De bewerking is mislukt."
+    "error": "De bewerking is mislukt.",
+    "addSupport": "Inhoud toevoegen:",
+    "allAdded": "Alle soorten inhoud zijn toegevoegd.",
+    "removeSupport": "Verwijderen",
+    "chooseFile": "Bestand kiezen",
+    "textPlaceholder": "Schrijf de les: uitleg, voorbeelden, kernpunten…",
+    "unsaved": "Niet-opgeslagen wijzigingen",
+    "editTest": "Test bewerken",
+    "testHint": "Optioneel: enkele vragen om te controleren of de les begrepen is (telt mee in de 40% van de toetsen).",
+    "formats": {
+      "video": "MP4 of WEBM, max. 200 MB",
+      "image": "PNG, JPEG, WEBP of GIF, max. 5 MB",
+      "document": "PDF, Word, PowerPoint of Excel, max. 200 MB"
+    }
   },
   "program": {
     "expandAll": "Alles uitklappen",

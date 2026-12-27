@@ -1491,15 +1491,12 @@
   "lessonEditor": {
     "title": "Lektion",
     "close": "Schließen",
-    "hint": "Alle Materialien sind optional: Füllen Sie aus, was Sie möchten; Lernende sehen nur, was ausgefüllt ist. Reihenfolge der Anzeige: Video, Text, Foto, Dokument, Übung.",
-    "empty": "Diese Lektion hat noch kein Material: Fügen Sie mindestens eines hinzu, bevor Sie den Kurs einreichen.",
+    "empty": "Leere Lektion: Fügen Sie mit den Schaltflächen oben mindestens einen Inhalt hinzu (Lernende sehen nur, was Sie hinzufügen).",
     "video": "Video",
     "text": "Text",
     "image": "Foto",
     "document": "Dokument",
     "exercise": "Übung",
-    "none": "Keines",
-    "add": "Datei hinzufügen",
     "replace": "Ersetzen",
     "remove": "Entfernen",
     "uploading": "Wird hochgeladen…",
@@ -1518,7 +1515,20 @@
     "addHint": "Die Lektion wird leer erstellt und dann geöffnet, damit Sie Materialien und Test hinzufügen.",
     "tooLarge": "Datei zu groß.",
     "badType": "Dateiformat für dieses Material nicht zulässig.",
-    "error": "Der Vorgang ist fehlgeschlagen."
+    "error": "Der Vorgang ist fehlgeschlagen.",
+    "addSupport": "Inhalt hinzufügen:",
+    "allAdded": "Alle Inhaltsarten hinzugefügt.",
+    "removeSupport": "Entfernen",
+    "chooseFile": "Datei auswählen",
+    "textPlaceholder": "Schreiben Sie die Lektion: Erklärungen, Beispiele, Kernpunkte…",
+    "unsaved": "Nicht gespeicherte Änderungen",
+    "editTest": "Test bearbeiten",
+    "testHint": "Optional: einige Fragen, um das Verständnis der Lektion zu prüfen (zählen zu den 40 % der Tests).",
+    "formats": {
+      "video": "MP4 oder WEBM, max. 200 MB",
+      "image": "PNG, JPEG, WEBP oder GIF, max. 5 MB",
+      "document": "PDF, Word, PowerPoint oder Excel, max. 200 MB"
+    }
   },
   "program": {
     "expandAll": "Alle aufklappen",

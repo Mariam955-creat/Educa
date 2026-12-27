@@ -437,6 +437,20 @@ public class SchoolStudentService {
         return new String(chars);
     }
 
+    /** Archive tous les élèves actifs d'une école (licence transférée) : comptes fermés, progression gardée. */
+    @Transactional
+    public int archiveAll(Long schoolId) {
+        int count = 0;
+        for (SchoolStudent student : repository.findBySchoolIdOrderByCreatedAtDesc(schoolId)) {
+            if (student.isActive()) {
+                student.setActive(false);
+                userService.setManagedEnabled(student.getUserId(), false);
+                count++;
+            }
+        }
+        return count;
+    }
+
     private static String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }

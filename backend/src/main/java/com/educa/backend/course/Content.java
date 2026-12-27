@@ -52,7 +52,47 @@ public class Content {
     @Column(name = "mime_type", length = 100)
     private String mimeType;
 
+    // Supports facultatifs de la leçon (V34) : le formateur met ceux qu'il veut ; file_* = document
+
+    @Column(name = "video_key", length = 500)
+    private String videoKey;
+
+    @Column(name = "video_name")
+    private String videoName;
+
+    @Column(name = "video_type", length = 100)
+    private String videoType;
+
+    @Column(name = "image_key", length = 500)
+    private String imageKey;
+
+    @Column(name = "image_type", length = 100)
+    private String imageType;
+
+    @Column(name = "image_caption", length = 300)
+    private String imageCaption;
+
+    @Column(name = "exercise_body", columnDefinition = "text")
+    private String exerciseBody;
+
+    @Column(name = "exercise_solution", columnDefinition = "text")
+    private String exerciseSolution;
+
+    /** Document joint à la leçon (emplacement historique {@code file_*}). */
     public boolean hasFile() {
         return fileKey != null && !fileKey.isBlank();
+    }
+
+    public boolean hasVideo() {
+        return videoKey != null && !videoKey.isBlank();
+    }
+
+    public boolean hasImage() {
+        return imageKey != null && !imageKey.isBlank();
+    }
+
+    /** Support principal, affiché dans les listes : vidéo, sinon document, sinon texte. */
+    public void refreshType() {
+        type = hasVideo() ? ContentType.VIDEO : hasFile() ? ContentType.DOCUMENT : ContentType.TEXT;
     }
 }

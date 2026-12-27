@@ -120,7 +120,9 @@ class SchoolStudentTest {
                 .andExpect(jsonPath("$.active").value(false));
         mvc.perform(post("/api/v1/auth/login").contentType(APPLICATION_JSON).content(credentials(
                         JsonPath.read(second, "$.student.username"), JsonPath.read(second, "$.password"))))
-                .andExpect(status().isUnauthorized());
+                // élève archivé : connexion refusée, avec la raison
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("SCHOOL_ACCOUNT_ARCHIVED"));
         createStudent(manager, "Élève C", level, null).andExpect(status().isCreated());
         mvc.perform(patch("/api/v1/me/school/students/" + secondId).header("Authorization", "Bearer " + manager)
                         .contentType(APPLICATION_JSON).content("{\"active\":true}"))
@@ -198,6 +200,51 @@ class SchoolStudentTest {
     }
 
     // ---------- outils ----------
+
+    @Test
+    void lecole_bloque_un_eleve_qui_est_deconnecte_et_informe() throws Exception {
+        String code = "B" + suffix;
+        String manager = schoolWithManager("mgr-b-" + suffix, code, 5);
+        String body = createStudent(manager, "Moussa Ba", levelId("5E"), null)
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        Number id = JsonPath.read(body, "$.student.id");
+        String password = JsonPath.read(body, "$.password");
+        String login = mvc.perform(post("/api/v1/auth/login").contentType(APPLICATION_JSON)
+                        .content(credentials(code + "-0001", password)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String studentToken = JsonPath.read(login, "$.accessToken");
+
+        mvc.perform(patch("/api/v1/me/school/students/" + id).header("Authorization", "Bearer " + manager)
+                        .contentType(APPLICATION_JSON).content("{\"suspended\":true,\"suspensionReason\":\"Comportement\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.suspended").value(true))
+                .andExpect(jsonPath("$.suspensionReason").value("Comportement"))
+                .andExpect(jsonPath("$.active").value(true));
+
+        // Déconnecté tout de suite : son jeton encore valide est refusé
+        mvc.perform(get("/api/v1/auth/me").header("Authorization", "Bearer " + studentToken))
+                .andExpect(status().isUnauthorized());
+        // À la connexion, il apprend que son école l'a bloqué (le motif reste privé)
+        mvc.perform(post("/api/v1/auth/login").contentType(APPLICATION_JSON).content(credentials(code + "-0001", password)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("SCHOOL_ACCOUNT_SUSPENDED"))
+                .andExpect(jsonPath("$.details.school").value("École " + code))
+                .andExpect(jsonPath("$.message", org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Comportement"))));
+        // Mauvais mot de passe : rien n'est révélé
+        mvc.perform(post("/api/v1/auth/login").contentType(APPLICATION_JSON).content(credentials(code + "-0001", "faux12345")))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").doesNotExist());
+        // Il garde sa place
+        mvc.perform(get("/api/v1/me/school").header("Authorization", "Bearer " + manager))
+                .andExpect(jsonPath("$.usedSeats").value(1));
+
+        mvc.perform(patch("/api/v1/me/school/students/" + id).header("Authorization", "Bearer " + manager)
+                        .contentType(APPLICATION_JSON).content("{\"suspended\":false}"))
+                .andExpect(jsonPath("$.suspended").value(false))
+                .andExpect(jsonPath("$.suspensionReason").doesNotExist());
+        mvc.perform(post("/api/v1/auth/login").contentType(APPLICATION_JSON).content(credentials(code + "-0001", password)))
+                .andExpect(status().isOk());
+    }
 
     private ResultActions createStudent(String manager, String name, long level, String matricule) throws Exception {
         return mvc.perform(post("/api/v1/me/school/students").header("Authorization", "Bearer " + manager)

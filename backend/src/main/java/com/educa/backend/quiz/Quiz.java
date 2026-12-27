@@ -36,9 +36,13 @@ public class Quiz {
     @Column(name = "course_id", nullable = false)
     private Long courseId;
 
-    /** Renseigné si {@code type = CONTROL}, {@code null} si {@code FINAL_EXAM}. */
+    /** Renseigné si {@code type = CONTROL} ou {@code LESSON_TEST}, {@code null} si {@code FINAL_EXAM}. */
     @Column(name = "chapter_id")
     private Long chapterId;
+
+    /** Leçon testée, si {@code type = LESSON_TEST}. */
+    @Column(name = "content_id")
+    private Long contentId;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 12)

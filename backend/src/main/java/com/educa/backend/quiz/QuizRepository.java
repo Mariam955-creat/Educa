@@ -15,5 +15,10 @@ public interface QuizRepository extends JpaRepository<Quiz, Long> {
 
     boolean existsByChapterIdAndType(Long chapterId, QuizType type);
 
+    boolean existsByContentIdAndType(Long contentId, QuizType type);
+
+    /** Tests intermédiaires d'un cours (contrôles de chapitre et tests de leçon). */
+    List<Quiz> findByCourseIdAndTypeInOrderByIdAsc(Long courseId, java.util.Collection<QuizType> types);
+
     boolean existsByCourseIdAndType(Long courseId, QuizType type);
 }

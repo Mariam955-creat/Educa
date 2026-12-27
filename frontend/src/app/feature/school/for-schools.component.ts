@@ -54,8 +54,10 @@ import { SchoolPlansComponent } from './school-plans.component';
           </div>
           <div class="form-actions">
             <button type="submit" class="primary" [disabled]="signup.invalid || form.invalid || busy()">{{ 'school.signup.submit' | translate }}</button>
-            <span class="muted">{{ 'school.signup.haveAccount' | translate }}
-              <a routerLink="/login" [queryParams]="{ returnUrl: '/for-schools' }">{{ 'nav.login' | translate }}</a></span>
+            <span class="have-account">
+              <span class="muted">{{ 'school.signup.haveAccount' | translate }}</span>
+              <a class="login-btn" routerLink="/login" [queryParams]="{ returnUrl: '/for-schools' }">{{ 'nav.login' | translate }} →</a>
+            </span>
             @if (error(); as e) {
               <span class="error" role="alert">{{ e }}</span>
             }
@@ -115,6 +117,11 @@ import { SchoolPlansComponent } from './school-plans.component';
     .benefits li { display: flex; flex-direction: column; gap: 0.35rem; }
     .small { margin-top: 0.75rem; font-size: 0.85rem; }
     h2.first { margin-top: 0; }
+    .have-account { display: inline-flex; align-items: center; gap: 0.6rem; margin-left: auto; font-size: 0.9rem; }
+    .login-btn { display: inline-flex; align-items: center; padding: 0.5rem 1rem; border: 1.5px solid var(--accent, #2563eb);
+      border-radius: 8px; color: var(--accent, #2563eb); font-weight: 700; text-decoration: none; transition: background 0.15s, color 0.15s; }
+    .login-btn:hover, .login-btn:focus-visible { background: var(--accent, #2563eb); color: #fff; }
+    @media (max-width: 560px) { .have-account { margin-left: 0; } }
     form h3 { margin: 1rem 0 0.5rem; font-size: 1rem; }
     .grid label:has(app-password-field) { display: flex; flex-direction: column; gap: 0.25rem; }
   `,

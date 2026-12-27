@@ -47,7 +47,9 @@ public class StripePaymentGateway implements PaymentGateway {
                 .setCustomerEmail(userEmail)
                 .setSuccessUrl(publicBaseUrl + returnPath + "?payment=success")
                 .setCancelUrl(publicBaseUrl + returnPath + "?payment=cancelled")
-                .putMetadata("userId", userId.toString());
+                .putMetadata("userId", userId.toString())
+                // une page de paiement oubliée ne reste pas payable : 31 min (Stripe impose au moins 30 min)
+                .setExpiresAt(java.time.Instant.now().plusSeconds(31 * 60).getEpochSecond());
         for (int i = 0; i < items.size(); i++) {
             builder.addLineItem(SessionCreateParams.LineItem.builder()
                     .setQuantity(1L)
@@ -72,6 +74,23 @@ public class StripePaymentGateway implements PaymentGateway {
             return new CheckoutResult(session.getUrl(), session.getId(), amounts, currency.toUpperCase());
         } catch (StripeException e) {
             log.error("Création de session Stripe Checkout échouée", e);
+            throw new ApiException(HttpStatus.BAD_GATEWAY, "Paiement Stripe indisponible pour le moment");
+        }
+    }
+
+    @Override
+    public boolean cancelCheckout(String providerReference) {
+        try {
+            Session session = client.v1().checkout().sessions().retrieve(providerReference);
+            if ("complete".equals(session.getStatus())) {
+                return false;
+            }
+            if ("open".equals(session.getStatus())) {
+                client.v1().checkout().sessions().expire(providerReference);
+            }
+            return true;
+        } catch (StripeException e) {
+            log.error("Annulation de la session Stripe {} échouée", providerReference, e);
             throw new ApiException(HttpStatus.BAD_GATEWAY, "Paiement Stripe indisponible pour le moment");
         }
     }

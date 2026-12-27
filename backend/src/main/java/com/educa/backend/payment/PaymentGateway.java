@@ -18,6 +18,14 @@ public interface PaymentGateway {
      */
     CheckoutResult startCheckout(Long userId, String userEmail, List<CheckoutItem> items, String returnPath);
 
+    /**
+     * Annule une session de paiement encore ouverte, pour qu'elle ne puisse plus être payée. Renvoie {@code false}
+     * si la session a déjà été payée (la confirmation est en route), {@code true} sinon (annulée ou déjà expirée).
+     */
+    default boolean cancelCheckout(String providerReference) {
+        return true;
+    }
+
     /** Article à payer : {@code courseId} est {@code null} pour un abonnement, {@code name} est le libellé affiché. */
     record CheckoutItem(Long courseId, String name, BigDecimal amount) {
     }

@@ -5,13 +5,14 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { CourseApiService } from '../../core/courses/course-api.service';
-import { ContentType, CourseDetail } from '../../core/courses/course.models';
+import { ContentItem, CourseDetail } from '../../core/courses/course.models';
 import { CourseLanguage, LanguageApiService } from '../../core/language/language-api.service';
 import { QuizApiService } from '../../core/quiz/quiz-api.service';
 import { CourseQuizzes, QuizRef } from '../../core/quiz/quiz.models';
 import { CourseFormSubmit, CourseInfoFormComponent } from './course-info-form.component';
 import { CourseReviewBannerComponent } from './course-review-banner.component';
 import { CourseSchoolAccessComponent } from './course-school-access.component';
+import { LessonEditorComponent } from './lesson-editor.component';
 
 interface ChapterTranslationDraft {
   chapterId: number;
@@ -28,6 +29,7 @@ interface TranslationDraft {
 @Component({
   selector: 'app-course-editor',
   imports: [
+    LessonEditorComponent,
     FormsModule,
     ReactiveFormsModule,
     RouterLink,
@@ -66,12 +68,40 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
   readonly saving = signal(false);
   readonly message = signal<string | null>(null);
   readonly messageIsError = signal(false);
-  readonly pickedFile = signal<File | null>(null);
+  /** Leçon ouverte dans l'éditeur de leçon. */
+  readonly editingLessonId = signal<number | null>(null);
+  readonly editingLesson = computed<ContentItem | null>(() => {
+    const id = this.editingLessonId();
+    for (const ch of this.course()?.chapters ?? []) {
+      const found = ch.contents.find((x) => x.id === id);
+      if (found) return found;
+    }
+    return null;
+  });
 
   readonly translationLanguages = signal<string[]>([]);
   readonly selectedTranslationLang = signal('');
   readonly translationDraft = signal<TranslationDraft | null>(null);
   readonly translationLoading = signal(false);
+
+  lessonTestFor(contentId: number): QuizRef | undefined {
+    return this.quizzes()?.lessonTests.find((q) => q.contentId === contentId);
+  }
+
+  /** Supports remplis d'une leçon, dans l'ordre d'affichage du lecteur. */
+  supportsOf(l: ContentItem): string[] {
+    const keys: string[] = [];
+    if (l.hasVideo) keys.push('video');
+    if (l.textBody) keys.push('text');
+    if (l.hasImage) keys.push('image');
+    if (l.hasFile) keys.push('document');
+    if (l.exerciseBody) keys.push('exercise');
+    return keys;
+  }
+
+  toggleLesson(id: number): void {
+    this.editingLessonId.update((cur) => (cur === id ? null : id));
+  }
 
   controlFor(chapterId: number): QuizRef | undefined {
     return this.quizzes()?.controls.find((q) => q.chapterId === chapterId);
@@ -98,10 +128,8 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
 
   readonly contentForm = this.fb.nonNullable.group({
     chapterId: [0, [Validators.required, Validators.min(1)]],
-    type: ['TEXT' as ContentType, [Validators.required]],
     title: ['', [Validators.required]],
     position: [1, [Validators.required, Validators.min(1)]],
-    textBody: [''],
   });
 
   ngOnInit(): void {
@@ -215,11 +243,6 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
     this.api.deleteChapter(chapterId).subscribe(() => this.loadCourse(c.slug));
   }
 
-  onFilePicked(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.pickedFile.set(input.files?.[0] ?? null);
-  }
-
   addContent(): void {
     const c = this.course();
     if (!c || this.contentForm.invalid) {
@@ -228,25 +251,19 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
     }
     const value = this.contentForm.getRawValue();
     this.api
-      .addContent(value.chapterId, {
-        type: value.type,
-        title: value.title,
-        position: value.position,
-        textBody: value.type === 'TEXT' ? value.textBody : undefined,
-      })
+      .addContent(value.chapterId, { title: value.title, position: value.position })
       .subscribe((content) => {
-        const file = this.pickedFile();
-        if (value.type !== 'TEXT' && file) {
-          this.api.uploadFile(content.id, file).subscribe(() => this.afterContentAdded(c.slug));
-        } else {
-          this.afterContentAdded(c.slug);
-        }
+        // la leçon est créée vide : ses supports se remplissent dans l'éditeur de leçon, ouvert aussitôt
+        this.editingLessonId.set(content.id);
+        this.contentForm.patchValue({ title: '', position: value.position + 1 });
+        this.loadCourse(c.slug);
       });
   }
 
   deleteContent(contentId: number): void {
     const c = this.course();
     if (!c) return;
+    if (this.editingLessonId() === contentId) this.editingLessonId.set(null);
     this.api.deleteContent(contentId).subscribe(() => this.loadCourse(c.slug));
   }
 
@@ -321,12 +338,6 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
     });
   }
 
-  private afterContentAdded(slug: string): void {
-    this.contentForm.patchValue({ title: '', textBody: '' });
-    this.pickedFile.set(null);
-    this.loadCourse(slug);
-  }
-
   /** Recharge le cours (après une soumission ou une publication depuis le bandeau de validation). */
   reload(): void {
     const slug = this.course()?.slug;
@@ -343,7 +354,7 @@ export class CourseEditorComponent implements OnInit, OnDestroy {
       }
       this.quizApi.courseQuizzes(course.id).subscribe({
         next: (q) => this.quizzes.set(q),
-        error: () => this.quizzes.set({ controls: [], finalExam: null }),
+        error: () => this.quizzes.set({ controls: [], lessonTests: [], finalExam: null }),
       });
       this.selectedTranslationLang.set('');
       this.translationDraft.set(null);

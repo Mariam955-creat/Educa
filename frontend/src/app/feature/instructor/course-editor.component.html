@@ -75,24 +75,34 @@
         </div>
         <ul>
           @for (content of ch.contents; track content.id) {
-            <li>
-              <span class="type">
-                {{
-                  (content.type === 'TEXT'
-                    ? 'courseEditor.typeText'
-                    : content.type === 'VIDEO'
-                      ? 'courseEditor.typeVideo'
-                      : 'courseEditor.typeDocument') | translate
-                }}
-              </span>
+            <li [class.open]="editingLessonId() === content.id">
+              <span class="pos">{{ ch.position }}.{{ content.position }}</span>
               {{ content.title }}
-              @if (content.hasFile) {
-                <em>({{ content.fileName }})</em>
+              @for (k of supportsOf(content); track k) {
+                <span class="type">{{ 'lessonEditor.' + k | translate }}</span>
+              } @empty {
+                <span class="type empty">{{ 'lessonEditor.noSupport' | translate }}</span>
               }
+              @if (lessonTestFor(content.id); as t) {
+                <span class="type test">{{ 'lessonEditor.testCount' | translate: { count: t.questionCount } }}</span>
+              }
+              <button type="button" class="ghost" (click)="toggleLesson(content.id)">
+                {{ (editingLessonId() === content.id ? 'lessonEditor.close' : 'common.edit') | translate }}
+              </button>
               <button type="button" class="link-danger" (click)="deleteContent(content.id)">×</button>
             </li>
           }
         </ul>
+        @if (editingLesson(); as l) {
+          @if (ch.contents.includes(l)) {
+            <app-lesson-editor
+              [lesson]="l"
+              [test]="lessonTestFor(l.id)"
+              (changed)="reload()"
+              (closed)="editingLessonId.set(null)"
+            />
+          }
+        }
         <div class="quiz-row">
           @if (controlFor(ch.id); as ctrl) {
             <span>{{ 'courseEditor.control' | translate: { count: ctrl.questionCount } }}</span>
@@ -136,22 +146,10 @@
               }
             </select>
           </label>
-          <label class="narrow">
-            {{ 'courseEditor.typeField' | translate }}
-            <select formControlName="type">
-              <option value="TEXT">{{ 'courseEditor.typeText' | translate }}</option>
-              <option value="VIDEO">{{ 'courseEditor.typeVideo' | translate }}</option>
-              <option value="DOCUMENT">{{ 'courseEditor.typeDocument' | translate }}</option>
-            </select>
-          </label>
           <label class="narrow">{{ 'courseEditor.positionField' | translate }} <input type="number" formControlName="position" min="1" /></label>
         </div>
         <label>{{ 'courseEditor.titleField' | translate }} <input type="text" formControlName="title" /></label>
-        @if (contentForm.controls.type.value === 'TEXT') {
-          <label>{{ 'courseEditor.contentField' | translate }} <textarea formControlName="textBody" rows="3"></textarea></label>
-        } @else {
-          <label>{{ 'courseEditor.fileField' | translate }} <input type="file" (change)="onFilePicked($event)" /></label>
-        }
+        <p class="muted">{{ 'lessonEditor.addHint' | translate }}</p>
         <button type="submit">{{ 'courseEditor.addContent' | translate }}</button>
       </form>
     }

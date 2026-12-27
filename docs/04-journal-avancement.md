@@ -1756,3 +1756,16 @@ Vérifié : `./mvnw test` → **125/125** — `QuestionSuggestionTest` 4 (sugges
 **Fait** : une fois inscrit, l'en-tête du cours n'affichait que la barre de progression ; les leçons commencent plus bas, après la présentation, et rien n'invitait à démarrer. Ajout d'un bouton sous la barre : « Commencer le cours » (0 %), « Reprendre le cours » (en cours) ou « Passer à l'évaluation » (100 %), qui fait défiler jusqu'à la première leçon non terminée, ou jusqu'au bloc d'évaluation. Textes FR/EN/DE/NL.
 
 **Vérifié** : `npm run build` OK, `npm run test:ci` → 37/37. Non vérifié au navigateur.
+
+## [2026-12-27] Lecteur de cours (inspiré d'Udemy)
+
+**Demande** : la page d'un cours affichait toutes les leçons les unes sous les autres, sans structure.
+
+**Fait**
+- Page du cours (`/courses/:slug`) = présentation : en-tête, objectifs, prérequis, formateur, puis **programme en accordéon** (sections dépliables, leçons et contrôle de chaque section, cases cochées, compteur « 1/2 leçons terminées ») ; le bouton « Commencer / Reprendre le cours » et chaque ligne du programme ouvrent le lecteur.
+- **Lecteur** (`/courses/:slug/learn?step=l12|q5`, `feature/course/course-player`) : barre sombre (retour, titre, anneau de progression), **une étape à la fois** (leçon texte, vidéo lue sur place, document, contrôle de section, examen final verrouillé jusqu'à 100 %), boutons Précédent / « Terminer et continuer », onglets Vue d'ensemble / Assistant IA / Avis, panneau **« Contenu du cours »** à droite (sections repliables, cases cochées, contrôles, examen final ; tiroir sous 960 px). Reprise automatique à la première leçon non terminée.
+- Les contrôles ouverts depuis le lecteur y ramènent (`/quizzes/:id?course=…&step=…`).
+
+**Vérifié** : `npm run build` sans avertissement, `npm run test:ci` → 37/37. Non vérifié au navigateur.
+
+**Écart avec la structure demandée** (à décider) : aujourd'hui une « leçon » = un seul contenu (texte, vidéo ou document) et le test est par chapitre ; la demande prévoit des leçons à plusieurs blocs (texte, vidéo, photo…) avec exercices et un test après chaque leçon → évolution du modèle (backend + éditeur formateur + démo).
